@@ -1,0 +1,58 @@
+{
+  "n_cases": 40,
+  "n_conditions": 8,
+  "n_samples": 320,
+  "node_counts": {
+    "total": {
+      "min": 130783,
+      "max": 287622,
+      "mean": 199806
+    },
+    "internal": {
+      "min": 122125,
+      "max": 271157,
+      "mean": 187673
+    },
+    "wall": {
+      "min": 6981,
+      "max": 14800,
+      "mean": 10359
+    },
+    "inlet": {
+      "min": 551,
+      "max": 1064,
+      "mean": 761
+    },
+    "outlet": {
+      "min": 884,
+      "max": 1205,
+      "mean": 1011
+    }
+  },
+  "size_mb_per_sample": {
+    "min": 7.32,
+    "max": 16.11
+  },
+  "reynolds": {
+    "min": 104.7,
+    "max": 471.7,
+    "mean": 292.1528125,
+    "median": 304.45000000000005
+  },
+  "inlet_diameter_mm": {
+    "min": 3.1143254476003612,
+    "max": 3.5079293478961957,
+    "mean": 3.349690346352941
+  },
+  "units": {
+    "xyz": "m",
+    "p": "kinematic m^2/s^2 (Pa = rho*p, rho=1060)",
+    "U": "m/s",
+    "WSS": "NOT SHIPPED \u2014 derived, Pa"
+  },
+  "fields_present": [
+    "p",
+    "U"
+  ],
+  "wss_present": false
+}

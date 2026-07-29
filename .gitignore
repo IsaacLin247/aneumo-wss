@@ -1,0 +1,9 @@
+# data is licensed cc-by-nc-nd-4.0 — never commit it (symlink to local extracted tree)
+data
+audit/vtk_samples/
+.venv/
+__pycache__/
+*.pyc
+runs/*
+!runs/.gitkeep
+*.pt
