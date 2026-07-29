@@ -1,0 +1,100 @@
+{
+  "stability": [
+    {
+      "order": 1,
+      "k": 64,
+      "band_mm": 0.3,
+      "median": 5.459689994525439,
+      "med_reldiff_vs_ref_%": 20.49
+    },
+    {
+      "order": 1,
+      "k": 96,
+      "band_mm": 0.3,
+      "median": 5.350516995975985,
+      "med_reldiff_vs_ref_%": 22.72
+    },
+    {
+      "order": 1,
+      "k": 128,
+      "band_mm": 0.4,
+      "median": 5.081224094467473,
+      "med_reldiff_vs_ref_%": 26.51
+    },
+    {
+      "order": 1,
+      "k": 96,
+      "band_mm": 0.2,
+      "median": 5.609976857034627,
+      "med_reldiff_vs_ref_%": 18.94
+    },
+    {
+      "order": 2,
+      "k": 64,
+      "band_mm": 0.3,
+      "median": 6.660486130278615,
+      "med_reldiff_vs_ref_%": 1.17
+    },
+    {
+      "order": 2,
+      "k": 96,
+      "band_mm": 0.3,
+      "median": 6.659268293392471,
+      "med_reldiff_vs_ref_%": 0.0
+    },
+    {
+      "order": 2,
+      "k": 128,
+      "band_mm": 0.4,
+      "median": 6.876821101251551,
+      "med_reldiff_vs_ref_%": 2.45
+    },
+    {
+      "order": 2,
+      "k": 96,
+      "band_mm": 0.2,
+      "median": 6.651920919184917,
+      "med_reldiff_vs_ref_%": 0.78
+    }
+  ],
+  "crosscheck_lsq_vs_normalFD": {
+    "pearson_r": 0.9734,
+    "median_lsq": 6.659,
+    "median_fd": 5.962,
+    "median_abs_reldiff_%": 16.24
+  },
+  "stokes_linearity": {
+    "1": {
+      "slope_Pa_per_mps": 14.789,
+      "R2_through_origin": 0.94137
+    },
+    "20": {
+      "slope_Pa_per_mps": 20.246,
+      "R2_through_origin": 0.94674
+    },
+    "40": {
+      "slope_Pa_per_mps": 17.61,
+      "R2_through_origin": 0.94499
+    }
+  },
+  "smoothness": {
+    "median_local_reldev_%": 2.03,
+    "p95_local_reldev_%": 14.37
+  },
+  "physiology": {
+    "per_sample_median_range_Pa": [
+      0.22,
+      11.4
+    ],
+    "per_sample_max_range_Pa": [
+      6.5,
+      48.0
+    ],
+    "all_below_60Pa": true,
+    "literature_cerebral_Pa": "~0.4-40 (sac low, parent vessel high)"
+  },
+  "coverage": {
+    "zero_or_neg_nodes_case1": 0,
+    "n_wall_case1": 9399
+  }
+}
