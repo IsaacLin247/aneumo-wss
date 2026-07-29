@@ -1,0 +1,19 @@
+# DeepONet baseline — data-driven head-to-head vs Transolver (same loader/metrics).
+seed: 1234
+device: cuda
+model:
+  kind: deeponet
+  p: 128              # low-rank basis size
+  trunk_hidden: 256
+  trunk_layers: 4
+  branch_hidden: 100
+  branch_layers: 3
+  out_dim: 5
+train:
+  iters: 8000
+  lr: 1.0e-3
+  lr_min: 1.0e-6
+  weight_decay: 0.0
+  wss_weight: 1.0
+  log_every: 200
+  ckpt_every: 2000

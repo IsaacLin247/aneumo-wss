@@ -1,0 +1,90 @@
+"""Shared data loader + normalization for the data-driven track (Phases C/D).
+
+Both Transolver and DeepONet consume the SAME tensors (mentor requirement): one point
+cloud per sample = interior nodes (supervised on v,p) + wall nodes (supervised on WSS).
+
+Per-node input features: normalized coords (3) + a conditioning scalar (Re, normalized)
+so the operator can generalize across inlet velocity. Per-node target (5 channels):
+[v1, v2, v3, p, wss]; interior nodes supervise channels 0-3, wall nodes channel 4.
+
+Normalization here is PLAIN standardization (z-score) — appropriate for the data-driven
+track. PDE-consistent non-dimensionalization is a separate Phase E concern; do not
+conflate them (mentor).
+"""
+import glob
+import os
+
+import numpy as np
+import torch
+
+WS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                      "working_set")
+RE_REF = 300.0   # conditioning scale (dataset Re ~105-472)
+
+
+def list_samples(ws_dir=WS_DIR):
+    return sorted(glob.glob(os.path.join(ws_dir, "*.npz")))
+
+
+def load_sample(path):
+    z = np.load(path)
+    return {"interior": z["interior"], "wall": z["wall"], "wall_wss": z["wall_wss"],
+            "inlet": z["inlet"], "outlet": z["outlet"],
+            "Re": float(z["Re"]), "case": int(z["case"]), "m": float(z["m"]),
+            "name": os.path.basename(path)[:-4]}
+
+
+class Normalizer:
+    """Z-score scalers fit on a set of samples; stored so predictions invert to
+    physical units for metrics."""
+
+    def __init__(self):
+        self.coord_mu = self.coord_sd = None
+        self.v_sd = self.p_mu = self.p_sd = self.wss_sd = None
+
+    def fit(self, samples):
+        xs = np.concatenate([s["interior"][:, :3] for s in samples])
+        v = np.concatenate([s["interior"][:, 4:7] for s in samples])
+        p = np.concatenate([s["interior"][:, 3] for s in samples])
+        wss = np.concatenate([s["wall_wss"] for s in samples])
+        self.coord_mu = xs.mean(0); self.coord_sd = xs.std(0) + 1e-9
+        self.v_sd = float(v.std()) + 1e-9                # single scale keeps |v| meaningful
+        self.p_mu = float(p.mean()); self.p_sd = float(p.std()) + 1e-9
+        self.wss_sd = float(wss.std()) + 1e-9
+        return self
+
+    def state(self):
+        return {k: (v.tolist() if isinstance(v, np.ndarray) else v)
+                for k, v in self.__dict__.items()}
+
+
+def build_tensors(sample, norm: Normalizer, device="cpu"):
+    """Return a dict of tensors for one sample (batch of 1 point cloud)."""
+    inter, wall = sample["interior"], sample["wall"]
+    xyz = np.concatenate([inter[:, :3], wall[:, :3]])
+    ni, nw = len(inter), len(wall)
+    node_wall = np.concatenate([np.zeros(ni, bool), np.ones(nw, bool)])
+
+    coords_n = (xyz - norm.coord_mu) / norm.coord_sd
+    cond = np.full((len(xyz), 1), sample["Re"] / RE_REF, np.float32)
+    feat = np.concatenate([coords_n.astype(np.float32), cond], axis=1)
+
+    # targets in normalized space
+    tv = np.zeros((len(xyz), 3), np.float32)
+    tv[:ni] = inter[:, 4:7] / norm.v_sd
+    tp = np.zeros(len(xyz), np.float32)
+    tp[:ni] = (inter[:, 3] - norm.p_mu) / norm.p_sd
+    tw = np.zeros(len(xyz), np.float32)
+    tw[ni:] = sample["wall_wss"] / norm.wss_sd
+
+    T = lambda a: torch.as_tensor(a, device=device)
+    return {
+        "feat": T(feat), "xyz": T(xyz.astype(np.float32)),
+        "interior_mask": T(~node_wall), "wall_mask": T(node_wall),
+        "t_v": T(tv), "t_p": T(tp), "t_wss": T(tw),
+        "n_interior": ni, "n_wall": nw, "Re": sample["Re"], "name": sample["name"],
+    }
+
+
+def relative_l2(pred, true):
+    return float(np.linalg.norm(pred - true) / (np.linalg.norm(true) + 1e-12))
