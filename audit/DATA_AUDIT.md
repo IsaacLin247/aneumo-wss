@@ -7,13 +7,12 @@ mandate. Reproduce with `python scripts/audit_inventory.py` and
 
 ## 0. Headline findings (read this first)
 
-1. **WSS is NOT in the dataset.** Every VTK region file (`wall/inlet/outlet.vtp`,
-   `internal.vtu`) carries exactly two PointData fields: `p` and `U`. The `.npy`
-   arrays are 7-column `[x,y,z,p,u,v,w]`. There is **no wall-shear-stress field
-   anywhere** — not on the wall, not in the mesh. **WSS must be derived** from the
-   near-wall velocity gradient. This contradicts the project premise that "WSS labels
-   we produced" already exist as an asset; on this disk they do not. See §5 — this is a
-   decision that gates the whole WSS track.
+1. **WSS is NOT shipped by the dataset — we now DERIVE it (see §6).** Every VTK region
+   file carries only `p` and `U`; the `.npy` arrays are 7-column `[x,y,z,p,u,v,w]`;
+   there is no wall-shear-stress field anywhere. We generate WSS ground-truth labels
+   from the near-wall velocity gradient via a **Poiseuille-validated 2nd-order LSQ
+   reconstruction** (0.00% median error on the analytic check). Labels for all 320
+   samples are written as `array_wss_<case>.npy`; §6 has the method and statistics.
 2. **The data is Aneumo's own OpenFOAM CFD**, stored twice (VTK + npy). I found no
    separate "CFD we generated ourselves" tree and no 4.4%-validation artifact on disk.
    If those exist, they are in another location (see §5).
@@ -110,26 +109,55 @@ stale (that was an older meshio; VTK/pyvista read it fine, 168,560 pts = npy row
   modeling: a global velocity metric is dominated by the fast core, so **near-wall and
   in-sac error must be reported separately** (aligns with the mandated distance-to-wall
   binning).
-- **Provisional-WSS tail artifact:** the LSQ near-wall gradient produces a few extreme
-  outliers (max ~4×10⁴ Pa vs median ~1–4 Pa) where a wall node's interior neighborhood
-  is nearly coplanar/too close. Bulk (median/p90/p99) is physical; the max is a
-  numerical artifact. **This is exactly why the mentor mandates validating the gradient
-  scheme against an analytic Poiseuille solution before trusting any WSS number
-  (Phase F).** The provisional estimate here is for audit characterization only.
+- **WSS reconstruction tail (resolved).** An early thin-band LSQ gradient produced
+  extreme outliers (max ~10⁵ Pa) at nodes with starved near-wall neighborhoods. The
+  Poiseuille validation caught this; the production reconstruction (§6) uses a 0.3 mm
+  band with a quadratic basis and is fully physiological (dataset-wide max ≤ 48 Pa, no
+  outliers). This is exactly the failure the mentor's "validate before trusting"
+  mandate is meant to catch.
 
-## 5. Decisions this audit surfaces (need mentor input before the WSS track)
+## 6. WSS ground-truth labels (derived)
 
-1. **WSS provenance.** No WSS labels exist on disk. Either (a) point me at the
-   "WSS labels we produced" if they live elsewhere, or (b) confirm I should **generate
-   them** as ground truth — and if so, by which definition: OpenFOAM's `wallShearStress`
-   function object re-run on the cases (most authoritative), or a mesh-based
-   Green-Gauss/LSQ reconstruction from the shipped `U` field (no re-solve, but must be
-   Poiseuille-validated first). All downstream WSS-error numbers depend on this choice.
-2. **"CFD we generated" + 4.4% validation.** Not found on disk; the data audited here is
-   Aneumo's own CFD. Confirm whether a separate generated-CFD tree exists to point at.
-3. **Compute.** No local NVIDIA GPU (Intel Arc iGPU; `torch.cuda` False) and both prior
-   RunPod pods are now offline. Phase A/B are CPU-fine; Transolver training (C–D) needs
-   a GPU box. Please provision one (a fresh RunPod like before works) before Phase C.
+WSS is not shipped, so we generate it — decision confirmed: **Poiseuille-validated LSQ
+near-wall reconstruction** (`src/wss.py`, `scripts/generate_wss.py`).
 
-Node counts, Re, and units are settled; the WSS-source decision (#1) is the one real
-blocker for the physics track.
+**Method.** For each wall node (outward normal n from `wall.vtp`), take the k=96 nearest
+interior points within a 0.3 mm near-wall band and fit a 2nd-order (linear+quadratic),
+no-slip-anchored least-squares model of velocity vs local displacement. The linear
+coefficients are the wall velocity gradient G; wall traction t = μ(G+Gᵀ)·n; WSS is the
+tangential magnitude |t − (t·n)n| in Pa (μ = 0.0035 Pa·s). The quadratic basis removes
+near-wall curvature bias; the 0.3 mm band keeps the fit well-conditioned (thinner bands
+starve some nodes and spike WSS).
+
+**Validation (mentor mandate).** Against analytic 3D Hagen–Poiseuille
+(`scripts/validate_wss_poiseuille.py`, τ = 2μU_max/R on a layered synthetic mesh):
+**median relative error 0.00%** at the production config — see `audit/wss_validation.txt`.
+A plain linear fit (order 1) or a thick-band tensor fit is biased 3–28%, which is why the
+quadratic thin-shell reconstruction is used.
+
+**Labels.** `data/extracted/<case>/npy/m=<m>/array_wss_<case>.npy`, shape (Nwall, 5),
+columns `[x,y,z,|WSS|_Pa,·]`, wall-node order matching `wall.vtp`. All **320 samples
+generated, 0 failures** (`audit/wss_labels_stats.csv`).
+
+**Dataset WSS distribution (physiological, scales with flow):**
+
+| statistic | value |
+|---|---|
+| per-sample median WSS | 0.22 – 11.40 Pa (mean 4.36) |
+| per-sample p99 | 4.4 – 38.1 Pa |
+| per-sample max | 6 – 48 Pa (no non-physical outliers) |
+| median vs flow | m=0.001 → 0.93 Pa … m=0.004 → 7.70 Pa (≈ linear in U) |
+
+Low WSS concentrates in the aneurysm sac, high WSS on the parent vessel — the clinically
+relevant pattern (see figures).
+
+## 7. Open items (not blocking)
+
+- **"CFD we generated" + 4.4% validation.** Not found on disk; the data audited here is
+  Aneumo's own CFD (stored as VTK + npy). If a separately-generated CFD tree exists,
+  point me at it; otherwise we proceed on Aneumo's shipped fields + our derived WSS.
+- **Compute.** No local NVIDIA GPU; **RunPod cluster provided (2× RTX 5090, 192 CPU,
+  torch 2.8/cu128)** for the Transolver phases (C onward).
+
+Node counts, Re, units, and now WSS labels are settled — the data-driven track is
+unblocked.

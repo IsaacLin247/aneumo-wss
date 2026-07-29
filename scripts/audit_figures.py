@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from src import aneumo as A          # noqa: E402
-from src.wss import provisional_wss  # noqa: E402
+from src.wss import wall_wss         # noqa: E402
 
 FIG = os.path.join(os.path.dirname(__file__), "..", "audit", "figures")
 os.makedirs(FIG, exist_ok=True)
@@ -45,7 +45,7 @@ def sample_panel(case, m, tag):
     fs = A.split_fields(A.load(case, m, "internal"))
     wxyz2 = A.split_fields(A.load(case, m, "wall"))["xyz"][:, :2]
     wp = A.split_fields(A.load(case, m, "wall"))["p"] * A.RHO
-    wss, wall_xyz = provisional_wss(case, m)
+    wss, wall_xyz = wall_wss(case, m)
 
     p50, p90, p99 = np.percentile(wss, [50, 90, 99])
     xy, sel = cutplane(fs, axis=2)
@@ -53,12 +53,11 @@ def sample_panel(case, m, tag):
     scatter(ax[0], xy, fs["speed"][sel], f"|v| axial cut", "m/s", "viridis")
     scatter(ax[1], xy, A.RHO * fs["p"][sel], "p axial cut", "Pa", "coolwarm")
     scatter(ax[2], wxyz2, wp, "wall pressure", "Pa", "coolwarm", s=4)
-    # colorbar clipped to [p1,p99] so the field is legible despite LSQ tail outliers
-    scatter(ax[3], wall_xyz[:, :2], np.clip(wss, *np.percentile(wss, [1, 99])),
-            "wall WSS (provisional, clip p1-p99)", "Pa", "magma", s=4)
+    scatter(ax[3], wall_xyz[:, :2], np.clip(wss, 0, p99),
+            "wall WSS (Poiseuille-validated LSQ, clip p99)", "Pa", "magma", s=4)
     fig.suptitle(f"{tag}: case {case}, m={m}  |  Re={Re:.0f}, U={U:.3f} m/s, "
                  f"D={D*1e3:.2f} mm  |  WSS median {p50:.2f}, p90 {p90:.2f}, "
-                 f"p99 {p99:.1f}, max {wss.max():.0f} Pa (max is an LSQ artifact)",
+                 f"p99 {p99:.1f}, max {wss.max():.0f} Pa",
                  fontsize=11)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     out = f"{FIG}/sample_{tag}_case{case}_m{m}.png"
