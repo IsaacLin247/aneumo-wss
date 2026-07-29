@@ -1,0 +1,2 @@
+Poiseuille WSS validation: analytic tau=2.3333 Pa
+best order=2 k=96 band=0.300mm median rel-err 0.00% -> PASS
