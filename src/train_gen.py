@@ -1,0 +1,114 @@
+"""Multi-geometry generalization trainer (Phase D2/D3).
+
+Trains over several geometries and evaluates on HELD-OUT geometries. Supports on-the-fly
+physically-valid augmentation (src/augment.py). Reports velocity (full-vector rel-L2),
+pressure, and WSS rel-L2, plus distance-to-wall-binned velocity error (near-wall accuracy
+is the crux for WSS). Adam + cosine LR, fixed seed, CSV logging, checkpoints.
+"""
+import csv, os, time
+import numpy as np
+import torch
+from scipy.spatial import cKDTree
+
+from .augment import augment_sample
+from .dataset import Normalizer, build_tensors, load_sample, relative_l2
+from .models import build_model, n_params
+
+
+def set_seed(seed=1234):
+    import random
+    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+
+
+@torch.no_grad()
+def _eval_one(model, sample, norm, device, n_bins=6):
+    """rel-L2 (vel vector, p, wss) + distance-to-wall binned |v-vtrue| for one sample."""
+    batch = build_tensors(sample, norm, device=device)
+    out = model(batch["feat"]).cpu().numpy()
+    im = batch["interior_mask"].cpu().numpy(); wm = batch["wall_mask"].cpu().numpy()
+    v = out[im, :3] * norm.v_sd; vt = batch["t_v"].cpu().numpy()[im] * norm.v_sd
+    p = out[im, 3] * norm.p_sd + norm.p_mu
+    pt = batch["t_p"].cpu().numpy()[im] * norm.p_sd + norm.p_mu
+    wss = out[wm, 4] * norm.wss_sd; wsst = batch["t_wss"].cpu().numpy()[wm] * norm.wss_sd
+    m = {"vel": relative_l2(v.reshape(-1), vt.reshape(-1)),
+         "p": relative_l2(p, pt), "wss": relative_l2(wss, wsst)}
+    # distance-to-wall binned velocity error (physical distance to nearest wall node)
+    xi = sample["interior"][:, :3]; xw = sample["wall"][:, :3]
+    d = cKDTree(xw).query(xi, k=1)[0]
+    edges = np.quantile(d, np.linspace(0, 1, n_bins + 1))
+    bins = []
+    for b in range(n_bins):
+        sel = (d >= edges[b]) & (d <= edges[b + 1] if b == n_bins - 1 else d < edges[b + 1])
+        bins.append(relative_l2(v[sel].reshape(-1), vt[sel].reshape(-1))
+                    if sel.sum() > 10 else float("nan"))
+    m["vel_by_dist"] = bins
+    m["dist_edges_mm"] = (edges * 1e3).tolist()
+    return m
+
+
+def evaluate(model, samples, norm, device):
+    model.eval()
+    ms = [_eval_one(model, s, norm, device) for s in samples]
+    model.train()
+    agg = {k: float(np.mean([mm[k] for mm in ms])) for k in ("vel", "p", "wss")}
+    agg["vel_by_dist"] = np.nanmean([mm["vel_by_dist"] for mm in ms], axis=0).tolist()
+    agg["dist_edges_mm"] = np.mean([mm["dist_edges_mm"] for mm in ms], axis=0).tolist()
+    return agg
+
+
+def train_generalization(cfg, train_samples, test_samples, run_dir):
+    os.makedirs(run_dir, exist_ok=True)
+    device = cfg.get("device", "cuda")
+    set_seed(cfg.get("seed", 1234))
+    norm = Normalizer().fit(train_samples)              # stats from TRAIN only
+    in_dim = build_tensors(train_samples[0], norm, device="cpu")["feat"].shape[1]
+    model = build_model(cfg, in_dim).to(device)
+    npar = n_params(model)
+    aug = cfg.get("augment", {})
+    print(f"[gen] {cfg['model']['kind']} {npar/1e6:.2f}M | {len(train_samples)} train / "
+          f"{len(test_samples)} test samples | aug={'on' if aug.get('enabled') else 'off'}")
+
+    t = cfg["train"]; iters = t["iters"]
+    opt = torch.optim.Adam(model.parameters(), lr=t["lr"],
+                           weight_decay=t.get("weight_decay", 0.0))
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=iters,
+                                                       eta_min=t.get("lr_min", 1e-6))
+    wss_w = t.get("wss_weight", 1.0)
+    rng = np.random.default_rng(cfg.get("seed", 1234))
+
+    log = open(os.path.join(run_dir, "log.csv"), "w", newline="")
+    lw = csv.writer(log)
+    lw.writerow(["iter", "loss", "lr", "tr_vel", "tr_p", "tr_wss",
+                 "te_vel", "te_p", "te_wss", "sec"])
+    t0 = time.time(); best = {}
+    order = np.arange(len(train_samples))
+    for it in range(iters + 1):
+        s = train_samples[order[it % len(order)]]
+        if it % len(order) == 0:
+            rng.shuffle(order)
+        batch = build_tensors(augment_sample(s, aug, rng), norm, device=device)
+        out = model(batch["feat"])
+        im, wm = batch["interior_mask"], batch["wall_mask"]
+        loss = (((out[im, :3] - batch["t_v"][im]) ** 2).mean()
+                + ((out[im, 3] - batch["t_p"][im]) ** 2).mean()
+                + wss_w * ((out[wm, 4] - batch["t_wss"][wm]) ** 2).mean())
+        opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()
+
+        if it % t.get("eval_every", 2000) == 0 or it == iters:
+            tr = evaluate(model, train_samples[:min(6, len(train_samples))], norm, device)
+            te = evaluate(model, test_samples, norm, device)
+            lw.writerow([it, loss.item(), sched.get_last_lr()[0],
+                         tr["vel"], tr["p"], tr["wss"], te["vel"], te["p"], te["wss"],
+                         round(time.time() - t0, 1)])
+            log.flush()
+            print(f"  it {it:>6}: loss {float(loss):.3e} | TRAIN vel {tr['vel']:.4f} "
+                  f"wss {tr['wss']:.4f} | TEST vel {te['vel']:.4f} p {te['p']:.4f} "
+                  f"wss {te['wss']:.4f}", flush=True)
+            best = {"train": tr, "test": te, "iter": it}
+            torch.save({"model": model.state_dict(), "it": it, "cfg": cfg,
+                        "norm": norm.state()}, os.path.join(run_dir, "ckpt.pt"))
+    log.close()
+    return model, {"params": npar, "wall_s": time.time() - t0, **best,
+                   "peak_vram_gb": (torch.cuda.max_memory_allocated() / 1e9
+                                    if device == "cuda" else None)}

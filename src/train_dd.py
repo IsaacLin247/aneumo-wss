@@ -84,7 +84,7 @@ def train(cfg, batches, norm, run_dir, val_batches=None):
         if it % t.get("log_every", 200) == 0 or it == iters:
             trm = _metrics(model, batches[0], norm)
             vam = _metrics(model, val_batches[0], norm) if val_batches else {}
-            lw.writerow([it, float(loss), float(loss_vp), float(loss_wss),
+            lw.writerow([it, loss.item(), loss_vp.item(), loss_wss.item(),
                          sched.get_last_lr()[0], trm["vel"], trm["p"], trm["wss"],
                          vam.get("vel", ""), vam.get("p", ""), vam.get("wss", ""),
                          round(time.time() - t0, 1)])

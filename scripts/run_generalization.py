@@ -1,0 +1,71 @@
+"""Phase D2/D3 — train on train geometries, evaluate on HELD-OUT geometries.
+Config-driven; supports the augmentation stack (src/augment.py) via --aug.
+
+  python scripts/run_generalization.py --model transolver --aug --iters 60000 --tag t_aug
+  python scripts/run_generalization.py --model transolver --iters 60000 --tag t_base
+  python scripts/run_generalization.py --model deeponet --iters 60000 --tag d_base
+"""
+import argparse, json, os, sys
+import yaml
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from src.dataset import load_sample                     # noqa
+from src.train_gen import train_generalization          # noqa
+
+WS = os.path.join(ROOT, "working_set")
+
+
+def load_split_samples():
+    split = json.load(open(os.path.join(WS, "split.json")))
+    def samples_for(cases):
+        out = []
+        for c in cases:
+            for m in split["conds"]:
+                p = os.path.join(WS, f"{c}_m{m}.npz")
+                if os.path.exists(p):
+                    out.append(load_sample(p))
+        return out
+    return split, samples_for(split["train_cases"]), samples_for(split["test_cases"])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", choices=["transolver", "deeponet"], default="transolver")
+    ap.add_argument("--aug", action="store_true")
+    ap.add_argument("--iters", type=int, default=60000)
+    ap.add_argument("--n-sensors", type=int, default=0, help="0 = use full interior")
+    ap.add_argument("--jitter-frac", type=float, default=0.5)
+    ap.add_argument("--tag", default=None)
+    ap.add_argument("--device", default="cuda")
+    args = ap.parse_args()
+
+    cfg = yaml.safe_load(open(os.path.join(ROOT, "configs", f"{args.model}.yaml")))
+    cfg["device"] = args.device
+    cfg["train"]["iters"] = args.iters
+    cfg["train"]["eval_every"] = max(1000, args.iters // 30)
+    cfg["augment"] = {"enabled": bool(args.aug), "rotate": True, "reflect": True,
+                      "jitter_frac": args.jitter_frac if args.aug else 0.0,
+                      "translate": 0.0, "n_sensors": args.n_sensors}
+
+    split, train_s, test_s = load_split_samples()
+    tag = args.tag or (f"{args.model}" + ("_aug" if args.aug else "_base"))
+    run_dir = os.path.join(ROOT, "runs", f"gen_{tag}")
+    print(f"=== GENERALIZATION {tag}: train {split['train_cases']} -> "
+          f"test {split['test_cases']} ===")
+    _, res = train_generalization(cfg, train_s, test_s, run_dir)
+
+    json.dump(res, open(os.path.join(run_dir, "result.json"), "w"),
+              indent=2, default=str)
+    te = res["test"]
+    print(f"\n=== {tag} FINAL (held-out geometries) ===")
+    print(f"  test  vel {te['vel']:.4f}  p {te['p']:.4f}  wss {te['wss']:.4f}")
+    print(f"  train vel {res['train']['vel']:.4f}  wss {res['train']['wss']:.4f}  "
+          f"(gap vel {te['vel']-res['train']['vel']:+.4f})")
+    print(f"  vel by distance-to-wall (near->far): "
+          f"{[round(x,3) for x in te['vel_by_dist']]}")
+    print(f"  dist bin edges mm: {[round(x,3) for x in te['dist_edges_mm']]}")
+
+
+if __name__ == "__main__":
+    main()
