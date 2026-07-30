@@ -34,7 +34,12 @@ def _metrics(model, batch, norm):
     wss = out[wm, 4] * norm.wss_sd
     wsst = batch["t_wss"].cpu().numpy()[wm] * norm.wss_sd
     return {
-        "vel": relative_l2(np.linalg.norm(v, axis=1), np.linalg.norm(vt, axis=1)),
+        # honest headline: rel-L2 over the full 3-component velocity field (reference
+        # Transolver convention); direction-aware, not blind to sign/rotation error.
+        "vel": relative_l2(v.reshape(-1), vt.reshape(-1)),
+        # magnitude rel-L2 (|v|) kept as a secondary view (brief also asked for it);
+        # always <= vel, so never report it alone.
+        "vel_mag": relative_l2(np.linalg.norm(v, axis=1), np.linalg.norm(vt, axis=1)),
         "p": relative_l2(p, pt),
         "wss": relative_l2(wss, wsst),
     }

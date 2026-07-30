@@ -58,7 +58,8 @@ def main():
     print(json.dumps(summary, indent=2))
     for k, v in summary.items():
         ok = v["vel"] < 0.02 and v["wss"] < 0.05
-        print(f"  {k}: vel {v['vel']:.4f} p {v['p']:.4f} wss {v['wss']:.4f} "
+        print(f"  {k}: vel {v['vel']:.4f} (|v| {v.get('vel_mag', float('nan')):.4f}) "
+              f"p {v['p']:.4f} wss {v['wss']:.4f} "
               f"({v['params_M']}M) -> {'PASS' if ok else 'CHECK'}")
 
 
