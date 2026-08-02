@@ -58,8 +58,14 @@ class Normalizer:
                 for k, v in self.__dict__.items()}
 
 
-def build_tensors(sample, norm: Normalizer, device="cpu"):
-    """Return a dict of tensors for one sample (batch of 1 point cloud)."""
+def build_tensors(sample, norm: Normalizer, device="cpu", use_sdf=False,
+                  need_dist=False):
+    """Return a dict of tensors for one sample (batch of 1 point cloud).
+
+    use_sdf: append a signed-distance-to-wall channel to the per-node input features
+    (explicit near-wall cue). need_dist: also return per-node physical distance-to-wall
+    in batch['dist'] for a near-wall-weighted loss. Distance-to-wall is rotation-
+    invariant, so both are consistent with the rotation augmentation."""
     inter, wall = sample["interior"], sample["wall"]
     xyz = np.concatenate([inter[:, :3], wall[:, :3]])
     ni, nw = len(inter), len(wall)
@@ -75,7 +81,16 @@ def build_tensors(sample, norm: Normalizer, device="cpu"):
     scale = float(np.sqrt(((inter[:, :3] - c) ** 2).sum(1).mean())) + 1e-9
     coords_n = (xyz - c) / scale
     cond = np.full((len(xyz), 1), sample["Re"] / RE_REF, np.float32)
-    feat = np.concatenate([coords_n.astype(np.float32), cond], axis=1)
+
+    dist = None
+    if use_sdf or need_dist:
+        from scipy.spatial import cKDTree
+        dist = cKDTree(wall[:, :3]).query(xyz, k=1)[0].astype(np.float32)  # metres
+    parts = [coords_n.astype(np.float32)]
+    if use_sdf:
+        parts.append((dist / scale)[:, None])          # normalized SDF-to-wall channel
+    parts.append(cond)
+    feat = np.concatenate(parts, axis=1)
 
     # targets in normalized space
     tv = np.zeros((len(xyz), 3), np.float32)
@@ -86,12 +101,14 @@ def build_tensors(sample, norm: Normalizer, device="cpu"):
     tw[ni:] = sample["wall_wss"] / norm.wss_sd
 
     T = lambda a: torch.as_tensor(a, device=device)
-    return {
+    batch = {
         "feat": T(feat), "xyz": T(xyz.astype(np.float32)),
         "interior_mask": T(~node_wall), "wall_mask": T(node_wall),
         "t_v": T(tv), "t_p": T(tp), "t_wss": T(tw),
         "n_interior": ni, "n_wall": nw, "Re": sample["Re"], "name": sample["name"],
+        "dist": T(dist) if dist is not None else None,
     }
+    return batch
 
 
 def relative_l2(pred, true):

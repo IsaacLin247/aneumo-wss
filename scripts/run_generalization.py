@@ -36,6 +36,8 @@ def main():
     ap.add_argument("--iters", type=int, default=60000)
     ap.add_argument("--n-sensors", type=int, default=0, help="0 = use full interior")
     ap.add_argument("--jitter-frac", type=float, default=0.5)
+    ap.add_argument("--sdf", action="store_true", help="add signed-distance-to-wall input feature")
+    ap.add_argument("--nearwall", type=float, default=0.0, help="near-wall loss weight alpha")
     ap.add_argument("--tag", default=None)
     ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
@@ -44,6 +46,8 @@ def main():
     cfg["device"] = args.device
     cfg["train"]["iters"] = args.iters
     cfg["train"]["eval_every"] = max(1000, args.iters // 30)
+    cfg["train"]["nearwall_weight"] = args.nearwall
+    cfg["model"]["use_sdf"] = args.sdf
     cfg["augment"] = {"enabled": bool(args.aug), "rotate": True, "reflect": True,
                       "jitter_frac": args.jitter_frac if args.aug else 0.0,
                       "translate": 0.0, "n_sensors": args.n_sensors}
