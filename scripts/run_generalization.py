@@ -16,7 +16,7 @@ from src.train_gen import train_generalization          # noqa
 WS = os.path.join(ROOT, "working_set")
 
 
-def load_split_samples():
+def load_split_samples(n_train_geom=0):
     split = json.load(open(os.path.join(WS, "split.json")))
     def samples_for(cases):
         out = []
@@ -26,7 +26,11 @@ def load_split_samples():
                 if os.path.exists(p):
                     out.append(load_sample(p))
         return out
-    return split, samples_for(split["train_cases"]), samples_for(split["test_cases"])
+    train_cases = split["train_cases"]
+    if n_train_geom:                       # capacity/overfit diagnostic: fit only N shapes
+        train_cases = train_cases[:n_train_geom]
+        split = dict(split, train_cases=train_cases)
+    return split, samples_for(train_cases), samples_for(split["test_cases"])
 
 
 def main():
@@ -38,6 +42,10 @@ def main():
     ap.add_argument("--jitter-frac", type=float, default=0.5)
     ap.add_argument("--sdf", action="store_true", help="add signed-distance-to-wall input feature")
     ap.add_argument("--nearwall", type=float, default=0.0, help="near-wall loss weight alpha")
+    ap.add_argument("--n-train-geom", type=int, default=0, help="0=all; N=fit only first N shapes (diagnostic)")
+    ap.add_argument("--hidden", type=int, default=0, help="capacity override (0=config)")
+    ap.add_argument("--layers", type=int, default=0)
+    ap.add_argument("--slices", type=int, default=0)
     ap.add_argument("--tag", default=None)
     ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
@@ -47,12 +55,15 @@ def main():
     cfg["train"]["iters"] = args.iters
     cfg["train"]["eval_every"] = max(1000, args.iters // 30)
     cfg["train"]["nearwall_weight"] = args.nearwall
+    if args.hidden:  cfg["model"]["hidden"] = args.hidden
+    if args.layers:  cfg["model"]["layers"] = args.layers
+    if args.slices:  cfg["model"]["slice_num"] = args.slices
     cfg["model"]["use_sdf"] = args.sdf
     cfg["augment"] = {"enabled": bool(args.aug), "rotate": True, "reflect": True,
                       "jitter_frac": args.jitter_frac if args.aug else 0.0,
                       "translate": 0.0, "n_sensors": args.n_sensors}
 
-    split, train_s, test_s = load_split_samples()
+    split, train_s, test_s = load_split_samples(args.n_train_geom)
     tag = args.tag or (f"{args.model}" + ("_aug" if args.aug else "_base"))
     run_dir = os.path.join(ROOT, "runs", f"gen_{tag}")
     print(f"=== GENERALIZATION {tag}: train {split['train_cases']} -> "
