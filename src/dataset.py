@@ -97,7 +97,7 @@ def build_tensors(sample, norm: Normalizer, device="cpu", use_sdf=False,
         dist = cKDTree(wall[:, :3]).query(xyz, k=1)[0].astype(np.float32)  # metres
     parts = [coords_n.astype(np.float32)]
     if use_sdf:
-        parts.append((dist / scale)[:, None])          # normalized SDF-to-wall channel
+        parts.append((dist / norm.coord_scale)[:, None])   # normalized SDF-to-wall channel
     parts.append(cond)
     feat = np.concatenate(parts, axis=1)
 

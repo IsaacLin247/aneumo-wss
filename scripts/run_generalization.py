@@ -48,6 +48,7 @@ def main():
     ap.add_argument("--slices", type=int, default=0)
     ap.add_argument("--frame", choices=["global", "center", "centerscale"], default=None,
                     help="coord frame; default center if --aug else global")
+    ap.add_argument("--fourier", type=float, default=0.0, help="Fourier PE sigma (0=off)")
     ap.add_argument("--tag", default=None)
     ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
@@ -60,6 +61,7 @@ def main():
     if args.hidden:  cfg["model"]["hidden"] = args.hidden
     if args.layers:  cfg["model"]["layers"] = args.layers
     if args.slices:  cfg["model"]["slice_num"] = args.slices
+    if args.fourier: cfg["model"]["fourier"] = {"enabled": True, "n_freq": 64, "sigma": args.fourier}
     cfg["model"]["use_sdf"] = args.sdf
     cfg["model"]["frame"] = args.frame or ("center" if args.aug else "global")
     cfg["augment"] = {"enabled": bool(args.aug), "rotate": True, "reflect": True,

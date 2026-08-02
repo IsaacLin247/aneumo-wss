@@ -56,12 +56,35 @@ class Block(nn.Module):
         return x
 
 
+class FourierFeatures(nn.Module):
+    """Random Fourier positional encoding of the first `enc_dims` input channels
+    (coordinates): gamma(x)=[cos(2 pi B x), sin(2 pi B x)], B~N(0,sigma^2) fixed.
+    Attacks spectral bias so the net can fit high-frequency spatial fields — the biggest
+    single fitting lever in the sibling PINN-AAA project."""
+
+    def __init__(self, enc_dims=3, n_freq=64, sigma=2.0):
+        super().__init__()
+        self.enc_dims = enc_dims
+        self.register_buffer("B", torch.randn(enc_dims, n_freq) * sigma)
+        self.out_dim = 2 * n_freq
+
+    def forward(self, feat):                    # feat (N, in_dim); encode first enc_dims
+        proj = 2.0 * torch.pi * feat[:, :self.enc_dims] @ self.B
+        return torch.cat([torch.cos(proj), torch.sin(proj), feat[:, self.enc_dims:]], -1)
+
+
 class Transolver(nn.Module):
     def __init__(self, in_dim, out_dim=5, hidden=256, heads=8, layers=5,
-                 slice_num=32, mlp_ratio=2, dropout=0.0):
+                 slice_num=32, mlp_ratio=2, dropout=0.0, fourier=None):
         super().__init__()
         dim_head = hidden // heads
-        self.embed = nn.Sequential(nn.Linear(in_dim, hidden * 2), nn.GELU(),
+        if fourier and fourier.get("enabled"):
+            self.pe = FourierFeatures(3, fourier.get("n_freq", 64), fourier.get("sigma", 2.0))
+            embed_in = self.pe.out_dim + (in_dim - 3)   # PE(coords) + (sdf?, cond)
+        else:
+            self.pe = None
+            embed_in = in_dim
+        self.embed = nn.Sequential(nn.Linear(embed_in, hidden * 2), nn.GELU(),
                                    nn.Linear(hidden * 2, hidden))
         self.blocks = nn.ModuleList(
             Block(hidden, heads, dim_head, slice_num, mlp_ratio, dropout)
@@ -77,6 +100,8 @@ class Transolver(nn.Module):
                 nn.init.zeros_(m.bias)
 
     def forward(self, feat):                 # feat: (N, in_dim) single cloud
+        if self.pe is not None:
+            feat = self.pe(feat)
         x = self.embed(feat).unsqueeze(0)    # (1, N, hidden)
         for b in self.blocks:
             x = b(x)
@@ -118,7 +143,8 @@ def build_model(cfg, in_dim):
         return Transolver(in_dim, out_dim=m.get("out_dim", 5),
                           hidden=m.get("hidden", 256), heads=m.get("heads", 8),
                           layers=m.get("layers", 5), slice_num=m.get("slice_num", 32),
-                          mlp_ratio=m.get("mlp_ratio", 2), dropout=m.get("dropout", 0.0))
+                          mlp_ratio=m.get("mlp_ratio", 2), dropout=m.get("dropout", 0.0),
+                          fourier=m.get("fourier"))
     if m["kind"] == "deeponet":
         return DeepONet(in_dim, out_dim=m.get("out_dim", 5), p=m.get("p", 128),
                         trunk_hidden=m.get("trunk_hidden", 256),
