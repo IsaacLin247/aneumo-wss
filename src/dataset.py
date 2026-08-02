@@ -48,6 +48,11 @@ class Normalizer:
         p = np.concatenate([s["interior"][:, 3] for s in samples])
         wss = np.concatenate([s["wall_wss"] for s in samples])
         self.coord_mu = xs.mean(0); self.coord_sd = xs.std(0) + 1e-9
+        # global ISOTROPIC scale (mean per-geometry RMS radius) for the "center" frame:
+        # preserves relative geometry size while being position- and rotation-invariant.
+        rms = [np.sqrt(((s["interior"][:, :3] - s["interior"][:, :3].mean(0)) ** 2)
+                       .sum(1).mean()) for s in samples]
+        self.coord_scale = float(np.mean(rms)) + 1e-9
         self.v_sd = float(v.std()) + 1e-9                # single scale keeps |v| meaningful
         self.p_mu = float(p.mean()); self.p_sd = float(p.std()) + 1e-9
         self.wss_sd = float(wss.std()) + 1e-9
@@ -59,27 +64,31 @@ class Normalizer:
 
 
 def build_tensors(sample, norm: Normalizer, device="cpu", use_sdf=False,
-                  need_dist=False):
+                  need_dist=False, frame="global"):
     """Return a dict of tensors for one sample (batch of 1 point cloud).
 
-    use_sdf: append a signed-distance-to-wall channel to the per-node input features
-    (explicit near-wall cue). need_dist: also return per-node physical distance-to-wall
-    in batch['dist'] for a near-wall-weighted loss. Distance-to-wall is rotation-
-    invariant, so both are consistent with the rotation augmentation."""
+    frame — coordinate normalization:
+      "global"      : global z-score (norm.coord_mu/sd). Best measured for NO-aug runs.
+      "center"      : per-geometry centroid subtraction, GLOBAL isotropic scale
+                      (norm.coord_scale). Position- and rotation-invariant while keeping
+                      relative geometry size — the frame augmentation needs.
+      "centerscale" : per-geometry center + per-geometry RMS scale (drops size info;
+                      measured worse than global for no-aug — kept for ablation).
+    use_sdf: append a signed-distance-to-wall input channel. need_dist: also return
+    per-node physical distance in batch['dist'] for a near-wall-weighted loss.
+    Distance-to-wall is rotation-invariant, consistent with the rotation augmentation."""
     inter, wall = sample["interior"], sample["wall"]
     xyz = np.concatenate([inter[:, :3], wall[:, :3]])
     ni, nw = len(inter), len(wall)
     node_wall = np.concatenate([np.zeros(ni, bool), np.ones(nw, bool)])
 
-    # PER-GEOMETRY isotropic coordinate frame: center each shape by its own centroid and
-    # scale by its RMS radius. This (a) removes the absolute-position confound so the model
-    # sees SHAPE not scan location (essential for generalizing to unseen geometries and
-    # what made the D1 per-sample run work), and (b) makes augmentation rotation-about-
-    # origin equal rotation-about-centroid. Isotropic (single scalar) scale preserves
-    # rotation validity. Global norm.coord_* is intentionally not used here.
-    c = inter[:, :3].mean(0)
-    scale = float(np.sqrt(((inter[:, :3] - c) ** 2).sum(1).mean())) + 1e-9
-    coords_n = (xyz - c) / scale
+    if frame == "global":
+        coords_n = (xyz - norm.coord_mu) / norm.coord_sd
+    elif frame == "center":
+        coords_n = (xyz - inter[:, :3].mean(0)) / norm.coord_scale
+    else:  # centerscale
+        c = inter[:, :3].mean(0)
+        coords_n = (xyz - c) / (float(np.sqrt(((inter[:, :3] - c) ** 2).sum(1).mean())) + 1e-9)
     cond = np.full((len(xyz), 1), sample["Re"] / RE_REF, np.float32)
 
     dist = None

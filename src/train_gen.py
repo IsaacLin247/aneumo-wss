@@ -22,9 +22,9 @@ def set_seed(seed=1234):
 
 
 @torch.no_grad()
-def _eval_one(model, sample, norm, device, n_bins=6, use_sdf=False):
+def _eval_one(model, sample, norm, device, n_bins=6, use_sdf=False, frame="global"):
     """rel-L2 (vel vector, p, wss) + distance-to-wall binned |v-vtrue| for one sample."""
-    batch = build_tensors(sample, norm, device=device, use_sdf=use_sdf)
+    batch = build_tensors(sample, norm, device=device, use_sdf=use_sdf, frame=frame)
     out = model(batch["feat"]).cpu().numpy()
     im = batch["interior_mask"].cpu().numpy(); wm = batch["wall_mask"].cpu().numpy()
     v = out[im, :3] * norm.v_sd; vt = batch["t_v"].cpu().numpy()[im] * norm.v_sd
@@ -47,9 +47,9 @@ def _eval_one(model, sample, norm, device, n_bins=6, use_sdf=False):
     return m
 
 
-def evaluate(model, samples, norm, device, use_sdf=False):
+def evaluate(model, samples, norm, device, use_sdf=False, frame="global"):
     model.eval()
-    ms = [_eval_one(model, s, norm, device, use_sdf=use_sdf) for s in samples]
+    ms = [_eval_one(model, s, norm, device, use_sdf=use_sdf, frame=frame) for s in samples]
     model.train()
     agg = {k: float(np.mean([mm[k] for mm in ms])) for k in ("vel", "p", "wss")}
     agg["vel_by_dist"] = np.nanmean([mm["vel_by_dist"] for mm in ms], axis=0).tolist()
@@ -63,18 +63,20 @@ def train_generalization(cfg, train_samples, test_samples, run_dir):
     set_seed(cfg.get("seed", 1234))
     norm = Normalizer().fit(train_samples)              # stats from TRAIN only
     use_sdf = cfg["model"].get("use_sdf", False)
+    frame = cfg["model"].get("frame", "global")
     nw_alpha = cfg["train"].get("nearwall_weight", 0.0)   # upweight near-wall interior loss
     nw_d0 = cfg["train"].get("nearwall_d0", 3e-4)          # near-wall length scale [m]
     need_dist = nw_alpha > 0
     in_dim = build_tensors(train_samples[0], norm, device="cpu",
-                           use_sdf=use_sdf)["feat"].shape[1]
+                           use_sdf=use_sdf, frame=frame)["feat"].shape[1]
     model = build_model(cfg, in_dim).to(device)
     npar = n_params(model)
     aug = cfg.get("augment", {})
-    extras = (["sdf"] if use_sdf else []) + ([f"nw{nw_alpha}"] if need_dist else [])
+    extras = [f"frame={frame}"] + (["sdf"] if use_sdf else []) + \
+             ([f"nw{nw_alpha}"] if need_dist else [])
     print(f"[gen] {cfg['model']['kind']} {npar/1e6:.2f}M | {len(train_samples)} train / "
           f"{len(test_samples)} test | aug={'on' if aug.get('enabled') else 'off'}"
-          f" | {'+'.join(extras) if extras else 'plain'}")
+          f" | {'+'.join(extras)}")
 
     t = cfg["train"]; iters = t["iters"]
     opt = torch.optim.Adam(model.parameters(), lr=t["lr"],
@@ -95,7 +97,7 @@ def train_generalization(cfg, train_samples, test_samples, run_dir):
         if it % len(order) == 0:
             rng.shuffle(order)
         batch = build_tensors(augment_sample(s, aug, rng), norm, device=device,
-                              use_sdf=use_sdf, need_dist=need_dist)
+                              use_sdf=use_sdf, need_dist=need_dist, frame=frame)
         out = model(batch["feat"])
         im, wm = batch["interior_mask"], batch["wall_mask"]
         ev = ((out[im, :3] - batch["t_v"][im]) ** 2).sum(1) + \
@@ -109,8 +111,8 @@ def train_generalization(cfg, train_samples, test_samples, run_dir):
         opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()
 
         if it % t.get("eval_every", 2000) == 0 or it == iters:
-            tr = evaluate(model, train_samples[:min(6, len(train_samples))], norm, device, use_sdf)
-            te = evaluate(model, test_samples, norm, device, use_sdf)
+            tr = evaluate(model, train_samples[:min(6, len(train_samples))], norm, device, use_sdf, frame)
+            te = evaluate(model, test_samples, norm, device, use_sdf, frame)
             lw.writerow([it, loss.item(), sched.get_last_lr()[0],
                          tr["vel"], tr["p"], tr["wss"], te["vel"], te["p"], te["wss"],
                          round(time.time() - t0, 1)])

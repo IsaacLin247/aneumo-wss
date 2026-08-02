@@ -46,6 +46,8 @@ def main():
     ap.add_argument("--hidden", type=int, default=0, help="capacity override (0=config)")
     ap.add_argument("--layers", type=int, default=0)
     ap.add_argument("--slices", type=int, default=0)
+    ap.add_argument("--frame", choices=["global", "center", "centerscale"], default=None,
+                    help="coord frame; default center if --aug else global")
     ap.add_argument("--tag", default=None)
     ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
@@ -59,6 +61,7 @@ def main():
     if args.layers:  cfg["model"]["layers"] = args.layers
     if args.slices:  cfg["model"]["slice_num"] = args.slices
     cfg["model"]["use_sdf"] = args.sdf
+    cfg["model"]["frame"] = args.frame or ("center" if args.aug else "global")
     cfg["augment"] = {"enabled": bool(args.aug), "rotate": True, "reflect": True,
                       "jitter_frac": args.jitter_frac if args.aug else 0.0,
                       "translate": 0.0, "n_sensors": args.n_sensors}
