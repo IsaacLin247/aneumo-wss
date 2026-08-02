@@ -65,7 +65,15 @@ def build_tensors(sample, norm: Normalizer, device="cpu"):
     ni, nw = len(inter), len(wall)
     node_wall = np.concatenate([np.zeros(ni, bool), np.ones(nw, bool)])
 
-    coords_n = (xyz - norm.coord_mu) / norm.coord_sd
+    # PER-GEOMETRY isotropic coordinate frame: center each shape by its own centroid and
+    # scale by its RMS radius. This (a) removes the absolute-position confound so the model
+    # sees SHAPE not scan location (essential for generalizing to unseen geometries and
+    # what made the D1 per-sample run work), and (b) makes augmentation rotation-about-
+    # origin equal rotation-about-centroid. Isotropic (single scalar) scale preserves
+    # rotation validity. Global norm.coord_* is intentionally not used here.
+    c = inter[:, :3].mean(0)
+    scale = float(np.sqrt(((inter[:, :3] - c) ** 2).sum(1).mean())) + 1e-9
+    coords_n = (xyz - c) / scale
     cond = np.full((len(xyz), 1), sample["Re"] / RE_REF, np.float32)
     feat = np.concatenate([coords_n.astype(np.float32), cond], axis=1)
 
