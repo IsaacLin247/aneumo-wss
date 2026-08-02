@@ -59,7 +59,50 @@ Distance-to-wall binned **test velocity error** (nearest-wall bin → farthest):
 Per 80k Transolver run ≈ 55 min on one RTX 5090 (~7.4 GB); DeepONet 60k ≈ 8 min. All runs
 checkpointed to the persistent volume; overnight queue completed cleanly.
 
-## Next steps (prioritized) — see the message / repo for the correction now running
+## D2 capacity diagnostic — the decisive test (2026-08-02)
+Question the earlier sweep raised: is the ~40% plateau undertraining, capacity, or
+representation? Ran an **overfit sweep** (fit N shapes at base capacity) and a **capacity
+diagnostic** (fixed 8 shapes, grow the model). All runs global frame, no aug; TRAIN error is
+the fit quality. Every run **plateaued** (Δ over last evals ≈ 0 — so *not* undertraining).
+
+| overfit sweep | train vel | | capacity @ 8 shapes | params | train vel |
+|---|---|---|---|---|---|
+| 1 shape (D1) | **0.9%** | | 256 / 5L / 32sl | 2.5M | 11.4% |
+| 2 shapes | 9.6% | | 384 wide | ~5M | 10.4% |
+| 4 shapes | 10.8% | | 512 / 6L / 64sl | ~12M | 29.2% |
+| 8 shapes | 11.4% | | | | |
+
+**Verdict: it is a geometry-representation / conditioning ceiling — not undertraining, not
+raw capacity, not data quantity.**
+- **Not undertraining**: all curves flat at the end.
+- **Not capacity**: 256→384 barely moved train error (11.4%→10.4%); the 12M model did
+  *worse* (29%, harder to optimize at equal iters). More parameters don't help.
+- **Not data quantity**: the model can't fit even 2 *training* shapes below ~10% (train,
+  not test). More geometries won't fix a train-fitting floor.
+- **The signature**: 1 shape → 0.9%, but the instant there are ≥2 shapes a ~10% floor
+  appears and stays flat in both N and model size. The network fits a *single* field
+  beautifully but cannot produce sufficiently distinct, accurate fields for *distinct*
+  geometries from its current inputs (raw x,y,z + Re). That is a representation problem:
+  weak geometry conditioning + spectral bias (no positional/Fourier encoding), and a
+  single global velocity scale that under-weights low-flow shapes in the loss.
+
+Corollaries confirmed: augmentation stays catastrophic even with centering
+(`transolver_aug_c` 98%) — expected, since augmentation regularizes *overfitting*, and this
+model is *underfitting*; it only adds task difficulty. `deeponet_base_c` 37% (≈ its
+un-centered value) — centering is neutral-to-harmful for the base, as found.
+
+## Next steps (prioritized) — REVISED by the diagnostic
+The lever is **input representation / conditioning**, not iterations, size, or data:
+1. **Positional (Fourier) encoding of coordinates** — attacks spectral bias; was the single
+   biggest fitting contributor in the sibling PINN-AAA project.
+2. **Geometric per-node features** — signed-distance-to-wall (coded), surface normals — so
+   nodes can localize against the geometry (directly targets the near-wall failure too).
+3. **Per-sample field normalization** — balance the loss across the 105–472 Reynolds range
+   so low-flow shapes aren't drowned out (D1 succeeded with per-sample scaling).
+4. Only after the train floor breaks: revisit augmentation (now it will help, once
+   overfitting is the regime) and scale geometries for generalization.
+
+## (superseded) earlier next steps
 1. **Per-geometry isotropic coordinate centering** (restore the D1 setup; also fixes the
    augmentation frame). *Highest priority, in progress.*
 2. **Re-run the aug ablation** (base vs rotation) with centering — expect augmentation to
