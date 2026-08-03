@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, urlcolor=blue}
+\usepackage{parskip}
+
+\title{Wall-Shear-Stress Prediction on Cerebral Aneurysms:\\
+From Data Audit and Overfit Gate to a Diagnosis-Driven\\
+Fix for Geometry Generalization}
+\author{Progress report (Phases A--D)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We report progress on predicting wall shear stress (WSS) on cerebral-aneurysm geometries
+from the Aneumo CFD dataset. We (i) audited the data and established that WSS is \emph{not}
+shipped and must be derived, generating it via a Poiseuille-validated least-squares
+reconstruction; (ii) replaced DeepONet with Transolver, which overfits a single geometry to
+\SI{0.92}{\percent} velocity error while DeepONet plateaus at \SI{14.1}{\percent}; and
+(iii) moved to multi-geometry generalization with a strict geometry-level split. The initial
+multi-geometry models \emph{underfit} ($\sim$\SI{40}{\percent} held-out velocity error, with
+train $\approx$ test). A controlled diagnostic---an overfit sweep over the number of shapes
+and a capacity sweep---localizes the bottleneck to \emph{geometry representation}, not
+undertraining, model capacity, or data quantity: the network fits one field to
+\SI{0.9}{\percent} but hits a $\sim$\SI{10}{\percent} floor the instant there are two or more
+shapes, flat in both shape count and model size. Adding \textbf{Fourier positional encoding}
+and a \textbf{signed-distance-to-wall} feature breaks that floor, halves held-out velocity
+error ($40\!\to\!\SI{22}{\percent}$), and cuts nearest-wall velocity error nearly sevenfold
+($238\!\to\!\SI{33}{\percent}$)---the region that determines WSS---shifting the problem from
+underfitting into the generalization regime.
+\end{abstract}
+
+\section{Data audit (Phase A)}
+The Aneumo dataset provides $40$ geometries $\times\, 8$ steady flow conditions
+($m \in \{0.001,\dots,0.004\}$), $320$ samples total. Each sample ships only pressure
+$p$ (kinematic, $p/\rho$) and velocity $\mathbf{U}$; \textbf{no WSS field is present}.
+Blood properties are $\rho = \SI{1060}{kg/m^3}$, $\mu = \SI{0.0035}{Pa.s}$. Mean inlet
+speed is exactly linear in the flow parameter, $\lvert U_{\text{in}}\rvert = 124.4\,m$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Quantity & Min & Mean & Max \\
+\midrule
+Reynolds number $\mathrm{Re}=\rho U D/\mu$ & $104.7$ & $292$ & $471.7$ \\
+Inlet diameter $D$ (mm) & $3.11$ & $3.35$ & $3.51$ \\
+Interior nodes & $122{,}125$ & $187{,}673$ & $271{,}157$ \\
+Wall nodes & $6{,}981$ & $10{,}359$ & $14{,}800$ \\
+\bottomrule
+\end{tabular}
+\caption{Dataset-wide ranges. Re spans $105$--$472$ (laminar, steady); the mesh is
+$\mathcal{O}(10^5)$ nodes, not million-scale, and wall nodes are $\sim$7--15k
+(not the previously assumed $\sim$87k).}
+\end{table}
+
+All fields are finite (no NaN/Inf). $12$--$21\%$ of interior nodes are near-stagnant
+($\lvert v\rvert < 1\%$ of inlet speed), concentrated in the aneurysm sac---physiological
+recirculation, not a defect, but a reason to report near-wall and in-sac error separately
+from the fast core.
+
+\section{Derived WSS ground truth}
+Since WSS is absent, we derive it from the near-wall velocity gradient. For each wall
+node with outward normal $\mathbf{n}$, we fit a no-slip-anchored, second-order
+least-squares velocity gradient $\mathbf{G}$ over the $k{=}96$ nearest interior points
+within a \SI{0.3}{mm} shell; the wall traction is
+$\mathbf{t} = \mu(\mathbf{G}+\mathbf{G}^\top)\mathbf{n}$ and
+$\mathrm{WSS} = \lVert \mathbf{t} - (\mathbf{t}\!\cdot\!\mathbf{n})\mathbf{n}\rVert$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+Check & Result \\
+\midrule
+Analytic Poiseuille validation & $0.00\%$ median rel.\ error \\
+Stability across reconstruction params & $<2.5\%$ WSS change \\
+Independent normal-FD cross-check & Pearson $r = 0.973$ \\
+Stokes linearity (WSS vs.\ flow) & $R^2 = 0.94$--$0.95$ \\
+Spatial smoothness (local rel.\ deviation) & $2.0\%$ median \\
+Physiological range (per-sample max) & all $< \SI{60}{Pa}$ \\
+Coverage & $320/320$ samples, $0$ failures \\
+\bottomrule
+\end{tabular}
+\caption{WSS label QA. The reconstruction was validated against an analytic solution
+\emph{before} use, per mentor mandate.}
+\end{table}
+
+\section{Models and working set (Phases B--C)}
+Development uses a distribution-preserving working set (uniform-random interior
+subsample of \num{30000} nodes plus the full wall; mean shift $<0.013\sigma$). We
+implement \textbf{Transolver} (Wu et al., ICML 2024; Physics-Attention with $32$ learnable
+slices, hidden $256$, $8$ heads, $5$ layers; $2.46$M params) and a \textbf{DeepONet}
+baseline ($0.45$M params) behind one dispatcher, sharing the loader, normalization, and
+metrics. Velocity error is reported as the full-vector relative $L_2$ (direction-aware).
+
+\section{Single-sample overfit gate (Phase D1)}
+Each model is trained to memorize one geometry (case 1, $m{=}0.0035$, $\mathrm{Re}{=}412$;
+\num{40000} iterations). A model that cannot overfit one sample has a bug or a capacity
+ceiling.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccccc}
+\toprule
+Model & Params & Vel.\ (vector) & Vel.\ ($\lvert v\rvert$) & Pressure & WSS \\
+\midrule
+\textbf{Transolver} & $2.46$M & $\mathbf{0.92\%}$ & $0.65\%$ & $0.30\%$ & $0.16\%$ \\
+DeepONet (baseline) & $0.45$M & $14.1\%$ & $13.4\%$ & $8.98\%$ & $1.38\%$ \\
+\bottomrule
+\end{tabular}
+\caption{Training relative $L_2$ error on a single sample. Transolver passes
+($<2\%$ target); DeepONet cannot memorize even one geometry---a $\sim$15$\times$ capacity
+gap that confirms the architecture, not the pipeline, was the bottleneck.}
+\end{table}
+
+\paragraph{Notes.} The from-scratch Transolver and full pipeline are corroborated by the
+overfit result and an independent adversarial code review (which found only a
+metric-reporting issue---velocity was scored on speed magnitude rather than the full
+vector---now fixed). An initial \num{6000}-iteration run stalled at $9.3\%$ purely because
+a cosine schedule decayed the learning rate prematurely; the \num{40000}-iteration run
+resolves it.
+
+\section{Multi-geometry generalization: methodology (Phase D2/D3)}
+We train one network over many geometries and evaluate on \emph{held-out} geometries.
+
+\paragraph{Geometry-level split.} The eight flow conditions of a geometry are essentially
+Reynolds rescalings of the same shape ($\lvert U_{\text{in}}\rvert = 124.4\,m$; WSS is
+near-linear in flow). A random split over the $320$ (shape, condition) samples would place a
+shape in both train and test and measure trivial Reynolds interpolation. We therefore hold
+out \emph{entire geometries}: $32$ train / $8$ test shapes (three conditions each), so the
+test error reflects true shape generalization.
+
+\paragraph{Metrics.} Velocity is the full-vector relative $L_2$ (direction-aware); we also
+report pressure and WSS relative $L_2$, and---because the near-wall region governs WSS---the
+velocity error \emph{binned by distance to the wall} (six quantile bins, nearest-wall first).
+
+\paragraph{Physically-grounded augmentation.} From the incompressible Navier--Stokes
+symmetry group, a random rotation $R \in O(3)$ is an \emph{exact} symmetry: rotating
+coordinates and the velocity vector by the same $R$ maps a valid solution to another
+(pressure and WSS magnitude are scalars, hence invariant). This is our primary augmentation,
+applied consistently to inputs and velocity targets; we exclude Galilean boosts (they violate
+the fixed no-slip wall) and field mixup (a mix of two nonlinear-PDE solutions is not a
+solution). We also support point subsampling and coordinate jitter.
+
+\paragraph{Coordinate frame.} We treat the input frame as a controlled variable with three
+settings: \emph{global} (dataset-wide $z$-score), \emph{center} (per-geometry centroid
+subtraction with a global isotropic scale; rotation-valid), and \emph{center-scale}
+(per-geometry centroid and RMS scale). Rotation augmentation requires a centered, isotropic
+frame; without augmentation, the frame is an empirical choice (below).
+
+\section{Generalization diagnosis: undertraining, capacity, or representation?}
+The first multi-geometry sweep ($80$k iterations) revealed \emph{underfitting}: held-out
+velocity error $\sim$\SI{40}{\percent} with train $\approx$ test (gap $\approx 0$), and the
+training curve plateaued. Two negative controls sharpened the picture. First, per-geometry
+center-scaling \emph{worsened} the no-slip base model ($40\!\to\!\SI{58}{\percent}$ velocity)
+because RMS-scaling discards geometry-size information; \emph{global} framing is best when not
+augmenting. Second, augmentation was catastrophic
+($\sim$\SI{93}{\percent})---consistent with a model that is underfitting, since augmentation
+regularizes \emph{overfitting}.
+
+To localize the bottleneck we ran a controlled diagnostic (all global frame, no augmentation;
+training error measures fit quality). Every run converged (flat final curves).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lc @{\hspace{2em}} lcc}
+\toprule
+Overfit sweep & train vel. & Capacity @ 8 shapes & Params & train vel. \\
+\midrule
+$1$ shape (D1) & $\mathbf{0.9\%}$ & $256/5\text{L}/32\text{sl}$ & $2.5$M & $11.4\%$ \\
+$2$ shapes & $9.6\%$ & $384$ wide & $\sim$5M & $10.4\%$ \\
+$4$ shapes & $10.8\%$ & $512/6\text{L}/64\text{sl}$ & $\sim$12M & $29.2\%$ \\
+$8$ shapes & $11.4\%$ & & & \\
+\bottomrule
+\end{tabular}
+\caption{Diagnostic. \emph{Left}: fitting $N$ shapes at base capacity---a
+$\sim$\SI{10}{\percent} training-error floor appears at $N\!\ge\!2$ and is flat in $N$.
+\emph{Right}: at fixed $N{=}8$, more parameters do not lower training error (the largest model
+is worse, being harder to optimize at equal iterations).}
+\end{table}
+
+\paragraph{Verdict: a geometry-representation ceiling.} It is \emph{not} undertraining (curves
+are flat), \emph{not} capacity (more parameters do not help), and \emph{not} data quantity
+(the model cannot fit even two \emph{training} shapes below $\sim$\SI{10}{\percent}). The
+signature---one shape at \SI{0.9}{\percent} but a flat $\sim$\SI{10}{\percent} floor for two or
+more---indicates the network fits a single field well but cannot produce sufficiently
+distinct, accurate fields for distinct geometries from raw $(x,y,z,\mathrm{Re})$ inputs. The
+suspects are weak geometry conditioning and spectral bias (no positional encoding).
+
+\section{Representation fix and results}
+Acting on the diagnosis, we add \textbf{Fourier positional encoding} of the coordinates
+($\gamma(x)=[\cos 2\pi Bx,\sin 2\pi Bx]$, $B\!\sim\!\mathcal N(0,\sigma^2)$ fixed) to counter
+spectral bias, and a \textbf{signed-distance-to-wall} (SDF) input channel so each node can
+localize against the geometry.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Configuration (full $32$ train shapes) & Test vel. & Test WSS & Train vel. \\
+\midrule
+Base (raw $x,y,z$) & $40.2\%$ & $20.0\%$ & $38.5\%$ \\
+\textbf{+ Fourier PE + SDF} & $\mathbf{21.6\%}$ & $\mathbf{16.0\%}$ & $7.0\%$ \\
+\bottomrule
+\end{tabular}
+\caption{Held-out generalization. The fit-8 training floor also breaks from $11.4\%$ to
+$4.4\%$ (SDF) / $6.4\%$ (PE), confirming a representation---not capacity---limit.}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+Nearest-wall $\rightarrow$ far & bin 1 & bin 2 & bin 3 & bin 4 & bin 5 & bin 6 \\
+\midrule
+Base velocity error & $238\%$ & $67\%$ & $48\%$ & $43\%$ & $36\%$ & $26\%$ \\
+\textbf{+ PE + SDF} & $\mathbf{33\%}$ & $21\%$ & $23\%$ & $27\%$ & $23\%$ & $16\%$ \\
+\bottomrule
+\end{tabular}
+\caption{Distance-to-wall binned test velocity error. The nearest-wall error---which
+determines WSS---drops nearly sevenfold and the profile flattens instead of exploding at the
+wall, the effect of the SDF localization feature.}
+\end{table}
+
+\paragraph{Regime shift.} With representation fixed, training error ($7\%$) now sits well
+below test ($22\%$): a genuine \emph{generalization gap} has replaced the underfitting. The
+levers that were premature while underfitting are now the right ones.
+
+\section{Next steps}
+(1) Scale from $40$ to hundreds of geometries (Aneumo has $\sim$$10$k) to close the
+generalization gap; (2) re-test the exact-symmetry rotation augmentation, which should now
+help in the overfitting regime; (3) per-sample field normalization to balance the loss across
+the $105$--$472$ Reynolds range; then (4) the physics-informed track (Phases E--F:
+PDE-consistent non-dimensionalization, then a Navier--Stokes residual loss with numerically
+reconstructed gradients).
+
+\vspace{1em}
+\noindent\footnotesize Code: \url{https://github.com/IsaacLin247/aneurysm-wss-transolver}
+(MIT; Aneumo data is CC-BY-NC-ND and not redistributed). A live progress dashboard tracks all
+runs.
+\end{document}
