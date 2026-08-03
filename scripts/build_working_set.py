@@ -35,6 +35,11 @@ def main():
     ap.add_argument("--conds", default="0.001,0.0035,0.004")
     ap.add_argument("--n-interior", type=int, default=30000)
     ap.add_argument("--test-frac", type=float, default=0.2)
+    ap.add_argument("--test-cases", default=None,
+                    help="comma list of geometries to force as test (preserve the split "
+                         "when scaling data); overrides --test-frac")
+    ap.add_argument("--skip-existing", action="store_true",
+                    help="don't rebuild npz that already exist (no raw data needed for them)")
     ap.add_argument("--seed", type=int, default=1234)
     args = ap.parse_args()
     os.makedirs(WS, exist_ok=True)
@@ -43,6 +48,8 @@ def main():
 
     for c in cases:
         for m in conds:
+            if args.skip_existing and os.path.exists(f"{WS}/{c}_m{m}.npz"):
+                continue
             ds = downsample_sample(c, m, n_interior=args.n_interior)
             np.savez_compressed(
                 f"{WS}/{c}_m{m}.npz",
@@ -54,12 +61,18 @@ def main():
                 case=int(c), m=float(m), Re=A.reynolds(c, m)[0])
         print(f"  built case {c} ({len(conds)} conds)")
 
-    # geometry-level split: hold out whole geometries
-    rng = np.random.default_rng(args.seed)
-    order = rng.permutation(cases)
-    n_test = max(1, int(round(args.test_frac * len(cases))))
-    test_cases = sorted(order[:n_test].tolist(), key=int)
-    train_cases = sorted(order[n_test:].tolist(), key=int)
+    # split over all cases that actually have an npz (so scaling can add train shapes)
+    present = sorted({os.path.basename(p).split("_m")[0]
+                      for p in __import__("glob").glob(f"{WS}/*_m*.npz")}, key=int)
+    if args.test_cases:                      # preserve a fixed held-out set when scaling
+        test_cases = sorted([c for c in args.test_cases.split(",") if c in present], key=int)
+        train_cases = sorted([c for c in present if c not in test_cases], key=int)
+    else:
+        rng = np.random.default_rng(args.seed)
+        order = rng.permutation(present)
+        n_test = max(1, int(round(args.test_frac * len(present))))
+        test_cases = sorted(order[:n_test].tolist(), key=int)
+        train_cases = sorted(order[n_test:].tolist(), key=int)
     split = {"train_cases": train_cases, "test_cases": test_cases, "conds": conds,
              "n_interior": args.n_interior, "seed": args.seed,
              "note": "geometry-level split; all conditions of a test geometry are test"}

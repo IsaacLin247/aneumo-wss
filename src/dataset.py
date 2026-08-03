@@ -63,8 +63,12 @@ class Normalizer:
                 for k, v in self.__dict__.items()}
 
 
+RHO_BLOOD = 1060.0
+MU_BLOOD = 0.0035
+
+
 def build_tensors(sample, norm: Normalizer, device="cpu", use_sdf=False,
-                  need_dist=False, frame="global"):
+                  need_dist=False, frame="global", field_norm="global"):
     """Return a dict of tensors for one sample (batch of 1 point cloud).
 
     frame — coordinate normalization:
@@ -101,13 +105,23 @@ def build_tensors(sample, norm: Normalizer, device="cpu", use_sdf=False,
     parts.append(cond)
     feat = np.concatenate(parts, axis=1)
 
-    # targets in normalized space
+    # field scales: "global" = dataset z-score (scalars); "persample" = characteristic
+    # scales from the KNOWN inlet condition (inference-valid, PDE-consistent non-dim) so
+    # the loss is balanced across the Re 105-472 range instead of dominated by high-flow
+    # shapes. U = mean inlet speed; v~U, p_kin~U^2, WSS~rho*U^2/Re (= mu*U/D).
+    if field_norm == "persample":
+        U = float(np.linalg.norm(sample["inlet"][:, 4:7], axis=1).mean()) + 1e-9
+        v_scale, p_off, p_scale = U, 0.0, U * U
+        wss_scale = RHO_BLOOD * U * U / max(float(sample["Re"]), 1e-6)
+    else:
+        v_scale, p_off, p_scale, wss_scale = norm.v_sd, norm.p_mu, norm.p_sd, norm.wss_sd
+
     tv = np.zeros((len(xyz), 3), np.float32)
-    tv[:ni] = inter[:, 4:7] / norm.v_sd
+    tv[:ni] = inter[:, 4:7] / v_scale
     tp = np.zeros(len(xyz), np.float32)
-    tp[:ni] = (inter[:, 3] - norm.p_mu) / norm.p_sd
+    tp[:ni] = (inter[:, 3] - p_off) / p_scale
     tw = np.zeros(len(xyz), np.float32)
-    tw[ni:] = sample["wall_wss"] / norm.wss_sd
+    tw[ni:] = sample["wall_wss"] / wss_scale
 
     T = lambda a: torch.as_tensor(a, device=device)
     batch = {
@@ -116,6 +130,7 @@ def build_tensors(sample, norm: Normalizer, device="cpu", use_sdf=False,
         "t_v": T(tv), "t_p": T(tp), "t_wss": T(tw),
         "n_interior": ni, "n_wall": nw, "Re": sample["Re"], "name": sample["name"],
         "dist": T(dist) if dist is not None else None,
+        "scales": (v_scale, p_off, p_scale, wss_scale),
     }
     return batch
 

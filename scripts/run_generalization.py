@@ -49,6 +49,8 @@ def main():
     ap.add_argument("--frame", choices=["global", "center", "centerscale"], default=None,
                     help="coord frame; default center if --aug else global")
     ap.add_argument("--fourier", type=float, default=0.0, help="Fourier PE sigma (0=off)")
+    ap.add_argument("--field-norm", choices=["global", "persample"], default="global",
+                    help="persample = per-sample non-dim (v/U, p/U^2, WSS/(rhoU^2/Re))")
     ap.add_argument("--tag", default=None)
     ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
@@ -64,6 +66,7 @@ def main():
     if args.fourier: cfg["model"]["fourier"] = {"enabled": True, "n_freq": 64, "sigma": args.fourier}
     cfg["model"]["use_sdf"] = args.sdf
     cfg["model"]["frame"] = args.frame or ("center" if args.aug else "global")
+    cfg["train"]["field_norm"] = args.field_norm
     cfg["augment"] = {"enabled": bool(args.aug), "rotate": True, "reflect": True,
                       "jitter_frac": args.jitter_frac if args.aug else 0.0,
                       "translate": 0.0, "n_sensors": args.n_sensors}
