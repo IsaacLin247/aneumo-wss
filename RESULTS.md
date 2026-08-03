@@ -91,7 +91,40 @@ Corollaries confirmed: augmentation stays catastrophic even with centering
 model is *underfitting*; it only adds task difficulty. `deeponet_base_c` 37% (≈ its
 un-centered value) — centering is neutral-to-harmful for the base, as found.
 
-## Next steps (prioritized) — REVISED by the diagnostic
+## D2/D3 representation fix — it worked (2026-08-02)
+Acting on the diagnosis, added **Fourier positional encoding** (spectral-bias fix) and the
+**signed-distance-to-wall (SDF)** input feature. All global frame, no aug.
+
+**Floor test (fit 8 shapes, TRAIN velocity error) — the ~10% floor broke:**
+| config | train vel |
+|---|---|
+| base (raw x,y,z) | 11.4% |
+| + Fourier PE | 6.4% |
+| + SDF | **4.4%** |
+| + PE + SDF | 5.9% |
+
+**Full-32 held-out generalization — best result yet:**
+| | test vel | test WSS | train vel |
+|---|---|---|---|
+| base v1 | 40.2% | 20.0% | 38.5% |
+| **PE + SDF** | **21.6%** | **16.0%** | 7.0% |
+
+**Near-wall velocity error (near→far bins) — the decisive win for WSS:**
+- base v1: **2.38** (238%), 0.67, 0.48, 0.43, 0.36, 0.26
+- PE + SDF: **0.33**, 0.21, 0.23, 0.27, 0.23, 0.16
+
+The nearest-wall error dropped **238% → 33% (≈7×)** and the profile is now roughly flat with
+distance instead of exploding at the wall — the SDF feature lets each node localize against
+the wall, directly fixing the region that determines WSS. Held-out velocity nearly halved
+(40%→22%), WSS 20%→16%, and train fit went 38%→7%.
+
+**Regime shift.** With representation fixed, train (7%) is now well below test (22%) — a real
+**generalization gap** has appeared. We have moved *from underfitting to the
+overfitting/generalization regime*. So the levers that were premature before are now the
+right ones: **more geometries** (40→hundreds) and **augmentation** (which will now help,
+since we are finally overfitting rather than underfitting).
+
+## Next steps (prioritized) — REVISED by the diagnostic (representation done)
 The lever is **input representation / conditioning**, not iterations, size, or data:
 1. **Positional (Fourier) encoding of coordinates** — attacks spectral bias; was the single
    biggest fitting contributor in the sibling PINN-AAA project.
