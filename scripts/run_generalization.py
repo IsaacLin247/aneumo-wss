@@ -51,6 +51,9 @@ def main():
     ap.add_argument("--fourier", type=float, default=0.0, help="Fourier PE sigma (0=off)")
     ap.add_argument("--field-norm", choices=["global", "persample"], default="global",
                     help="persample = per-sample non-dim (v/U, p/U^2, WSS/(rhoU^2/Re))")
+    ap.add_argument("--warmup", type=int, default=0, help="LR warmup iters (stabilizes big models)")
+    ap.add_argument("--grad-clip", type=float, default=0.0)
+    ap.add_argument("--lr", type=float, default=0.0, help="peak LR override (0=config)")
     ap.add_argument("--tag", default=None)
     ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
@@ -67,6 +70,9 @@ def main():
     cfg["model"]["use_sdf"] = args.sdf
     cfg["model"]["frame"] = args.frame or ("center" if args.aug else "global")
     cfg["train"]["field_norm"] = args.field_norm
+    cfg["train"]["warmup"] = args.warmup
+    cfg["train"]["grad_clip"] = args.grad_clip
+    if args.lr: cfg["train"]["lr"] = args.lr
     cfg["augment"] = {"enabled": bool(args.aug), "rotate": True, "reflect": True,
                       "jitter_frac": args.jitter_frac if args.aug else 0.0,
                       "translate": 0.0, "n_sensors": args.n_sensors}

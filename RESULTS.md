@@ -153,6 +153,31 @@ next lever is therefore \emph{capacity + representation + data together}: a larg
 model on the 112-shape set (the earlier capacity sweep found no benefit, but that was
 \emph{before} the representation fix and \emph{before} the model underfit the data).
 
+## Capacity + data together (2026-08-04) — capacity helps at scale, but a plateau
+Bigger PE+SDF on the 112-shape set (the regime where the base model underfit):
+
+| model (PE+SDF, 112 shapes) | test vel | test WSS | train vel |
+|---|---|---|---|
+| hidden 256 (base) | 26.9\% | 18.1\% | 22.9\% |
+| **hidden 384** | **23.5\%** | **15.9\%** | 17.6\% |
+| hidden 512 / 6-layer | 88\% | 61\% | 88\% (failed to optimize) |
+
+- **Capacity helps once data is large enough**: 256→384 improved test ($26.9\to23.5\%$ vel,
+  $18.1\to15.9\%$ WSS) and reduced train error---confirming the earlier "grow capacity with
+  data" hypothesis (the pre-representation-fix capacity sweep saw no benefit because the
+  model wasn't yet data-limited).
+- **But we plateau** at $\sim$$22$--$24\%$ velocity / $\sim$$16\%$ WSS, essentially matching
+  the best 32-shape PE+SDF ($21.6\%$/$16.0\%$). The 384/112 model is less overfit (gap
+  $+0.06$ vs $+0.15$), so arguably more robust at the same accuracy.
+- **The 512/6-layer model diverged** (88\%)---the recurring big-model optimization failure
+  (no warmup, LR too high for the larger model). Fixing this (warmup + gradient clipping +
+  lower peak LR) is the next attempt to break the plateau.
+
+\textbf{Journey so far:} original DeepONet $40$--$50\% \to$ Transolver + representation fix
+$\to \sim$$16\%$ held-out WSS, with near-wall error cut $7\times$. The data-driven track has a
+clean baseline; the plateau motivates either a properly-optimized larger model or the
+physics-informed track (Phases E--F), which now has a solid baseline to build on.
+
 ## Next steps (prioritized) — REVISED by the diagnostic (representation done)
 The lever is **input representation / conditioning**, not iterations, size, or data:
 1. **Positional (Fourier) encoding of coordinates** — attacks spectral bias; was the single

@@ -90,8 +90,17 @@ def train_generalization(cfg, train_samples, test_samples, run_dir):
     t = cfg["train"]; iters = t["iters"]
     opt = torch.optim.Adam(model.parameters(), lr=t["lr"],
                            weight_decay=t.get("weight_decay", 0.0))
-    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=iters,
-                                                       eta_min=t.get("lr_min", 1e-6))
+    # linear warmup -> cosine decay (warmup + gradient clipping stabilize larger models,
+    # which otherwise diverge at LR 1e-3 with no warmup).
+    warmup = t.get("warmup", 0)
+    lr_min_ratio = t.get("lr_min", 1e-6) / t["lr"]
+    def lr_mult(it):
+        if warmup and it < warmup:
+            return (it + 1) / warmup
+        prog = min((it - warmup) / max(iters - warmup, 1), 1.0)
+        return lr_min_ratio + (1 - lr_min_ratio) * 0.5 * (1 + np.cos(np.pi * prog))
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_mult)
+    grad_clip = t.get("grad_clip", 0.0)
     wss_w = t.get("wss_weight", 1.0)
     rng = np.random.default_rng(cfg.get("seed", 1234))
 
@@ -118,7 +127,10 @@ def train_generalization(cfg, train_samples, test_samples, run_dir):
         else:
             loss_int = ev.mean()
         loss = loss_int + wss_w * ((out[wm, 4] - batch["t_wss"][wm]) ** 2).mean()
-        opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()
+        opt.zero_grad(set_to_none=True); loss.backward()
+        if grad_clip:
+            torch.nn.utils.clip_grad_norm_(model.parameters(), grad_clip)
+        opt.step(); sched.step()
 
         if it % t.get("eval_every", 2000) == 0 or it == iters:
             tr = evaluate(model, train_samples[:min(6, len(train_samples))], norm, device,
