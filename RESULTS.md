@@ -124,6 +124,35 @@ overfitting/generalization regime*. So the levers that were premature before are
 right ones: **more geometries** (40→hundreds) and **augmentation** (which will now help,
 since we are finally overfitting rather than underfitting).
 
+## Generalization levers tried (2026-08-03) — none beat plain PE+SDF yet
+With PE+SDF as the base, three levers, on held-out geometries:
+
+| config | train shapes | test vel | test WSS | train vel | gap |
+|---|---|---|---|---|---|
+| **PE+SDF (best)** | 32 | **21.6\%** | **16.0\%** | 7.0\% | +14.6 |
+| PE+SDF + augmentation | 32 | 100\% | 73\% | 100\% | ~0 |
+| PE+SDF + per-sample non-dim | 32 | 58.1\% | 17.7\% | 64.1\% | ~0 |
+| PE+SDF, more data | 112 | 26.9\% | 18.1\% | 22.9\% | +4.0 |
+| PE+SDF + aug, more data | 112 | 100\% | 111\% | 100\% | ~0 |
+
+Findings (each informative even though negative):
+1. **Augmentation is incompatible with Fourier PE** (100\% on 32 and 112 shapes). Random
+   Fourier features are not rotation-equivariant: a rotated geometry gets a totally
+   remapped encoding, so the model cannot exploit the rotation symmetry. Pick one, not
+   both. (Augmentation may still help a non-PE model, but PE is our bigger win.)
+2. **Per-sample non-dimensionalization hurts velocity** (58\% vs 22\%) while leaving WSS
+   fine---balancing the loss across Re appears to remove a useful flow-magnitude signal.
+3. **More data (32→112 shapes) closed the train/test gap ($+14.6\to+4.0$) but did not
+   improve test** (22→27\%): the model now \emph{underfits} the larger training set
+   (train $7\to23\%$). At scale we are representation/capacity-limited again---so more
+   data alone is not enough; capacity must grow \emph{with} the data. Near-wall stayed
+   strong (nearest bin $33\to51\%$, still far below the pre-fix 238\%).
+
+\textbf{The best model remains PE+SDF on 32 shapes: 21.6\% velocity / 16.0\% WSS.} The
+next lever is therefore \emph{capacity + representation + data together}: a larger PE+SDF
+model on the 112-shape set (the earlier capacity sweep found no benefit, but that was
+\emph{before} the representation fix and \emph{before} the model underfit the data).
+
 ## Next steps (prioritized) — REVISED by the diagnostic (representation done)
 The lever is **input representation / conditioning**, not iterations, size, or data:
 1. **Positional (Fourier) encoding of coordinates** — attacks spectral bias; was the single
