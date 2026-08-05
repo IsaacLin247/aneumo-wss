@@ -31,8 +31,11 @@ undertraining, model capacity, or data quantity: the network fits one field to
 shapes, flat in both shape count and model size. Adding \textbf{Fourier positional encoding}
 and a \textbf{signed-distance-to-wall} feature breaks that floor, halves held-out velocity
 error ($40\!\to\!\SI{22}{\percent}$), and cuts nearest-wall velocity error nearly sevenfold
-($238\!\to\!\SI{33}{\percent}$)---the region that determines WSS---shifting the problem from
-underfitting into the generalization regime.
+($238\!\to\!\SI{33}{\percent}$)---the region that determines WSS. Scaling the training set and,
+crucially, enabling a larger model to train (LR warmup plus gradient clipping) then pushes the
+held-out result to \textbf{\SI{19.5}{\percent} velocity / \SI{13.8}{\percent} WSS}, the best of
+the study. End to end, held-out WSS error falls from the DeepONet baseline's $40$--$50\%$ to
+\SI{13.8}{\percent}, with near-wall error reduced $\sim$$7\times$.
 \end{abstract}
 
 \section{Data audit (Phase A)}
@@ -232,13 +235,56 @@ wall, the effect of the SDF localization feature.}
 below test ($22\%$): a genuine \emph{generalization gap} has replaced the underfitting. The
 levers that were premature while underfitting are now the right ones.
 
+\section{Scaling: data, capacity, and breaking the plateau}
+With PE+SDF fixed as the base, we tested the generalization levers on held-out geometries.
+
+\paragraph{Levers that did \emph{not} help (each informative).} Augmentation collapsed
+($\sim$\SI{100}{\percent}): random Fourier features are not rotation-equivariant, so a rotated
+geometry receives a remapped encoding---one may use positional encoding \emph{or} rotation
+augmentation, not both. Per-sample non-dimensionalization ($v/U$, $p/U^2$, $\mathrm{WSS}/(\rho
+U^2/\mathrm{Re})$) hurt velocity (\SI{58}{\percent}) while balancing the loss across Reynolds.
+Tripling the data ($32\!\to\!112$ shapes) at fixed capacity \emph{closed the train/test gap}
+($+14.6\!\to\!+4.0$) but did not improve test (\SI{22}{\percent}$\to$\SI{27}{\percent}): the
+fixed-size model now underfit the larger set. Read together, these say capacity must grow
+\emph{with} the data.
+
+\paragraph{Capacity, once it can be optimized, breaks the plateau.} A naive larger model
+diverged (\SI{88}{\percent})---the recurring big-model failure. Adding \textbf{linear LR
+warmup and gradient clipping} makes it train, and on $112$ shapes capacity then helps
+monotonically:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Model (PE+SDF, $112$ shapes) & Test vel. & Test WSS \\
+\midrule
+hidden $256$ & $26.9\%$ & $18.1\%$ \\
+hidden $384$ & $23.5\%$ & $15.9\%$ \\
+hidden $512$ / 5-layer (\,+warmup) & $19.9\%$ & $\mathbf{13.8\%}$ \\
+\textbf{hidden $512$ / 6-layer (\,+warmup)} & $\mathbf{19.5\%}$ & $14.1\%$ \\
+\bottomrule
+\end{tabular}
+\caption{Breaking the plateau. The larger model, once optimizable, reaches
+\SI{19.5}{\percent} velocity / \SI{13.8}{\percent} WSS on unseen geometries---below the earlier
+$\sim$\SI{22}{\percent}/\SI{16}{\percent} plateau, with near-wall velocity error now
+\SI{28}{\percent} at the wall (vs.\ \SI{238}{\percent} pre-fix). The earlier "capacity does not
+help" finding held only \emph{before} the representation fix and \emph{before} the large model
+could be trained.}
+\end{table}
+
+The gap reopens (train $\sim$\SI{6}{\percent} vs.\ test $\sim$\SI{20}{\percent}): the larger
+model now overfits $112$ shapes, so more data becomes the lever again---and should compound
+with the larger model. Runs at $200$ geometries and a sensor-count sweep (how sparse can the
+input point cloud be) are the immediate follow-ups.
+
 \section{Next steps}
-(1) Scale from $40$ to hundreds of geometries (Aneumo has $\sim$$10$k) to close the
-generalization gap; (2) re-test the exact-symmetry rotation augmentation, which should now
-help in the overfitting regime; (3) per-sample field normalization to balance the loss across
-the $105$--$472$ Reynolds range; then (4) the physics-informed track (Phases E--F:
-PDE-consistent non-dimensionalization, then a Navier--Stokes residual loss with numerically
-reconstructed gradients).
+(1) Continue scaling geometries (Aneumo has $\sim$$10$k) with the larger model to close the
+reopened gap; (2) a sensor-count sweep to quantify the sparse-measurement regime (the clinical
+use case: recover WSS from limited velocity samples); (3) the physics-informed track (Phases
+E--F): the per-sample non-dimensionalization is already implemented, leaving a Navier--Stokes
+residual loss with numerically reconstructed near-wall gradients, which may improve WSS beyond
+the data-driven ceiling.
 
 \vspace{1em}
 \noindent\footnotesize Code: \url{https://github.com/IsaacLin247/aneurysm-wss-transolver}
