@@ -13,5 +13,5 @@ PY
 echo "EXTRACTED $(ls data/extracted 2>/dev/null | wc -l) cases $(date -u)" >> runs/scale2_status.txt
 python scripts/generate_wss.py --cases "$(seq -s, 121 200)" --conds 0.001,0.0035,0.004 --workers 100 >> runs/scale2_status.txt 2>&1
 python scripts/build_working_set.py --cases 1-200 --test-cases 11,12,13,16,20,26,31,40 --skip-existing >> runs/scale2_status.txt 2>&1
-echo "SCALE2_DONE $(date -u): $(ls working_set/*.npz | wc -l) npz" >> runs/scale2_status.txt
-touch runs/scale2_done.flag
+N=$(ls working_set/*.npz | wc -l)
+if [ "$N" -ge 600 ]; then echo "SCALE2_DONE $(date -u): $N npz" >> runs/scale2_status.txt; touch runs/scale2_done.flag; else echo "SCALE2_FAILED $(date -u): only $N npz (download/extract incomplete)" >> runs/scale2_status.txt; fi
