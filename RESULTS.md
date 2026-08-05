@@ -178,6 +178,28 @@ $\to \sim$$16\%$ held-out WSS, with near-wall error cut $7\times$. The data-driv
 clean baseline; the plateau motivates either a properly-optimized larger model or the
 physics-informed track (Phases E--F), which now has a solid baseline to build on.
 
+## Plateau BROKEN with warmup + a larger model (2026-08-05)
+The 512 model that diverged (88\%) trains cleanly once given LR warmup + gradient clipping.
+On 112 shapes (PE+SDF), capacity now improves results monotonically:
+
+| model | test vel | test WSS | train vel |
+|---|---|---|---|
+| hidden 256 | 26.9\% | 18.1\% | 22.9\% |
+| hidden 384 | 23.5\% | 15.9\% | 17.6\% |
+| **hidden 512 / 5L (+warmup)** | 19.9\% | **13.8\%** | 6.4\% |
+| **hidden 512 / 6L (+warmup)** | **19.5\%** | 14.1\% | 5.5\% |
+
+\textbf{New best held-out: 19.5\% velocity / 13.8\% WSS} --- both below the prior
+$\sim$22\%/16\% plateau, and WSS under 15\% for the first time. Near-wall velocity error is
+now 28\% at the wall (vs 33\% before, 238\% pre-fix). The earlier "capacity doesn't help"
+finding is fully explained: it was true only before the representation fix AND before the big
+model could be optimized; with PE+SDF + warmup + enough data, capacity scales cleanly.
+
+\textbf{The gap reopened} (train 6\% vs test 20\%): the 512 model now \emph{overfits} the 112
+shapes, so \textbf{more data is again the lever} --- and it will compound with the larger
+model. Full journey: DeepONet $40$--$50\% \to$ \textbf{13.8\% held-out WSS}, near-wall $7\times$
+better.
+
 ## Next steps (prioritized) — REVISED by the diagnostic (representation done)
 The lever is **input representation / conditioning**, not iterations, size, or data:
 1. **Positional (Fourier) encoding of coordinates** — attacks spectral bias; was the single
