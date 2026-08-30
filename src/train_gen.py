@@ -11,14 +11,40 @@ import torch
 from scipy.spatial import cKDTree
 
 from .augment import augment_sample
-from .dataset import Normalizer, build_tensors, load_sample, relative_l2
+from .dataset import Normalizer, build_tensors, load_sample, relative_l2, RHO_BLOOD
 from .models import build_model, n_params
+from .physics import precompute_stencils, ns_residual_torch
 
 
 def set_seed(seed=1234):
     import random
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
+
+
+def _sample_UD(sample):
+    """Per-sample velocity/length scales for non-dimensionalization: U = mean inlet speed,
+    D = implied hydraulic diameter from Re = rho U D / mu."""
+    U = float(np.linalg.norm(sample["inlet"][:, 4:7], axis=1).mean()) + 1e-9
+    D = float(sample["Re"]) * float(sample["m"]) / (RHO_BLOOD * U)
+    return U, D
+
+
+def _phys_stencils(sample, cfg_phys, device, cache):
+    """Lazily build + cache per-sample NS-residual stencils as device tensors."""
+    key = sample["name"]
+    if key not in cache:
+        U, D = _sample_UD(sample)
+        s = precompute_stencils(sample["interior"][:, :3], sample["wall"][:, :3], U, D,
+                                k=cfg_phys.get("k", 32), n_coll=cfg_phys.get("n_coll", 2000),
+                                dw_min=cfg_phys.get("dw_min", 6e-4), seed=0)
+        cache[key] = {
+            "idx": torch.as_tensor(s["idx"], device=device),
+            "Wg": torch.as_tensor(s["Wg"], device=device),
+            "Wl": torch.as_tensor(s["Wl"], device=device),
+            "nu": float(sample["m"]) / RHO_BLOOD,
+            "accel": s["accel"], "strain": s["strain"]}
+    return cache[key]
 
 
 @torch.no_grad()
@@ -88,8 +114,9 @@ def train_generalization(cfg, train_samples, test_samples, run_dir):
           f" | {'+'.join(extras)}")
 
     t = cfg["train"]; iters = t["iters"]
-    opt = torch.optim.Adam(model.parameters(), lr=t["lr"],
-                           weight_decay=t.get("weight_decay", 0.0))
+    # AdamW (decoupled weight decay) — reduces to Adam when weight_decay=0
+    opt = torch.optim.AdamW(model.parameters(), lr=t["lr"],
+                            weight_decay=t.get("weight_decay", 0.0))
     # linear warmup -> cosine decay (warmup + gradient clipping stabilize larger models,
     # which otherwise diverge at LR 1e-3 with no warmup).
     warmup = t.get("warmup", 0)
@@ -102,11 +129,31 @@ def train_generalization(cfg, train_samples, test_samples, run_dir):
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_mult)
     grad_clip = t.get("grad_clip", 0.0)
     wss_w = t.get("wss_weight", 1.0)
+    wss_loss_mode = t.get("wss_loss", "mse")   # "mse" | "relweight" (upweight low-shear sac)
+    wss_relw0 = t.get("wss_relw0", 0.2)         # relative floor in z-scored WSS units (stability)
+    # bf16 autocast roughly halves activation memory (needed on 16GB cards: the h512/6L model
+    # at ~43k nodes uses ~26GB in fp32). bf16 needs no GradScaler; eval stays fp32.
+    amp = bool(t.get("amp", False)) and device == "cuda"
+    if amp:
+        print("[gen] bf16 autocast ON")
+    # physics (NS-residual) loss on the resolved interior (Phase F3)
+    phys_cfg = cfg.get("physics", {})
+    phys_w = phys_cfg.get("weight", 0.0)
+    phys_cont_w = phys_cfg.get("cont_weight", 1.0)
+    phys_cache = {}
+    if phys_w > 0 and aug.get("enabled"):
+        raise ValueError("physics loss + augmentation unsupported: rotated coords would break "
+                         "the stencils precomputed on the original geometry.")
+    if phys_w > 0:
+        print(f"[gen] physics loss ON: weight={phys_w} cont_weight={phys_cont_w} "
+              f"k={phys_cfg.get('k',32)} n_coll={phys_cfg.get('n_coll',2000)} "
+              f"dw_min={phys_cfg.get('dw_min',6e-4)*1e3:.2f}mm")
+
     rng = np.random.default_rng(cfg.get("seed", 1234))
 
     log = open(os.path.join(run_dir, "log.csv"), "w", newline="")
     lw = csv.writer(log)
-    lw.writerow(["iter", "loss", "lr", "tr_vel", "tr_p", "tr_wss",
+    lw.writerow(["iter", "loss", "phys", "lr", "tr_vel", "tr_p", "tr_wss",
                  "te_vel", "te_p", "te_wss", "sec"])
     t0 = time.time(); best = {}
     order = np.arange(len(train_samples))
@@ -117,7 +164,11 @@ def train_generalization(cfg, train_samples, test_samples, run_dir):
         batch = build_tensors(augment_sample(s, aug, rng), norm, device=device,
                               use_sdf=use_sdf, need_dist=need_dist, frame=frame,
                               field_norm=field_norm)
-        out = model(batch["feat"])
+        # autocast only the forward (where the activation memory lives); losses + physics
+        # stay fp32 via .float() so stencil/relweight numerics are unchanged.
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
+            out = model(batch["feat"])
+        out = out.float()
         im, wm = batch["interior_mask"], batch["wall_mask"]
         ev = ((out[im, :3] - batch["t_v"][im]) ** 2).sum(1) + \
              (out[im, 3] - batch["t_p"][im]) ** 2
@@ -126,7 +177,30 @@ def train_generalization(cfg, train_samples, test_samples, run_dir):
             loss_int = (w * ev).sum() / w.sum()
         else:
             loss_int = ev.mean()
-        loss = loss_int + wss_w * ((out[wm, 4] - batch["t_wss"][wm]) ** 2).mean()
+        wss_err = (out[wm, 4] - batch["t_wss"][wm]) ** 2
+        if wss_loss_mode == "relweight":
+            # upweight low-shear (aneurysm sac) wall nodes: weight ~ 1/(|true|+w0), bounded by w0,
+            # so the magnitude-dominated MSE no longer neglects the clinically-critical low-WSS sac
+            ww = 1.0 / (batch["t_wss"][wm].abs() + wss_relw0)
+            wss_loss = (ww * wss_err).sum() / ww.sum()
+        else:
+            wss_loss = wss_err.mean()
+        loss = loss_int + wss_w * wss_loss
+
+        phys_val = 0.0
+        if phys_w > 0:
+            st = _phys_stencils(s, phys_cfg, device, phys_cache)
+            vs, poff, ps, ws = batch["scales"]
+            v_phys = out[im, :3] * vs                     # normalized -> physical (m/s)
+            p_phys = out[im, 3] * ps                       # physical kinematic p (offset-free)
+            mom, cont = ns_residual_torch(v_phys, p_phys, st["idx"], st["Wg"], st["Wl"],
+                                          nu=st["nu"])
+            mom_nd = mom / st["accel"]                      # non-dimensionalize (Phase E)
+            cont_nd = cont / st["strain"]
+            phys = (mom_nd ** 2).sum(1).mean() + phys_cont_w * (cont_nd ** 2).mean()
+            loss = loss + phys_w * phys
+            phys_val = float(phys.detach())
+
         opt.zero_grad(set_to_none=True); loss.backward()
         if grad_clip:
             torch.nn.utils.clip_grad_norm_(model.parameters(), grad_clip)
@@ -136,16 +210,27 @@ def train_generalization(cfg, train_samples, test_samples, run_dir):
             tr = evaluate(model, train_samples[:min(6, len(train_samples))], norm, device,
                           use_sdf, frame, field_norm)
             te = evaluate(model, test_samples, norm, device, use_sdf, frame, field_norm)
-            lw.writerow([it, loss.item(), sched.get_last_lr()[0],
+            lw.writerow([it, loss.item(), phys_val, sched.get_last_lr()[0],
                          tr["vel"], tr["p"], tr["wss"], te["vel"], te["p"], te["wss"],
                          round(time.time() - t0, 1)])
             log.flush()
-            print(f"  it {it:>6}: loss {loss.item():.3e} | TRAIN vel {tr['vel']:.4f} "
+            pstr = f" phys {phys_val:.3e}" if phys_w > 0 else ""
+            print(f"  it {it:>6}: loss {loss.item():.3e}{pstr} | TRAIN vel {tr['vel']:.4f} "
                   f"wss {tr['wss']:.4f} | TEST vel {te['vel']:.4f} p {te['p']:.4f} "
                   f"wss {te['wss']:.4f}", flush=True)
             best = {"train": tr, "test": te, "iter": it}
-            torch.save({"model": model.state_dict(), "it": it, "cfg": cfg,
-                        "norm": norm.state()}, os.path.join(run_dir, "ckpt.pt"))
+            # checkpoint to CKPT_DIR (default run_dir); can be pointed at local disk to avoid
+            # a hanging network-volume write killing the run. Never let a failed save abort it.
+            # per-run subdir so concurrent/sequential runs sharing CKPT_DIR don't clobber
+            ckpt_dir = os.environ.get("CKPT_DIR", run_dir)
+            if ckpt_dir != run_dir:
+                ckpt_dir = os.path.join(ckpt_dir, os.path.basename(run_dir))
+            try:
+                os.makedirs(ckpt_dir, exist_ok=True)
+                torch.save({"model": model.state_dict(), "it": it, "cfg": cfg,
+                            "norm": norm.state()}, os.path.join(ckpt_dir, "ckpt.pt"))
+            except Exception as e:
+                print(f"  [warn] checkpoint save failed ({e}); continuing", flush=True)
     log.close()
     return model, {"params": npar, "wall_s": time.time() - t0, **best,
                    "peak_vram_gb": (torch.cuda.max_memory_allocated() / 1e9

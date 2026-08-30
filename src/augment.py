@@ -27,7 +27,17 @@ def random_rotation(rng, reflect=True):
 def augment_sample(sample, cfg_aug, rng):
     """Return a NEW sample dict with augmentations applied. sample arrays are the raw
     npz columns [x,y,z,p,u,v,w] for interior/wall/inlet/outlet + wall_wss."""
-    if not cfg_aug or not cfg_aug.get("enabled", False):
+    cfg_aug = cfg_aug or {}
+    if not cfg_aug.get("enabled", False):
+        # Honor sensor subsampling even with augmentation OFF (input-sparsity study):
+        # the previous early-return silently ignored n_sensors whenever aug was disabled,
+        # so every no-aug sensor-sweep run trained at full density (identical results).
+        ns = cfg_aug.get("n_sensors", 0)
+        if ns and ns < len(sample["interior"]):
+            s = dict(sample)
+            idx = rng.choice(len(sample["interior"]), ns, replace=False)
+            s["interior"] = sample["interior"][idx]
+            return s
         return sample
     s = {k: (v.copy() if isinstance(v, np.ndarray) else v) for k, v in sample.items()}
 

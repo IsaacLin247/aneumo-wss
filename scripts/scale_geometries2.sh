@@ -4,10 +4,21 @@
 cd /workspace/aneumo-wss && . .venv/bin/activate && mkdir -p data runs
 echo "SCALE2_START $(date -u)" > runs/scale2_status.txt
 pip install -q pyvista meshio scipy huggingface_hub 2>&1 | tail -1 >> runs/scale2_status.txt
+# xet backend throws "Background writer channel closed" on this pod -> disable it, retry, serialize
+export HF_HUB_DISABLE_XET=1 HF_HUB_ENABLE_HF_TRANSFER=0
 python - <<PY >> runs/scale2_status.txt 2>&1
-from huggingface_hub import snapshot_download
-snapshot_download(repo_id="SAIS-Life-Science/Aneumo", repo_type="dataset",
-                  allow_patterns=["121.zip","161.zip"], local_dir="data")
+import time
+from huggingface_hub import hf_hub_download
+for z in ("121.zip","161.zip"):
+    for attempt in range(5):
+        try:
+            hf_hub_download(repo_id="SAIS-Life-Science/Aneumo", repo_type="dataset",
+                            filename=z, local_dir="data", force_download=(attempt>0))
+            print(f"OK {z}"); break
+        except Exception as e:
+            print(f"retry {attempt} {z}: {type(e).__name__} {e}"); time.sleep(10)
+    else:
+        print(f"GAVE UP {z}")
 PY
 ( cd data && for z in 121 161; do [ -f $z.zip ] && unzip -q -o $z.zip -d extracted; done )
 echo "EXTRACTED $(ls data/extracted 2>/dev/null | wc -l) cases $(date -u)" >> runs/scale2_status.txt

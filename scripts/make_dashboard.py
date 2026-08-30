@@ -182,6 +182,27 @@ a{color:var(--teal)}
     <tbody id="rows"></tbody>
   </table></div>
 
+  <h2>Physics-informed track (Phases E–F)</h2>
+  <div class="tiles" style="margin:0 0 8px">
+    <div class="tile"><div class="lab">F1 · NS residual operator</div>
+      <div class="big metric good">0.0%</div>
+      <div class="cap">differentiable mesh-free LSQ stencils, validated exact on analytic Poiseuille</div></div>
+    <div class="tile"><div class="lab">F2 · is the CFD PDE-consistent?</div>
+      <div class="big">0.2–3%<small> core · ~95% wall</small></div>
+      <div class="cap">ground-truth residual: resolved interior consistent; near-wall under-resolved by downsampling</div></div>
+    <div class="tile"><div class="lab">F3 · overfit gate</div>
+      <div class="big">0.26→0.013</div>
+      <div class="cap">physics loss cuts model residual 20× — but over-regularizes dense data (vel 7.5%→17%)</div></div>
+    <div class="tile"><div class="lab">F4 · sparse recon payoff</div>
+      <div class="big metric good">−60%<small> near-wall</small></div>
+      <div class="cap">at 200 sensors physics halves near-wall error; benefit grows as data gets sparser</div></div>
+  </div>
+  <div class="callout"><b>Physics verdict:</b> the NS-residual loss is mechanically powerful but,
+    on 30k-downsampled CFD, a strong uniform penalty fights the data near the wall (F2/F3). Its clean
+    payoff (F4) is as a regularizer for <b>sparse-measurement</b> reconstruction — exactly the clinical
+    WSS-from-few-samples use case — where it cuts near-wall velocity error by 30→60% as sampling thins
+    (2000→200 points).</div>
+
   <h2>Detail</h2>
   <div class="grid2">
     <div class="card">
@@ -235,10 +256,12 @@ $("#tiles").innerHTML=[
      <div class="cap">wall-shear-stress rel-L2</div></div>`:"",
 ].join("");
 
-$("#callout").innerHTML=`<b>Reading this:</b> train≈test across runs means the models are
-  <b>underfitting</b>, not overfitting. Augmentation on the un-centered frame failed (rotation about
-  the origin flung off-center shapes); the <b>per-geometry centering fix</b> (“centered” runs) is the
-  correction now training. Near-wall error is far higher than the global number — see the right chart.`;
+$("#callout").innerHTML=`<b>Where we are:</b> the representation fix (Fourier PE + signed
+  distance-to-wall) plus a larger model with LR-warmup broke the plateau to <b>19.5% velocity /
+  13.8% WSS</b> on held-out geometries (from DeepONet's 40–50%), near-wall velocity 238%→28%. The
+  model now <b>overfits</b> 120 shapes (train 6% vs test 20%), so the <b>200-geometry run is
+  training</b> to convert the gap into lower test error. The physics-informed track is complete —
+  see the panel below.`;
 
 // rows
 function spark(curve, w=104,h=30){

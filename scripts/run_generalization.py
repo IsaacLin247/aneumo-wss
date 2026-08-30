@@ -56,10 +56,26 @@ def main():
     ap.add_argument("--lr", type=float, default=0.0, help="peak LR override (0=config)")
     ap.add_argument("--tag", default=None)
     ap.add_argument("--device", default="cuda")
+    # physics (NS-residual) loss on the resolved interior (Phase F3)
+    ap.add_argument("--phys-weight", type=float, default=0.0, help="NS-residual loss weight (0=off)")
+    ap.add_argument("--phys-cont-weight", type=float, default=1.0, help="continuity vs momentum")
+    ap.add_argument("--phys-dw-min", type=float, default=6e-4, help="min dist-to-wall for collocation [m]")
+    ap.add_argument("--phys-ncoll", type=int, default=2000, help="collocation points per sample")
+    ap.add_argument("--phys-k", type=int, default=32, help="stencil neighbours")
+    # regularization / loss-weighting levers for the generalization gap
+    ap.add_argument("--weight-decay", type=float, default=0.0, help="AdamW-style weight decay")
+    ap.add_argument("--dropout", type=float, default=0.0, help="dropout in Transolver blocks")
+    ap.add_argument("--wss-weight", type=float, default=1.0, help="weight on the WSS loss term")
+    ap.add_argument("--wss-loss", choices=["mse", "relweight"], default="mse",
+                    help="relweight upweights low-shear (sac) wall nodes")
+    ap.add_argument("--wss-relw0", type=float, default=0.2, help="relweight floor (z-scored WSS)")
+    ap.add_argument("--seed", type=int, default=1234, help="RNG seed (init + data order) for replication")
+    ap.add_argument("--amp", action="store_true", help="bf16 autocast forward (16GB cards)")
     args = ap.parse_args()
 
     cfg = yaml.safe_load(open(os.path.join(ROOT, "configs", f"{args.model}.yaml")))
     cfg["device"] = args.device
+    cfg["seed"] = args.seed
     cfg["train"]["iters"] = args.iters
     cfg["train"]["eval_every"] = max(1000, args.iters // 30)
     cfg["train"]["nearwall_weight"] = args.nearwall
@@ -72,10 +88,19 @@ def main():
     cfg["train"]["field_norm"] = args.field_norm
     cfg["train"]["warmup"] = args.warmup
     cfg["train"]["grad_clip"] = args.grad_clip
+    cfg["train"]["weight_decay"] = args.weight_decay
+    cfg["train"]["wss_weight"] = args.wss_weight
+    cfg["train"]["wss_loss"] = args.wss_loss
+    cfg["train"]["wss_relw0"] = args.wss_relw0
+    cfg["train"]["amp"] = args.amp
+    if args.dropout: cfg["model"]["dropout"] = args.dropout
     if args.lr: cfg["train"]["lr"] = args.lr
     cfg["augment"] = {"enabled": bool(args.aug), "rotate": True, "reflect": True,
                       "jitter_frac": args.jitter_frac if args.aug else 0.0,
                       "translate": 0.0, "n_sensors": args.n_sensors}
+    if args.phys_weight > 0:
+        cfg["physics"] = {"weight": args.phys_weight, "cont_weight": args.phys_cont_weight,
+                          "dw_min": args.phys_dw_min, "n_coll": args.phys_ncoll, "k": args.phys_k}
 
     split, train_s, test_s = load_split_samples(args.n_train_geom)
     tag = args.tag or (f"{args.model}" + ("_aug" if args.aug else "_base"))

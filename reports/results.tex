@@ -31,11 +31,17 @@ undertraining, model capacity, or data quantity: the network fits one field to
 shapes, flat in both shape count and model size. Adding \textbf{Fourier positional encoding}
 and a \textbf{signed-distance-to-wall} feature breaks that floor, halves held-out velocity
 error ($40\!\to\!\SI{22}{\percent}$), and cuts nearest-wall velocity error nearly sevenfold
-($238\!\to\!\SI{33}{\percent}$)---the region that determines WSS. Scaling the training set and,
-crucially, enabling a larger model to train (LR warmup plus gradient clipping) then pushes the
-held-out result to \textbf{\SI{19.5}{\percent} velocity / \SI{13.8}{\percent} WSS}, the best of
-the study. End to end, held-out WSS error falls from the DeepONet baseline's $40$--$50\%$ to
-\SI{13.8}{\percent}, with near-wall error reduced $\sim$$7\times$.
+($238\!\to\!\SI{33}{\percent}$)---the region that determines WSS. Scaling the training set,
+enabling a larger model to train (LR warmup plus gradient clipping), and a diagnosis-driven
+loss/encoding campaign then push the held-out result to \textbf{\SI{12.96}{\percent} WSS /
+\SI{18.1}{\percent} velocity}---down from the DeepONet baseline's $40$--$50\%$. Finally, a
+shape audit shows Aneumo's geometries are deformation \emph{variants of a few real parent
+aneurysms} and our held-out shapes have same-parent siblings in training: the
+\SI{12.96}{\percent} is therefore a \emph{within-family} result, and a controlled cross-family
+experiment (train on one parent family, test on another) fails near-totally
+(\SI{78}{\percent} WSS). Honest cross-parent generalization---the new-patient setting---is
+quantified as the central open problem, and a many-parent training set plus
+position-invariant encodings are identified as the path forward.
 \end{abstract}
 
 \section{Data audit (Phase A)}
@@ -278,13 +284,136 @@ model now overfits $112$ shapes, so more data becomes the lever again---and shou
 with the larger model. Runs at $200$ geometries and a sensor-count sweep (how sparse can the
 input point cloud be) are the immediate follow-ups.
 
+\section{Sensor-count sweep: retracted (Phase D5)}
+\textbf{Correction.} An earlier draft reported that sub-sampling the input cloud to
+\num{5000} points ``costs almost nothing.'' A code audit found that the sensor-count flag was
+\emph{silently ignored} whenever augmentation was disabled: every ``sparse-input'' run in that
+sweep actually trained at full density, so the identical results across sensor counts were an
+artifact of the bug, not a finding. The bug is fixed and the sweep must be redone before any
+sparse-input claim is made. (The Phase~F4 sparse-\emph{reconstruction} experiments used a
+separate, unaffected code path.)
+
+\section{Physics-informed track (Phases E--F)}
+Transolver is not a coordinate-input MLP, so we form the steady incompressible Navier--Stokes
+residual with \textbf{mesh-free least-squares derivative stencils}: at each collocation point
+a local quadratic is fit to its $k$ neighbours, yielding per-point weight vectors that give the
+gradient and Laplacian as \emph{linear}---hence differentiable---maps on the field values,
+precomputed once per geometry. The residual is non-dimensionalized per sample (Phase~E) by the
+convective scales $U^2/D$ (momentum) and $U/D$ (continuity), with $U$ the mean inlet speed and
+$D$ the Reynolds-implied hydraulic diameter.
+
+\paragraph{F1 --- validation on analytic Poiseuille.} On an analytic pipe flow that exactly
+satisfies NS, the residual operator returns momentum \SI{0.000}{\percent} of $|\nabla p|$ and
+continuity \SI{0}{\percent} at stencil sizes $k=32,48,64$: the operator is exact on smooth data.
+
+\paragraph{F2 --- is the CFD data PDE-consistent? (ground-truth residual).} Before adding a
+physics loss we measure the NS residual of the \emph{ground-truth} CFD with the same operator.
+The answer is resolution-dependent and decisive:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Region (dist.\ to wall) & momentum $|r|/|\text{term}|$ & continuity $|\nabla\!\cdot v|/(U/D)$ \\
+\midrule
+deep core (well resolved) & $0.2$--$2.6\%$ (converges) & $\sim\!1\%$ \\
+mid-field & $\sim\!20\%$ & $\sim\!4\%$ \\
+near wall ($0.26$--$0.5$\,mm) & $\sim\!93$--$97\%$ & $\sim\!23\%$ \\
+\bottomrule
+\end{tabular}
+\caption{Ground-truth NS residual of the \num{30000}-point data. In the resolved interior the
+data is genuinely PDE-consistent (residual a few percent, and \emph{decreasing} as the cloud is
+refined $7.5\text{k}\!\to\!30\text{k}$), validating both the data and the operator. Near the
+wall---exactly where WSS lives---uniform down-sampling cannot resolve the boundary layer and the
+residual approaches \SI{100}{\percent}.}
+\end{table}
+
+\noindent\textbf{Consequence for the physics loss:} a hard, uniform NS penalty is
+contraindicated (it would fight discretization error in the very region that governs WSS). The
+residual must be applied as a \emph{resolution-weighted} regularizer restricted to the resolved
+interior. This is the honest scope of a physics loss on down-sampled CFD.
+
+\paragraph{F3 --- physics loss and the overfit gate.} Wiring the differentiable residual into
+the trainer (collocation at distance-to-wall $>\!0.6$\,mm per F2), a single-geometry gate shows
+the loss is \emph{mechanically effective but easily over-strong}. Data-only, the model fits the
+sample (velocity \SI{7.5}{\percent}) with an unconstrained residual of $0.26$ ($1.43\times$ the
+$0.18$ floor). Turning the residual on (weight $2.0$) drives it to $0.013$---\emph{below} the
+data floor---but velocity fit then \emph{degrades} to \SI{17}{\percent}: forced super-physical,
+the model is pulled away from CFD data that itself carries residual $0.18$ at this resolution.
+This directly confirms F2: on down-sampled CFD a strong NS penalty fights the data; it belongs
+as a \emph{weak} prior, or where data is sparse.
+
+\paragraph{F4 --- physics-constrained reconstruction from sparse data.} The regularizer should
+pay off precisely where data is \emph{absent}. On a known geometry we supervise velocity on only
+$K$ interior points and reconstruct the full field; the physics-on run adds the NS residual on
+the resolved interior. The near-wall region (which governs WSS) improves, and the benefit
+\textbf{grows as measurements get sparser}:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+$K$ interior velocity samples & near-wall vel.\ rel-L2, phys OFF & phys ON \\
+\midrule
+$2000$ & $231\%$ & $162\%$ \\
+$500$  & $245\%$ & $124\%$ \\
+$200$  & $272\%$ & $\mathbf{109\%}$ \\
+\bottomrule
+\end{tabular}
+\caption{Physics-constrained sparse reconstruction (single geometry). As the interior sampling
+is thinned $2000\!\to\!200$, the steady-NS regularizer cuts near-wall velocity error by
+$30\!\to\!60\%$---the payoff scales with sparsity, the clinically relevant regime (few velocity
+measurements $\to$ WSS). Absolute near-wall reconstruction from very sparse interior samples
+stays hard (the thin boundary layer), and the bulk field, dominated by well-sampled interior, is
+near-neutral, consistent with F2/F3: physics helps where data does not reach.}
+\end{table}
+
+\section{Improvement campaign: diagnosis-driven levers}
+A per-geometry error breakdown of the $200$-geometry model exposed three failure modes:
+(i)~\textbf{low-shear WSS is catastrophic} (rel-$L_2$ $\sim$\SI{130}{\percent} in the low-shear
+tercile, up to \SI{830}{\percent}, versus \SI{11}{\percent} at high shear)---the MSE loss is
+magnitude-dominated and neglects the low-WSS aneurysm sac, the clinically critical region;
+(ii)~a persistent $2$--$4\times$ train/test gap; (iii)~error grows with geometry size.
+A six-lever controlled sweep (matched $90$k schedule) found every lever beat the anchor; the
+winners were a \emph{lower} Fourier bandwidth ($\sigma{=}2.0\!\to\!1.5\!\to\!1.25$; high
+frequencies fed memorization) and a \textbf{magnitude-weighted WSS loss}
+($w\!\propto\!1/(|\mathrm{WSS}|+w_0)$), which cut low-shear error $130\!\to\!87\%$ without
+hurting the global number. Combined at full length: \textbf{\SI{12.96}{\percent} WSS /
+\SI{18.1}{\percent} velocity} on the held-out set---improving every diagnostic axis
+(near-wall velocity $27.7\!\to\!20.9\%$, worst geometry $34\!\to\!24\%$). A paired seed
+replication ($n{=}3$) shows the combined configuration wins every seed and is $\sim$$5\times$
+more stable ($14.7\pm0.3\%$ vs.\ $15.9\pm1.7\%$ at $90$k), though the mean gain alone is within
+seed noise at this sample size.
+
+\section{Shape-family leakage: the honest generalization picture}
+\textbf{This section reframes every held-out number above.} Aneumo synthesizes its
+$10{,}660$ geometries by \emph{controlled deformation of only $427$ real parent aneurysms}
+($\sim$$25$ variants per parent). A pairwise shape audit (symmetric Chamfer distance on
+normalized wall clouds, with a clustering-threshold sweep) shows our first $40$ cases comprise
+just \textbf{two parent families} ($1$--$16$ and $17$--$40$), and \emph{every} geometry in our
+held-out test set has same-parent siblings in training. The ``unseen geometry'' split is
+therefore leaked at the family level---precisely the failure mode independently discovered and
+retracted in a sibling project on this problem.
+
+The decisive control: retraining the best configuration on family~B only ($24$ morphs) and
+testing on family~A gives train \SI{2.1}{\percent} but test \textbf{\SI{78}{\percent} WSS /
+\SI{127}{\percent} velocity}---near-total failure on a truly unseen parent shape (velocity
+rel-$L_2>100\%$ means worse than predicting zero: the model confidently renders
+family-B-like flow at memorized absolute positions). Read together: \SI{12.96}{\percent} is a
+\emph{within-family interpolation} result, and cross-parent generalization---the setting that
+corresponds to a new patient---is an open problem. This also reconciles our numbers with the
+sibling project's $\sim$\SI{57}{\percent} on $267$ \emph{distinct} parents: the gap between the
+two projects was largely split severity, not method.
+
 \section{Next steps}
-(1) Continue scaling geometries (Aneumo has $\sim$$10$k) with the larger model to close the
-reopened gap; (2) a sensor-count sweep to quantify the sparse-measurement regime (the clinical
-use case: recover WSS from limited velocity samples); (3) the physics-informed track (Phases
-E--F): the per-sample non-dimensionalization is already implemented, leaving a Navier--Stokes
-residual loss with numerically reconstructed near-wall gradients, which may improve WSS beyond
-the data-driven ceiling.
+(1)~\textbf{Parent diversity}: because consecutive Aneumo IDs are same-parent morphs, a strided
+download ($\sim$$1$ case per parent block) is building a many-parent training set; a
+family-diversity ladder (cross-family error vs.\ number of training parents) is the key curve.
+(2)~\textbf{Position-invariant representation}: the cross-family failure pattern implicates the
+global-frame Fourier encoding (absolute position is a shortcut); per-geometry centered frames
+and rotation/translation-invariant local features are under test. (3)~Redo the sensor sweep
+with the fixed code path. (4)~Report both regimes explicitly: within-family
+(\SI{12.96}{\percent}) and cross-family (open).
 
 \vspace{1em}
 \noindent\footnotesize Code: \url{https://github.com/IsaacLin247/aneurysm-wss-transolver}
