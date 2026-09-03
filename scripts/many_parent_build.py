@@ -17,7 +17,10 @@ EXTR = os.path.join(DATA, "extracted")
 FLAGS = os.path.join(ROOT, "runs")
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
-ZIP_STARTS = [401, 1201, 2001, 2801, 3601, 4401, 5201, 6001, 6801, 7601, 8401, 9201, 10001]
+ZIP_STARTS = [401, 1201, 2001, 2801, 3601, 4401, 5201, 6001, 6801, 7601, 8401, 9201, 10001,
+              # second wave (2026-09-02): +15 archives -> ~+30 parents (~56 total)
+              801, 1601, 2401, 3201, 4001, 4801, 5601, 6401, 7201, 8001, 8801, 9601,
+              10201, 10401, 10601]
 OFFSETS = [2, 8, 14, 22, 28, 34]          # 6 cases/zip: 3 per parent half-block
 CONDS = ["0.001", "0.0035", "0.004"]
 PY = sys.executable

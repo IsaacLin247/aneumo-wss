@@ -26,12 +26,33 @@ def list_samples(ws_dir=WS_DIR):
     return sorted(glob.glob(os.path.join(ws_dir, "*.npz")))
 
 
-def load_sample(path):
+def local_eig_features(sample, k=16):
+    """Per-node rotation/translation/scale-INVARIANT local-shape descriptor: the sorted
+    eigenvalue ratios of the k-NN covariance (linearity/planarity/sphericity of the local
+    neighbourhood). Unlike positional encodings of coordinates, these transfer across shape
+    families: a morphed or displaced geometry produces the same local signatures. (The
+    sibling WSSPIDON project's geometry-aware trunk used exactly this family of features.)
+    Attached row-aligned as sample['eig_interior'] / ['eig_wall'] so augmentation subsetting
+    stays consistent; exact under rotation, negligibly perturbed by jitter."""
+    from scipy.spatial import cKDTree
+    xyz = np.concatenate([sample["interior"][:, :3], sample["wall"][:, :3]])
+    _, nb = cKDTree(xyz).query(xyz, k=k)
+    P = xyz[nb] - xyz[nb].mean(axis=1, keepdims=True)          # (N,k,3) centred neighbourhoods
+    C = np.einsum("nki,nkj->nij", P, P) / k                     # (N,3,3) covariances
+    ev = np.linalg.eigvalsh(C)                                  # ascending eigenvalues
+    ratios = (ev / (ev.sum(1, keepdims=True) + 1e-30)).astype(np.float32)
+    ni = len(sample["interior"])
+    sample["eig_interior"], sample["eig_wall"] = ratios[:ni], ratios[ni:]
+    return sample
+
+
+def load_sample(path, with_eig=False):
     z = np.load(path)
-    return {"interior": z["interior"], "wall": z["wall"], "wall_wss": z["wall_wss"],
-            "inlet": z["inlet"], "outlet": z["outlet"],
-            "Re": float(z["Re"]), "case": int(z["case"]), "m": float(z["m"]),
-            "name": os.path.basename(path)[:-4]}
+    s = {"interior": z["interior"], "wall": z["wall"], "wall_wss": z["wall_wss"],
+         "inlet": z["inlet"], "outlet": z["outlet"],
+         "Re": float(z["Re"]), "case": int(z["case"]), "m": float(z["m"]),
+         "name": os.path.basename(path)[:-4]}
+    return local_eig_features(s) if with_eig else s
 
 
 class Normalizer:
@@ -68,7 +89,7 @@ MU_BLOOD = 0.0035
 
 
 def build_tensors(sample, norm: Normalizer, device="cpu", use_sdf=False,
-                  need_dist=False, frame="global", field_norm="global"):
+                  need_dist=False, frame="global", field_norm="global", use_eig=False):
     """Return a dict of tensors for one sample (batch of 1 point cloud).
 
     frame — coordinate normalization:
@@ -102,6 +123,8 @@ def build_tensors(sample, norm: Normalizer, device="cpu", use_sdf=False,
     parts = [coords_n.astype(np.float32)]
     if use_sdf:
         parts.append((dist / norm.coord_scale)[:, None])   # normalized SDF-to-wall channel
+    if use_eig:                                             # invariant local-shape channels
+        parts.append(np.concatenate([sample["eig_interior"], sample["eig_wall"]]))
     parts.append(cond)
     feat = np.concatenate(parts, axis=1)
 

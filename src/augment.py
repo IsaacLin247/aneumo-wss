@@ -37,6 +37,8 @@ def augment_sample(sample, cfg_aug, rng):
             s = dict(sample)
             idx = rng.choice(len(sample["interior"]), ns, replace=False)
             s["interior"] = sample["interior"][idx]
+            if "eig_interior" in s:                 # keep invariant features row-aligned
+                s["eig_interior"] = sample["eig_interior"][idx]
             return s
         return sample
     s = {k: (v.copy() if isinstance(v, np.ndarray) else v) for k, v in sample.items()}
@@ -71,4 +73,6 @@ def augment_sample(sample, cfg_aug, rng):
     if ns and ns < len(s["interior"]):
         idx = rng.choice(len(s["interior"]), ns, replace=False)
         s["interior"] = s["interior"][idx]
+        if "eig_interior" in s:                     # keep invariant features row-aligned
+            s["eig_interior"] = s["eig_interior"][idx]
     return s

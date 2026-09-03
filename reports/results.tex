@@ -419,4 +419,17 @@ with the fixed code path. (4)~Report both regimes explicitly: within-family
 \noindent\footnotesize Code: \url{https://github.com/IsaacLin247/aneurysm-wss-transolver}
 (MIT; Aneumo data is CC-BY-NC-ND and not redistributed). A live progress dashboard tracks all
 runs.
+\section*{Addendum (September 2026): corrected framing}
+Results above predate two later findings. (1) The improvement campaign's final best is
+\textbf{12.96\% WSS / 18.1\% velocity} (Fourier $\sigma$=1.25 + low-shear-reweighted loss, 200
+geometries, 200k iters), seed-validated. (2) A provenance audit showed Aneumo's geometries are
+$\sim$25 deformed variants per real parent aneurysm at consecutive IDs, so the geometry-level
+split leaks at the \emph{shape-family} level: every held-out geometry had same-parent siblings
+in training. The headline numbers here are therefore \textbf{within-family} (morph-interpolation)
+results --- valid for within-patient morphological prediction, not for unseen patients. A
+controlled cross-family matrix (8 arms: frames, normalizations, augmentation, invariant
+features, 1--54 parents) found no configuration of this architecture that both fits and
+transfers across parents (best cross-family WSS $\approx$75--78\%). Full analysis, controls,
+and literature precedents: \texttt{reports/family\_leakage/family\_leakage.pdf}.
+
 \end{document}

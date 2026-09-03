@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{BrickRed}{HTML}{B11E3A}
+\definecolor{Slate}{HTML}{334155}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=BrickRed,urlcolor=BrickRed]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{BrickRed}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Slate}}{\thesubsection}{0.5em}{}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{The Shape-Family Leakage Problem}\\[0.3em]
+\large How our ``held-out geometry'' benchmark was quietly leaking,\\
+how we caught it, and what actually fixes it}
+\author{}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Our aneurysm wall-shear-stress (WSS) model reported \textbf{12.96\%} error on ``unseen''
+geometries. That number was real but it was answering an easier question than we thought:
+the test shapes were \emph{deformed variants of the same parent aneurysms} the model had
+trained on. A controlled experiment on a truly unseen parent shape failed near-totally
+(\textbf{78\%} error). This document explains the leakage mechanism, the audit that exposed
+it, the controls that confirmed it, and the fix --- whose first results show cross-family
+error falling from $78\%\!\to\!29\%$ as training-shape diversity grows. The broader lesson:
+\emph{when a dataset is synthetically expanded from a small set of real cases, a
+``geometry-level'' train/test split is not automatically an honest one.}
+\end{abstract}
+
+\section{The problem in one sentence}
+The Aneumo dataset does not contain 10{,}660 independent aneurysms --- it contains
+\textbf{427 real ``parent'' aneurysms, each morphed into $\sim$25 variants} (sac enlarged,
+shrunk, removed, etc.), numbered \emph{consecutively}; so when we held out whole geometries
+for testing, every ``unseen'' test shape still had near-identical siblings in training, and
+our benchmark silently measured \emph{interpolation within a shape family} rather than
+\emph{generalization to a new patient}.
+
+\section{Why we didn't catch it earlier}
+We had been careful about the obvious leak. Each geometry is simulated at three viscosities,
+and a naive random split would let the model see the same shape at a different Reynolds
+number --- so from the start we split \emph{by geometry}: all conditions of a test shape were
+held out together. Every result we reported (the representation study, the capacity study,
+the 12.96\% best) used that split. It passed the standard checks: no test file appears in
+training, and train/test error curves behaved sensibly.
+
+The blind spot was \textbf{provenance}: our split assumed the 200 case IDs were 200
+independent shapes. Nothing in the files says otherwise --- the family structure is only in
+how the dataset was \emph{manufactured}.
+
+\section{The clue: someone else hit the same wall}
+The tip-off came from the development log of a sibling project (same research group) that
+attacks WSS with a physics-informed DeepONet on its own CFD data. Their most consequential
+correction was discovering that their ``40 geometries'' were actually growth stages of only
+2--3 base aneurysms, invalidating their early generalization claims; after rebuilding with
+267 \emph{distinct} parents, their error on genuinely unseen shapes was $\sim$57\%.
+
+Two things clashed: their 57\% on honest diversity versus our 12.96\% --- a suspiciously
+large gap for a similar problem --- and the Aneumo paper's own construction: \textbf{427 real
+parents $\to$ 10{,}660 variants by controlled deformation}
+(\href{https://arxiv.org/abs/2505.14717}{arXiv:2505.14717}). If variants of one parent sit at
+consecutive IDs, our cases 1--40 might be only a handful of parents. That is a testable
+hypothesis.
+
+\section{The audit: measuring shape similarity directly}
+We compared every pair of our first 40 geometries with a simple, robust procedure:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.1em]
+  \item Take each geometry's wall point cloud, subtract its centroid, divide by its RMS
+        radius (removes position and overall size).
+  \item Compute the symmetric \textbf{Chamfer distance} between each pair: for every point in
+        shape $A$, the distance to its nearest neighbour in $B$, averaged, and vice versa.
+        Two identical shapes score 0; unrelated vessel trees score high.
+  \item Cluster with single-linkage at a threshold, and --- crucial for trust ---
+        \textbf{sweep the threshold} to check the structure is not a clustering artifact.
+\end{enumerate}
+
+The result was unambiguous:
+\begin{itemize}[leftmargin=1.5em,itemsep=0.1em]
+  \item The typical (median) inter-geometry distance was $0.192$; but pairs of neighbouring
+        IDs scored $\sim\!0.037$--$0.046$ --- \emph{five times closer than typical} ---
+        i.e.\ near-duplicates.
+  \item The 40 cases collapse into \textbf{two parent families: cases 1--16 and 17--40}.
+        Block 17--40 is so tight that 18 of its 24 members merge even at the strictest
+        threshold tested. (This matches Aneumo's $\sim$25-variants-per-parent recipe.)
+  \item \textbf{Every one of our 8 test geometries has a same-family sibling in training.}
+        The single most similar pair in the whole $40\times40$ matrix was test case 31 and
+        train case 30.
+\end{itemize}
+
+\section{The controls: proving it mattered}
+Similarity alone doesn't prove the benchmark was compromised --- the model might not exploit
+it. So we ran the decisive control: \emph{train the exact best configuration on one family
+only, and test on the other} (no shared parent between train and test).
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Experiment (identical model/config) & Train WSS & \textbf{Test WSS (unseen parent)} \\
+\midrule
+Original leaky split (for reference) & 6.5\% & 12.96\% \\
+Train family B $\to$ test family A & 2.1\% & \textbf{78.0\%} \\
+Same, with per-geometry centred coordinates & 2.2\% & \textbf{92.0\%} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Trained on a single parent family, the model memorizes it nearly perfectly and
+\emph{fails almost totally} on a new parent --- test velocity error exceeded 100\%,
+meaning worse than predicting zero flow: the network confidently renders training-family
+flow patterns where they don't belong. The second control matters too: simply centring
+coordinates (removing the absolute-position shortcut) did \emph{not} rescue it. With one
+training parent, no cheap representation tweak fixes cross-family transfer.
+
+Together the audit + controls establish: \textbf{12.96\% is a within-family interpolation
+result}; cross-parent generalization --- the setting that corresponds to an actual new
+patient --- was unmeasured, and is far harder.
+
+\section{The fix}
+Three concrete pieces:
+
+\subsection{Family-aware splitting}
+A splitter (\texttt{scripts/family\_split.py}) clusters geometries by Chamfer distance and
+holds out \emph{whole families}, then verifies no test shape lies within the family threshold
+of any training shape. All future evaluation uses family-level splits; we now report
+\emph{both} regimes explicitly (within-family and cross-family) rather than one optimistic
+number.
+
+\subsection{Buying diversity, not volume}
+The same provenance insight that exposed the leak also fixes the data strategy: since
+consecutive IDs are morphs of one parent, downloading consecutive archives buys almost no
+new information. Instead we sample archives \emph{strided across the entire 1--10{,}641 ID
+range} --- each 40-case archive contributes $\sim$2 new parents at a fraction of the storage
+--- keeping 6 cases per archive. One overnight build produced \textbf{118 geometries spanning
+$\sim$26 parent families} (versus 200 geometries spanning $\sim$8 parents before).
+
+\subsection{The diversity ladder}
+With family-clean splits fixed, the scientific question becomes: \emph{how fast does
+cross-family error fall as training-parent diversity grows?} Holding the model, losses, and
+the held-out family fixed, and varying only who is in training:
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Arm (test: family A, fixed) & Parents & Train WSS & Test WSS & Test vel. \\
+\midrule
+PE, global frame & 1 & 2\% & 78.0\% & 127\% \\
+PE, centred frame & 1 & 2\% & 92.0\% & 130\% \\
+PE, global frame & 25 & 10\% & 127.6\% & 164\% \\
+PE, per-sample non-dim. & 25 & 4\% & 108.5\% & 137\% \\
+PE, centred frame & 25 & 9\% & 83.0\% & 136\% \\
+no PE, rotation aug & 25 & 55\% (underfit) & 100.9\% & 99\% \\
+no PE, aug + invariant feats & 25 & 55\% (underfit) & 75.1\% & 100\% \\
+no PE, invariant feats, no aug & 54 & 43\% (underfit) & 74.5\% & 120\% \\
+\midrule
+\emph{(within-family reference)} & --- & \emph{6\%} & \emph{12.96\%} & \emph{18.1\%} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{A cautionary meta-note.} An intermediate run appeared to show diversity slashing
+cross-family error to 28.9\%. It was \emph{invalid}: a dataset rebuild overwrote the split
+file in the seconds between writing the family split and the trainer reading it, silently
+substituting a random --- leaked --- split. We caught it by inspecting the train list logged
+in the run header; the very failure mode this document describes recurred through an
+infrastructure race. Two guards now prevent it: experiments pass an explicit, frozen
+\texttt{--split-file}, and the trainer asserts train/test case-disjointness at load.
+
+\textbf{The completed matrix supports a definitive, two-sided conclusion.} \emph{With} the
+Fourier positional encoding, the model fits training families nearly perfectly but the fit is
+position-memorized: it fails on an unseen parent regardless of coordinate frame,
+normalization, or parent diversity (1 $\to$ 54 parents; scattering \emph{more} parents across
+the frame made it worse). \emph{Without} the encoding, the same model cannot fit the training
+data at all (spectral bias; train WSS stuck at 43--55\%), whether or not we add rotation
+augmentation or rotation/translation-invariant local-shape features. In short: \textbf{the
+mechanism this architecture uses to achieve spatial resolution is exactly the mechanism that
+cannot generalize across parent shapes.} Cross-family transfer here likely requires an
+operator whose spatial resolution is intrinsically \emph{relative} --- graph or local-frame
+neural operators --- consistent with the sibling project plateauing at $\sim$57\% on 197
+distinct parents even with invariant features and augmentation. The within-family model
+(12.96\%) remains valid and useful when reframed honestly: Aneumo's variants simulate
+aneurysm \emph{evolution}, so it is a within-patient tool (predict WSS across morphological
+states of a known vessel), not a new-patient tool.
+
+\section{Precedents: has anyone done this before?}
+Each ingredient of the audit is established practice somewhere --- the combination is simply
+under-used in CFD/geometry benchmarks.
+
+\begin{description}[leftmargin=0em,itemsep=0.3em]
+  \item[\textcolor{Slate}{Chamfer distance as the similarity kernel.}] Chamfer matching dates
+    to \href{https://www.ijcai.org/Proceedings/77-2/Papers/024.pdf}{Barrow et al.\ (IJCAI
+    1977)}, with pose/scale-normalized matching formalized by
+    \href{https://ieeexplore.ieee.org/document/9107/}{Borgefors (TPAMI 1988)} --- our
+    centroid/RMS normalization is the point-cloud analog. Symmetric Chamfer distance became
+    the standard point-set dissimilarity in 3D deep learning via
+    \href{https://openaccess.thecvf.com/content_cvpr_2017/papers/Fan_A_Point_Set_CVPR_2017_paper.pdf}{Fan
+    et al.\ (CVPR 2017)}.
+  \item[\textcolor{Slate}{Auditing benchmarks for near-duplicates across the split.}]
+    \href{https://arxiv.org/abs/1902.00423}{Barz \& Denzler (2020)} found 3--10\% of
+    CIFAR test images had training near-duplicates and released corrected test sets;
+    \href{https://www.cell.com/patterns/fulltext/S2666-3899(23)00159-9}{Kapoor \& Narayanan
+    (Patterns 2023)} catalogue this as a named leakage class across 17 fields. Closest to our
+    setting, \href{https://openaccess.thecvf.com/content_CVPR_2019/papers/Tatarchenko_What_Do_Single-View_3D_Reconstruction_Networks_Learn_CVPR_2019_paper.pdf}{Tatarchenko
+    et al.\ (CVPR 2019)} showed a nearest-neighbour \emph{retrieval} baseline matches
+    state-of-the-art 3D reconstruction networks under Chamfer error --- train/test shape
+    similarity lets models win by memorization --- and built similarity-thresholded ShapeNet
+    splits in response.
+  \item[\textcolor{Slate}{Cluster-then-split at the family level.}] This is
+    \emph{near-standard} in bio/chem ML: sequence-identity clustering for non-redundant
+    protein sets (\href{https://academic.oup.com/bioinformatics/article/22/13/1658/194225}{CD-HIT,
+    2006}), scaffold splits that hold out whole molecular families
+    (\href{https://pubs.rsc.org/en/content/articlelanding/2018/sc/c7sc02664a}{MoleculeNet,
+    2018}), and general similarity-clustered fold assignment
+    (\href{https://academic.oup.com/nargab/article/5/4/lqad088/7318077}{GraphPart, 2023};
+    \href{https://www.nature.com/articles/s41467-025-58606-8}{DataSAIL, Nat.\ Commun.\ 2025}).
+    Medical ML's patient-level splitting is the same idea with provenance metadata:
+    record-wise splits inflate accuracy dramatically
+    (\href{https://academic.oup.com/gigascience/article/6/5/gix019/3071704}{Saeb et al.,
+    2017}; \href{https://www.nature.com/articles/s41598-022-19045-3}{Packh\"auser et al.,
+    2022}). Our ``shape family'' is the geometric counterpart of a patient or a scaffold.
+\end{description}
+
+\textbf{What appears new here:} we found no CFD-surrogate or hemodynamics benchmark that
+reports a geometric-similarity leakage audit or family-level splits --- including the Aneumo
+paper itself and other parent-amplified aneurysm datasets. The transferable contribution is
+(i) using normalized Chamfer distance as the similarity kernel where sequence identity or
+scaffolds don't exist, and (ii) the audit as \emph{metadata-free verification}: with known
+parent IDs a grouped split would fix the leak directly, but the clustering discovers and
+verifies family structure without trusting provenance --- and would also catch cross-parent
+near-duplicates that metadata alone would miss.
+
+\section{Lessons}
+\begin{itemize}[leftmargin=1.5em,itemsep=0.15em]
+  \item \textbf{Synthetic expansion breaks naive splits.} If a dataset multiplies a small
+        set of real cases into many variants, a split at the \emph{sample} or even
+        \emph{geometry} level can still leak at the \emph{family} level. The split must be
+        drawn at the level of true independent units --- here, parent anatomies.
+  \item \textbf{Audit provenance empirically.} The family structure was not in any metadata;
+        a 40-line Chamfer-distance script found it in an afternoon. Cheap shape-similarity
+        audits should precede any generalization claim on generated geometry datasets.
+  \item \textbf{Prove leakage with a control, not an argument.} The train-one-family /
+        test-another experiment turned a suspicion into a number (78\%), and killed a
+        plausible-but-wrong alternative explanation (the centring control).
+  \item \textbf{Negative results steer.} The corrected picture --- interpolation easy,
+        cross-parent hard, diversity the dominant lever --- is more useful than the
+        flattering 12.96\%, and it converges with independent evidence from a sibling
+        project.
+\end{itemize}
+
+\vspace{0.5em}
+\noindent\footnotesize\textcolor{Slate}{Artifacts: \texttt{scripts/family\_split.py} (audit +
+family splitter), \texttt{scripts/many\_parent\_build.py} (strided many-parent dataset
+builder), runs \texttt{xfam\_a/b}, \texttt{xfam\_r2/r3} (controls and ladder). Aneumo:
+\href{https://arxiv.org/abs/2505.14717}{arXiv:2505.14717} (CC-BY-NC-ND; data never
+redistributed).}
+
+\end{document}

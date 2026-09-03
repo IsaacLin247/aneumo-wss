@@ -49,13 +49,13 @@ def _phys_stencils(sample, cfg_phys, device, cache):
 
 @torch.no_grad()
 def _eval_one(model, sample, norm, device, n_bins=6, use_sdf=False, frame="global",
-              field_norm="global"):
+              field_norm="global", use_eig=False):
     """rel-L2 (vel vector, p, wss) + distance-to-wall binned |v-vtrue| for one sample.
     Inverts each field with the scales build_tensors used, so it is correct for both
     the global and per-sample field normalizations (rel-L2 is scale-invariant per sample,
     but the pressure offset must be restored)."""
     batch = build_tensors(sample, norm, device=device, use_sdf=use_sdf, frame=frame,
-                          field_norm=field_norm)
+                          field_norm=field_norm, use_eig=use_eig)
     out = model(batch["feat"]).cpu().numpy()
     im = batch["interior_mask"].cpu().numpy(); wm = batch["wall_mask"].cpu().numpy()
     vs, poff, ps, ws = batch["scales"]
@@ -80,10 +80,10 @@ def _eval_one(model, sample, norm, device, n_bins=6, use_sdf=False, frame="globa
 
 
 def evaluate(model, samples, norm, device, use_sdf=False, frame="global",
-             field_norm="global"):
+             field_norm="global", use_eig=False):
     model.eval()
     ms = [_eval_one(model, s, norm, device, use_sdf=use_sdf, frame=frame,
-                    field_norm=field_norm) for s in samples]
+                    field_norm=field_norm, use_eig=use_eig) for s in samples]
     model.train()
     agg = {k: float(np.mean([mm[k] for mm in ms])) for k in ("vel", "p", "wss")}
     agg["vel_by_dist"] = np.nanmean([mm["vel_by_dist"] for mm in ms], axis=0).tolist()
@@ -97,17 +97,19 @@ def train_generalization(cfg, train_samples, test_samples, run_dir):
     set_seed(cfg.get("seed", 1234))
     norm = Normalizer().fit(train_samples)              # stats from TRAIN only
     use_sdf = cfg["model"].get("use_sdf", False)
+    use_eig = cfg["model"].get("use_eig", False)
     frame = cfg["model"].get("frame", "global")
     field_norm = cfg["train"].get("field_norm", "global")
     nw_alpha = cfg["train"].get("nearwall_weight", 0.0)   # upweight near-wall interior loss
     nw_d0 = cfg["train"].get("nearwall_d0", 3e-4)          # near-wall length scale [m]
     need_dist = nw_alpha > 0
     in_dim = build_tensors(train_samples[0], norm, device="cpu",
-                           use_sdf=use_sdf, frame=frame)["feat"].shape[1]
+                           use_sdf=use_sdf, frame=frame, use_eig=use_eig)["feat"].shape[1]
     model = build_model(cfg, in_dim).to(device)
     npar = n_params(model)
     aug = cfg.get("augment", {})
     extras = [f"frame={frame}", f"fnorm={field_norm}"] + (["sdf"] if use_sdf else []) + \
+             (["eig"] if use_eig else []) + \
              ([f"nw{nw_alpha}"] if need_dist else [])
     print(f"[gen] {cfg['model']['kind']} {npar/1e6:.2f}M | {len(train_samples)} train / "
           f"{len(test_samples)} test | aug={'on' if aug.get('enabled') else 'off'}"
@@ -163,7 +165,7 @@ def train_generalization(cfg, train_samples, test_samples, run_dir):
             rng.shuffle(order)
         batch = build_tensors(augment_sample(s, aug, rng), norm, device=device,
                               use_sdf=use_sdf, need_dist=need_dist, frame=frame,
-                              field_norm=field_norm)
+                              field_norm=field_norm, use_eig=use_eig)
         # autocast only the forward (where the activation memory lives); losses + physics
         # stay fp32 via .float() so stencil/relweight numerics are unchanged.
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
@@ -208,8 +210,9 @@ def train_generalization(cfg, train_samples, test_samples, run_dir):
 
         if it % t.get("eval_every", 2000) == 0 or it == iters:
             tr = evaluate(model, train_samples[:min(6, len(train_samples))], norm, device,
-                          use_sdf, frame, field_norm)
-            te = evaluate(model, test_samples, norm, device, use_sdf, frame, field_norm)
+                          use_sdf, frame, field_norm, use_eig)
+            te = evaluate(model, test_samples, norm, device, use_sdf, frame, field_norm,
+                          use_eig)
             lw.writerow([it, loss.item(), phys_val, sched.get_last_lr()[0],
                          tr["vel"], tr["p"], tr["wss"], te["vel"], te["p"], te["wss"],
                          round(time.time() - t0, 1)])

@@ -16,15 +16,21 @@ from src.train_gen import train_generalization          # noqa
 WS = os.path.join(ROOT, "working_set")
 
 
-def load_split_samples(n_train_geom=0):
-    split = json.load(open(os.path.join(WS, "split.json")))
+def load_split_samples(n_train_geom=0, split_file=None, with_eig=False):
+    """split_file: explicit split path — use it for any experiment whose split matters, so a
+    concurrent rebuild of the default split.json can never silently swap the split (this
+    happened: a dataset build overwrote split.json between split-write and trainer launch,
+    turning a cross-family run into a leaked random split)."""
+    split = json.load(open(split_file or os.path.join(WS, "split.json")))
+    overlap = set(split["train_cases"]) & set(split["test_cases"])
+    assert not overlap, f"split leak: cases in both train and test: {sorted(overlap)}"
     def samples_for(cases):
         out = []
         for c in cases:
             for m in split["conds"]:
                 p = os.path.join(WS, f"{c}_m{m}.npz")
                 if os.path.exists(p):
-                    out.append(load_sample(p))
+                    out.append(load_sample(p, with_eig=with_eig))
         return out
     train_cases = split["train_cases"]
     if n_train_geom:                       # capacity/overfit diagnostic: fit only N shapes
@@ -71,6 +77,10 @@ def main():
     ap.add_argument("--wss-relw0", type=float, default=0.2, help="relweight floor (z-scored WSS)")
     ap.add_argument("--seed", type=int, default=1234, help="RNG seed (init + data order) for replication")
     ap.add_argument("--amp", action="store_true", help="bf16 autocast forward (16GB cards)")
+    ap.add_argument("--split-file", default=None,
+                    help="explicit split json (immune to split.json rebuilds)")
+    ap.add_argument("--eig", action="store_true",
+                    help="invariant local-shape (kNN covariance eigen-ratio) input channels")
     args = ap.parse_args()
 
     cfg = yaml.safe_load(open(os.path.join(ROOT, "configs", f"{args.model}.yaml")))
@@ -84,6 +94,7 @@ def main():
     if args.slices:  cfg["model"]["slice_num"] = args.slices
     if args.fourier: cfg["model"]["fourier"] = {"enabled": True, "n_freq": 64, "sigma": args.fourier}
     cfg["model"]["use_sdf"] = args.sdf
+    cfg["model"]["use_eig"] = args.eig
     cfg["model"]["frame"] = args.frame or ("center" if args.aug else "global")
     cfg["train"]["field_norm"] = args.field_norm
     cfg["train"]["warmup"] = args.warmup
@@ -102,7 +113,7 @@ def main():
         cfg["physics"] = {"weight": args.phys_weight, "cont_weight": args.phys_cont_weight,
                           "dw_min": args.phys_dw_min, "n_coll": args.phys_ncoll, "k": args.phys_k}
 
-    split, train_s, test_s = load_split_samples(args.n_train_geom)
+    split, train_s, test_s = load_split_samples(args.n_train_geom, args.split_file, args.eig)
     tag = args.tag or (f"{args.model}" + ("_aug" if args.aug else "_base"))
     run_dir = os.path.join(ROOT, "runs", f"gen_{tag}")
     print(f"=== GENERALIZATION {tag}: train {split['train_cases']} -> "

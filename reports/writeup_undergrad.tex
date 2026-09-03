@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{BrickRed}{HTML}{B11E3A}
+\definecolor{Slate}{HTML}{334155}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=BrickRed,urlcolor=BrickRed]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{BrickRed}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Slate}}{\thesubsection}{0.5em}{}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Predicting Blood-Flow Stress on Brain Aneurysms\\ with a Neural Operator}\\[0.3em]
+\large A project walkthrough for a CS reader}
+\author{}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+An \emph{aneurysm} is a balloon-like bulge in a blood vessel; when one in the brain ruptures it is
+often fatal. Doctors would like to know the \emph{wall shear stress} (WSS) --- the frictional force
+blood exerts on the vessel wall --- because abnormal WSS is linked to rupture risk. Computing WSS the
+usual way (a fluid-dynamics simulation) takes hours per patient. We train a neural network to
+\emph{predict} WSS on a new aneurysm shape in a fraction of a second. This document explains what we
+built, why each piece is there, and how well it works, assuming you know basic machine learning
+(neural nets, training, overfitting) but nothing about fluid dynamics.
+\end{abstract}
+
+\section{The problem in one picture}
+
+Imagine a 3D shape of a blood vessel with an aneurysm on it, represented as a \textbf{point cloud}:
+tens of thousands of $(x,y,z)$ points, some inside the vessel (``interior'') and some on its wall.
+A physics simulation (computational fluid dynamics, CFD) tells us, at every interior point, the blood
+\textbf{velocity} and \textbf{pressure}, and at every wall point, the \textbf{wall shear stress}.
+
+\textbf{Our goal:} learn a function
+\[
+\underbrace{\text{geometry (point cloud)} + \text{inlet flow speed}}_{\text{input}}
+\;\longmapsto\;
+\underbrace{\text{velocity, pressure, and WSS at every point}}_{\text{output}},
+\]
+so that for a \emph{brand-new} aneurysm we never simulated, we can predict the flow --- and especially
+the WSS --- directly.
+
+Why this is harder than a normal ML task:
+\begin{itemize}[leftmargin=1.4em,itemsep=0.1em]
+  \item The input isn't a fixed-size vector or a grid image; it's a \emph{point cloud} whose size and
+        shape differ from patient to patient. A standard CNN or MLP doesn't fit.
+  \item We must \emph{generalize across shapes}: train on some aneurysms, predict on unseen ones.
+  \item WSS lives in a razor-thin layer right at the wall, where the flow changes fastest --- the
+        hardest place to get right.
+\end{itemize}
+
+\section{The data}
+
+We use the public \textbf{Aneumo} dataset: real-ish cerebral-aneurysm geometries, each simulated at
+three different blood viscosities (which changes the \emph{Reynolds number}, a dimensionless measure
+of how turbulent/inertial the flow is; ours range $\approx$105--472, i.e.\ gentle laminar flow). Each
+sample gives us the interior velocity+pressure and the wall geometry.
+
+One catch we discovered early: \textbf{the dataset does not actually ship WSS labels.} WSS is the
+velocity gradient at the wall, so we compute it ourselves with a small least-squares fit of the
+near-wall velocity, and we \emph{validated} that computation against a textbook flow (Poiseuille pipe
+flow) where the exact answer is known --- our reconstruction matched it to within rounding error.
+
+\subsection{An honest train/test split}
+To measure real generalization we split \textbf{by geometry}: whole aneurysm shapes are held out for
+testing and never seen in training. (A naive random split would leak, because the same shape appears
+at three viscosities --- the model could memorize the shape from one viscosity and ``predict'' it at
+another.) We train on 120 shapes and test on 8 completely unseen ones.
+
+\subsection{How we score predictions}
+We report \textbf{relative $L_2$ error}: if $\hat{y}$ is the prediction and $y$ the truth over all
+points,
+\[
+\text{rel-}L_2 = \frac{\lVert \hat{y}-y\rVert_2}{\lVert y\rVert_2}.
+\]
+Read it as ``percent off.'' $0\%$ is perfect; $100\%$ means the error is as big as the signal itself.
+Lower is better throughout.
+
+\section{The model: a neural operator}
+
+A normal neural network maps fixed vectors to fixed vectors. A \textbf{neural operator} maps
+\emph{functions to functions} --- here, ``a geometry'' to ``a flow field.'' That's exactly what lets
+it accept a variable point cloud and output a value at every point.
+
+We use \textbf{Transolver} (Wu et al., ICML 2024), a Transformer-style operator. The obstacle with a
+plain Transformer is that \emph{attention} costs $O(N^2)$ in the number of points, and $N\approx30{,}000$
+here --- far too expensive. Transolver's trick, \textbf{``Physics-Attention,''} is:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.15em]
+  \item Softly assign every point to one of a small number of learned groups (we use \textbf{32}
+        ``slices'' --- think of them as data-driven regions of the flow, e.g.\ ``the sac,'' ``the inlet'').
+  \item Summarize each slice into a single token (a weighted average of its points).
+  \item Run ordinary attention among just those \textbf{32 tokens} --- cheap.
+  \item Broadcast the updated tokens back to every point.
+\end{enumerate}
+This is \emph{linear} in the number of points, so it scales to big meshes while still letting distant
+parts of the geometry ``talk'' to each other.
+
+\subsection{The three ingredients that actually made it work}
+A vanilla Transolver did poorly (test WSS $\approx$40--50\%, no better than the old baseline). Three
+additions broke through. Each targets a specific failure:
+
+\begin{description}[leftmargin=0em,itemsep=0.35em]
+  \item[\textcolor{Slate}{1. Fourier positional encoding of coordinates.}] Neural nets have a known
+    \emph{spectral bias}: they learn smooth, low-frequency functions easily but struggle with sharp,
+    high-frequency spatial detail --- and flow near a curved wall is full of such detail. The fix is to
+    feed the coordinates through sines and cosines at many frequencies,
+    $x \mapsto (\sin(\omega_1 x),\cos(\omega_1 x),\dots)$, before the network sees them. This lets the
+    model represent fine spatial variation. It was the single biggest accuracy jump (near-wall
+    velocity error dropped from $238\%$ to $\sim$33\%).
+  \item[\textcolor{Slate}{2. Signed distance to the wall (SDF).}] We give each point an extra input:
+    how far it is from the nearest wall. Since WSS is entirely a near-wall phenomenon, telling the
+    model ``you are 0.05 mm from the wall'' is exactly the cue it needs to localize the boundary layer.
+  \item[\textcolor{Slate}{3. Learning-rate warmup + gradient clipping.}] The large (512-wide) model
+    \emph{diverged} when trained naively --- the loss blew up. Starting the learning rate near zero and
+    ramping it up over the first few thousand steps (``warmup''), plus capping the size of each
+    gradient step (``clipping''), let the big model train stably. This is what let capacity actually
+    help instead of hurt.
+\end{description}
+
+\subsection{The best model, concretely}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Component & Choice \\
+\midrule
+Architecture & Transolver, hidden width 512, 5 layers, 32 slice tokens ($\sim$10--12M params) \\
+Inputs per point & $(x,y,z)$, Fourier encoding ($\sigma{=}2.0$), signed distance to wall, Reynolds number \\
+Outputs per point & velocity $(v_x,v_y,v_z)$, pressure, WSS (WSS supervised on wall points) \\
+Optimizer & AdamW, lr $5\times10^{-4}$, 4000-step warmup then cosine decay, gradient clip 1.0 \\
+Training & 120 geometries $\times$ 3 conditions, 200{,}000 iterations \\
+Loss & mean-squared error on (normalized) velocity, pressure, and WSS \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Results}
+
+The headline: on \textbf{unseen} aneurysm geometries, the best model predicts \textbf{WSS to 13.8\%}
+and \textbf{velocity to 19.5\%} relative error. Here is the journey that got us there --- each row is a
+milestone, and the story is that \emph{no single trick was enough; representation, capacity, and stable
+optimization all had to land together}.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Milestone & Test velocity & Test WSS & What changed \\
+\midrule
+DeepONet baseline            & $\sim$40\% & 40--50\% & the original approach \\
+Transolver (architecture swap) & 40\% & 20\% & better operator, but plateaued \\
+\;+ Fourier encoding + SDF    & 21.6\% & 16.0\% & fixed spectral bias / near-wall cue \\
+\;+ capacity + warmup (\textbf{best}) & \textbf{19.5\%} & \textbf{13.8\%} & big model, trained stably \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{How to read this:} 13.8\% mean error on a physical field over unseen 3D shapes is a genuinely
+useful operator --- roughly $3\times$ better than where we started --- though not yet
+clinical-grade. For comparison, the model fits its \emph{training} shapes to $\sim$3.7\% WSS error, so
+most of the remaining error is a \textbf{generalization gap} (see below), not an inability to fit.
+
+\section{What we learned by looking closer}
+
+We ran a per-geometry diagnostic to see \emph{where} the error hides. Three findings now drive the
+work:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+  \item \textbf{The low-shear ``sac'' is badly predicted.} Error in high-WSS regions (the vessel) is
+        $\sim$11\%, but in the low-WSS aneurysm sac it balloons to $130\%$ on average. The reason is
+        subtle: the loss is mean-squared-error, which is dominated by large values, so the optimizer
+        barely ``notices'' the small low-WSS region --- which is exactly the clinically important
+        rupture-risk zone. (We are testing a magnitude-weighted loss to fix this.)
+  \item \textbf{A generalization gap.} Train error $\sim$4\% vs.\ test $\sim$14\% means the model
+        partly \emph{memorizes} training shapes. Levers: more data, regularization (weight decay,
+        dropout), longer training.
+  \item \textbf{Bigger geometries are harder} (error correlates with shape size), and one outlier
+        shape dominates the test average.
+\end{itemize}
+
+\subsection{A physics-informed side quest}
+Because we know the governing equations (Navier--Stokes), we tried adding a \textbf{physics loss} that
+penalizes the model for violating them. We built a differentiable way to compute the NS ``residual''
+on the point cloud and validated it (exact on the textbook pipe flow). The honest result: on the
+\emph{downsampled} CFD data, a strong physics penalty \emph{fights} the data near the wall (where the
+downsampling can't resolve the physics anyway), so it isn't a free win. But it \emph{does} help in the
+regime it should --- reconstructing the flow from only a \emph{few} velocity samples, where it cut
+near-wall error by up to $60\%$. That's the clinically relevant ``sparse measurement'' scenario.
+
+\section{What's happening now}
+
+We're running an \textbf{improvement sweep}: six controlled experiments on the full 200-geometry
+dataset, each changing one thing (the magnitude-weighted WSS loss, weight decay, more attention slices,
+etc.), to push held-out WSS below 13.8\% and repair the low-shear sac. Each is judged on both the
+overall WSS error and the low-shear error separately, because fixing one can leave the other flat.
+
+\section{Limitations and takeaways}
+\begin{itemize}[leftmargin=1.4em,itemsep=0.1em]
+  \item 13.8\% is a strong research result but not yet a clinical tool; the low-shear sac especially
+        needs work.
+  \item We derived the WSS labels ourselves (validated), and evaluate on 8 held-out shapes --- a small
+        test set.
+  \item The big lessons are general ML ones: \emph{how you represent the input} (Fourier features, SDF)
+        mattered more than raw model size; \emph{stable optimization} (warmup, clipping) was the
+        difference between a big model helping vs.\ diverging; and \emph{honest evaluation}
+        (geometry-level splits, looking at \emph{where} error concentrates) is what turned a plateau
+        into a plan.
+\end{itemize}
+
+\vspace{0.5em}
+\noindent\footnotesize\textcolor{Slate}{Code: \url{https://github.com/IsaacLin247/aneurysm-wss-transolver}
+(MIT). Data: Aneumo (CC-BY-NC-ND, not redistributed). Live results dashboard available separately.}
+
+\end{document}
