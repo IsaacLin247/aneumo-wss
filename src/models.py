@@ -151,7 +151,21 @@ def build_model(cfg, in_dim):
                         trunk_layers=m.get("trunk_layers", 4),
                         branch_hidden=m.get("branch_hidden", 100),
                         branch_layers=m.get("branch_layers", 3))
+    if m["kind"] == "abgatr":
+        from .abgatr_adapter import ABGATrAdapter
+        options = {k: m[k] for k in (
+            "num_scalars", "num_vectors", "d_model", "num_attn_heads", "blocks",
+            "num_surface_blocks", "num_volume_blocks", "surface_anchors", "volume_anchors",
+            "pooling_radius", "pooling_mode", "pooling_neighbors", "dropout", "cpu_dense_attention",
+            "eval_anchor_policy",
+        ) if k in m}
+        return ABGATrAdapter(task=cfg.get("train", {}).get("targets", "velocity"), **options)
     raise ValueError(m["kind"])
+
+
+def forward_model(model, batch):
+    """Preserve tensor-only baselines while supporting geometric batch adapters."""
+    return model(batch) if getattr(model, "accepts_batch", False) else model(batch["feat"])
 
 
 def n_params(model):

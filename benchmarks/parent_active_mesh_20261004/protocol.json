@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "frozen_before_training": true,
+  "claim_scope": "Parent-exclusive development benchmark; independent base anatomies according to recovered author mapping; six final-test parents reserved and unevaluated",
+  "condition": "0.001",
+  "screen_seed": 1234,
+  "confirmation_seeds": [
+    2345,
+    3456,
+    4567
+  ],
+  "iters": 6750,
+  "diversity_iters": 2250,
+  "eval_every": 450,
+  "log_every": 100,
+  "supervised_interior_points": 4096,
+  "arms": [
+    "control",
+    "full_fixed",
+    "abgatr"
+  ],
+  "learning_rates": {
+    "control": [
+      0.0003,
+      0.001
+    ],
+    "full_fixed": [
+      0.0003,
+      0.001
+    ],
+    "abgatr": [
+      0.0001,
+      0.0003
+    ]
+  },
+  "diversity_seed": 2345,
+  "augmentation": false,
+  "physics_weight": 0,
+  "targets": "velocity",
+  "field_normalization": "global train-fitted scalar velocity scale",
+  "geometry_cache": true,
+  "report_last": true,
+  "selection": "Minimum validation parent-macro relative velocity L2 including initialization; learning-rate ties choose smaller rate; report initialization selections explicitly",
+  "screening_policy": "Two rates for each arm at the same full budget; choose independently per arm before fresh-seed confirmation; report every screen run",
+  "confirmation_policy": "Three seeds unused during LR screening; no additional tuning or automatic budget extension",
+  "fit_gate": {
+    "iters": 1000,
+    "eval_every": 100,
+    "seed": 1234,
+    "max_relative_l2": 0.25,
+    "min_relative_reduction": 0.5,
+    "meaning": "Single training-geometry fitting sanity check; not predictive validation and not model pretraining"
+  },
+  "exposure_policy": "6750 updates / 54 main training geometries = 125 visits; 2250 / 18 diversity geometries = 125 visits; equal visits/updates do not mean equal architecture compute",
+  "diversity_policy": "Three fixed data-subset replicates comparing 18 parents x one variant with six parents x three variants, same 18 training geometries count and same six validation parents; repeat subset selection at fixed optimization seed, separately from confirmation seed repeats",
+  "technical_policy": "Require raw-data audit, three single-geometry fit gates and three new-cohort full-resolution GPU preflights before the main queue; halt on numerical, provenance, source, data, or process failure",
+  "test_evaluations": 0,
+  "future_method_gate": {
+    "relative_reduction": 0.1,
+    "minimum_validation_parents_improved": 4,
+    "validation_parents": 6,
+    "confirmation_seeds_favorable": 3,
+    "scope": "Development criterion only; not population-level or clinical significance"
+  },
+  "wss_scope": "No WSS performance claim; stored WSS is a derived, independently unvalidated quantity; physics remains disabled",
+  "data_policy": "Uniform sample of native points incident to at least one 3D volume cell; retain valid no-slip zeros; fixed geometry-only eligibility rule learned from training-source checks; original roles and selected case IDs unchanged",
+  "diagnostic_endpoints": {
+    "vector_rmse": "m/s; point-weighted",
+    "fast_flow": "Fastest 10% by reference speed within geometry; descriptive proxy, not anatomical jet segmentation",
+    "direction": "Reference speed >=10% geometry maximum and nonzero predicted speed; report excluded points",
+    "aggregation": "Average siblings within each parent first; seeds are not independent anatomies"
+  },
+  "supersedes_unrun_protocol": "../parent_stage_20261004/protocol.json"
+}

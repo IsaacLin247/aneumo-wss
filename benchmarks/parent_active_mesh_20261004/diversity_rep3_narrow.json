@@ -1,0 +1,976 @@
+{
+  "ancestry_status": "authoritative_mapping_supplied",
+  "claim_scope": "parent-exclusive according to supplied ancestry evidence",
+  "conditions": [
+    "0.001"
+  ],
+  "created_at": "2026-10-04T23:26:38.316551+00:00",
+  "dataset_root": "../../data/parent_diversity_active_mesh_20261004/diversity_rep3_narrow",
+  "inventory_sha256": "cc89987ea54420aae1ff73e6c6ca231b7aac79ff5da18188734a543293c04716",
+  "kind": "aneumo_benchmark",
+  "mode": "parent_exclusive",
+  "n_cases": 54,
+  "n_groups": 18,
+  "n_parents": 18,
+  "provenance": {
+    "mapping_csv": "/workspace/aneumo-wss_parent_20261004/benchmarks/parent_active_mesh_20261004/diversity_rep3_narrow_parents.csv",
+    "mapping_records": {
+      "1958": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=100_deform_9",
+        "group_id": "100"
+      },
+      "1960": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=100_deform_11",
+        "group_id": "100"
+      },
+      "1969": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=100_deform_20",
+        "group_id": "100"
+      },
+      "1974": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=102_deform_1",
+        "group_id": "102"
+      },
+      "1984": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=102_deform_11",
+        "group_id": "102"
+      },
+      "1993": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=102_deform_20",
+        "group_id": "102"
+      },
+      "2077": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=107_deform_5",
+        "group_id": "107"
+      },
+      "2078": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=107_deform_6",
+        "group_id": "107"
+      },
+      "2091": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=107_deform_19",
+        "group_id": "107"
+      },
+      "2356": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=128_deform_4",
+        "group_id": "128"
+      },
+      "2366": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=128_deform_14",
+        "group_id": "128"
+      },
+      "2372": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=128_deform_20",
+        "group_id": "128"
+      },
+      "2513": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=139_deform_5",
+        "group_id": "139"
+      },
+      "2515": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=139_deform_7",
+        "group_id": "139"
+      },
+      "2520": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=139_deform_12",
+        "group_id": "139"
+      },
+      "2765": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=150_deform_10",
+        "group_id": "150"
+      },
+      "2770": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=150_deform_15",
+        "group_id": "150"
+      },
+      "2776": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=150_deform_21",
+        "group_id": "150"
+      },
+      "3274": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=186_deform_1",
+        "group_id": "186"
+      },
+      "3275": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=186_deform_2",
+        "group_id": "186"
+      },
+      "3280": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=186_deform_7",
+        "group_id": "186"
+      },
+      "3425": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=194_deform_20",
+        "group_id": "194"
+      },
+      "3428": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=194_deform_23",
+        "group_id": "194"
+      },
+      "3431": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=194_deform_26",
+        "group_id": "194"
+      },
+      "3595": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=207_deform_10",
+        "group_id": "207"
+      },
+      "3602": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=207_deform_17",
+        "group_id": "207"
+      },
+      "3608": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=207_deform_23",
+        "group_id": "207"
+      },
+      "4697": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=258_deform_15",
+        "group_id": "258"
+      },
+      "4698": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=258_deform_16",
+        "group_id": "258"
+      },
+      "4700": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=258_deform_18",
+        "group_id": "258"
+      },
+      "5126": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=279_deform_10",
+        "group_id": "279"
+      },
+      "5133": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=279_deform_17",
+        "group_id": "279"
+      },
+      "5140": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=279_deform_24",
+        "group_id": "279"
+      },
+      "5176": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=282_deform_7",
+        "group_id": "282"
+      },
+      "5182": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=282_deform_13",
+        "group_id": "282"
+      },
+      "5192": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=282_deform_23",
+        "group_id": "282"
+      },
+      "6135": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=341_deform_11",
+        "group_id": "341"
+      },
+      "6138": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=341_deform_14",
+        "group_id": "341"
+      },
+      "6143": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=341_deform_19",
+        "group_id": "341"
+      },
+      "6696": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=371_deform_2",
+        "group_id": "371"
+      },
+      "6711": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=371_deform_17",
+        "group_id": "371"
+      },
+      "6715": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=371_deform_21",
+        "group_id": "371"
+      },
+      "7620": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=425_deform_7",
+        "group_id": "425"
+      },
+      "7624": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=425_deform_11",
+        "group_id": "425"
+      },
+      "7627": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=425_deform_14",
+        "group_id": "425"
+      },
+      "8177": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=453_deform_10",
+        "group_id": "453"
+      },
+      "8182": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=453_deform_15",
+        "group_id": "453"
+      },
+      "8184": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=453_deform_17",
+        "group_id": "453"
+      },
+      "8594": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=477_deform_10",
+        "group_id": "477"
+      },
+      "8608": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=477_deform_24",
+        "group_id": "477"
+      },
+      "8610": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=477_deform_26",
+        "group_id": "477"
+      },
+      "9067": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=502_deform_1",
+        "group_id": "502"
+      },
+      "9072": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=502_deform_6",
+        "group_id": "502"
+      },
+      "9084": {
+        "evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=502_deform_18",
+        "group_id": "502"
+      }
+    },
+    "mapping_sha256": "308ebe06323480cc822920bca5e48e8daa859aa04abd64d874aa2de104cdacb1",
+    "split_groups": {
+      "test": [
+        "100",
+        "102",
+        "128",
+        "150",
+        "279",
+        "477"
+      ],
+      "train": [
+        "139",
+        "194",
+        "207",
+        "258",
+        "371",
+        "425"
+      ],
+      "val": [
+        "107",
+        "186",
+        "282",
+        "341",
+        "453",
+        "502"
+      ]
+    },
+    "split_json": "/workspace/aneumo-wss_parent_20261004/benchmarks/parent_active_mesh_20261004/diversity_rep3_narrow_split.json",
+    "split_sha256": "f240c904a83089baa6d1d0d635625bb8e430f6da1615f604d0ad2be9067620b2"
+  },
+  "ready_for_parent_exclusive": true,
+  "rows": [
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=100_deform_9",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "1958",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=100_deform_9",
+      "group_id": "100",
+      "parent_id": "100",
+      "partition": "test",
+      "path": "1958_m0.001.npz",
+      "sha256": "5689ed6de7470b170b7a5d5ad24dfe7fb0e8ec6bf5010cd8a5a5059245b1c00a",
+      "size_bytes": 1040210
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=100_deform_11",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "1960",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=100_deform_11",
+      "group_id": "100",
+      "parent_id": "100",
+      "partition": "test",
+      "path": "1960_m0.001.npz",
+      "sha256": "e73622cfb7319525fcc0567752c3576c98c86b2ffc5d4d6734038afd50a4c529",
+      "size_bytes": 1053540
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=100_deform_20",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "1969",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=100_deform_20",
+      "group_id": "100",
+      "parent_id": "100",
+      "partition": "test",
+      "path": "1969_m0.001.npz",
+      "sha256": "19adb7244004e1b2d551e01fb4fb1c58a6fb0a8f98158174364b044161e89666",
+      "size_bytes": 1079466
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=102_deform_1",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "1974",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=102_deform_1",
+      "group_id": "102",
+      "parent_id": "102",
+      "partition": "test",
+      "path": "1974_m0.001.npz",
+      "sha256": "08847e8f1ae523c5997790dcd6837685586e34f5f0bdf2ea42aff49d45034ad0",
+      "size_bytes": 1096930
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=102_deform_11",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "1984",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=102_deform_11",
+      "group_id": "102",
+      "parent_id": "102",
+      "partition": "test",
+      "path": "1984_m0.001.npz",
+      "sha256": "e154a7d1386f2483d95ab5b4675a8d8ff30db75394ff313b5381bc7d611da459",
+      "size_bytes": 1114713
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=102_deform_20",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "1993",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=102_deform_20",
+      "group_id": "102",
+      "parent_id": "102",
+      "partition": "test",
+      "path": "1993_m0.001.npz",
+      "sha256": "c8fcf85d4f2824698e711d144833368d6724e707f6592438a142ce742dba4401",
+      "size_bytes": 954784
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=107_deform_5",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "2077",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=107_deform_5",
+      "group_id": "107",
+      "parent_id": "107",
+      "partition": "val",
+      "path": "2077_m0.001.npz",
+      "sha256": "66c73a840429a301ce32e8d514f662c5323c05aaed12451b3c4b075f920363ab",
+      "size_bytes": 1082810
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=107_deform_6",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "2078",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=107_deform_6",
+      "group_id": "107",
+      "parent_id": "107",
+      "partition": "val",
+      "path": "2078_m0.001.npz",
+      "sha256": "4b2c8a82c282e0a3bbb39670ff5dc8cb110bc6c064afbcf47c1fe85d92e3ffbb",
+      "size_bytes": 1116841
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=107_deform_19",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "2091",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=107_deform_19",
+      "group_id": "107",
+      "parent_id": "107",
+      "partition": "val",
+      "path": "2091_m0.001.npz",
+      "sha256": "f8dbf666fe4a9196ef95502afca7623b0d4282353cdd145091fb61056e4ec58b",
+      "size_bytes": 1108359
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=128_deform_4",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "2356",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=128_deform_4",
+      "group_id": "128",
+      "parent_id": "128",
+      "partition": "test",
+      "path": "2356_m0.001.npz",
+      "sha256": "3ff52a871ecaa360d982207d0d0c6295e5213a348de35a5a294b0f3378c2ead0",
+      "size_bytes": 1136742
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=128_deform_14",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "2366",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=128_deform_14",
+      "group_id": "128",
+      "parent_id": "128",
+      "partition": "test",
+      "path": "2366_m0.001.npz",
+      "sha256": "996a93592f934533a4ebd521dbb5d1dc13d5d0bff5a672acce5301569f6f0741",
+      "size_bytes": 1134637
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=128_deform_20",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "2372",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=128_deform_20",
+      "group_id": "128",
+      "parent_id": "128",
+      "partition": "test",
+      "path": "2372_m0.001.npz",
+      "sha256": "c2cbe1e1d5fbcb894869c5b25492773e3d46fb6dc9c81bc9b36e495f118951e0",
+      "size_bytes": 1146942
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=139_deform_5",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "2513",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=139_deform_5",
+      "group_id": "139",
+      "parent_id": "139",
+      "partition": "train",
+      "path": "2513_m0.001.npz",
+      "sha256": "da34fc1b0db89aee7718d8a1a75c4cfa2b2fe351d99bcab1a33a17a8877e2b44",
+      "size_bytes": 1044839
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=139_deform_7",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "2515",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=139_deform_7",
+      "group_id": "139",
+      "parent_id": "139",
+      "partition": "train",
+      "path": "2515_m0.001.npz",
+      "sha256": "ed91f60ceb4a3411c07d38e904b4a207b69d7a6822553f070f992df3b954c753",
+      "size_bytes": 1043330
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=139_deform_12",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "2520",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=139_deform_12",
+      "group_id": "139",
+      "parent_id": "139",
+      "partition": "train",
+      "path": "2520_m0.001.npz",
+      "sha256": "133364d3e4697c5a446750022d1c4e8474713ec83dc8723f9ef4c246a5a6e9b4",
+      "size_bytes": 1037328
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=150_deform_10",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "2765",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=150_deform_10",
+      "group_id": "150",
+      "parent_id": "150",
+      "partition": "test",
+      "path": "2765_m0.001.npz",
+      "sha256": "e973624794eb3e6268eb0557bebf27a50b08bec20eb225cc23b4f66614e2209a",
+      "size_bytes": 1006581
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=150_deform_15",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "2770",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=150_deform_15",
+      "group_id": "150",
+      "parent_id": "150",
+      "partition": "test",
+      "path": "2770_m0.001.npz",
+      "sha256": "ef4109f128ac008a61e58ffa99b257860b6ea46f212cbd47be62a05fcb5617ea",
+      "size_bytes": 1026900
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=150_deform_21",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "2776",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=150_deform_21",
+      "group_id": "150",
+      "parent_id": "150",
+      "partition": "test",
+      "path": "2776_m0.001.npz",
+      "sha256": "06c2eb46cc33f4f631e54825be135dfbb86b06eb80f74d7d127b42789dcfeace",
+      "size_bytes": 1017156
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=186_deform_1",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "3274",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=186_deform_1",
+      "group_id": "186",
+      "parent_id": "186",
+      "partition": "val",
+      "path": "3274_m0.001.npz",
+      "sha256": "44569a6bb776533d4112481a3c4e68714dc137ef6323a6a2e9fd24f29512f960",
+      "size_bytes": 967798
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=186_deform_2",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "3275",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=186_deform_2",
+      "group_id": "186",
+      "parent_id": "186",
+      "partition": "val",
+      "path": "3275_m0.001.npz",
+      "sha256": "dd71afc0371615f0d96f1a48df1e15630123a386c5c5d284baa85802da10c4da",
+      "size_bytes": 976811
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=186_deform_7",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "3280",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=186_deform_7",
+      "group_id": "186",
+      "parent_id": "186",
+      "partition": "val",
+      "path": "3280_m0.001.npz",
+      "sha256": "2e6ae1339f94bd7c41fc87aef4df4895e4f3ca5bd9a4f3bdbede0038831b5040",
+      "size_bytes": 975366
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=194_deform_20",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "3425",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=194_deform_20",
+      "group_id": "194",
+      "parent_id": "194",
+      "partition": "train",
+      "path": "3425_m0.001.npz",
+      "sha256": "3712ddcf6082086aa1dff5cbea5c63f01d5f33aa282f43c58e1fd044c42444d2",
+      "size_bytes": 1106327
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=194_deform_23",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "3428",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=194_deform_23",
+      "group_id": "194",
+      "parent_id": "194",
+      "partition": "train",
+      "path": "3428_m0.001.npz",
+      "sha256": "676e77337ad36fef4051e45d78de0eb9edd7794e7d677100241a482c70c79595",
+      "size_bytes": 1115194
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=194_deform_26",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "3431",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=194_deform_26",
+      "group_id": "194",
+      "parent_id": "194",
+      "partition": "train",
+      "path": "3431_m0.001.npz",
+      "sha256": "343563dcb90030f615b866e851b9cc734202e00820dcef832c4dbdec46fb4358",
+      "size_bytes": 1099840
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=207_deform_10",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "3595",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=207_deform_10",
+      "group_id": "207",
+      "parent_id": "207",
+      "partition": "train",
+      "path": "3595_m0.001.npz",
+      "sha256": "923efa5bd205a3cf6e9bd67d76d76f1d4c7b8d8a072e9e7d54f52fc202aff0bb",
+      "size_bytes": 1013134
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=207_deform_17",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "3602",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=207_deform_17",
+      "group_id": "207",
+      "parent_id": "207",
+      "partition": "train",
+      "path": "3602_m0.001.npz",
+      "sha256": "5c39cf974ba0cfbf3ac11c71298ccbc734f756d989e73028f728fab6f7a09377",
+      "size_bytes": 1009695
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=207_deform_23",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "3608",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=207_deform_23",
+      "group_id": "207",
+      "parent_id": "207",
+      "partition": "train",
+      "path": "3608_m0.001.npz",
+      "sha256": "e34a5b3d7750253af50d5473c7e0c27d087d1752cd7eb4f4a33bd6088c4f6abe",
+      "size_bytes": 1061360
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=258_deform_15",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "4697",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=258_deform_15",
+      "group_id": "258",
+      "parent_id": "258",
+      "partition": "train",
+      "path": "4697_m0.001.npz",
+      "sha256": "f5460a6e22d2c81a44a831b1a7f1a160611c136512f618983db8b1433d88b1f4",
+      "size_bytes": 1038339
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=258_deform_16",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "4698",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=258_deform_16",
+      "group_id": "258",
+      "parent_id": "258",
+      "partition": "train",
+      "path": "4698_m0.001.npz",
+      "sha256": "b4c6808a603392b52a67dd4e2046a6fa45cefcbff49404e53ebaca813c05240e",
+      "size_bytes": 1026121
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=258_deform_18",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "4700",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=258_deform_18",
+      "group_id": "258",
+      "parent_id": "258",
+      "partition": "train",
+      "path": "4700_m0.001.npz",
+      "sha256": "a7d6b5512ee4c52696a078047cbc42ec1595bf7ea352173f7e5311f9b5f11d73",
+      "size_bytes": 1051771
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=279_deform_10",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "5126",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=279_deform_10",
+      "group_id": "279",
+      "parent_id": "279",
+      "partition": "test",
+      "path": "5126_m0.001.npz",
+      "sha256": "051c86479c863aa1e0459a1cc01f296252c854ed36685633869d7c34bfdfc183",
+      "size_bytes": 1121995
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=279_deform_17",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "5133",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=279_deform_17",
+      "group_id": "279",
+      "parent_id": "279",
+      "partition": "test",
+      "path": "5133_m0.001.npz",
+      "sha256": "6a9c30c44d7423a9e400e992014cda29c5d5f7b7e3c540f4baaeda45cbc3de97",
+      "size_bytes": 1104690
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=279_deform_24",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "5140",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=279_deform_24",
+      "group_id": "279",
+      "parent_id": "279",
+      "partition": "test",
+      "path": "5140_m0.001.npz",
+      "sha256": "e6f9d2259c06e5372fa3ccfff56fceabd6c13276a5052665c003280f24e7b761",
+      "size_bytes": 1110093
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=282_deform_7",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "5176",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=282_deform_7",
+      "group_id": "282",
+      "parent_id": "282",
+      "partition": "val",
+      "path": "5176_m0.001.npz",
+      "sha256": "da5d67aa3c4438576bbcf0017271cbb0bcd3d8ff58710936d87e7700ad10dab8",
+      "size_bytes": 1068694
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=282_deform_13",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "5182",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=282_deform_13",
+      "group_id": "282",
+      "parent_id": "282",
+      "partition": "val",
+      "path": "5182_m0.001.npz",
+      "sha256": "410b0dfd875e65b04df4109abc8f5153e6ab6d142bd8c769b64e15644d9b2f85",
+      "size_bytes": 1072971
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=282_deform_23",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "5192",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=282_deform_23",
+      "group_id": "282",
+      "parent_id": "282",
+      "partition": "val",
+      "path": "5192_m0.001.npz",
+      "sha256": "f2cdaad782623f1fc2ed0634889967aa7fc14efbbcf0929d54e544b0ab895656",
+      "size_bytes": 1016464
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=341_deform_11",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "6135",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=341_deform_11",
+      "group_id": "341",
+      "parent_id": "341",
+      "partition": "val",
+      "path": "6135_m0.001.npz",
+      "sha256": "6c09b80cab97633f3f6c85f3c1546dec6c3455cc57b42540ddf919770d20222a",
+      "size_bytes": 1043333
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=341_deform_14",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "6138",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=341_deform_14",
+      "group_id": "341",
+      "parent_id": "341",
+      "partition": "val",
+      "path": "6138_m0.001.npz",
+      "sha256": "2143408334e5dbe7a0296626374ae852d27189f79d8aaf064d60b036ec4ddd00",
+      "size_bytes": 1056230
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=341_deform_19",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "6143",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=341_deform_19",
+      "group_id": "341",
+      "parent_id": "341",
+      "partition": "val",
+      "path": "6143_m0.001.npz",
+      "sha256": "b8bf0043fe476d4c33d3aeb834a1b24ea1540a05390bbae26cdb24e4ffe94bf3",
+      "size_bytes": 1055145
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=371_deform_2",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "6696",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=371_deform_2",
+      "group_id": "371",
+      "parent_id": "371",
+      "partition": "train",
+      "path": "6696_m0.001.npz",
+      "sha256": "421831a43ca8a1940f7d61e0a8b46984c56a5775f9570554ca8931c1a74e049f",
+      "size_bytes": 1028218
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=371_deform_17",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "6711",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=371_deform_17",
+      "group_id": "371",
+      "parent_id": "371",
+      "partition": "train",
+      "path": "6711_m0.001.npz",
+      "sha256": "acbf2055d4bec877f430ba7bf00a0c9cbd1656273b45b9de285baac3fc104d14",
+      "size_bytes": 1008372
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=371_deform_21",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "6715",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=371_deform_21",
+      "group_id": "371",
+      "parent_id": "371",
+      "partition": "train",
+      "path": "6715_m0.001.npz",
+      "sha256": "44fc138a1a28e750430940fc284a430a84a2cceb32aa51b544c50eb48827ae3d",
+      "size_bytes": 1035686
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=425_deform_7",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "7620",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=425_deform_7",
+      "group_id": "425",
+      "parent_id": "425",
+      "partition": "train",
+      "path": "7620_m0.001.npz",
+      "sha256": "51a4b04fc5ad42ac5a3aa5ad669397d0d323f5f576019fdf62c8e5655228b592",
+      "size_bytes": 1029392
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=425_deform_11",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "7624",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=425_deform_11",
+      "group_id": "425",
+      "parent_id": "425",
+      "partition": "train",
+      "path": "7624_m0.001.npz",
+      "sha256": "122e4e968e8e7e380c131de9f7a8db3f6896e46908adc0499ffd1d3ab923b6da",
+      "size_bytes": 984347
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=425_deform_14",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "7627",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=425_deform_14",
+      "group_id": "425",
+      "parent_id": "425",
+      "partition": "train",
+      "path": "7627_m0.001.npz",
+      "sha256": "e19102a518bdc8d914b67c70290b963872a3f569f05eb422b80b4effa67fdb77",
+      "size_bytes": 995257
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=453_deform_10",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "8177",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=453_deform_10",
+      "group_id": "453",
+      "parent_id": "453",
+      "partition": "val",
+      "path": "8177_m0.001.npz",
+      "sha256": "247ff2c098a654ae7900c54d95d2a18bebac631dabf9745dd49f39417c9415cb",
+      "size_bytes": 1034574
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=453_deform_15",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "8182",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=453_deform_15",
+      "group_id": "453",
+      "parent_id": "453",
+      "partition": "val",
+      "path": "8182_m0.001.npz",
+      "sha256": "37dc16c146693c341a34d619d2da418090fe9989e56f041ff2f9aa0b72d3175b",
+      "size_bytes": 1138328
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=453_deform_17",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "8184",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=453_deform_17",
+      "group_id": "453",
+      "parent_id": "453",
+      "partition": "val",
+      "path": "8184_m0.001.npz",
+      "sha256": "f52980d8d812a9bbd6c18a690f7e9d7a4cc4adff5f1579ea44dfba0eb03a846d",
+      "size_bytes": 1133227
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=477_deform_10",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "8594",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=477_deform_10",
+      "group_id": "477",
+      "parent_id": "477",
+      "partition": "test",
+      "path": "8594_m0.001.npz",
+      "sha256": "f764869e32c7ba7d9f9353f1c4618387c7a41f782ac24a717983569e72c932af",
+      "size_bytes": 1018753
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=477_deform_24",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "8608",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=477_deform_24",
+      "group_id": "477",
+      "parent_id": "477",
+      "partition": "test",
+      "path": "8608_m0.001.npz",
+      "sha256": "e3d3ca289197e111ede5e49f68830af70f48e46511780a3ef26fc6183afea809",
+      "size_bytes": 998611
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=477_deform_26",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "8610",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=477_deform_26",
+      "group_id": "477",
+      "parent_id": "477",
+      "partition": "test",
+      "path": "8610_m0.001.npz",
+      "sha256": "5d9b701ef057fd119c33adeff3c085aa57fc1407022231c4485e3ff220a11a36",
+      "size_bytes": 998720
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=502_deform_1",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "9067",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=502_deform_1",
+      "group_id": "502",
+      "parent_id": "502",
+      "partition": "val",
+      "path": "9067_m0.001.npz",
+      "sha256": "55c54e56dd0283a191d9014f896529a66d4284d7d25bbd349900f20de3df86e9",
+      "size_bytes": 1023933
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=502_deform_6",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "9072",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=502_deform_6",
+      "group_id": "502",
+      "parent_id": "502",
+      "partition": "val",
+      "path": "9072_m0.001.npz",
+      "sha256": "48c07f210929957ba5199dc646d8734ea112d54677672c7f28a3c974afbd1ecc",
+      "size_bytes": 1044304
+    },
+    {
+      "ancestry_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=502_deform_18",
+      "ancestry_status": "authoritative_mapping_supplied",
+      "case_id": "9084",
+      "condition": "0.001",
+      "group_evidence": "Author Xigui-Li commit acd8b2b956db0692868e62cddbbc04b6649a5188 preserved in public fork; https://github.com/cloud2009/Aneumo/blob/acd8b2b956db0692868e62cddbbc04b6649a5188/Connection.csv; source_SHA256=d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e; parent_id is prefix before _deform_ in source connection; source_connection=502_deform_18",
+      "group_id": "502",
+      "parent_id": "502",
+      "partition": "val",
+      "path": "9084_m0.001.npz",
+      "sha256": "e341e15e702c4451f1c33069339d94155fc503989057d9489f65d2471af7300d",
+      "size_bytes": 1028160
+    }
+  ],
+  "schema_version": 1,
+  "subset_design": {
+    "arm": "narrow",
+    "master_manifest_sha256": "97cc32aacf7e57804d711ba5a02cdcfa61a12b9e1aabd855c91567158594de6d",
+    "replicate": 3
+  }
+}

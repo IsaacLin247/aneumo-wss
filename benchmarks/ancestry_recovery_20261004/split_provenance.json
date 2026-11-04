@@ -1,0 +1,16 @@
+{
+  "algorithm": "numpy.default_rng(20261005).permutation(numerically sorted parent IDs)",
+  "numpy_version": "2.4.2",
+  "source_selection_sha256": "d6e4dec4e37b545cd11656d2320ff1b464791d1dbf3d33dcc039d73b36594e97",
+  "split_sha256": "d6cc613ded4aea5b9e1fac029777a2f3d2957e78be0bbd28d4ee31b21cb64c11",
+  "parents_per_partition": {
+    "train": 18,
+    "val": 6,
+    "test": 6
+  },
+  "variants_per_parent": 3,
+  "selection_uses_targets": false,
+  "stratification": "None; source metadata has morphometrics but no anatomical location category. No outcome-based or geometry-error-based reassignment.",
+  "test_policy": "No model predictions or errors on these six test parents during method selection; once-only final evaluation after validation selection and protocol freeze.",
+  "claim_limits": "Single flow, only six final-test parents, synthetic variants; no clinical or deliberately different morphology performance claim."
+}

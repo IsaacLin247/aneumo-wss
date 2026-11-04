@@ -1,0 +1,8 @@
+# Tested with Python 3.11. Use the matching CPU/CUDA torch wheel index at install.
+# For AB-GATr also install requirements-abgatr.txt in this same isolated environment.
+torch==2.5.1
+numpy==1.24.4
+scipy==1.13.1
+PyYAML==6.0.3
+# Triton 3.1 imports setuptools at runtime in the CUDA environment.
+setuptools==84.0.0

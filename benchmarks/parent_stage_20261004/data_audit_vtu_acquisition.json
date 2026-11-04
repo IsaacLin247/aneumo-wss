@@ -1,0 +1,51 @@
+{
+  "complete": true,
+  "plan_sha256": "5a17390da7137c58117514e6168966b5ac602f68aa3e5acd5f40b56169685e81",
+  "received_network_bytes": 44846252,
+  "requested_network_bytes": 44846252,
+  "revision": "f801adee816c18d3e18b23e6fcb147fe4c264209",
+  "verified_files": [
+    {
+      "archive": "3481.zip",
+      "archive_directory_sha256": "519300f4daaaddfcab06b8c272ba2b91d7b88534869f417d430c05be74324588",
+      "compressed_bytes": 8598876,
+      "compression": 8,
+      "crc32": 875528722,
+      "flags": 0,
+      "header_offset": 6329930275,
+      "name": "3518/VTK/m=0.001/internal.vtu",
+      "reused": false,
+      "sha256": "ef54748f39b37bd0234ce728ca94831051de18c4c4f612f16e424aeb04fecf32",
+      "source_url": "https://huggingface.co/datasets/SAIS-Life-Science/Aneumo/resolve/f801adee816c18d3e18b23e6fcb147fe4c264209/3481.zip",
+      "uncompressed_bytes": 19540382
+    },
+    {
+      "archive": "6681.zip",
+      "archive_directory_sha256": "29e6318955d3530e647e6aa2fc52bbb62852fd38baabe786bf35499bb28878c3",
+      "compressed_bytes": 13552398,
+      "compression": 8,
+      "crc32": 4271362292,
+      "flags": 0,
+      "header_offset": 2102728280,
+      "name": "6696/VTK/m=0.001/internal.vtu",
+      "reused": false,
+      "sha256": "1a986b2fd5044878eebd554e8902d9950cfade0abb63ee09bf565ae50ad773c5",
+      "source_url": "https://huggingface.co/datasets/SAIS-Life-Science/Aneumo/resolve/f801adee816c18d3e18b23e6fcb147fe4c264209/6681.zip",
+      "uncompressed_bytes": 30522430
+    },
+    {
+      "archive": "9521.zip",
+      "archive_directory_sha256": "69bc8cdf667978193bcfa33a8dd0ecc4cc91d21867ed5e7fafaca80ba59bbf4d",
+      "compressed_bytes": 22694801,
+      "compression": 8,
+      "crc32": 1526969611,
+      "flags": 0,
+      "header_offset": 7411976221,
+      "name": "9555/VTK/m=0.001/internal.vtu",
+      "reused": false,
+      "sha256": "41c8991a4564f6704d91e21c3f2bd584a659b797a729dd87ad681ec981a3894a",
+      "source_url": "https://huggingface.co/datasets/SAIS-Life-Science/Aneumo/resolve/f801adee816c18d3e18b23e6fcb147fe4c264209/9521.zip",
+      "uncompressed_bytes": 50302211
+    }
+  ]
+}

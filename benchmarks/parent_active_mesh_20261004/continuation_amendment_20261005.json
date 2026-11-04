@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "parent_queue_config_default_recovery",
+  "declared_at": "2026-10-05T16:54:56.653659+00:00",
+  "source_queue": "/workspace/aneumo-wss_parent_20261004/runs/parent_fit_recovery_20261005/queue",
+  "original_core_sha256": {
+    "status.json": "0f1fbab633449e36e2cf0cf48a9a9059fe555d083f049be7a4483eab9466c823",
+    "protocol.json": "c5f58f9ab95444f3e97077aadad98829435d7d7d4bead5a0c9b12e94af6dffca",
+    "frozen_sources.json": "8d9153b0192a8eea69a5f86c0c3824cf32f6019960b535dfc478a0121b2ddda4",
+    "frozen_input_hashes.json": "d98f2a46f410179a73e14206a4c56ab5531288ac97575cdae8922b5eedc96261",
+    "frozen_manifests.json": "72869ba28ae030ecec1ed66fa9ab23992fb7abfc4a03a9dace42e891825195c6",
+    "frozen_job_candidates.json": "fafc0e5f026fc4e2ab16e43e55957416f2b479964d8bb586eebe55da65b162a7"
+  },
+  "source_changes": {
+    "scripts/run_parent_queue.py": {
+      "before": "51b4ee77c1330bddbef931b07761a1714781f34af5512b9682a000ca552ef56f",
+      "after": "542776207a52e97c4ff121e5214b2115a7888e06d5b3aeb88fd8e6ee07bbfc5f"
+    },
+    "scripts/analyze_parent_queue.py": {
+      "before": "dfe3ce92bab0a93975ed6ddfbcb843cd41d061dcadd79f834ea20df913abc69a",
+      "after": "600b2d96ef836a221780d8e91271d3c2c2d11099feb0d263cbb42734d2cb34a5"
+    }
+  },
+  "imported_jobs": [
+    "retrieval",
+    "screen_control_lr0.0003"
+  ],
+  "reason": "The first neural child finished all 6750 updates with exit code zero, but the queue rejected its saved configuration because the candidate resolver omitted the trainer's default selection_metric='vel'. The candidate key was absent, not null.",
+  "change_scope": "Canonicalize the same absent selection_metric default before freezing candidate configurations. Add narrowly bound continuation and imported-cost accounting in queue/analyzer orchestration. No training implementation, model, configuration file, dataset, split, metric definition, checkpoint rule, learning-rate grid, seed, or budget is changed.",
+  "disclosure": "This operational amendment was declared after the first screen's validation results were inspected. It is not part of the original frozen protocol. No scientific design choice is changed in response to those results.",
+  "import_policy": "Require original child exit zero and validate all original completion, configuration, checkpoint, provenance and ordered-supervision records. Copy every artifact byte-identically to a new output directory. Preserve original actual commands and status; record new planned paths separately. Never rerun imported work or silently relabel the original failed queue as complete.",
+  "remaining_neural_jobs": 20,
+  "remaining_optimizer_updates": 108000,
+  "total_neural_jobs": 21,
+  "total_optimizer_updates": 114750,
+  "primary_metric": "validation parent-macro relative velocity L2",
+  "test_evaluations": 0,
+  "main_manifest_sha256": "97cc32aacf7e57804d711ba5a02cdcfa61a12b9e1aabd855c91567158594de6d",
+  "protocol_sha256": "c5f58f9ab95444f3e97077aadad98829435d7d7d4bead5a0c9b12e94af6dffca",
+  "failure_policy": "Stop and record any failed child or integrity check. No automatic retry, budget extension, intervention, or final-test evaluation.",
+  "new_output_root": "/workspace/aneumo-wss_parent_20261004/runs/parent_continuation_20261005",
+  "planned_tmux_session": "aneumo_parent_continuation_20261005"
+}

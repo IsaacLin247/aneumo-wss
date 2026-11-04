@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-10-04T23:06:06.441968+00:00",
+  "host": "69.145.85.70",
+  "port": 19758,
+  "purpose": "One bounded remote HTTPS range throughput probe; no remote repository or environment changes",
+  "plan_sha256": "ddd4b97ecfc1091fd09e80e379fb2e612235f030ff8dd47e2235646483ab292a",
+  "network_budget_accounting": {
+    "requested_bytes": 1048576,
+    "maximum_authorized_bytes": 5242880
+  },
+  "ssh_exit_code": 0,
+  "probe": {
+    "archive": "1001.zip",
+    "member": "1005/VTK/m=0.001/internal.vtu",
+    "start": 567097335,
+    "end": 568145910,
+    "archive_bytes": 5901755988,
+    "requested_bytes": 1048576,
+    "source_url": "https://huggingface.co/datasets/SAIS-Life-Science/Aneumo/resolve/f801adee816c18d3e18b23e6fcb147fe4c264209/1001.zip",
+    "status": 206,
+    "content_range": "bytes 567097335-568145910/5901755988",
+    "received_bytes": 1048576,
+    "exact_range": true,
+    "elapsed_s": 1.3309532320126891,
+    "throughput_mib_s": 0.7513412011388136
+  }
+}

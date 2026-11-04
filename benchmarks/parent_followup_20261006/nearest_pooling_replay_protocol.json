@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "manifest_sha256": "97cc32aacf7e57804d711ba5a02cdcfa61a12b9e1aabd855c91567158594de6d",
+  "checkpoint_sha256": "2de10d9dcbbbbe77251ea3a20d4f98bac8091f4223fc08fa1730fe5b7127d510",
+  "reference_run": "/workspace/aneumo-wss_parent_20261004/runs/parent_continuation_20261005/queue/confirm_seed2345_abgatr",
+  "case_ids": [
+    "1005",
+    "4698",
+    "3967"
+  ],
+  "permutations": [
+    {
+      "name": "identity_repeat",
+      "kind": "identity"
+    },
+    {
+      "name": "reverse",
+      "kind": "reverse"
+    },
+    {
+      "name": "shuffle_1",
+      "kind": "shuffle",
+      "seed": 610601
+    },
+    {
+      "name": "shuffle_2",
+      "kind": "shuffle",
+      "seed": 610602
+    },
+    {
+      "name": "shuffle_3",
+      "kind": "shuffle",
+      "seed": 610603
+    }
+  ],
+  "kind": "abgatr_nearest_pooling_replay",
+  "declared_at": "2026-10-06T06:45:40.735437+00:00",
+  "diagnostic_results_sha256": "c42b6b30890dfa2e8627f349e06f43a2c41a5904cd90e9451f6b6b767c466835",
+  "nearest_pooling_sha256": "9c2159a049edf6bc00834e76c8c354f953044795cb8b0a74986e12a1432cf9d7",
+  "diagnostic_script_sha256": "261379c77b0ee4f96ebbdc2bb1e88e6dc3011f20709ad9bf979713c1f92b3f46",
+  "pooling": {
+    "radius": 1.0,
+    "max_neighbors": 32,
+    "chunk_size": 512
+  },
+  "thresholds": {
+    "relative_prediction_disagreement": 1e-05,
+    "baseline_jitter": 1e-06
+  },
+  "claim_scope": "TRAIN-only, fixed physical anchors and checkpoint. Changed support policy; no accuracy improvement or whole-mesh permutation invariance claim."
+}

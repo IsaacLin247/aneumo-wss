@@ -1,14 +1,9 @@
-"""Family-level train/test split (leakage fix, 2026-08-29).
+"""Historical two-way geometry-cluster diagnostic; not a verified parent split.
 
-Aneumo synthesizes its 10,660 geometries by deforming 427 real parent aneurysms
-(arXiv:2505.14717), and a chamfer audit shows adjacent case IDs are same-parent morphs at
-~20% of the typical inter-geometry distance. A geometry-level split therefore leaks: every
-held-out shape has a same-family sibling in train, and "unseen geometry" error is partly
-within-family interpolation (the same over-claim the sibling WSSPIDON project retracted).
-
-This script clusters geometries into shape families by single-linkage on symmetric chamfer
-distance between normalized wall clouds (families sit ~0.04, background ~0.19; default
-threshold 0.10), then holds out WHOLE families. Writes working_set/split_family.json;
+Single-linkage Chamfer clusters measure shape similarity. They do not establish
+common ancestry or rule out a shared parent across clusters. The legacy filename
+split_family.json is retained for compatibility. New training requires the
+three-way manifests produced by prepare_benchmark.py and an explicit ancestry map.
 --apply also overwrites split.json (back up first).
 """
 import argparse, glob, json, os, sys
@@ -60,7 +55,7 @@ def cluster(walls, thresh):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--thresh", type=float, default=0.10, help="chamfer family threshold")
+    ap.add_argument("--thresh", type=float, default=0.10, help="Chamfer cluster threshold")
     ap.add_argument("--test-frac", type=float, default=0.12, help="fraction of geoms held out")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--apply", action="store_true", help="also overwrite split.json")
@@ -68,12 +63,14 @@ def main():
 
     walls = load_walls()
     fams, D, cs = cluster(walls, args.thresh)
+    if len(fams) < 2:
+        raise ValueError("At least two nonempty geometry clusters are needed for this diagnostic")
     sizes = sorted(len(f) for f in fams)
-    print(f"{len(cs)} geometries -> {len(fams)} families "
+    print(f"{len(cs)} geometries -> {len(fams)} inferred geometry clusters "
           f"(sizes: min {sizes[0]}, median {sizes[len(sizes)//2]}, max {sizes[-1]})")
     for f in fams:
         if len(f) > 1:
-            print("  family:", f)
+            print("  cluster:", f)
 
     # hold out whole families totalling ~test_frac of geometries (prefer multi-member
     # families so the test actually measures cross-family transfer; deterministic in seed)
@@ -87,6 +84,8 @@ def main():
         test.extend(fams[k])
     test = sorted(test, key=int)
     train = sorted((c for c in cs if c not in test), key=int)
+    if not train or not test:
+        raise ValueError("Requested diagnostic split leaves an empty partition")
 
     # verify: no test geometry within thresh of any train geometry
     leaks = []
@@ -96,13 +95,15 @@ def main():
         if dmin < args.thresh:
             leaks.append((t, cmin, dmin))
     print(f"\nsplit: {len(train)} train / {len(test)} test geoms | test = {test}")
-    print("leak check:", "CLEAN (no test geom within "
-          f"{args.thresh} of train)" if not leaks else f"LEAKED: {leaks}")
+    print("shape-distance check (ancestry unverified):", "no test geom within "
+          f"{args.thresh} of train" if not leaks else f"overlap: {leaks}")
 
     split = {"train_cases": [str(c) for c in train], "test_cases": [str(c) for c in test],
              "conds": ["0.001", "0.0035", "0.004"],
-             "note": f"FAMILY-level split (chamfer<{args.thresh} single-linkage; "
-                     f"whole families held out; seed {args.seed})"}
+             "mode": "geometry_cluster_diagnostic", "ancestry_status": "unverified",
+             "ready_for_parent_exclusive": False,
+             "note": f"Inferred geometry clusters (chamfer<{args.thresh} single-linkage; "
+                     f"whole clusters held out; seed {args.seed}); not parent ancestry"}
     out = os.path.join(WS, "split_family.json")
     json.dump(split, open(out, "w"), indent=2)
     print(f"wrote {out}" + ("" if not args.apply else " + applied to split.json"))

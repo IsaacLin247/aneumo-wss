@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "abgatr_batch_order_diagnostic",
+  "declared_at": "2026-10-07T16:52:13.332425+00:00",
+  "case_ids": [
+    "1005",
+    "4698",
+    "3967"
+  ],
+  "reference_run": "/workspace/aneumo-wss_pooling_20261006/runs/pooling_stage_20261006/queue/confirm_seed2345_nearest",
+  "checkpoint_sha256": "a64d1f3518ca73555052f7b83e68947407e2808928d1a2e2e3b9f6ab4c0f153b",
+  "manifest_sha256": "97cc32aacf7e57804d711ba5a02cdcfa61a12b9e1aabd855c91567158594de6d",
+  "completed_queue_status_sha256": "a3691b936202a82727c266bc77d95956b3a48bc10f81219e4db6e81955bb190f",
+  "permutations": [
+    {
+      "name": "identity_repeat",
+      "kind": "identity"
+    },
+    {
+      "name": "reverse",
+      "kind": "reverse"
+    },
+    {
+      "name": "shuffle_1",
+      "kind": "shuffle",
+      "seed": 610701
+    },
+    {
+      "name": "shuffle_2",
+      "kind": "shuffle",
+      "seed": 610702
+    },
+    {
+      "name": "shuffle_3",
+      "kind": "shuffle",
+      "seed": 610703
+    }
+  ],
+  "regions": [
+    "surface",
+    "interior",
+    "both"
+  ],
+  "thresholds": {
+    "relative_prediction_disagreement": 0.01,
+    "absolute_velocity_error_difference": 0.01,
+    "control_disagreement": 1e-05,
+    "baseline_jitter": 1e-06
+  },
+  "checkpoint_policy": "Best checkpoint from first prespecified nearest confirmation seed2345; not chosen by performance",
+  "case_selection": "Unchanged TRAIN size-quartile cases from original October6 protocol; no new target-based selection",
+  "field_loads": {
+    "train_case_ids": [
+      "1005",
+      "4698",
+      "3967"
+    ],
+    "val": 0,
+    "test": 0
+  },
+  "optimizer_updates": 0,
+  "test_evaluations": 0,
+  "claim_scope": "Order sensitivity of already constructed geometry/feature batches at fixed weights; this does not test recomputation of preprocessing on reordered raw meshes, or establish new validation accuracy.",
+  "next_action_if_material": "Defer normalization; isolate index-based physical anchor selection and establish any replacement global baseline separately. Matched-LR attribution can proceed independently.",
+  "next_action_if_stable": "Proceed with a separately declared global versus inlet-speed target-scaling comparison after matched-LR attribution is established.",
+  "shuffle_rng": "numpy.default_rng(numpy.random.SeedSequence([seed,0])) for interior; SeedSequence([seed,1]) for surface; each permutes local row IDs independently",
+  "diagnostic_helper_sha256": "261379c77b0ee4f96ebbdc2bb1e88e6dc3011f20709ad9bf979713c1f92b3f46"
+}

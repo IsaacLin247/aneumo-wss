@@ -1,0 +1,16 @@
+{"verified": 24, "failed": 0, "network_bytes": 6441538, "elapsed_seconds": 34.5}
+{"verified": 48, "failed": 0, "network_bytes": 12694051, "elapsed_seconds": 67.0}
+{"verified": 72, "failed": 0, "network_bytes": 19113128, "elapsed_seconds": 99.8}
+{
+  "source_revision": "f801adee816c18d3e18b23e6fcb147fe4c264209",
+  "plan_sha256": "8949444ad031ae0e1b69e2f33b35700ad9d5cd760e559ef61e6ddd6017157ce3",
+  "output_root": "/home/isaaclin/Downloads/DHPO_sifanwang/data/ancestry30_20261004/raw",
+  "complete": true,
+  "failures": [],
+  "network": {
+    "network_bytes": 24121117,
+    "requested_bytes": 24121117,
+    "requests": 180
+  },
+  "elapsed_seconds": 126.56762194633484
+}

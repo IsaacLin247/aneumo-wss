@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "all_three_fit_runs_use_same_corrected_training_file": true,
+  "manifest_sha256": "97cc32aacf7e57804d711ba5a02cdcfa61a12b9e1aabd855c91567158594de6d",
+  "inventory_sha256": "41a149877abb6bafed70cb2cb80bc51629d7fc11bffa34551a352e21765b8de9",
+  "fit_inputs": [
+    {
+      "arm": "control",
+      "case_id": "4698",
+      "parent_id": "258",
+      "condition": "0.001",
+      "npz_sha256": "b4c6808a603392b52a67dd4e2046a6fa45cefcbff49404e53ebaca813c05240e",
+      "loaded_cases": 1,
+      "partition": "train",
+      "manifest_sha256": "97cc32aacf7e57804d711ba5a02cdcfa61a12b9e1aabd855c91567158594de6d"
+    },
+    {
+      "arm": "full_fixed",
+      "case_id": "4698",
+      "parent_id": "258",
+      "condition": "0.001",
+      "npz_sha256": "b4c6808a603392b52a67dd4e2046a6fa45cefcbff49404e53ebaca813c05240e",
+      "loaded_cases": 1,
+      "partition": "train",
+      "manifest_sha256": "97cc32aacf7e57804d711ba5a02cdcfa61a12b9e1aabd855c91567158594de6d"
+    },
+    {
+      "arm": "abgatr",
+      "case_id": "4698",
+      "parent_id": "258",
+      "condition": "0.001",
+      "npz_sha256": "b4c6808a603392b52a67dd4e2046a6fa45cefcbff49404e53ebaca813c05240e",
+      "loaded_cases": 1,
+      "partition": "train",
+      "manifest_sha256": "97cc32aacf7e57804d711ba5a02cdcfa61a12b9e1aabd855c91567158594de6d"
+    }
+  ],
+  "scope": "Provenance and identical source-file check; different model transforms and optimization are outside this check"
+}

@@ -1,0 +1,31 @@
+{
+  "raw_acquisition_manifest.json": {
+    "complete": true,
+    "files": 360,
+    "cases": 90,
+    "parents": 30,
+    "sha256": "03056816bc2da1374a3d6621877e5d4eb306f55eeee38fc547d91dad6abcd513",
+    "network_bytes": 500090129,
+    "uncompressed_bytes": 1044686264
+  },
+  "wall_acquisition_manifest.json": {
+    "complete": true,
+    "files": 90,
+    "cases": 90,
+    "parents": 30,
+    "sha256": "2277c530d0d460f9821dc159f1b44a1733b62526421c8c36b8cd269aa972a489",
+    "network_bytes": 24121117,
+    "uncompressed_bytes": 65265150
+  },
+  "inlet_acquisition_manifest.json": {
+    "complete": true,
+    "files": 90,
+    "cases": 90,
+    "parents": 30,
+    "sha256": "a84060d4fea0c6937534b4dab29945a156eef2cfd595f664d87c66ca28d242cb",
+    "network_bytes": 2322264,
+    "uncompressed_bytes": 5275700
+  },
+  "total_network_bytes": 526533510,
+  "total_uncompressed_bytes": 1115227114
+}

@@ -1,0 +1,11 @@
+{
+  "url": "https://huggingface.co/datasets/SAIS-Life-Science/Aneumo/resolve/f801adee816c18d3e18b23e6fcb147fe4c264209/1.zip",
+  "requested_start": 6878319982,
+  "requested_end": 6878451053,
+  "status": 206,
+  "content_range": "bytes 6878319982-6878451053/6878451054",
+  "content_length": "131072",
+  "accept_ranges": "bytes",
+  "bytes": 131072,
+  "sha256": "fedf3291717be395137a95deb7f7715f8399fbae94988274b55e2c3a3d5ae1ac"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "frozen_before_training": true,
+  "claim_scope": "Two-parent development diagnostic, not an independent test or population-level generalization estimate",
+  "cohort": "Historical cases 1-16 train, 17-40 validation; source ancestry maps these to parents 1 and 2",
+  "condition": "0.001",
+  "seeds": [1234, 2345, 3456],
+  "iters": 2000,
+  "eval_every": 200,
+  "supervised_interior_points": 4096,
+  "arms": ["sampled_sampled", "sampled_fixed", "full_sampled", "full_fixed", "abgatr_reference"],
+  "factors": {
+    "input_context": "sampled interior plus all wall OR all interior plus all wall",
+    "centroid_mode": "centroid of sampled supervised interior OR fixed full-interior centroid"
+  },
+  "supervision": "Identical ordered RNG-selected interior indices per update across all arms with the same seed; wall velocity is not supervised",
+  "normalization": "Fit on the 16 training geometries only; identical fixed full-cloud validation inputs for all arms",
+  "transolver": "Boundary features, hidden=256, layers=5, slices=32, lr=0.001; existing defaults preserved",
+  "reference": "Existing AB-GATr config, lr=0.0001, sampled input/sample centroid; same steps and loss points; not matched compute or tuned architecture ranking",
+  "geometry_cache": "Enabled in every arm after bit-exact cached/uncached input checks; cache geometry and prescribed inlet velocity only",
+  "targets": "velocity only",
+  "augmentation": false,
+  "physics_weight": 0,
+  "selection": "Minimum validation parent-macro velocity relative L2, including initialization; always also report final-step train and validation errors",
+  "primary_comparisons": "Paired per-seed four-way factorial contrasts in full-cloud validation error and final training error; report all arms and all seeds",
+  "mechanism_check": "At frozen final weights compare sampled/full inputs on identical scored query points with each coordinate center explicitly controlled",
+  "success_gate": "Improvement after learning versus initialization and zero-velocity predictor; direction of controlled-factor improvement consistent across seeds; reduced same-query context sensitivity. No claimed benefit if only a favorable seed improves.",
+  "technical_gates": "Fail closed on nonfinite outputs/gradients, memory failure, source changes, unequal sampling digests or failed jobs; no automatic budget/architecture changes",
+  "cost_reporting": "Report total training/evaluation wall time and geometry-cache preparation time; equal update budgets do not imply equal compute",
+  "test_evaluations": 0,
+  "ancestry_expansion": "Separate dataset: 30 new parent IDs, three variants each, flow 0.001, chosen before performance inspection; freeze whole-parent train/validation/test assignments before training"
+}

@@ -1,0 +1,34 @@
+{
+  "full_suite": {
+    "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m unittest discover -s tests -q",
+    "ran": 111,
+    "skipped": 2,
+    "result": "OK",
+    "skips": "Optional upstream AB-GATr integration class and native PyVista/VTK test in the system environment"
+  },
+  "separate_optional_checks": {
+    "abgatr_context_pilot_python311": {
+      "ran": 22,
+      "result": "OK"
+    },
+    "native_vtp_preprocessor_repo_venv": "Passed by preprocessing agent; full native wall/inlet pipeline also completed and verified on all90cases"
+  },
+  "remote_gpu_preflights": {
+    "full_input_transolver": {
+      "nodes": 44800,
+      "supervision_nodes": 4096,
+      "peak_allocated_gb": 3.455771648,
+      "forward_backward_optimizer": "passed"
+    },
+    "sampled_abgatr": {
+      "full_forward_nodes": 44800,
+      "backward_nodes": 18896,
+      "supervision_nodes": 4096,
+      "peak_allocated_gb": 17.41840384,
+      "forward_backward_optimizer": "passed"
+    }
+  },
+  "control_parity": "runs/context_factorial_20261004_local/control_parity.json",
+  "new_dataset_verification": "data/ancestry30_20261004/working_set/preprocessing_verification.json",
+  "git_diff_check": "passed"
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "abgatr_matched_lr_attribution",
+  "declared_at": "2026-10-07T16:52:13.332425+00:00",
+  "frozen_before_training": true,
+  "condition": "0.001",
+  "confirmation_seeds": [
+    2345,
+    3456,
+    4567
+  ],
+  "learning_rate": 0.0003,
+  "original_reference_learning_rate": 0.0001,
+  "nearest_reference_learning_rate": 0.0003,
+  "iters": 6750,
+  "eval_every": 450,
+  "log_every": 100,
+  "supervised_interior_points": 4096,
+  "targets": "velocity",
+  "field_norm": "global",
+  "input_context": "sampled",
+  "centroid_mode": "sampled",
+  "geometry_cache": true,
+  "augmentation": false,
+  "physics_weight": 0,
+  "pooling_neighbors": "upstream",
+  "test_evaluations": 0,
+  "initialization": "fresh_seeded",
+  "retry": false,
+  "mesh_diagnostic_is_training_gate": false,
+  "claim_scope": "Post-baseline matched-learning-rate development attribution. Compare original and nearest pooling at3e-4 on the same three seeds and frozen parent split; compare original pooling1e-4 versus3e-4. Not a full interaction study, independent-test, WSS, SOTA or novel-method result.",
+  "analysis": {
+    "primary": "Nearest3e-4 minus upstream3e-4, paired by seed and parent, selected and final errors",
+    "secondary": "Upstream3e-4 minus upstream1e-4, paired by seed and parent",
+    "decomposition": "Original equally tuned recipe change equals upstream learning-rate change plus matched-rate pooling change; arithmetic attribution on this fixed split, not general causal identification",
+    "metrics": [
+      "parent_macro_relative_l2",
+      "per_parent_relative_l2",
+      "training_error",
+      "fast_speed_ratio",
+      "direction_error",
+      "runtime"
+    ],
+    "selection": "Existing validation checkpoint rule; no new learning-rate screens; retain all three confirmations regardless of outcomes"
+  },
+  "budgets": {
+    "new_neural_runs": 3,
+    "new_optimizer_updates": 20250
+  },
+  "mesh_diagnostic_scope": "Diagnostic result is frozen and reported with the run; material sensitivity blocks downstream normalization, not this attribution comparison."
+}

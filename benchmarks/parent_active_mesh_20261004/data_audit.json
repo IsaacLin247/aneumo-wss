@@ -1,0 +1,3385 @@
+{
+  "active_volume_preprocessing": true,
+  "blockers": [],
+  "cases": [
+    {
+      "active_volume": {
+        "active_mask_sha256": "460860f95f353c1183d06dc70f8eb90612d221ba5499f6765e8b29e7ec11c21b",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 146919,
+        "n_excluded_points": 9767
+      },
+      "case_id": "736",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523808057916517e-07,
+        "alignment": {
+          "matching_tolerance_m": 5.2479219192491655e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.07545351056758848,
+        "area_weighted_tangential_speed_m_s": 1.6317103418920372e-06,
+        "inferred_density_kg_m3": 1050.0001616147288,
+        "inlet_speed_m_s": {
+          "max": 0.07545356180732488,
+          "median": 0.07545351256153923,
+          "min": 0.0754534648194958,
+          "p10": 0.0754534928241612,
+          "p90": 0.07545353164114378
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999998460812343,
+        "mass_flow_at_local_density_kg_s": 0.0010095236541391509,
+        "n_triangles": 1601,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 1.5391876573289665e-07,
+        "signed_volume_flux_m3_s": -9.523808057916517e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523808057916517e-07,
+        "triangle_area_m2": 1.2622087417855275e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "43a4169d745dcf2ca954d3b60d2e94753c30e4a45e9282658dd1f73afa9b5800",
+      "parent_id": "34",
+      "raw_interior_points": 156686,
+      "raw_zero_count": 18416,
+      "raw_zero_fraction": 0.11753443192116718,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1835,
+      "sampled_zero_fraction": 0.06116666666666667,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "e45646aa6a8c8312bd892dc41e32953697b56ae040b2c89320764911852d8f58",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 188832,
+        "n_excluded_points": 12086
+      },
+      "case_id": "740",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523808983358309e-07,
+        "alignment": {
+          "matching_tolerance_m": 5.248116252687396e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.07536162809737121,
+        "area_weighted_tangential_speed_m_s": 1.7227382454012352e-06,
+        "inferred_density_kg_m3": 1050.0000595847498,
+        "inlet_speed_m_s": {
+          "max": 0.07536167335268001,
+          "median": 0.07536162712095795,
+          "min": 0.07536158396754072,
+          "p10": 0.07536160756116865,
+          "p90": 0.07536164851130002
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999999432526224,
+        "mass_flow_at_local_density_kg_s": 0.0010095237522359808,
+        "n_triangles": 1807,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 5.6747377574772884e-08,
+        "signed_volume_flux_m3_s": -9.523808983358309e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523808983358309e-07,
+        "triangle_area_m2": 1.2637477759722725e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "0f1d7c78c1d18b3807eebbb8ef74f5818e4e680c3e5b914f73c3376c8a14ec09",
+      "parent_id": "34",
+      "raw_interior_points": 200918,
+      "raw_zero_count": 22942,
+      "raw_zero_fraction": 0.11418588677968126,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1753,
+      "sampled_zero_fraction": 0.05843333333333333,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "067e659de19e2ce9443c36b39ee5361ca4070545a6d5166f27c5ede525516f8c",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 195938,
+        "n_excluded_points": 12350
+      },
+      "case_id": "742",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.52380915322409e-07,
+        "alignment": {
+          "matching_tolerance_m": 5.2479812495676015e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.07542487546616856,
+        "area_weighted_tangential_speed_m_s": 1.8198093582055234e-06,
+        "inferred_density_kg_m3": 1050.0000408570456,
+        "inlet_speed_m_s": {
+          "max": 0.07542492049376497,
+          "median": 0.07542487689367725,
+          "min": 0.075424828463312,
+          "p10": 0.07542485476318328,
+          "p90": 0.07542489875467671
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999999610885294,
+        "mass_flow_at_local_density_kg_s": 0.0010095237702417536,
+        "n_triangles": 1660,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 3.891147060119948e-08,
+        "signed_volume_flux_m3_s": -9.52380915322409e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.52380915322409e-07,
+        "triangle_area_m2": 1.262688085696464e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "160740a37c5c60a1e61051f6c8ed54a5833e1e309913b54d9b3fc023fbc3ae99",
+      "parent_id": "34",
+      "raw_interior_points": 208288,
+      "raw_zero_count": 23529,
+      "raw_zero_fraction": 0.11296378091872791,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1663,
+      "sampled_zero_fraction": 0.055433333333333334,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "206f15933a83c9e129928ad087c4193557d553ce4795e308611283bbd7947984",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 134219,
+        "n_excluded_points": 9749
+      },
+      "case_id": "999",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523807660031435e-07,
+        "alignment": {
+          "matching_tolerance_m": 3.306351814558184e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.2981572857257732,
+        "area_weighted_tangential_speed_m_s": 7.49036908751034e-06,
+        "inferred_density_kg_m3": 1050.0002054815745,
+        "inlet_speed_m_s": {
+          "max": 0.2981577021400431,
+          "median": 0.29815735261333465,
+          "min": 0.29815684784574914,
+          "p10": 0.29815711423499935,
+          "p90": 0.29815752899671827
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999998043033007,
+        "mass_flow_at_local_density_kg_s": 0.0010095236119633322,
+        "n_triangles": 1055,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 1.9569669928998223e-07,
+        "signed_volume_flux_m3_s": -9.523807660031435e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523807660031435e-07,
+        "triangle_area_m2": 3.194222688483095e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "c754eb77582ff8dd5a81bf2444997d266e17a5a1aa25d80b17c7442c541b472f",
+      "parent_id": "49",
+      "raw_interior_points": 143968,
+      "raw_zero_count": 18021,
+      "raw_zero_fraction": 0.12517364969993333,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1902,
+      "sampled_zero_fraction": 0.0634,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "be9799f871a3e6e329fcdd4992724340673b577c08085b76387dc6efc27e92ec",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 147407,
+        "n_excluded_points": 10460
+      },
+      "case_id": "1005",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.52381208885326e-07,
+        "alignment": {
+          "matching_tolerance_m": 3.30663567638112e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.29823321556501914,
+        "area_weighted_tangential_speed_m_s": 7.480886954701122e-06,
+        "inferred_density_kg_m3": 1049.9997172040041,
+        "inlet_speed_m_s": {
+          "max": 0.2982336393887861,
+          "median": 0.29823319838413315,
+          "min": 0.29823273245163257,
+          "p10": 0.29823300897763416,
+          "p90": 0.2982334106443061
+        },
+        "mass_flow_at_1050_kg_s": 0.0010000002693295923,
+        "mass_flow_at_local_density_kg_s": 0.0010095240814184457,
+        "n_triangles": 1036,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 2.693295921840644e-07,
+        "signed_volume_flux_m3_s": -9.52381208885326e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.52381208885326e-07,
+        "triangle_area_m2": 3.193410928185792e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "1d2057c7ed87c85ea755f3a15d2a864fe751af6a91dc798b334fb87fcd442018",
+      "parent_id": "49",
+      "raw_interior_points": 157867,
+      "raw_zero_count": 19481,
+      "raw_zero_fraction": 0.1234013441694591,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1764,
+      "sampled_zero_fraction": 0.0588,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "4116fe20f342ce0732a678c704ac84031f7595c620ac8f8fbace00a8b14a3634",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 143238,
+        "n_excluded_points": 10242
+      },
+      "case_id": "1006",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523806054257496e-07,
+        "alignment": {
+          "matching_tolerance_m": 3.306697493599131e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.2983059664939121,
+        "area_weighted_tangential_speed_m_s": 7.813733170286302e-06,
+        "inferred_density_kg_m3": 1050.0003825182505,
+        "inlet_speed_m_s": {
+          "max": 0.2983063748279646,
+          "median": 0.298305960478564,
+          "min": 0.29830561845113523,
+          "p10": 0.2983057711245266,
+          "p90": 0.2983061780699995
+        },
+        "mass_flow_at_1050_kg_s": 0.000999999635697037,
+        "mass_flow_at_local_density_kg_s": 0.0010095234417512946,
+        "n_triangles": 1059,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 3.643029630184813e-07,
+        "signed_volume_flux_m3_s": -9.523806054257496e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523806054257496e-07,
+        "triangle_area_m2": 3.1926300956115063e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "b94d6c6c6df96452fc9319231206fd5071ce6a5df440d06889397ef588107fb6",
+      "parent_id": "49",
+      "raw_interior_points": 153480,
+      "raw_zero_count": 19044,
+      "raw_zero_fraction": 0.12408131352619234,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1798,
+      "sampled_zero_fraction": 0.05993333333333333,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "b56d818fd1c8cf123d4705b92854120a7ddfeceb6ae9ac98383e895d6e2fc3fa",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 176244,
+        "n_excluded_points": 12196
+      },
+      "case_id": "1256",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523812144588029e-07,
+        "alignment": {
+          "matching_tolerance_m": 5.0447937383069075e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.132168382942459,
+        "area_weighted_tangential_speed_m_s": 3.1600901107847586e-06,
+        "inferred_density_kg_m3": 1049.9997110592492,
+        "inlet_speed_m_s": {
+          "max": 0.13216879678443613,
+          "median": 0.13216837929539985,
+          "min": 0.1321680033810252,
+          "p10": 0.13216819243340303,
+          "p90": 0.13216858559890718
+        },
+        "mass_flow_at_1050_kg_s": 0.001000000275181743,
+        "mass_flow_at_local_density_kg_s": 0.0010095240873263312,
+        "n_triangles": 1147,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 2.7518174317009425e-07,
+        "signed_volume_flux_m3_s": -9.523812144588029e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523812144588029e-07,
+        "triangle_area_m2": 7.205817260495993e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "bc0c07a6826b01521ef6a3f314e8590a457f644fca14893b3efc86211449dcbc",
+      "parent_id": "62",
+      "raw_interior_points": 188440,
+      "raw_zero_count": 22337,
+      "raw_zero_fraction": 0.11853640416047548,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1736,
+      "sampled_zero_fraction": 0.057866666666666663,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "8597088e1a84c0cedc46b5102bdabb7fffc2b110a9e3b5c9519acea06ffa5e62",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 150193,
+        "n_excluded_points": 11117
+      },
+      "case_id": "1267",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523811569669392e-07,
+        "alignment": {
+          "matching_tolerance_m": 5.044963913292122e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.1315521686928789,
+        "area_weighted_tangential_speed_m_s": 3.7198500755125333e-06,
+        "inferred_density_kg_m3": 1049.9997744439981,
+        "inlet_speed_m_s": {
+          "max": 0.13155251721846672,
+          "median": 0.13155216315216528,
+          "min": 0.13155176342550387,
+          "p10": 0.13155195818627685,
+          "p90": 0.1315523436866702
+        },
+        "mass_flow_at_1050_kg_s": 0.001000000214815286,
+        "mass_flow_at_local_density_kg_s": 0.0010095240263849556,
+        "n_triangles": 1530,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 2.1481528600375555e-07,
+        "signed_volume_flux_m3_s": -9.523811569669392e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523811569669392e-07,
+        "triangle_area_m2": 7.2395701829759325e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "d84dc5a95a62f9dc91ea86f7936a32786cc9024ef778d7470e2561f52db9957e",
+      "parent_id": "62",
+      "raw_interior_points": 161310,
+      "raw_zero_count": 19905,
+      "raw_zero_fraction": 0.12339594569462525,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1734,
+      "sampled_zero_fraction": 0.0578,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "07cda4ae4ec96ae991b627934213aea8dea77ddbc58baf8968dadab60a4f3689",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 171841,
+        "n_excluded_points": 12256
+      },
+      "case_id": "1271",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523812158687214e-07,
+        "alignment": {
+          "matching_tolerance_m": 5.045016848725936e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.13154549791319262,
+        "area_weighted_tangential_speed_m_s": 3.50817573593969e-06,
+        "inferred_density_kg_m3": 1049.9997095048152,
+        "inlet_speed_m_s": {
+          "max": 0.13154586782036437,
+          "median": 0.13154546630159694,
+          "min": 0.13154511192399002,
+          "p10": 0.13154528705925728,
+          "p90": 0.13154567036259654
+        },
+        "mass_flow_at_1050_kg_s": 0.0010000002766621574,
+        "mass_flow_at_local_density_kg_s": 0.0010095240888208447,
+        "n_triangles": 1513,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 2.766621574057382e-07,
+        "signed_volume_flux_m3_s": -9.523812158687214e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523812158687214e-07,
+        "triangle_area_m2": 7.239937754635574e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "0ec6808c3dc9407d245599d3e45f02d5c989c76d77374894384e727193f6a2ab",
+      "parent_id": "62",
+      "raw_interior_points": 184097,
+      "raw_zero_count": 22210,
+      "raw_zero_fraction": 0.12064292193789143,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1717,
+      "sampled_zero_fraction": 0.05723333333333333,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "518aefb29640785e0c1a8a5384ccd0d0f5a756e736f6f652d07b91bf8eca572c",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 185530,
+        "n_excluded_points": 12809
+      },
+      "case_id": "1677",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523809366119715e-07,
+        "alignment": {
+          "matching_tolerance_m": 2.0186131877153457e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.10229579847094898,
+        "area_weighted_tangential_speed_m_s": 1.4854664912733127e-06,
+        "inferred_density_kg_m3": 1050.0000173853016,
+        "inlet_speed_m_s": {
+          "max": 0.10229584388285635,
+          "median": 0.1022958000329601,
+          "min": 0.10229572833061785,
+          "p10": 0.10229577857847573,
+          "p90": 0.10229581745837985
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999999834425701,
+        "mass_flow_at_local_density_kg_s": 0.0010095237928086898,
+        "n_triangles": 1388,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 1.6557429871610907e-08,
+        "signed_volume_flux_m3_s": -9.523809366119715e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523809366119715e-07,
+        "triangle_area_m2": 9.310068948086627e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "232ba5cb6dcfe7072e05df881f6ebe53fee113de34b412ea7407c26180873fd2",
+      "parent_id": "88",
+      "raw_interior_points": 198339,
+      "raw_zero_count": 23726,
+      "raw_zero_fraction": 0.11962347294278987,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1762,
+      "sampled_zero_fraction": 0.05873333333333333,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "528e21395b73a1bc1d6ca254c5785b69f87d6e37de7f5a503949820ed0cb20c9",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 175697,
+        "n_excluded_points": 12616
+      },
+      "case_id": "1688",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523809531857707e-07,
+        "alignment": {
+          "matching_tolerance_m": 2.0187563620766014e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.10210001245773756,
+        "area_weighted_tangential_speed_m_s": 1.5590075143401083e-06,
+        "inferred_density_kg_m3": 1049.9999991126879,
+        "inlet_speed_m_s": {
+          "max": 0.10210006107851953,
+          "median": 0.10210001057228535,
+          "min": 0.10209995732314231,
+          "p10": 0.10209999225338273,
+          "p90": 0.10210003094884364
+        },
+        "mass_flow_at_1050_kg_s": 0.0010000000008450593,
+        "mass_flow_at_local_density_kg_s": 0.0010095238103769168,
+        "n_triangles": 1527,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 8.450593558251285e-10,
+        "signed_volume_flux_m3_s": -9.523809531857707e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523809531857707e-07,
+        "triangle_area_m2": 9.327922010686962e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "6ceaaec2d4229fe5cc9e7bc4f0735f2aeb013e446fff0df69861a12e6879d9be",
+      "parent_id": "88",
+      "raw_interior_points": 188313,
+      "raw_zero_count": 23161,
+      "raw_zero_fraction": 0.12299203984855002,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1868,
+      "sampled_zero_fraction": 0.062266666666666665,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "86f1d31a136e11c1d28e39bbad2a6673e26b591ca2a50d67368ffef38a6644b4",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 123601,
+        "n_excluded_points": 8347
+      },
+      "case_id": "1693",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523809094883224e-07,
+        "alignment": {
+          "matching_tolerance_m": 3.9640479343461266e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.09412112933761962,
+        "area_weighted_tangential_speed_m_s": 2.311348160333195e-06,
+        "inferred_density_kg_m3": 1050.0000472891268,
+        "inlet_speed_m_s": {
+          "max": 0.0941211850297724,
+          "median": 0.0941211302027419,
+          "min": 0.09412108460864047,
+          "p10": 0.09412110994359568,
+          "p90": 0.09412115299301807
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999999549627386,
+        "mass_flow_at_local_density_kg_s": 0.0010095237640576217,
+        "n_triangles": 1394,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 4.5037261475755486e-08,
+        "signed_volume_flux_m3_s": -9.523809094883224e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523809094883224e-07,
+        "triangle_area_m2": 1.0118672787438242e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "ccb759654017a16107dc719b119199fe910fe735173a8f74053b30e5a5311f82",
+      "parent_id": "88",
+      "raw_interior_points": 131948,
+      "raw_zero_count": 15593,
+      "raw_zero_fraction": 0.11817534180131567,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1819,
+      "sampled_zero_fraction": 0.06063333333333333,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "5880e07c5d6a4098790388d98c693d2d216cf9c313374b87bdcdf644f99c00e1",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 214435,
+        "n_excluded_points": 13999
+      },
+      "case_id": "2306",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523807135279313e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.3952344168899344e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.08161431522641427,
+        "area_weighted_tangential_speed_m_s": 1.8117088624053344e-07,
+        "inferred_density_kg_m3": 1050.0002633355218,
+        "inlet_speed_m_s": {
+          "max": 0.08161437965886519,
+          "median": 0.08161431884751763,
+          "min": 0.08161427398005382,
+          "p10": 0.08161429265816353,
+          "p90": 0.08161435471908113
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999997492043278,
+        "mass_flow_at_local_density_kg_s": 0.0010095235563396072,
+        "n_triangles": 1426,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 2.507956722297422e-07,
+        "signed_volume_flux_m3_s": -9.523807135279313e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523807135279313e-07,
+        "triangle_area_m2": 1.1669285111264052e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "5238c298d08d0280eae7ff654aa7513f8a6cd339686955f9c5be156dcfe2b4a3",
+      "parent_id": "125",
+      "raw_interior_points": 228434,
+      "raw_zero_count": 26756,
+      "raw_zero_fraction": 0.11712792316380223,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1773,
+      "sampled_zero_fraction": 0.0591,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "4282197373277d7db268dc4aa73fed408ec0494ef455d10c1c94ac12af517632",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 227626,
+        "n_excluded_points": 14916
+      },
+      "case_id": "2314",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.52381133398606e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.39554350297999e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.08145239366647233,
+        "area_weighted_tangential_speed_m_s": 1.766377523615619e-07,
+        "inferred_density_kg_m3": 1049.9998004280749,
+        "inlet_speed_m_s": {
+          "max": 0.08145241760487504,
+          "median": 0.08145239421954728,
+          "min": 0.08145232938276441,
+          "p10": 0.08145235493248254,
+          "p90": 0.08145240136614922
+        },
+        "mass_flow_at_1050_kg_s": 0.0010000001900685362,
+        "mass_flow_at_local_density_kg_s": 0.0010095240014025223,
+        "n_triangles": 1685,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 1.900685362432597e-07,
+        "signed_volume_flux_m3_s": -9.52381133398606e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.52381133398606e-07,
+        "triangle_area_m2": 1.1692487974112766e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "5ac230d26f41c7762a34b2bb05e9326ffe29a6311c0541491cdce48f2a6595b3",
+      "parent_id": "125",
+      "raw_interior_points": 242542,
+      "raw_zero_count": 28375,
+      "raw_zero_fraction": 0.11699004708462864,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1724,
+      "sampled_zero_fraction": 0.057466666666666666,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "990800508f26845c16f4fb11c296e79d4874e65bd3c0ca28df226250354dccbc",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 169612,
+        "n_excluded_points": 11210
+      },
+      "case_id": "2322",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523808560857485e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.0073407885613506e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.0412800594263978,
+        "area_weighted_tangential_speed_m_s": 1.405941505361547e-07,
+        "inferred_density_kg_m3": 1050.000106165473,
+        "inlet_speed_m_s": {
+          "max": 0.04128009291942756,
+          "median": 0.041280056551043,
+          "min": 0.041280016942751054,
+          "p10": 0.041280019227578804,
+          "p90": 0.041280088336433964
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999998988900359,
+        "mass_flow_at_local_density_kg_s": 0.0010095237074508935,
+        "n_triangles": 2804,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 1.0110996417900253e-07,
+        "signed_volume_flux_m3_s": -9.523808560857485e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523808560857485e-07,
+        "triangle_area_m2": 2.307120845592125e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "091cdfa6831e57e25c24e2fa4fc7d7414a481f15beed8ec181f5331e5dacf6a7",
+      "parent_id": "125",
+      "raw_interior_points": 180822,
+      "raw_zero_count": 20879,
+      "raw_zero_fraction": 0.1154671444846313,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1723,
+      "sampled_zero_fraction": 0.057433333333333336,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "31521dacbcd0f2d2ec20813054a9176056cec49b91de645db2d8fc20c840d18e",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 166931,
+        "n_excluded_points": 11643
+      },
+      "case_id": "2513",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523810342290303e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.1776657871109819e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.08563670161920098,
+        "area_weighted_tangential_speed_m_s": 3.2618372592975857e-07,
+        "inferred_density_kg_m3": 1049.9999097625018,
+        "inlet_speed_m_s": {
+          "max": 0.08563675759333299,
+          "median": 0.08563669919448698,
+          "min": 0.08563664097822445,
+          "p10": 0.08563667421135793,
+          "p90": 0.08563672315782775
+        },
+        "mass_flow_at_1050_kg_s": 0.0010000000859404817,
+        "mass_flow_at_local_density_kg_s": 0.0010095238962827722,
+        "n_triangles": 1367,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 8.594048162002821e-08,
+        "signed_volume_flux_m3_s": -9.523810342290303e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523810342290303e-07,
+        "triangle_area_m2": 1.1121178376085864e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "da34fc1b0db89aee7718d8a1a75c4cfa2b2fe351d99bcab1a33a17a8877e2b44",
+      "parent_id": "139",
+      "raw_interior_points": 178574,
+      "raw_zero_count": 21474,
+      "raw_zero_fraction": 0.1202526683615756,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1765,
+      "sampled_zero_fraction": 0.058833333333333335,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "06fc6dd89bb40dfc6e5be2129f2977f52b9bc57fb4394eba7cc14d685e10d680",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 171733,
+        "n_excluded_points": 11668
+      },
+      "case_id": "2515",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523809367473198e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.1782145037386726e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.08564070840767295,
+        "area_weighted_tangential_speed_m_s": 3.197049623306775e-07,
+        "inferred_density_kg_m3": 1050.0000172360803,
+        "inlet_speed_m_s": {
+          "max": 0.08564076038239825,
+          "median": 0.08564070659442626,
+          "min": 0.08564065571121544,
+          "p10": 0.08564068301597734,
+          "p90": 0.08564073606749285
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999999835846858,
+        "mass_flow_at_local_density_kg_s": 0.001009523792952159,
+        "n_triangles": 1336,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 1.641531421903153e-08,
+        "signed_volume_flux_m3_s": -9.523809367473198e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523809367473198e-07,
+        "triangle_area_m2": 1.1120656922046729e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "ed91f60ceb4a3411c07d38e904b4a207b69d7a6822553f070f992df3b954c753",
+      "parent_id": "139",
+      "raw_interior_points": 183401,
+      "raw_zero_count": 21659,
+      "raw_zero_fraction": 0.11809641168804969,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1754,
+      "sampled_zero_fraction": 0.05846666666666667,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "cd05c827109530c3fe23c7a6901c545d65579f379b9570de2e6ea3bc2bf005f4",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 165915,
+        "n_excluded_points": 11426
+      },
+      "case_id": "2520",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523809847725532e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.1777062880469202e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.08567856102812442,
+        "area_weighted_tangential_speed_m_s": 3.892276590482748e-07,
+        "inferred_density_kg_m3": 1049.9999642882615,
+        "inlet_speed_m_s": {
+          "max": 0.0856786051153996,
+          "median": 0.08567855808016642,
+          "min": 0.08567850502859399,
+          "p10": 0.08567853102326306,
+          "p90": 0.08567858060966518
+        },
+        "mass_flow_at_1050_kg_s": 0.0010000000340111808,
+        "mass_flow_at_local_density_kg_s": 0.0010095238438589064,
+        "n_triangles": 1309,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 3.4011180760629145e-08,
+        "signed_volume_flux_m3_s": -9.523809847725532e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523809847725532e-07,
+        "triangle_area_m2": 1.111574439847971e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "133364d3e4697c5a446750022d1c4e8474713ec83dc8723f9ef4c246a5a6e9b4",
+      "parent_id": "139",
+      "raw_interior_points": 177341,
+      "raw_zero_count": 21172,
+      "raw_zero_fraction": 0.11938581602675072,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1803,
+      "sampled_zero_fraction": 0.0601,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "3f489ae2a48873e5e3782deec99d76bd758df86f368a47422997c00ce22470d1",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 137032,
+        "n_excluded_points": 9529
+      },
+      "case_id": "2846",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.52380861647113e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.208989619527756e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.12187579181393435,
+        "area_weighted_tangential_speed_m_s": 4.82443963014927e-07,
+        "inferred_density_kg_m3": 1050.0001000340676,
+        "inlet_speed_m_s": {
+          "max": 0.12187584620638665,
+          "median": 0.12187579441815932,
+          "min": 0.12187575580844234,
+          "p10": 0.121875768066903,
+          "p90": 0.12187582444598091
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999999047294685,
+        "mass_flow_at_local_density_kg_s": 0.0010095237133459396,
+        "n_triangles": 1178,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 9.527053146385356e-08,
+        "signed_volume_flux_m3_s": -9.52380861647113e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.52380861647113e-07,
+        "triangle_area_m2": 7.814356300707007e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "c2603853d300b46048ce51f0df50ee45819069652f4db24c7b05ad7eb1e48bcd",
+      "parent_id": "156",
+      "raw_interior_points": 146561,
+      "raw_zero_count": 17789,
+      "raw_zero_fraction": 0.12137608231384885,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1791,
+      "sampled_zero_fraction": 0.0597,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "f7c278f45819312f897ee2b518ff1b4856240b699165de7a5ac59a866f6e35d1",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 171661,
+        "n_excluded_points": 11653
+      },
+      "case_id": "2852",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523809999140277e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.2089695466954709e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.12181506323817397,
+        "area_weighted_tangential_speed_m_s": 5.522078606224786e-07,
+        "inferred_density_kg_m3": 1049.999947594787,
+        "inlet_speed_m_s": {
+          "max": 0.12181510912173038,
+          "median": 0.12181506181657409,
+          "min": 0.12181501230814333,
+          "p10": 0.12181503799900249,
+          "p90": 0.12181508352985324
+        },
+        "mass_flow_at_1050_kg_s": 0.0010000000499097291,
+        "mass_flow_at_local_density_kg_s": 0.0010095238599088694,
+        "n_triangles": 1204,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 4.9909729016306414e-08,
+        "signed_volume_flux_m3_s": -9.523809999140277e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523809999140277e-07,
+        "triangle_area_m2": 7.818253134065984e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "e0688ddbc6416218f466db86724f0224aa284f89c1262ea388f64a73f0e165d7",
+      "parent_id": "156",
+      "raw_interior_points": 183314,
+      "raw_zero_count": 21916,
+      "raw_zero_fraction": 0.11955442573944161,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1690,
+      "sampled_zero_fraction": 0.05633333333333333,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "70dbc2565d98a58f281faf1c23793dc171770d61625c8d263eafeed9028fe49a",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 153771,
+        "n_excluded_points": 10535
+      },
+      "case_id": "2857",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523807292903836e-07,
+        "alignment": {
+          "matching_tolerance_m": 4.409613563183257e-09,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.09881371996734953,
+        "area_weighted_tangential_speed_m_s": 1.2814838102392322e-07,
+        "inferred_density_kg_m3": 1050.0002459574098,
+        "inlet_speed_m_s": {
+          "max": 0.0988137877976977,
+          "median": 0.09881372422139297,
+          "min": 0.09881369226430987,
+          "p10": 0.098813705604498,
+          "p90": 0.09881375524955469
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999997657549027,
+        "mass_flow_at_local_density_kg_s": 0.0010095235730478067,
+        "n_triangles": 1577,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 2.3424509731917453e-07,
+        "signed_volume_flux_m3_s": -9.523807292903836e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523807292903836e-07,
+        "triangle_area_m2": 9.638142654761124e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "78d95715484503a243e6897c45793b0813d456c80bb4d3844d2a3aa1b3309606",
+      "parent_id": "156",
+      "raw_interior_points": 164306,
+      "raw_zero_count": 19755,
+      "raw_zero_fraction": 0.12023297992769588,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1735,
+      "sampled_zero_fraction": 0.057833333333333334,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "1d7f3b98334be16654541f3d79db81cb39b3ea3a6ba9340209316356579c76d3",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 225589,
+        "n_excluded_points": 15029
+      },
+      "case_id": "3270",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523826174484276e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.2166473162267266e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.17432153164337008,
+        "area_weighted_tangential_speed_m_s": 7.791373518730043e-07,
+        "inferred_density_kg_m3": 1049.998164266318,
+        "inlet_speed_m_s": {
+          "max": 0.17432166737360477,
+          "median": 0.17432153805143383,
+          "min": 0.17432081916531006,
+          "p10": 0.1743212102005424,
+          "p90": 0.1743216172248911
+        },
+        "mass_flow_at_1050_kg_s": 0.001000001748320849,
+        "mass_flow_at_local_density_kg_s": 0.0010095255744953333,
+        "n_triangles": 1260,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 1.7483208489821322e-06,
+        "signed_volume_flux_m3_s": -9.523826174484276e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523826174484276e-07,
+        "triangle_area_m2": 5.463367654555085e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "80e12713fd2c6bb050d5b03a7d996e911be7a34544506e356bda3ac0bd6e9533",
+      "parent_id": "185",
+      "raw_interior_points": 240618,
+      "raw_zero_count": 28582,
+      "raw_zero_fraction": 0.11878579324905036,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1795,
+      "sampled_zero_fraction": 0.059833333333333336,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "42d1fc3f020f11845e6bef85b0d461cb8fa89d7fd7bbb870046b84d284c9e6c9",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 123212,
+        "n_excluded_points": 8872
+      },
+      "case_id": "3272",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.52379606735858e-07,
+        "alignment": {
+          "matching_tolerance_m": 2.0219792062903252e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.15316157442891767,
+        "area_weighted_tangential_speed_m_s": 1.761329435555559e-06,
+        "inferred_density_kg_m3": 1050.0014835758127,
+        "inlet_speed_m_s": {
+          "max": 0.15316219179612978,
+          "median": 0.15316156711987525,
+          "min": 0.15316138041008873,
+          "p10": 0.15316147990878298,
+          "p90": 0.15316180718393307
+        },
+        "mass_flow_at_1050_kg_s": 0.000999998587072651,
+        "mass_flow_at_local_density_kg_s": 0.0010095223831400094,
+        "n_triangles": 1142,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 1.412927349120352e-06,
+        "signed_volume_flux_m3_s": -9.52379606735858e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.52379606735858e-07,
+        "triangle_area_m2": 6.218136699367982e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "008fba123b7da659a8fab77bbb1d270ca84bd35384b792c9fb79244fa0c46647",
+      "parent_id": "185",
+      "raw_interior_points": 132084,
+      "raw_zero_count": 16606,
+      "raw_zero_fraction": 0.12572302474183095,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1924,
+      "sampled_zero_fraction": 0.06413333333333333,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "2f5fc463da0ac37922ff60c04305269f00c7e590a4029f50d299c44c4e7923e5",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 120805,
+        "n_excluded_points": 8668
+      },
+      "case_id": "3273",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523807024951299e-07,
+        "alignment": {
+          "matching_tolerance_m": 2.0217736818040066e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.15356813078009068,
+        "area_weighted_tangential_speed_m_s": 1.944251856332423e-06,
+        "inferred_density_kg_m3": 1050.0002754991915,
+        "inlet_speed_m_s": {
+          "max": 0.15356861912963157,
+          "median": 0.15356815209666277,
+          "min": 0.1535677003400454,
+          "p10": 0.15356775543471704,
+          "p90": 0.15356857059484616
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999997376198863,
+        "mass_flow_at_local_density_kg_s": 0.0010095235446448377,
+        "n_triangles": 991,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 2.623801137469073e-07,
+        "signed_volume_flux_m3_s": -9.523807024951299e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523807024951299e-07,
+        "triangle_area_m2": 6.201681936486621e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "c6a55cdea3144bf6546837c4ce28005d50626150849bde5a8048b7c79824886f",
+      "parent_id": "185",
+      "raw_interior_points": 129473,
+      "raw_zero_count": 16282,
+      "raw_zero_fraction": 0.12575594911680427,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1822,
+      "sampled_zero_fraction": 0.060733333333333334,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "42181e7b3ea826c0d256c6996ef91f3b517c38383bbb158455e5e305a61bc45d",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 226976,
+        "n_excluded_points": 15266
+      },
+      "case_id": "3425",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523808812169965e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.1326767079822275e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.06902125775083473,
+        "area_weighted_tangential_speed_m_s": 3.2636462564706293e-07,
+        "inferred_density_kg_m3": 1050.0000784582674,
+        "inlet_speed_m_s": {
+          "max": 0.06902131148144548,
+          "median": 0.06902125863202646,
+          "min": 0.06902121377971435,
+          "p10": 0.06902124133682586,
+          "p90": 0.06902127801751197
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999999252778462,
+        "mass_flow_at_local_density_kg_s": 0.0010095237340900162,
+        "n_triangles": 1894,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 7.472215379777936e-08,
+        "signed_volume_flux_m3_s": -9.523808812169965e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523808812169965e-07,
+        "triangle_area_m2": 1.379837041917802e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "3712ddcf6082086aa1dff5cbea5c63f01d5f33aa282f43c58e1fd044c42444d2",
+      "parent_id": "194",
+      "raw_interior_points": 242242,
+      "raw_zero_count": 28483,
+      "raw_zero_fraction": 0.11758076634109692,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1761,
+      "sampled_zero_fraction": 0.0587,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "8b9b4d7f29f8219ab6eb17dc65b456f571d1c5b13799f928778826a2c9d3b8c8",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 236480,
+        "n_excluded_points": 15755
+      },
+      "case_id": "3428",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.52381080534597e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.1326678261980305e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.0691047186426704,
+        "area_weighted_tangential_speed_m_s": 3.179248519844346e-07,
+        "inferred_density_kg_m3": 1049.9998587106259,
+        "inlet_speed_m_s": {
+          "max": 0.06910476067827366,
+          "median": 0.06910471685563643,
+          "min": 0.06910466208952301,
+          "p10": 0.06910469275713967,
+          "p90": 0.06910473146314866
+        },
+        "mass_flow_at_1050_kg_s": 0.0010000001345613267,
+        "mass_flow_at_local_density_kg_s": 0.0010095239453666728,
+        "n_triangles": 1685,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 1.345613267478285e-07,
+        "signed_volume_flux_m3_s": -9.52381080534597e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.52381080534597e-07,
+        "triangle_area_m2": 1.3781708387878991e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "676e77337ad36fef4051e45d78de0eb9edd7794e7d677100241a482c70c79595",
+      "parent_id": "194",
+      "raw_interior_points": 252235,
+      "raw_zero_count": 29484,
+      "raw_zero_fraction": 0.11689099450908874,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1775,
+      "sampled_zero_fraction": 0.059166666666666666,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "4727f06c113669f5095b2d4fb2ad41aef80804cbb5c1d8557aa32d632490cfe3",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 219570,
+        "n_excluded_points": 14866
+      },
+      "case_id": "3431",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523808308674154e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.1325544946316768e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.06916583752877618,
+        "area_weighted_tangential_speed_m_s": 3.52598535147687e-07,
+        "inferred_density_kg_m3": 1050.0001339686917,
+        "inlet_speed_m_s": {
+          "max": 0.06916589178646793,
+          "median": 0.0691658410872746,
+          "min": 0.06916579831372022,
+          "p10": 0.06916582269262193,
+          "p90": 0.0691658647580901
+        },
+        "mass_flow_at_1050_kg_s": 0.000999999872410786,
+        "mass_flow_at_local_density_kg_s": 0.0010095236807194604,
+        "n_triangles": 1716,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 1.2758921397182377e-07,
+        "signed_volume_flux_m3_s": -9.523808308674154e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523808308674154e-07,
+        "triangle_area_m2": 1.3769526473323043e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "343563dcb90030f615b866e851b9cc734202e00820dcef832c4dbdec46fb4358",
+      "parent_id": "194",
+      "raw_interior_points": 234436,
+      "raw_zero_count": 27693,
+      "raw_zero_fraction": 0.11812605572522991,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1765,
+      "sampled_zero_fraction": 0.058833333333333335,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "44dd5524f0d74068303058faa4215900c80228747b742c887cb1fbd1ad35bebf",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 154281,
+        "n_excluded_points": 10491
+      },
+      "case_id": "3502",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523812589856827e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.113938985497498e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.2473501272406792,
+        "area_weighted_tangential_speed_m_s": 1.6718969907788207e-06,
+        "inferred_density_kg_m3": 1049.9996619683936,
+        "inlet_speed_m_s": {
+          "max": 0.24735041847204767,
+          "median": 0.24735009857361062,
+          "min": 0.24734940663586993,
+          "p10": 0.247349761658567,
+          "p90": 0.24735026841542493
+        },
+        "mass_flow_at_1050_kg_s": 0.0010000003219349668,
+        "mass_flow_at_local_density_kg_s": 0.0010095241345248237,
+        "n_triangles": 943,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 3.21934966684978e-07,
+        "signed_volume_flux_m3_s": -9.523812589856827e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523812589856827e-07,
+        "triangle_area_m2": 3.850336644909916e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "d9d8ef2a779cc7ac61bd0e685d4ef49d5b13f3ae39ede37a45dbbd0e05837494",
+      "parent_id": "201",
+      "raw_interior_points": 164772,
+      "raw_zero_count": 19742,
+      "raw_zero_fraction": 0.11981404607578958,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1767,
+      "sampled_zero_fraction": 0.0589,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "615b2af8c3fe1197fdbc37490b3f587c0da261f0bf40545342d208cbce6c946c",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 160452,
+        "n_excluded_points": 10968
+      },
+      "case_id": "3510",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523803556583669e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.1138035382884937e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.24714927865428332,
+        "area_weighted_tangential_speed_m_s": 1.698998877122455e-06,
+        "inferred_density_kg_m3": 1050.0006578870627,
+        "inlet_speed_m_s": {
+          "max": 0.2471496951694854,
+          "median": 0.24714932360209366,
+          "min": 0.24714886130488603,
+          "p10": 0.24714886952272913,
+          "p90": 0.24714942823796776
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999993734412852,
+        "mass_flow_at_local_density_kg_s": 0.0010095231769978689,
+        "n_triangles": 936,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 6.265587148002183e-07,
+        "signed_volume_flux_m3_s": -9.523803556583669e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523803556583669e-07,
+        "triangle_area_m2": 3.8534620084593916e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "71db1db304f6848cea195880eadde11dd5da13d646d180ebeb282631176c7ddb",
+      "parent_id": "201",
+      "raw_interior_points": 171420,
+      "raw_zero_count": 20629,
+      "raw_zero_fraction": 0.12034185042585463,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1843,
+      "sampled_zero_fraction": 0.06143333333333333,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "ab673352515a72945ad975888022aae565ab54e8bb9318a1021ab18b3033b0f8",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 106265,
+        "n_excluded_points": 7803
+      },
+      "case_id": "3518",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523813284637249e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.4346138499377048e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.29085051103782966,
+        "area_weighted_tangential_speed_m_s": 2.365838776511504e-06,
+        "inferred_density_kg_m3": 1049.999585368907,
+        "inlet_speed_m_s": {
+          "max": 0.29085102085231707,
+          "median": 0.29085048998468715,
+          "min": 0.2908499884920554,
+          "p10": 0.29085019845298576,
+          "p90": 0.2908507178121324
+        },
+        "mass_flow_at_1050_kg_s": 0.0010000003948869112,
+        "mass_flow_at_local_density_kg_s": 0.0010095242081715485,
+        "n_triangles": 949,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 3.9488691117028907e-07,
+        "signed_volume_flux_m3_s": -9.523813284637249e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523813284637249e-07,
+        "triangle_area_m2": 3.2744701913696813e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "db06c5d6f9f25a5987e3fc07739918c524f25d847f056f3567d47f833124da4d",
+      "parent_id": "201",
+      "raw_interior_points": 114068,
+      "raw_zero_count": 14464,
+      "raw_zero_fraction": 0.12680155696602027,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1906,
+      "sampled_zero_fraction": 0.06353333333333333,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "8634c3a220da183bd1b01d4231dc3465d4082a8719d9298faf69deda38491d37",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 154497,
+        "n_excluded_points": 10495
+      },
+      "case_id": "3595",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523806354369213e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.3636959117491187e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.22607364360854657,
+        "area_weighted_tangential_speed_m_s": 1.929521355454926e-06,
+        "inferred_density_kg_m3": 1050.0003494309105,
+        "inlet_speed_m_s": {
+          "max": 0.22607429956595995,
+          "median": 0.22607367913518553,
+          "min": 0.22607329428712852,
+          "p10": 0.22607346422859753,
+          "p90": 0.22607390692992202
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999996672087673,
+        "mass_flow_at_local_density_kg_s": 0.0010095234735631366,
+        "n_triangles": 1068,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 3.327912326822613e-07,
+        "signed_volume_flux_m3_s": -9.523806354369213e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523806354369213e-07,
+        "triangle_area_m2": 4.212700871861458e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "923efa5bd205a3cf6e9bd67d76d76f1d4c7b8d8a072e9e7d54f52fc202aff0bb",
+      "parent_id": "207",
+      "raw_interior_points": 164992,
+      "raw_zero_count": 19698,
+      "raw_zero_fraction": 0.11938760667183863,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1754,
+      "sampled_zero_fraction": 0.05846666666666667,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "52cb9952d9b8811043d9d88dd20b93c4df48759fd684d6d7c1c205edbbca676e",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 151364,
+        "n_excluded_points": 10335
+      },
+      "case_id": "3602",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523813100302618e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.3634013917851462e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.22586625934011934,
+        "area_weighted_tangential_speed_m_s": 1.7641496144576804e-06,
+        "inferred_density_kg_m3": 1049.9996056917844,
+        "inlet_speed_m_s": {
+          "max": 0.22586647764958248,
+          "median": 0.22586623568139919,
+          "min": 0.22586575276147675,
+          "p10": 0.2258659148456558,
+          "p90": 0.22586643752524216
+        },
+        "mass_flow_at_1050_kg_s": 0.001000000375531775,
+        "mass_flow_at_local_density_kg_s": 0.0010095241886320775,
+        "n_triangles": 1052,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 3.755317750098186e-07,
+        "signed_volume_flux_m3_s": -9.523813100302618e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523813100302618e-07,
+        "triangle_area_m2": 4.216571846014359e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "5c39cf974ba0cfbf3ac11c71298ccbc734f756d989e73028f728fab6f7a09377",
+      "parent_id": "207",
+      "raw_interior_points": 161699,
+      "raw_zero_count": 19344,
+      "raw_zero_fraction": 0.1196296823109605,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1798,
+      "sampled_zero_fraction": 0.05993333333333333,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "c33f6659625a53ce0890c431e0e72de9d4953664209ec4be022e28bb390d07a9",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 192406,
+        "n_excluded_points": 12966
+      },
+      "case_id": "3608",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523800801687482e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.3640215179577808e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.22484223912374504,
+        "area_weighted_tangential_speed_m_s": 1.7742842382762925e-06,
+        "inferred_density_kg_m3": 1050.000961614836,
+        "inlet_speed_m_s": {
+          "max": 0.22484282658351984,
+          "median": 0.2248422687698423,
+          "min": 0.2248420221018057,
+          "p10": 0.22484213167594377,
+          "p90": 0.22484250061200703
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999990841771855,
+        "mass_flow_at_local_density_kg_s": 0.001009522884978873,
+        "n_triangles": 1348,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 9.158228144734437e-07,
+        "signed_volume_flux_m3_s": -9.523800801687482e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523800801687482e-07,
+        "triangle_area_m2": 4.235770307031e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "e34a5b3d7750253af50d5473c7e0c27d087d1752cd7eb4f4a33bd6088c4f6abe",
+      "parent_id": "207",
+      "raw_interior_points": 205372,
+      "raw_zero_count": 24361,
+      "raw_zero_fraction": 0.11861889644157918,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1736,
+      "sampled_zero_fraction": 0.057866666666666663,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "b7f928967dfff082982997509bb50bf9df2d7bf570d351a0a3c860d53580875f",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 191203,
+        "n_excluded_points": 13225
+      },
+      "case_id": "3967",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523816915774616e-07,
+        "alignment": {
+          "matching_tolerance_m": 2.084957095860318e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.16170877373565595,
+        "area_weighted_tangential_speed_m_s": 4.2135136749791496e-07,
+        "inferred_density_kg_m3": 1049.999185036481,
+        "inlet_speed_m_s": {
+          "max": 0.1617089331617739,
+          "median": 0.16170877221815408,
+          "min": 0.16170849174028526,
+          "p10": 0.16170875624035808,
+          "p90": 0.16170886703814816
+        },
+        "mass_flow_at_1050_kg_s": 0.0010000007761563348,
+        "mass_flow_at_local_density_kg_s": 0.0010095245930721094,
+        "n_triangles": 1291,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 7.76156334758582e-07,
+        "signed_volume_flux_m3_s": -9.523816915774616e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523816915774616e-07,
+        "triangle_area_m2": 5.889486819955072e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "bcc70dac4ba997824c1ff2ae4da0c7782e91c9539d2dcd94820f98cf7ac8dcd8",
+      "parent_id": "226",
+      "raw_interior_points": 204428,
+      "raw_zero_count": 24596,
+      "raw_zero_fraction": 0.12031619934646917,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1694,
+      "sampled_zero_fraction": 0.056466666666666665,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "cdad9757a0f1869a9f0c0e2a3fd4977e39cc03aaf4bd7eb9c34afbbbce6a1127",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 196982,
+        "n_excluded_points": 13497
+      },
+      "case_id": "3969",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523832545940151e-07,
+        "alignment": {
+          "matching_tolerance_m": 2.0849793003208106e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.16162036669678914,
+        "area_weighted_tangential_speed_m_s": 3.973912115442196e-07,
+        "inferred_density_kg_m3": 1049.997461816234,
+        "inlet_speed_m_s": {
+          "max": 0.16162045276999318,
+          "median": 0.1616203798858121,
+          "min": 0.1616196839149952,
+          "p10": 0.16162030731500407,
+          "p90": 0.16162041699649718
+        },
+        "mass_flow_at_1050_kg_s": 0.0010000024173237158,
+        "mass_flow_at_local_density_kg_s": 0.001009526249869656,
+        "n_triangles": 1355,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 2.417323715864228e-06,
+        "signed_volume_flux_m3_s": -9.523832545940151e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523832545940151e-07,
+        "triangle_area_m2": 5.892718065593443e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "2ecb32b439a093e01836ede34e7af7e63a93545777af3ad425e5ef2b016ab1c3",
+      "parent_id": "226",
+      "raw_interior_points": 210479,
+      "raw_zero_count": 25127,
+      "raw_zero_fraction": 0.11938008067313129,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1734,
+      "sampled_zero_fraction": 0.0578,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "576398e025bb992653a270ab6a84f9708234688fada23bd88d81a0983dbc0373",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 172957,
+        "n_excluded_points": 12113
+      },
+      "case_id": "3973",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523789995188213e-07,
+        "alignment": {
+          "matching_tolerance_m": 2.0848345272383995e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.16193640334989856,
+        "area_weighted_tangential_speed_m_s": 4.6098168974604987e-07,
+        "inferred_density_kg_m3": 1050.0021530349145,
+        "inlet_speed_m_s": {
+          "max": 0.16193698296233644,
+          "median": 0.16193639804182933,
+          "min": 0.16193632281759207,
+          "p10": 0.1619363547704735,
+          "p90": 0.1619364844693682
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999979494947624,
+        "mass_flow_at_local_density_kg_s": 0.0010095217394899506,
+        "n_triangles": 1204,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 2.0505052376051935e-06,
+        "signed_volume_flux_m3_s": -9.523789995188213e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523789995188213e-07,
+        "triangle_area_m2": 5.881191503764937e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "220d5e67cfd444889be8d638125dd0ab7c475b4030974fc4229722b33e472cd4",
+      "parent_id": "226",
+      "raw_interior_points": 185070,
+      "raw_zero_count": 22494,
+      "raw_zero_fraction": 0.12154319987031934,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1874,
+      "sampled_zero_fraction": 0.06246666666666666,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "7835da517139a77882b5768cd89d063afa66f83d099498e457fc796d17ca623d",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 177000,
+        "n_excluded_points": 11877
+      },
+      "case_id": "4697",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523808722670001e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.0046475651392939e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.1116148889093942,
+        "area_weighted_tangential_speed_m_s": 4.1686929353760665e-07,
+        "inferred_density_kg_m3": 1050.0000883256398,
+        "inlet_speed_m_s": {
+          "max": 0.11161495017532576,
+          "median": 0.1116148915504214,
+          "min": 0.11161484299023686,
+          "p10": 0.1116148654949114,
+          "p90": 0.11161492180794132
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999999158803502,
+        "mass_flow_at_local_density_kg_s": 0.0010095237246030202,
+        "n_triangles": 1163,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 8.411964980137299e-08,
+        "signed_volume_flux_m3_s": -9.523808722670001e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523808722670001e-07,
+        "triangle_area_m2": 8.532740403983172e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "f5460a6e22d2c81a44a831b1a7f1a160611c136512f618983db8b1433d88b1f4",
+      "parent_id": "258",
+      "raw_interior_points": 188877,
+      "raw_zero_count": 22570,
+      "raw_zero_fraction": 0.11949575649761485,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1797,
+      "sampled_zero_fraction": 0.0599,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "cb5e5225845a8beadd72cb4c2e6601b269535ac50f19edeb58e0c9f856fe93e0",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 169813,
+        "n_excluded_points": 11344
+      },
+      "case_id": "4698",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.52380875657663e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.0046787402018253e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.11177982124562962,
+        "area_weighted_tangential_speed_m_s": 3.995122508004651e-07,
+        "inferred_density_kg_m3": 1050.0000845874333,
+        "inlet_speed_m_s": {
+          "max": 0.11177986881206109,
+          "median": 0.11177982166729214,
+          "min": 0.11177978862362693,
+          "p10": 0.11177981067022938,
+          "p90": 0.1117798506652916
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999999194405462,
+        "mass_flow_at_local_density_kg_s": 0.0010095237281971228,
+        "n_triangles": 1164,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 8.055945388552033e-08,
+        "signed_volume_flux_m3_s": -9.52380875657663e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.52380875657663e-07,
+        "triangle_area_m2": 8.520150283460206e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "b4c6808a603392b52a67dd4e2046a6fa45cefcbff49404e53ebaca813c05240e",
+      "parent_id": "258",
+      "raw_interior_points": 181157,
+      "raw_zero_count": 21562,
+      "raw_zero_fraction": 0.11902383015837091,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1883,
+      "sampled_zero_fraction": 0.06276666666666667,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "81d1443ac83ef0cdaa33d8d22ae0640c1c6408b2c92ca928af580ec54de7b88c",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 190659,
+        "n_excluded_points": 12577
+      },
+      "case_id": "4700",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.52381046746321e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.0046818488262943e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.11160580692222406,
+        "area_weighted_tangential_speed_m_s": 3.961106343422477e-07,
+        "inferred_density_kg_m3": 1049.9998959621914,
+        "inlet_speed_m_s": {
+          "max": 0.11160585176745247,
+          "median": 0.11160580786392826,
+          "min": 0.11160576328562821,
+          "p10": 0.11160578127569731,
+          "p90": 0.11160582806603497
+        },
+        "mass_flow_at_1050_kg_s": 0.001000000099083637,
+        "mass_flow_at_local_density_kg_s": 0.0010095239095511003,
+        "n_triangles": 1210,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 9.908363685084964e-08,
+        "signed_volume_flux_m3_s": -9.52381046746321e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.52381046746321e-07,
+        "triangle_area_m2": 8.53343632400417e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "a7d6b5512ee4c52696a078047cbc42ec1595bf7ea352173f7e5311f9b5f11d73",
+      "parent_id": "258",
+      "raw_interior_points": 203236,
+      "raw_zero_count": 24044,
+      "raw_zero_fraction": 0.1183058119624476,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1685,
+      "sampled_zero_fraction": 0.05616666666666666,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "23b6650c349334ce9ac487f8fe150d40da35606fa52642158cd59522794689c5",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 167189,
+        "n_excluded_points": 11309
+      },
+      "case_id": "6696",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523808611332964e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.0782028603273375e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.10255845115415382,
+        "area_weighted_tangential_speed_m_s": 3.0264445637045053e-07,
+        "inferred_density_kg_m3": 1050.0001006005505,
+        "inlet_speed_m_s": {
+          "max": 0.10255852044778868,
+          "median": 0.10255845082425158,
+          "min": 0.10255841245359067,
+          "p10": 0.10255842919195435,
+          "p90": 0.1025584832727051
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999999041899613,
+        "mass_flow_at_local_density_kg_s": 0.0010095237128012941,
+        "n_triangles": 1315,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 9.581003868053273e-08,
+        "signed_volume_flux_m3_s": -9.523808611332964e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523808611332964e-07,
+        "triangle_area_m2": 9.286225078729642e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "421831a43ca8a1940f7d61e0a8b46984c56a5775f9570554ca8931c1a74e049f",
+      "parent_id": "371",
+      "raw_interior_points": 178498,
+      "raw_zero_count": 21352,
+      "raw_zero_fraction": 0.11962038790350592,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1826,
+      "sampled_zero_fraction": 0.060866666666666666,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "4c438c1a647cf47883b4a1403664b34f3fac0a878116bfffd0a37faeb3c66173",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 148270,
+        "n_excluded_points": 10530
+      },
+      "case_id": "6711",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523808667581063e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.0726158627960558e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.09299066481713884,
+        "area_weighted_tangential_speed_m_s": 3.134881054066987e-07,
+        "inferred_density_kg_m3": 1050.0000943991963,
+        "inlet_speed_m_s": {
+          "max": 0.09299071906230325,
+          "median": 0.09299067097537601,
+          "min": 0.0929906261165467,
+          "p10": 0.09299063363508075,
+          "p90": 0.0929906984487749
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999999100960117,
+        "mass_flow_at_local_density_kg_s": 0.0010095237187635927,
+        "n_triangles": 1299,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 8.990398836505875e-08,
+        "signed_volume_flux_m3_s": -9.523808667581063e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523808667581063e-07,
+        "triangle_area_m2": 1.0241682524749326e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "acbf2055d4bec877f430ba7bf00a0c9cbd1656273b45b9de285baac3fc104d14",
+      "parent_id": "371",
+      "raw_interior_points": 158800,
+      "raw_zero_count": 19732,
+      "raw_zero_fraction": 0.12425692695214106,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1872,
+      "sampled_zero_fraction": 0.0624,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "fcc7f153ef8b5428f4f8b205129669dd71d06d969b64732b85dc25c0e03534aa",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 173252,
+        "n_excluded_points": 11957
+      },
+      "case_id": "6715",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523808210533768e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.0730111910106643e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.09301310697551501,
+        "area_weighted_tangential_speed_m_s": 1.7774863260383356e-07,
+        "inferred_density_kg_m3": 1050.000144788672,
+        "inlet_speed_m_s": {
+          "max": 0.09301315011245871,
+          "median": 0.09301310833233703,
+          "min": 0.09301307730880061,
+          "p10": 0.09301307860452494,
+          "p90": 0.09301314368604877
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999998621060457,
+        "mass_flow_at_local_density_kg_s": 0.0010095236703165794,
+        "n_triangles": 1250,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 1.378939542551194e-07,
+        "signed_volume_flux_m3_s": -9.523808210533768e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523808210533768e-07,
+        "triangle_area_m2": 1.0239210924413953e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "44fc138a1a28e750430940fc284a430a84a2cceb32aa51b544c50eb48827ae3d",
+      "parent_id": "371",
+      "raw_interior_points": 185209,
+      "raw_zero_count": 22629,
+      "raw_zero_fraction": 0.12218088753786263,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1846,
+      "sampled_zero_fraction": 0.061533333333333336,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "3768f0eb542852eef87fb679d812bd17371790f3caa177a4c77073760793eea6",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 174039,
+        "n_excluded_points": 11720
+      },
+      "case_id": "7620",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.52381498567164e-07,
+        "alignment": {
+          "matching_tolerance_m": 1.2237034496820343e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.2608432942141925,
+        "area_weighted_tangential_speed_m_s": 1.1521357823501748e-06,
+        "inferred_density_kg_m3": 1049.999397830047,
+        "inlet_speed_m_s": {
+          "max": 0.26084368691305326,
+          "median": 0.2608432827499768,
+          "min": 0.2608428664528133,
+          "p10": 0.2608431874256089,
+          "p90": 0.2608433842845762
+        },
+        "mass_flow_at_1050_kg_s": 0.0010000005734955221,
+        "mass_flow_at_local_density_kg_s": 0.001009524388481194,
+        "n_triangles": 1158,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 5.734955221825544e-07,
+        "signed_volume_flux_m3_s": -9.52381498567164e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.52381498567164e-07,
+        "triangle_area_m2": 3.6511634368751013e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "51a4b04fc5ad42ac5a3aa5ad669397d0d323f5f576019fdf62c8e5655228b592",
+      "parent_id": "425",
+      "raw_interior_points": 185759,
+      "raw_zero_count": 22131,
+      "raw_zero_fraction": 0.11913823825494323,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1833,
+      "sampled_zero_fraction": 0.0611,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "c0ac3abca75d22518313f20b7310a08b2a7047aaba5b7839a6abeeaebcab283d",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 126506,
+        "n_excluded_points": 9031
+      },
+      "case_id": "7624",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523816854319461e-07,
+        "alignment": {
+          "matching_tolerance_m": 9.127488986848675e-09,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.25043118042203294,
+        "area_weighted_tangential_speed_m_s": 1.9856819733167976e-06,
+        "inferred_density_kg_m3": 1049.9991918119015,
+        "inlet_speed_m_s": {
+          "max": 0.2504313939238242,
+          "median": 0.2504311909897633,
+          "min": 0.25043068101293775,
+          "p10": 0.2504310410147467,
+          "p90": 0.2504312724896223
+        },
+        "mass_flow_at_1050_kg_s": 0.0010000007697035433,
+        "mass_flow_at_local_density_kg_s": 0.0010095245865578628,
+        "n_triangles": 1160,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 7.697035433462673e-07,
+        "signed_volume_flux_m3_s": -9.523816854319461e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523816854319461e-07,
+        "triangle_area_m2": 3.8029676812094363e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "122e4e968e8e7e380c131de9f7a8db3f6896e46908adc0499ffd1d3ab923b6da",
+      "parent_id": "425",
+      "raw_interior_points": 135537,
+      "raw_zero_count": 16798,
+      "raw_zero_fraction": 0.12393663722821074,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1839,
+      "sampled_zero_fraction": 0.0613,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "0172f7f061b5f288c1c725b017a66e147d04011c2545eeed21dd3c1e7cd5c7e2",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 134906,
+        "n_excluded_points": 9549
+      },
+      "case_id": "7627",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523810190155372e-07,
+        "alignment": {
+          "matching_tolerance_m": 9.127576916512226e-09,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.2506715212465035,
+        "area_weighted_tangential_speed_m_s": 2.16066243049401e-06,
+        "inferred_density_kg_m3": 1049.9999265353754,
+        "inlet_speed_m_s": {
+          "max": 0.2506719171632762,
+          "median": 0.25067152489647926,
+          "min": 0.2506711156493106,
+          "p10": 0.25067132788824975,
+          "p90": 0.2506716641901078
+        },
+        "mass_flow_at_1050_kg_s": 0.001000000069966314,
+        "mass_flow_at_local_density_kg_s": 0.0010095238801564694,
+        "n_triangles": 1115,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 6.996631407574228e-08,
+        "signed_volume_flux_m3_s": -9.523810190155372e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523810190155372e-07,
+        "triangle_area_m2": 3.799318783296635e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "e19102a518bdc8d914b67c70290b963872a3f569f05eb422b80b4effa67fdb77",
+      "parent_id": "425",
+      "raw_interior_points": 144455,
+      "raw_zero_count": 17808,
+      "raw_zero_fraction": 0.12327714513170192,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1849,
+      "sampled_zero_fraction": 0.06163333333333333,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "ef95a8f3eab071d4e7e7608b35648920c7825453c55bbd4d84154f7ac50b0c89",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 175969,
+        "n_excluded_points": 11953
+      },
+      "case_id": "9540",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523808851092664e-07,
+        "alignment": {
+          "matching_tolerance_m": 3.757954303296174e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.06997065984366448,
+        "area_weighted_tangential_speed_m_s": 9.650474243696299e-07,
+        "inferred_density_kg_m3": 1050.000074167039,
+        "inlet_speed_m_s": {
+          "max": 0.06997070742739536,
+          "median": 0.06997066025789206,
+          "min": 0.0699706187419868,
+          "p10": 0.06997064094663842,
+          "p90": 0.06997067985356438
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999999293647298,
+        "mass_flow_at_local_density_kg_s": 0.0010095237382158225,
+        "n_triangles": 1599,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 7.063527018846827e-08,
+        "signed_volume_flux_m3_s": -9.523808851092664e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523808851092664e-07,
+        "triangle_area_m2": 1.3611146264160169e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "904818dccbb8f5d6e342215e39b2116f8b16d5cce1be9fe3401abc5de2578c5f",
+      "parent_id": "528",
+      "raw_interior_points": 187922,
+      "raw_zero_count": 22159,
+      "raw_zero_fraction": 0.11791594384904375,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1759,
+      "sampled_zero_fraction": 0.058633333333333336,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "1ef15d8ea0cc04f03ed7bc52337c4a9294b520305b2313ad933421f623fe527d",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 275329,
+        "n_excluded_points": 17630
+      },
+      "case_id": "9554",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523809215874391e-07,
+        "alignment": {
+          "matching_tolerance_m": 3.7582097434096795e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.06977723412828934,
+        "area_weighted_tangential_speed_m_s": 9.730010217321573e-07,
+        "inferred_density_kg_m3": 1050.0000339498495,
+        "inlet_speed_m_s": {
+          "max": 0.06977727429735234,
+          "median": 0.06977723375895839,
+          "min": 0.06977718622470228,
+          "p10": 0.0697772108925994,
+          "p90": 0.06977725384947847
+        },
+        "mass_flow_at_1050_kg_s": 0.000999999967666811,
+        "mass_flow_at_local_density_kg_s": 0.0010095237768826854,
+        "n_triangles": 2024,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 3.233318912609917e-08,
+        "signed_volume_flux_m3_s": -9.523809215874391e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523809215874391e-07,
+        "triangle_area_m2": 1.364887751310728e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "47e522dc688142889c5b1a459c0b1fdffef952704c564bf1f7a788c3f9fb82a1",
+      "parent_id": "528",
+      "raw_interior_points": 292959,
+      "raw_zero_count": 33307,
+      "raw_zero_fraction": 0.11369167699234364,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1769,
+      "sampled_zero_fraction": 0.05896666666666667,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "b1dd31926b8d0ce85234f4d3d2ae6826f7b0dcb5f0592aebb8c643dce77cde12",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 278799,
+        "n_excluded_points": 17951
+      },
+      "case_id": "9555",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523809136311763e-07,
+        "alignment": {
+          "matching_tolerance_m": 3.758044542223615e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.06977519776210007,
+        "area_weighted_tangential_speed_m_s": 9.240592533167029e-07,
+        "inferred_density_kg_m3": 1050.0000427216298,
+        "inlet_speed_m_s": {
+          "max": 0.06977525217514542,
+          "median": 0.06977519571646834,
+          "min": 0.06977514879248492,
+          "p10": 0.06977517385834067,
+          "p90": 0.0697752168898161
+        },
+        "mass_flow_at_1050_kg_s": 0.000999999959312735,
+        "mass_flow_at_local_density_kg_s": 0.0010095237684490468,
+        "n_triangles": 1958,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 4.068726500161546e-08,
+        "signed_volume_flux_m3_s": -9.523809136311763e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523809136311763e-07,
+        "triangle_area_m2": 1.364927573683026e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "bcdb1e11e629ad2ea3d9736478dbcd5f047cd607029c744a162b24e81577dab5",
+      "parent_id": "528",
+      "raw_interior_points": 296750,
+      "raw_zero_count": 33836,
+      "raw_zero_fraction": 0.11402190395956192,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1721,
+      "sampled_zero_fraction": 0.05736666666666667,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "21fb960f35e9f9ea602807ba3a7403587cebf0e6cb5802894508bc183e438b6e",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 274333,
+        "n_excluded_points": 17778
+      },
+      "case_id": "9700",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523809615335124e-07,
+        "alignment": {
+          "matching_tolerance_m": 3.848061425060223e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.1031323201941133,
+        "area_weighted_tangential_speed_m_s": 2.0730534554971583e-06,
+        "inferred_density_kg_m3": 1049.9999899093027,
+        "inlet_speed_m_s": {
+          "max": 0.10313236711094889,
+          "median": 0.10313232023177325,
+          "min": 0.1031322704612175,
+          "p10": 0.1031323006581025,
+          "p90": 0.10313234161223084
+        },
+        "mass_flow_at_1050_kg_s": 0.001000000009610188,
+        "mass_flow_at_local_density_kg_s": 0.0010095238192255232,
+        "n_triangles": 1781,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 9.610187978736917e-09,
+        "signed_volume_flux_m3_s": -9.523809615335124e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523809615335124e-07,
+        "triangle_area_m2": 9.23455382600226e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "b9243f5f03ab3f8659961144ad8ca262effb2abfd4b8f755f23b1bd2782e4aa2",
+      "parent_id": "536",
+      "raw_interior_points": 292111,
+      "raw_zero_count": 33560,
+      "raw_zero_fraction": 0.11488783373443656,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1705,
+      "sampled_zero_fraction": 0.05683333333333333,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "da5b50d41d16fa55d9799b93d016cfc324f05fe5d177ccd43a66d7d268a5c464",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 120382,
+        "n_excluded_points": 8424
+      },
+      "case_id": "9710",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523809984113325e-07,
+        "alignment": {
+          "matching_tolerance_m": 2.4775934193144167e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.11258437554303867,
+        "area_weighted_tangential_speed_m_s": 1.296655357438731e-06,
+        "inferred_density_kg_m3": 1049.9999492515083,
+        "inlet_speed_m_s": {
+          "max": 0.1125844188013543,
+          "median": 0.11258437531325464,
+          "min": 0.11258432673475509,
+          "p10": 0.11258435481391342,
+          "p90": 0.11258439425625563
+        },
+        "mass_flow_at_1050_kg_s": 0.001000000048331899,
+        "mass_flow_at_local_density_kg_s": 0.0010095238583160125,
+        "n_triangles": 1285,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 4.833189892750056e-08,
+        "signed_volume_flux_m3_s": -9.523809984113325e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523809984113325e-07,
+        "triangle_area_m2": 8.459264387002161e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "d8a73200bdacf53655207e0b32c4c9860acd8f718e827c43dd5f81cf71b32628",
+      "parent_id": "536",
+      "raw_interior_points": 128806,
+      "raw_zero_count": 15593,
+      "raw_zero_fraction": 0.12105802524727109,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1768,
+      "sampled_zero_fraction": 0.05893333333333333,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "c86062131dd1e5e474aa18e0487c1919819c9518a8e6388fb0b01843e21bf8c2",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 131920,
+        "n_excluded_points": 9039
+      },
+      "case_id": "9712",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523809587576549e-07,
+        "alignment": {
+          "matching_tolerance_m": 2.4772688789198583e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.11267009442429683,
+        "area_weighted_tangential_speed_m_s": 1.257855216503558e-06,
+        "inferred_density_kg_m3": 1049.9999929696855,
+        "inlet_speed_m_s": {
+          "max": 0.1126701472996218,
+          "median": 0.11267009399378236,
+          "min": 0.11267004233142933,
+          "p10": 0.11267007519137721,
+          "p90": 0.11267011717724772
+        },
+        "mass_flow_at_1050_kg_s": 0.0010000000066955376,
+        "mass_flow_at_local_density_kg_s": 0.0010095238162831143,
+        "n_triangles": 1218,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 6.6955376798460975e-09,
+        "signed_volume_flux_m3_s": -9.523809587576549e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523809587576549e-07,
+        "triangle_area_m2": 8.452828266200558e-06,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "bfa494a41fea78bbdda109d0315bbcb1c364fd2c62447c3f2352c28a6c1fe946",
+      "parent_id": "536",
+      "raw_interior_points": 140959,
+      "raw_zero_count": 16861,
+      "raw_zero_fraction": 0.11961634234068062,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1779,
+      "sampled_zero_fraction": 0.0593,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "48846dc486c457cf46cb010bb35f744249a127cbbd027593cbcbb7341cef1618",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 210718,
+        "n_excluded_points": 13561
+      },
+      "case_id": "10625",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523808747931071e-07,
+        "alignment": {
+          "matching_tolerance_m": 5.4340993926871306e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.05242110694311448,
+        "area_weighted_tangential_speed_m_s": 9.9667972141893e-07,
+        "inferred_density_kg_m3": 1050.0000855406065,
+        "inlet_speed_m_s": {
+          "max": 0.05242115721938945,
+          "median": 0.052421105891380625,
+          "min": 0.05242104996411104,
+          "p10": 0.05242108297992573,
+          "p90": 0.0524211281465687
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999999185327623,
+        "mass_flow_at_local_density_kg_s": 0.0010095237272806936,
+        "n_triangles": 1892,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 8.146723773361231e-08,
+        "signed_volume_flux_m3_s": -9.523808747931071e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523808747931071e-07,
+        "triangle_area_m2": 1.8167889438597434e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "eced7e149c7bfd94c8866f872353e15fcc07256cd747a1c178babda87a1ff1f7",
+      "parent_id": "584",
+      "raw_interior_points": 224279,
+      "raw_zero_count": 25606,
+      "raw_zero_fraction": 0.11417029681780283,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1685,
+      "sampled_zero_fraction": 0.05616666666666666,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "08e2a19783b7c7dc88f897b552fe7c5a79a39a5d0bf348e2fa65d2df5b8c0d78",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 279663,
+        "n_excluded_points": 17548
+      },
+      "case_id": "10628",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.523808009048187e-07,
+        "alignment": {
+          "matching_tolerance_m": 5.4339515997980925e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.05234683968183173,
+        "area_weighted_tangential_speed_m_s": 9.99624793417284e-07,
+        "inferred_density_kg_m3": 1050.000167002464,
+        "inlet_speed_m_s": {
+          "max": 0.05234688133909412,
+          "median": 0.05234683953365511,
+          "min": 0.052346786751380436,
+          "p10": 0.05234681734294956,
+          "p90": 0.05234686140812749
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999998409500597,
+        "mass_flow_at_local_density_kg_s": 0.0010095236489591078,
+        "n_triangles": 2190,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 1.590499403292256e-07,
+        "signed_volume_flux_m3_s": -9.523808009048187e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.523808009048187e-07,
+        "triangle_area_m2": 1.8193663784678326e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "b6c71cfa03c22f90be60511e3210c3aac7d0eea467fbcbec6adc9614c642cdad",
+      "parent_id": "584",
+      "raw_interior_points": 297211,
+      "raw_zero_count": 33335,
+      "raw_zero_fraction": 0.11215937498948558,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1658,
+      "sampled_zero_fraction": 0.055266666666666665,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    },
+    {
+      "active_volume": {
+        "active_mask_sha256": "d2a85b557694a7c400d77f13937d6237bffab4d13b8c95157b7709412eb1e608",
+        "all_sampled_indices_incident_to_volume_cells": true,
+        "field_values_used_for_eligibility": false,
+        "mask_recomputed_from_native_3d_cells": true,
+        "n_active_points": 131781,
+        "n_excluded_points": 9327
+      },
+      "case_id": "10634",
+      "inlet": {
+        "absolute_volume_flux_m3_s": 9.52380922566478e-07,
+        "alignment": {
+          "matching_tolerance_m": 5.181943407706058e-08,
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true
+        },
+        "area_weighted_speed_m_s": 0.09459401267864133,
+        "area_weighted_tangential_speed_m_s": 2.0468605895708273e-06,
+        "inferred_density_kg_m3": 1050.000032870459,
+        "inlet_speed_m_s": {
+          "max": 0.09459405687135472,
+          "median": 0.09459401133471938,
+          "min": 0.09459396316091774,
+          "p10": 0.09459398789427288,
+          "p90": 0.0945940339171171
+        },
+        "mass_flow_at_1050_kg_s": 0.0009999999686948018,
+        "mass_flow_at_local_density_kg_s": 0.0010095237779204666,
+        "n_triangles": 1359,
+        "opposite_flux_area_fraction": 0.0,
+        "orientation": "native triangle winding; sign is not an independently verified outward normal",
+        "prescribed_mass_flow_kg_s": 0.001,
+        "pressure_field_exact": true,
+        "relative_mass_flow_error_at_1050": 3.130519821148425e-08,
+        "signed_volume_flux_m3_s": -9.52380922566478e-07,
+        "sum_absolute_triangle_flux_m3_s": 9.52380922566478e-07,
+        "triangle_area_m2": 1.0068088837093734e-05,
+        "velocity_field_exact": true
+      },
+      "npz_sha256": "5d7c823322971954741768b86d74e08edfd26784e8bf1e025246db60133ce99c",
+      "parent_id": "584",
+      "raw_interior_points": 141108,
+      "raw_zero_count": 17086,
+      "raw_zero_fraction": 0.12108455934461547,
+      "sampled_interior_points": 30000,
+      "sampled_rows_exact": true,
+      "sampled_zero_count": 1782,
+      "sampled_zero_fraction": 0.0594,
+      "source_hashes_verified": 7,
+      "wall_velocity_max_m_s": 0.0
+    }
+  ],
+  "cautions": [
+    "Original exports contain unused points; the new dataset excludes only nodes not incident to a 3-D volume cell. All sampled training targets and masks were independently rechecked against native connectivity; legitimate boundary zeros are retained.",
+    "Inlet flux supports rho=1050 kg/m3. Existing local Re uses rho=1060 (0.9524% larger); no constants or labels were changed. Viscosity remains a local assumption.",
+    "Exact-zero point velocities originate in released fields; no zeros were removed. Source agreement alone does not prove CFD or interpolation validity.",
+    "Boundary distances here are to vertices, not exact distances to triangle surfaces.",
+    "Stored WSS is reconstructed from velocity and is not independently validated; exclude it from this velocity-only claim.",
+    "Parent IDs identify released base anatomies, not independently verified unique patients."
+  ],
+  "created_at": "2026-10-04T23:26:39.068588+00:00",
+  "detailed": {
+    "3518": {
+      "native_boundary_polygon_usage": {
+        "inlet": {
+          "points": 493,
+          "polygon_cells": 423,
+          "sha256": "e4e8d47e3f33c83e34f4413ee25b9d103c979d73d147334bf9194f354611cdaf",
+          "unused_polygon_points": 0
+        },
+        "wall": {
+          "points": 6668,
+          "polygon_cells": 3335,
+          "sha256": "822a4f0154f5df51f1803b6d54972c19cb4cd99dc53bec54fe4fb062814b4379",
+          "unused_polygon_points": 0
+        }
+      },
+      "raw_point_count": 114068,
+      "raw_zero_count": 14464,
+      "raw_zero_fraction": 0.12680155696602027,
+      "source_vtu": {
+        "alignment": {
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true,
+          "method": "exact full coordinate row equality; preserves coincident-point identities"
+        },
+        "cell_fields": [
+          "p",
+          "U"
+        ],
+        "cell_speed_m_s": {
+          "max": 0.5331105589866638,
+          "median": 0.136723592877388,
+          "min": 0.00014201176236383617,
+          "p10": 0.01442452408373356,
+          "p90": 0.3433061242103577
+        },
+        "cell_types": {
+          "12": 263,
+          "13": 1,
+          "42": 40813
+        },
+        "coincident_fields_active_points": {
+          "coincident_coordinate_groups": 0,
+          "coordinate_only_oracle_relative_l2_floor": 0.0,
+          "floor_scope": "Deterministic pointwise XYZ-to-velocity predictor only; not a lower bound for models with index/context side information",
+          "groups_with_different_velocity": 0,
+          "maximum_velocity_difference_from_first_m_s": 0.0,
+          "total_velocity_squared_norm": 5380.753928942131,
+          "within_coordinate_group_squared_error": 0.0
+        },
+        "coincident_fields_all_exported_points": {
+          "coincident_coordinate_groups": 112,
+          "coordinate_only_oracle_relative_l2_floor": 0.009139126978944501,
+          "floor_scope": "Deterministic pointwise XYZ-to-velocity predictor only; not a lower bound for models with index/context side information",
+          "groups_with_different_velocity": 11,
+          "maximum_velocity_difference_from_first_m_s": 0.29085059909784405,
+          "total_velocity_squared_norm": 5380.75392894213,
+          "within_coordinate_group_squared_error": 0.44942016451352795
+        },
+        "n_cells": 41077,
+        "nonzero_points_unused_by_cells": 0,
+        "point_fields": [
+          "p",
+          "U"
+        ],
+        "pressure_exact": true,
+        "sha256": "ef54748f39b37bd0234ce728ca94831051de18c4c4f612f16e424aeb04fecf32",
+        "unused_mesh_points": 7803,
+        "unused_point_policy": "Preserved exactly; an explicit target-domain policy is needed before physical volumetric accuracy claims.",
+        "used_zero_points": 6661,
+        "used_zero_points_matching_wall_vertices": 6576,
+        "used_zero_points_on_native_volume_boundary_vertex": 6661,
+        "velocity_exact": true,
+        "zero_distance_to_native_volume_boundary_vertices_m": {
+          "max": 0.00040846397309240355,
+          "median": 6.936139798799957e-05,
+          "min": 0.0,
+          "p10": 0.0,
+          "p90": 0.00022357591281574877
+        },
+        "zero_mask_exact": true,
+        "zero_points_on_any_native_volume_boundary_vertex": 6673,
+        "zero_points_unused_by_cells": 7803,
+        "zero_velocity_cells": 0
+      },
+      "speed_m_s": {
+        "max": 0.5193887449971475,
+        "median": 0.15780620127701728,
+        "min": 0.0,
+        "p10": 0.0,
+        "p90": 0.36392211453244167
+      },
+      "xyz_extent_m": [
+        0.007916205562651157,
+        0.005039663054049015,
+        0.008671591524034739
+      ],
+      "zero_distances_to_boundary_vertices_m": {
+        "inlet": {
+          "quantiles": {
+            "max": 0.0065478331422270195,
+            "median": 0.0041878600406069,
+            "min": 0.0,
+            "p10": 0.0011301052506782255,
+            "p90": 0.005489357165917144
+          },
+          "within_1e_10_m": 12
+        },
+        "outlet": {
+          "quantiles": {
+            "max": 0.005923543360521927,
+            "median": 0.002704493100432748,
+            "min": 0.0,
+            "p10": 0.00025573307862460673,
+            "p90": 0.0047892552881901845
+          },
+          "within_1e_10_m": 96
+        },
+        "wall": {
+          "quantiles": {
+            "max": 0.0009400698219775863,
+            "median": 7.520333812099301e-05,
+            "min": 0.0,
+            "p10": 0.0,
+            "p90": 0.00022874672552652237
+          },
+          "within_1e_10_m": 6578
+        }
+      }
+    },
+    "6696": {
+      "native_boundary_polygon_usage": {
+        "inlet": {
+          "points": 680,
+          "polygon_cells": 556,
+          "sha256": "44c7d6de0a3ae8b688d98b098cfe4340d0a8aac15830be63218bdcb79eedd261",
+          "unused_polygon_points": 0
+        },
+        "wall": {
+          "points": 10145,
+          "polygon_cells": 5079,
+          "sha256": "995f0ca615b1636aa1cdf801b8547eb78ad5f22bc7c458429a3c59643582ce8b",
+          "unused_polygon_points": 0
+        }
+      },
+      "raw_point_count": 178498,
+      "raw_zero_count": 21352,
+      "raw_zero_fraction": 0.11962038790350592,
+      "source_vtu": {
+        "alignment": {
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true,
+          "method": "exact full coordinate row equality; preserves coincident-point identities"
+        },
+        "cell_fields": [
+          "p",
+          "U"
+        ],
+        "cell_speed_m_s": {
+          "max": 0.2518111765384674,
+          "median": 0.03220249153673649,
+          "min": 3.772025593207218e-05,
+          "p10": 0.003152836603112519,
+          "p90": 0.12540121823549272
+        },
+        "cell_types": {
+          "12": 609,
+          "42": 63001
+        },
+        "coincident_fields_active_points": {
+          "coincident_coordinate_groups": 0,
+          "coordinate_only_oracle_relative_l2_floor": 0.0,
+          "floor_scope": "Deterministic pointwise XYZ-to-velocity predictor only; not a lower bound for models with index/context side information",
+          "groups_with_different_velocity": 0,
+          "maximum_velocity_difference_from_first_m_s": 0.0,
+          "total_velocity_squared_norm": 1256.5270019214688,
+          "within_coordinate_group_squared_error": 0.0
+        },
+        "coincident_fields_all_exported_points": {
+          "coincident_coordinate_groups": 113,
+          "coordinate_only_oracle_relative_l2_floor": 0.004027137744971144,
+          "floor_scope": "Deterministic pointwise XYZ-to-velocity predictor only; not a lower bound for models with index/context side information",
+          "groups_with_different_velocity": 12,
+          "maximum_velocity_difference_from_first_m_s": 0.12685491501638962,
+          "total_velocity_squared_norm": 1256.5270019214688,
+          "within_coordinate_group_squared_error": 0.020378151883723727
+        },
+        "n_cells": 63610,
+        "nonzero_points_unused_by_cells": 0,
+        "point_fields": [
+          "p",
+          "U"
+        ],
+        "pressure_exact": true,
+        "sha256": "1a986b2fd5044878eebd554e8902d9950cfade0abb63ee09bf565ae50ad773c5",
+        "unused_mesh_points": 11309,
+        "unused_point_policy": "Preserved exactly; an explicit target-domain policy is needed before physical volumetric accuracy claims.",
+        "used_zero_points": 10043,
+        "used_zero_points_matching_wall_vertices": 10043,
+        "used_zero_points_on_native_volume_boundary_vertex": 10043,
+        "velocity_exact": true,
+        "zero_distance_to_native_volume_boundary_vertices_m": {
+          "max": 0.00043427953389666937,
+          "median": 7.485572712687133e-05,
+          "min": 0.0,
+          "p10": 0.0,
+          "p90": 0.00025960566758253737
+        },
+        "zero_mask_exact": true,
+        "zero_points_on_any_native_volume_boundary_vertex": 10056,
+        "zero_points_unused_by_cells": 11309,
+        "zero_velocity_cells": 0
+      },
+      "speed_m_s": {
+        "max": 0.2512925770929878,
+        "median": 0.037778631134204974,
+        "min": 0.0,
+        "p10": 0.0,
+        "p90": 0.15096384799982443
+      },
+      "xyz_extent_m": [
+        0.006358233746141195,
+        0.010747674969024956,
+        0.013498869055183604
+      ],
+      "zero_distances_to_boundary_vertices_m": {
+        "inlet": {
+          "quantiles": {
+            "max": 0.011803005117632413,
+            "median": 0.004773298752649783,
+            "min": 2.658585905113192e-05,
+            "p10": 0.0016279310406007886,
+            "p90": 0.009454250435106436
+          },
+          "within_1e_10_m": 0
+        },
+        "outlet": {
+          "quantiles": {
+            "max": 0.008047054624463139,
+            "median": 0.004689585486578503,
+            "min": 0.0,
+            "p10": 0.0010885473836055363,
+            "p90": 0.0067678390579295
+          },
+          "within_1e_10_m": 12
+        },
+        "wall": {
+          "quantiles": {
+            "max": 0.0015793164268648938,
+            "median": 7.652793721921796e-05,
+            "min": 0.0,
+            "p10": 0.0,
+            "p90": 0.0002708797050598047
+          },
+          "within_1e_10_m": 10046
+        }
+      }
+    },
+    "9555": {
+      "native_boundary_polygon_usage": {
+        "inlet": {
+          "points": 1010,
+          "polygon_cells": 806,
+          "sha256": "3e36e72ead72afc408ca3011fbb07d9d64ddc0fc9c3f21ca3c2b99cab8c75cd5",
+          "unused_polygon_points": 0
+        },
+        "wall": {
+          "points": 16040,
+          "polygon_cells": 8038,
+          "sha256": "47b39a0439a1468431d56a08100d8e71527ff0aa882dd056f02338d19599cc79",
+          "unused_polygon_points": 0
+        }
+      },
+      "raw_point_count": 296750,
+      "raw_zero_count": 33836,
+      "raw_zero_fraction": 0.11402190395956192,
+      "source_vtu": {
+        "alignment": {
+          "maximum_matching_distance_m": 0.0,
+          "mesh_order_identical": true,
+          "method": "exact full coordinate row equality; preserves coincident-point identities"
+        },
+        "cell_fields": [
+          "p",
+          "U"
+        ],
+        "cell_speed_m_s": {
+          "max": 0.16213013231754303,
+          "median": 0.017178449779748917,
+          "min": 2.691969166335184e-05,
+          "p10": 0.0012375512975268067,
+          "p90": 0.0816089153289795
+        },
+        "cell_types": {
+          "12": 976,
+          "13": 44,
+          "42": 101950
+        },
+        "coincident_fields_active_points": {
+          "coincident_coordinate_groups": 0,
+          "coordinate_only_oracle_relative_l2_floor": 0.0,
+          "floor_scope": "Deterministic pointwise XYZ-to-velocity predictor only; not a lower bound for models with index/context side information",
+          "groups_with_different_velocity": 0,
+          "maximum_velocity_difference_from_first_m_s": 0.0,
+          "total_velocity_squared_norm": 874.7402916537163,
+          "within_coordinate_group_squared_error": 0.0
+        },
+        "coincident_fields_all_exported_points": {
+          "coincident_coordinate_groups": 244,
+          "coordinate_only_oracle_relative_l2_floor": 0.008806441519015596,
+          "floor_scope": "Deterministic pointwise XYZ-to-velocity predictor only; not a lower bound for models with index/context side information",
+          "groups_with_different_velocity": 82,
+          "maximum_velocity_difference_from_first_m_s": 0.12422528741947966,
+          "total_velocity_squared_norm": 874.740291653717,
+          "within_coordinate_group_squared_error": 0.0678390944309232
+        },
+        "n_cells": 102970,
+        "nonzero_points_unused_by_cells": 0,
+        "point_fields": [
+          "p",
+          "U"
+        ],
+        "pressure_exact": true,
+        "sha256": "41c8991a4564f6704d91e21c3f2bd584a659b797a729dd87ad681ec981a3894a",
+        "unused_mesh_points": 17951,
+        "unused_point_policy": "Preserved exactly; an explicit target-domain policy is needed before physical volumetric accuracy claims.",
+        "used_zero_points": 15885,
+        "used_zero_points_matching_wall_vertices": 15874,
+        "used_zero_points_on_native_volume_boundary_vertex": 15885,
+        "velocity_exact": true,
+        "zero_distance_to_native_volume_boundary_vertices_m": {
+          "max": 0.0004279153229778478,
+          "median": 7.427722779187909e-05,
+          "min": 0.0,
+          "p10": 0.0,
+          "p90": 0.0002596976464465466
+        },
+        "zero_mask_exact": true,
+        "zero_points_on_any_native_volume_boundary_vertex": 15974,
+        "zero_points_unused_by_cells": 17951,
+        "zero_velocity_cells": 0
+      },
+      "speed_m_s": {
+        "max": 0.16086041567801024,
+        "median": 0.020742550239056485,
+        "min": 0.0,
+        "p10": 0.0,
+        "p90": 0.09937379931718247
+      },
+      "xyz_extent_m": [
+        0.010604951530694962,
+        0.012621153146028519,
+        0.013299701735377312
+      ],
+      "zero_distances_to_boundary_vertices_m": {
+        "inlet": {
+          "quantiles": {
+            "max": 0.012738961970105187,
+            "median": 0.008877928068469727,
+            "min": 0.0,
+            "p10": 0.0019357622530213354,
+            "p90": 0.011549353000290082
+          },
+          "within_1e_10_m": 12
+        },
+        "outlet": {
+          "quantiles": {
+            "max": 0.01232500543329991,
+            "median": 0.004285061682384036,
+            "min": 0.0,
+            "p10": 0.0006866335092746915,
+            "p90": 0.009335347091611698
+          },
+          "within_1e_10_m": 88
+        },
+        "wall": {
+          "quantiles": {
+            "max": 0.0018720078422729152,
+            "median": 7.780344777366405e-05,
+            "min": 0.0,
+            "p10": 0.0,
+            "p90": 0.000267300456226893
+          },
+          "within_1e_10_m": 15893
+        }
+      }
+    }
+  },
+  "fluid_assumptions": {
+    "local_mu_Pa_s": 0.0035,
+    "local_rho_kg_m3": 1060.0,
+    "provenance": "Legacy local assumptions (rho=1060 kg/m^3, mu=0.0035 Pa s); verify against the acquired CFD release before a physics/WSS claim."
+  },
+  "inventory_sha256": "41a149877abb6bafed70cb2cb80bc51629d7fc11bffa34551a352e21765b8de9",
+  "kind": "training_parent_data_audit",
+  "manifest_sha256": "97cc32aacf7e57804d711ba5a02cdcfa61a12b9e1aabd855c91567158594de6d",
+  "partitions_opened": [
+    "train"
+  ],
+  "passed": true,
+  "physical_volume_domain_validated": true,
+  "preprocessing_manifest_sha256": "13067f2b7cc2107ae6c0168fdd2a21d1c14e7041bc176119fe6557353468cbce",
+  "schema_version": 1,
+  "scope": "Velocity-only source/processing consistency gate; not independent CFD validity or clinical validation",
+  "script_sha256": "f9d7a75f63ef5292ba526195312de7f38aa20d02545266f93bf79135bc12ce30",
+  "selected_case_hashes": {
+    "3518": {
+      "npz_sha256": "db06c5d6f9f25a5987e3fc07739918c524f25d847f056f3567d47f833124da4d",
+      "raw_source_files": {
+        "3518/VTK/m=0.001/inlet.vtp": {
+          "name": "3518/VTK/m=0.001/inlet.vtp",
+          "sha256": "e4e8d47e3f33c83e34f4413ee25b9d103c979d73d147334bf9194f354611cdaf",
+          "size_bytes": 40547
+        },
+        "3518/VTK/m=0.001/internal.vtu": {
+          "name": "3518/VTK/m=0.001/internal.vtu",
+          "sha256": "ef54748f39b37bd0234ce728ca94831051de18c4c4f612f16e424aeb04fecf32",
+          "size_bytes": 19540382
+        },
+        "3518/VTK/m=0.001/wall.vtp": {
+          "name": "3518/VTK/m=0.001/wall.vtp",
+          "sha256": "822a4f0154f5df51f1803b6d54972c19cb4cd99dc53bec54fe4fb062814b4379",
+          "size_bytes": 445328
+        },
+        "3518/npy/m=0.001/array_inlet_3518.npy": {
+          "name": "3518/npy/m=0.001/array_inlet_3518.npy",
+          "sha256": "dd8f2ccc76b2aab9c598c296982326b112c662a7dcd48834a6c3a7fa9256d89f",
+          "size_bytes": 27736
+        },
+        "3518/npy/m=0.001/array_internal_3518.npy": {
+          "name": "3518/npy/m=0.001/array_internal_3518.npy",
+          "sha256": "9a26bb957f487f94a113cd47f0d9f6368343e3583c5b1c38cc158c927aea950e",
+          "size_bytes": 6387936
+        },
+        "3518/npy/m=0.001/array_outlet_3518.npy": {
+          "name": "3518/npy/m=0.001/array_outlet_3518.npy",
+          "sha256": "9bee4d1bec11e50def48ae205d166ab890d2a462f560da1a03600c7505c07c4a",
+          "size_bytes": 54000
+        },
+        "3518/npy/m=0.001/array_wall_3518.npy": {
+          "name": "3518/npy/m=0.001/array_wall_3518.npy",
+          "sha256": "9cfc5e6f2525f95eb376d214731ce30ab4afc9c035f85d7510cb94b8c7cfb7a3",
+          "size_bytes": 373536
+        }
+      }
+    },
+    "6696": {
+      "npz_sha256": "421831a43ca8a1940f7d61e0a8b46984c56a5775f9570554ca8931c1a74e049f",
+      "raw_source_files": {
+        "6696/VTK/m=0.001/inlet.vtp": {
+          "name": "6696/VTK/m=0.001/inlet.vtp",
+          "sha256": "44c7d6de0a3ae8b688d98b098cfe4340d0a8aac15830be63218bdcb79eedd261",
+          "size_bytes": 54447
+        },
+        "6696/VTK/m=0.001/internal.vtu": {
+          "name": "6696/VTK/m=0.001/internal.vtu",
+          "sha256": "1a986b2fd5044878eebd554e8902d9950cfade0abb63ee09bf565ae50ad773c5",
+          "size_bytes": 30522430
+        },
+        "6696/VTK/m=0.001/wall.vtp": {
+          "name": "6696/VTK/m=0.001/wall.vtp",
+          "sha256": "995f0ca615b1636aa1cdf801b8547eb78ad5f22bc7c458429a3c59643582ce8b",
+          "size_bytes": 677337
+        },
+        "6696/npy/m=0.001/array_inlet_6696.npy": {
+          "name": "6696/npy/m=0.001/array_inlet_6696.npy",
+          "sha256": "3fb5d1956703905e250419ccb228c299600c63a57f1d10c3e3e3cda7e31991d0",
+          "size_bytes": 38208
+        },
+        "6696/npy/m=0.001/array_internal_6696.npy": {
+          "name": "6696/npy/m=0.001/array_internal_6696.npy",
+          "sha256": "1fb9b2edbff04e4d30f64f9b7b5255bc83ab363a3b835081cb3a058fc74c7e38",
+          "size_bytes": 9996016
+        },
+        "6696/npy/m=0.001/array_outlet_6696.npy": {
+          "name": "6696/npy/m=0.001/array_outlet_6696.npy",
+          "sha256": "606d862bd1f7d4fec1d8f5c1307f4c3bdef5274d9e7eee57ca8b0c84e032930f",
+          "size_bytes": 47280
+        },
+        "6696/npy/m=0.001/array_wall_6696.npy": {
+          "name": "6696/npy/m=0.001/array_wall_6696.npy",
+          "sha256": "1f68e19045ff6619d92ea61258b4027fd3162c4ec7b210ebb85b800f1174a200",
+          "size_bytes": 568248
+        }
+      }
+    },
+    "9555": {
+      "npz_sha256": "bcdb1e11e629ad2ea3d9736478dbcd5f047cd607029c744a162b24e81577dab5",
+      "raw_source_files": {
+        "9555/VTK/m=0.001/inlet.vtp": {
+          "name": "9555/VTK/m=0.001/inlet.vtp",
+          "sha256": "3e36e72ead72afc408ca3011fbb07d9d64ddc0fc9c3f21ca3c2b99cab8c75cd5",
+          "size_bytes": 79536
+        },
+        "9555/VTK/m=0.001/internal.vtu": {
+          "name": "9555/VTK/m=0.001/internal.vtu",
+          "sha256": "41c8991a4564f6704d91e21c3f2bd584a659b797a729dd87ad681ec981a3894a",
+          "size_bytes": 50302211
+        },
+        "9555/VTK/m=0.001/wall.vtp": {
+          "name": "9555/VTK/m=0.001/wall.vtp",
+          "sha256": "47b39a0439a1468431d56a08100d8e71527ff0aa882dd056f02338d19599cc79",
+          "size_bytes": 1070405
+        },
+        "9555/npy/m=0.001/array_inlet_9555.npy": {
+          "name": "9555/npy/m=0.001/array_inlet_9555.npy",
+          "sha256": "ef7bf04f3fd6988fcaa62be0cc5105459b5912db7d3bdf56fdf30e893462eab1",
+          "size_bytes": 56688
+        },
+        "9555/npy/m=0.001/array_internal_9555.npy": {
+          "name": "9555/npy/m=0.001/array_internal_9555.npy",
+          "sha256": "ee0216afe117c36a0372967c5368dd04001bfa20a691c08f76e8e6e90fb87ba3",
+          "size_bytes": 16618128
+        },
+        "9555/npy/m=0.001/array_outlet_9555.npy": {
+          "name": "9555/npy/m=0.001/array_outlet_9555.npy",
+          "sha256": "330430759e2b62f0c01ea8f646d8e71b591483db05eca2d224190003eb72c34d",
+          "size_bytes": 90456
+        },
+        "9555/npy/m=0.001/array_wall_9555.npy": {
+          "name": "9555/npy/m=0.001/array_wall_9555.npy",
+          "sha256": "e3316a7c94bb40ab48816493e2e6bcebe49eae35f30a2ae513d3467a1b458b14",
+          "size_bytes": 898368
+        }
+      }
+    }
+  },
+  "selected_detailed_cases": [
+    "3518",
+    "6696",
+    "9555"
+  ],
+  "source_consistency_passed": true,
+  "source_processing_consistency_passed": true,
+  "source_revision": "f801adee816c18d3e18b23e6fcb147fe4c264209",
+  "source_unused_points_found": true,
+  "summary": {
+    "all_54_expected_train_cases_checked": true,
+    "inferred_density_kg_m3": {
+      "max": 1050.0021530349145,
+      "median": 1050.0000374034475,
+      "min": 1049.997461816234,
+      "p10": 1049.9995914657702,
+      "p90": 1050.0003272513948
+    },
+    "max_inlet_relative_mass_flow_error_at_1050": 2.417323715864228e-06,
+    "no_target_values_changed": true,
+    "prepared_rows_equal_sampled_raw": true,
+    "raw_zero_fraction": {
+      "max": 0.12680155696602027,
+      "median": 0.11952509111852823,
+      "min": 0.11215937498948558,
+      "p10": 0.11439647086610785,
+      "p90": 0.12403791063679787
+    }
+  },
+  "training_cases": 54,
+  "training_parents": 18,
+  "versions": {
+    "numpy": "1.24.4",
+    "python": "3.11.13"
+  }
+}

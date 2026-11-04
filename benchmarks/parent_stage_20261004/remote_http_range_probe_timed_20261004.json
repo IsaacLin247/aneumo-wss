@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-10-04T23:07:17.917062+00:00",
+  "purpose": "Second one-MiB same-member probe separates request/header latency from response body transfer",
+  "plan_sha256": "ddd4b97ecfc1091fd09e80e379fb2e612235f030ff8dd47e2235646483ab292a",
+  "network_budget_accounting": {
+    "requested_bytes_this_probe": 1048576,
+    "cumulative_requested_probe_bytes": 2097152,
+    "maximum_authorized_bytes": 5242880
+  },
+  "ssh_exit_code": 0,
+  "probe": {
+    "archive": "1001.zip",
+    "member": "1005/VTK/m=0.001/internal.vtu",
+    "start": 568145911,
+    "end": 569194486,
+    "archive_bytes": 5901755988,
+    "requested_bytes": 1048576,
+    "source_url": "https://huggingface.co/datasets/SAIS-Life-Science/Aneumo/resolve/f801adee816c18d3e18b23e6fcb147fe4c264209/1001.zip",
+    "status": 206,
+    "content_range": "bytes 568145911-569194486/5901755988",
+    "received_bytes": 1048576,
+    "exact_range": true,
+    "header_elapsed_s": 0.7509725289419293,
+    "body_elapsed_s": 0.6179004581645131,
+    "body_throughput_mib_s": 1.6183836519081438,
+    "elapsed_s": 1.368892737897113,
+    "throughput_mib_s": 0.7305174264684869
+  }
+}

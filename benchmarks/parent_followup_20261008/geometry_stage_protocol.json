@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "abgatr_geometry_anchor_then_normalization",
+  "frozen_before_training": true,
+  "condition": "0.001",
+  "confirmation_seeds": [
+    2345,
+    3456,
+    4567
+  ],
+  "learning_rate": 0.0003,
+  "iters": 6750,
+  "eval_every": 450,
+  "log_every": 100,
+  "supervised_interior_points": 4096,
+  "targets": "velocity",
+  "input_context": "sampled",
+  "centroid_mode": "sampled",
+  "geometry_cache": true,
+  "augmentation": false,
+  "physics_weight": 0,
+  "pooling_neighbors": "nearest32_radius",
+  "eval_anchor_policy": "geometry_fps",
+  "stages": [
+    "global",
+    "persample"
+  ],
+  "initialization": "fresh_seeded",
+  "auto_persample_after_verified_global_summary": true,
+  "learning_rate_screen": false,
+  "fitting_gate_updates": 0,
+  "retry": false,
+  "test_evaluations": 0,
+  "normalization_gate": {
+    "relative_reduction": 0.1,
+    "minimum_validation_parents_improved": 4,
+    "confirmation_seeds_favorable": 3
+  },
+  "claim_scope": "Development velocity comparison on six reused validation parents. First re-establish evaluation and checkpoint selection with geometry FPS at fixed LR; then isolate inlet-speed target scaling at the same LR. No final-test, WSS, clinical, universal mesh invariance, or novelty claim.",
+  "interpretation": "Global training gradients and RNG path remain unchanged; fresh runs recover checkpoint selection under the new eval policy. Final-checkpoint comparison isolates evaluation behavior. Persample scaling reweights target errors, not physics-informed training.",
+  "budget": {
+    "training_updates": 40500,
+    "discarded_preflight_updates": 2,
+    "seeds": 3,
+    "runs_per_seed": 2,
+    "retries": 0
+  }
+}

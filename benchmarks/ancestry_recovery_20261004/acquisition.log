@@ -1,0 +1,28 @@
+{"verified": 24, "failed": 0, "network_bytes": 9798332, "elapsed_seconds": 11.0}
+{"verified": 48, "failed": 0, "network_bytes": 44210141, "elapsed_seconds": 67.1}
+{"verified": 72, "failed": 0, "network_bytes": 71646232, "elapsed_seconds": 127.2}
+{"verified": 96, "failed": 0, "network_bytes": 120654211, "elapsed_seconds": 204.7}
+{"verified": 120, "failed": 0, "network_bytes": 149382250, "elapsed_seconds": 275.8}
+{"verified": 144, "failed": 0, "network_bytes": 186330894, "elapsed_seconds": 360.1}
+{"verified": 168, "failed": 0, "network_bytes": 217050205, "elapsed_seconds": 415.4}
+{"verified": 192, "failed": 0, "network_bytes": 249521318, "elapsed_seconds": 467.1}
+{"verified": 216, "failed": 0, "network_bytes": 272182138, "elapsed_seconds": 519.0}
+{"verified": 240, "failed": 0, "network_bytes": 306111245, "elapsed_seconds": 577.7}
+{"verified": 264, "failed": 0, "network_bytes": 345163410, "elapsed_seconds": 660.9}
+{"verified": 288, "failed": 0, "network_bytes": 375260932, "elapsed_seconds": 727.5}
+{"verified": 312, "failed": 0, "network_bytes": 414894979, "elapsed_seconds": 803.9}
+{"verified": 336, "failed": 0, "network_bytes": 444156307, "elapsed_seconds": 875.7}
+{"verified": 360, "failed": 0, "network_bytes": 500090129, "elapsed_seconds": 962.5}
+{
+  "source_revision": "f801adee816c18d3e18b23e6fcb147fe4c264209",
+  "plan_sha256": "d6e4dec4e37b545cd11656d2320ff1b464791d1dbf3d33dcc039d73b36594e97",
+  "output_root": "/home/isaaclin/Downloads/DHPO_sifanwang/data/ancestry30_20261004/raw",
+  "complete": true,
+  "failures": [],
+  "network": {
+    "network_bytes": 500090129,
+    "requested_bytes": 500090129,
+    "requests": 720
+  },
+  "elapsed_seconds": 962.4843544960022
+}

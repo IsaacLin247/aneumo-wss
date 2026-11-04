@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "kind": "abgatr_anchor_order_diagnostic",
+  "declared_at": "2026-10-06 06:36:06 UTC",
+  "purpose": "TRAIN-only frozen-weight sensitivity to surface-anchor order with identical physical anchor sets; determine whether an implementation intervention must precede normalization.",
+  "manifest_sha256": "97cc32aacf7e57804d711ba5a02cdcfa61a12b9e1aabd855c91567158594de6d",
+  "checkpoint_sha256": "2de10d9dcbbbbe77251ea3a20d4f98bac8091f4223fc08fa1730fe5b7127d510",
+  "reference_run": "/workspace/aneumo-wss_parent_20261004/runs/parent_continuation_20261005/queue/confirm_seed2345_abgatr",
+  "checkpoint_policy": "best.pt from the first prespecified confirmation seed 2345, fixed before this diagnostic; no comparison-based checkpoint choice",
+  "case_ids": [
+    "1005",
+    "4698",
+    "3967"
+  ],
+  "case_selection": {
+    "source": "TRAIN-only wall.npy array headers; target arrays not opened for selection",
+    "rule": "sort by wall count then integer case_id; ranks floor(q*(54-1)+0.5), q=.25,.5,.75; nearest rank with previously unselected parent if required",
+    "train_case_count": 54,
+    "selected": [
+      {
+        "case_id": "1005",
+        "parent_id": "49",
+        "wall_points": 8967,
+        "rank_zero_based": 13,
+        "sha256": "1d2057c7ed87c85ea755f3a15d2a864fe751af6a91dc798b334fb87fcd442018"
+      },
+      {
+        "case_id": "4698",
+        "parent_id": "258",
+        "wall_points": 10309,
+        "rank_zero_based": 27,
+        "sha256": "b4c6808a603392b52a67dd4e2046a6fa45cefcbff49404e53ebaca813c05240e"
+      },
+      {
+        "case_id": "3967",
+        "parent_id": "226",
+        "wall_points": 11526,
+        "rank_zero_based": 40,
+        "sha256": "bcc70dac4ba997824c1ff2ae4da0c7782e91c9539d2dcd94820f98cf7ac8dcd8"
+      }
+    ]
+  },
+  "permutations": [
+    {
+      "name": "identity_repeat",
+      "kind": "identity"
+    },
+    {
+      "name": "reverse",
+      "kind": "reverse"
+    },
+    {
+      "name": "shuffle_1",
+      "kind": "shuffle",
+      "seed": 610601
+    },
+    {
+      "name": "shuffle_2",
+      "kind": "shuffle",
+      "seed": 610602
+    },
+    {
+      "name": "shuffle_3",
+      "kind": "shuffle",
+      "seed": 610603
+    }
+  ],
+  "thresholds": {
+    "relative_prediction_disagreement": 0.01,
+    "absolute_velocity_error_difference": 0.01,
+    "baseline_jitter": 0.001
+  },
+  "gate_policy": "Material if any nonidentity surface permutation on any fixed TRAIN case changes physical velocity predictions by relative L2 >=0.01 or changes relative velocity error by >=0.01. Baseline identity jitter must be <=0.001; otherwise diagnostic inconclusive and numerical stability is investigated. Repeated original graphs must agree.",
+  "held_fixed": [
+    "checkpoint tensors",
+    "normalizer",
+    "model.eval state",
+    "geometry and all input features",
+    "all physical evaluation queries",
+    "surface anchor physical ID set",
+    "volume anchor ID set and order",
+    "radius",
+    "upstream implementation"
+  ],
+  "partitions_opened": [
+    "train"
+  ],
+  "test_evaluations": 0,
+  "optimizer_updates": 0,
+  "next_action_if_material": "Declare and verify a separate graph-support intervention; establish its global-scale baseline before any normalization comparison.",
+  "next_action_if_stable": "Proceed with a separately frozen global versus inlet-speed target-scaling AB-GATr experiment.",
+  "claim_limits": "Three training geometries; not a validation/test performance comparison, not whole-mesh permutation invariance, not evidence of improved generalization or novelty."
+}

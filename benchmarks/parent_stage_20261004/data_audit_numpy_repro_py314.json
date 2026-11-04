@@ -1,0 +1,27 @@
+{
+  "python": "3.14.7",
+  "numpy": "2.2.6",
+  "results": [
+    {
+      "size": 3,
+      "before": 3,
+      "inverted_sum": 0,
+      "after": 3,
+      "input_changed": false
+    },
+    {
+      "size": 296750,
+      "before": 296750,
+      "inverted_sum": 0,
+      "after": 0,
+      "input_changed": true
+    },
+    {
+      "size": 300000,
+      "before": 300000,
+      "inverted_sum": 0,
+      "after": 0,
+      "input_changed": true
+    }
+  ]
+}

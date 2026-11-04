@@ -2,11 +2,30 @@
 data
 audit/vtk_samples/
 .venv/
+.venv-benchmark/
+.venv-abgatr/
+.pytest_cache/
 __pycache__/
 *.pyc
 runs/*
 !runs/.gitkeep
 *.pt
 working_set/
-reports/
 zhang2020.pdf
+# Aneumo-derived field exports (same license as data/)
+benchmarks/parent_stage_20261004/data_audit_supplemental/
+# historical preservation copy (git bundle + licensed VTU snapshots) — external backup only
+research_shift_lit_review/legacy/
+# reports: track text sources, not binaries/build artifacts
+reports/**/*.pdf
+reports/**/*.png
+reports/**/*.docx
+reports/**/*.aux
+reports/**/*.log
+reports/**/*.out
+reports/**/*.html
+*.fdb_latexmk
+*.fls
+*.bbl
+*.bcf
+*.blg

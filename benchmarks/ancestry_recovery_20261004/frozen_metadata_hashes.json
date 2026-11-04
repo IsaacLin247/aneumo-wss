@@ -1,0 +1,34 @@
+{
+  "Connection.csv": {
+    "bytes": 206793,
+    "sha256": "d309b1b2e845bdcd00875225028ee8c58d75cd9d4c9c0578e1547f81c1f3736e"
+  },
+  "MPs.csv": {
+    "bytes": 2993817,
+    "sha256": "92134b3527e9cce94c83f6ec28a187a5b6771de66e3f7307388c5cecd6d003b8"
+  },
+  "parents_all_10660.csv": {
+    "bytes": 3914353,
+    "sha256": "faf04b19f546876fba74f73a4ae8130ef6fa5ee6fd6f5c1b6ca6bcaab13bc80a"
+  },
+  "parents_local_40.csv": {
+    "bytes": 14490,
+    "sha256": "b4ef1b1d38536864f6e9b32023eb7b2c94639da0f3ec0ff19dc5f43c1fbc432a"
+  },
+  "parents_selected_90.csv": {
+    "bytes": 33112,
+    "sha256": "dfb41eb9166443ab0932e495679a6b0760d4799c748d726eecf9b11dcde5ed07"
+  },
+  "provisional_acquisition_plan.json": {
+    "bytes": 118351,
+    "sha256": "d6e4dec4e37b545cd11656d2320ff1b464791d1dbf3d33dcc039d73b36594e97"
+  },
+  "wall_vtp_acquisition_plan.json": {
+    "bytes": 30721,
+    "sha256": "8949444ad031ae0e1b69e2f33b35700ad9d5cd760e559ef61e6ddd6017157ce3"
+  },
+  "inlet_vtp_acquisition_plan.json": {
+    "bytes": 30596,
+    "sha256": "62510191d62bedb1a2f6e97b020d9352645de2bd1efa5d5b93baa80a7fd44d5c"
+  }
+}

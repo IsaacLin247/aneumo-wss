@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "main_npz_files_checked": 90,
+  "subset_npz_links_checked": 324,
+  "metadata_files_checked": 6,
+  "errors": [],
+  "remote_verification_sha256": "4809906382b05d0606ae3dfc429dd2c1e3cf9df2898d3478ac819da02283dcc7"
+}

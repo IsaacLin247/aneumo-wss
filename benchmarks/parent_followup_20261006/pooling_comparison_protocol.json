@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "abgatr_nearest32_pooling_comparison",
+  "declared_at": "2026-10-06T06:45:40.735564+00:00",
+  "frozen_before_training": true,
+  "condition": "0.001",
+  "screen_seed": 1234,
+  "confirmation_seeds": [
+    2345,
+    3456,
+    4567
+  ],
+  "learning_rates": [
+    0.0001,
+    0.0003
+  ],
+  "iters": 6750,
+  "eval_every": 450,
+  "log_every": 100,
+  "supervised_interior_points": 4096,
+  "targets": "velocity",
+  "field_norm": "global",
+  "input_context": "sampled",
+  "centroid_mode": "sampled",
+  "geometry_cache": true,
+  "augmentation": false,
+  "physics_weight": 0,
+  "pooling_neighbors": "nearest32_radius",
+  "test_evaluations": 0,
+  "future_method_gate": {
+    "relative_reduction": 0.1,
+    "minimum_validation_parents_improved": 4,
+    "confirmation_seeds_favorable": 3
+  },
+  "claim_scope": "Development-only changed support-selection baseline on six parent-held-out validation parents. Not a final-test, WSS, SOTA or novel-method result.",
+  "fit_gate": {
+    "seed": 1234,
+    "lr": 0.0003,
+    "iters": 1000,
+    "eval_every": 100,
+    "max_relative_l2": 0.25,
+    "min_relative_reduction": 0.5,
+    "case_selection": "Closest to median TRAIN wall-point count; ties numeric case ID then condition",
+    "retry": false
+  },
+  "selection": "Lowest validation parent-macro relative L2 among seed1234 learning-rate screens; exact tie chooses lower LR. Three fresh-seed confirmations. Same architecture, normalization, input/query sampling, splits and budget as original AB-GATr arm.",
+  "followup": "Defer inlet-speed normalization until this baseline is complete and reviewed; declare a separate controlled experiment.",
+  "known_limitations": [
+    "Only six validation parents reused for development",
+    "Anchor-set selection remains index-based; this only addresses order of an identical physical anchor set",
+    "Nearest32 includes all exact distance-cutoff ties, so more than32 neighbors is possible",
+    "No improvement or novelty assumed before results"
+  ]
+}

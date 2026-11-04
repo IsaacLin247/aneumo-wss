@@ -1,0 +1,129 @@
+{
+  "scope": "Single training geometry only; no validation or test score",
+  "case_id": "4698",
+  "parent_id": "258",
+  "original_gate": {
+    "max_relative_l2": 0.25,
+    "min_relative_reduction": 0.5,
+    "iters": 1000
+  },
+  "initial_attempts": {
+    "control": {
+      "passed": true,
+      "initial": {
+        "iteration": 0,
+        "vel": 0.9237372655116728,
+        "loss": null,
+        "lr": 0.001,
+        "wall_s": 2.010645866394043,
+        "sampling_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "partition": "train"
+      },
+      "best": {
+        "iteration": 300,
+        "vel": 0.1481933864646986,
+        "loss": 0.034151166677474976,
+        "lr": 0.0007940987335200903,
+        "wall_s": 18.4135262966156,
+        "sampling_sha256": "82aac810e2c760e55cfe33b16a9d4dc4d4206d9cc445b8d8c04e6e06bf31f2d1",
+        "partition": "train"
+      },
+      "last": {
+        "iteration": 1000,
+        "vel": 0.16998295816840733,
+        "loss": 0.006635613273829222,
+        "lr": 1e-06,
+        "wall_s": 57.08598518371582,
+        "sampling_sha256": "4c592c0d542ed3b2956ebf4560f408da94df77d1b1b71bf4d08895790457c550",
+        "partition": "train"
+      },
+      "gate": {
+        "passed": true,
+        "max_relative_l2": 0.25,
+        "min_relative_reduction": 0.5,
+        "relative_reduction": 0.8395719302472745,
+        "purpose": "Substantial single-training-geometry fitting check; not a clinical or generalization target"
+      },
+      "wall_s": 57.1008095741272,
+      "cohort_preflight_peak_vram_gb": 1.579509248
+    },
+    "full_fixed": {
+      "passed": true,
+      "initial": {
+        "iteration": 0,
+        "vel": 0.9237372655116728,
+        "loss": null,
+        "lr": 0.001,
+        "wall_s": 1.9936540126800537,
+        "sampling_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "partition": "train"
+      },
+      "best": {
+        "iteration": 1000,
+        "vel": 0.043029320104302854,
+        "loss": 0.005400088615715504,
+        "lr": 1e-06,
+        "wall_s": 99.6136040687561,
+        "sampling_sha256": "4c592c0d542ed3b2956ebf4560f408da94df77d1b1b71bf4d08895790457c550",
+        "partition": "train"
+      },
+      "last": {
+        "iteration": 1000,
+        "vel": 0.043029320104302854,
+        "loss": 0.005400088615715504,
+        "lr": 1e-06,
+        "wall_s": 99.6136040687561,
+        "sampling_sha256": "4c592c0d542ed3b2956ebf4560f408da94df77d1b1b71bf4d08895790457c550",
+        "partition": "train"
+      },
+      "gate": {
+        "passed": true,
+        "max_relative_l2": 0.25,
+        "min_relative_reduction": 0.5,
+        "relative_reduction": 0.9534182264688994,
+        "purpose": "Substantial single-training-geometry fitting check; not a clinical or generalization target"
+      },
+      "wall_s": 99.64135217666626,
+      "cohort_preflight_peak_vram_gb": 3.532411392
+    },
+    "abgatr": {
+      "passed": false,
+      "initial": {
+        "iteration": 0,
+        "vel": 0.998632087241063,
+        "loss": null,
+        "lr": 0.0001,
+        "wall_s": 3.6917529106140137,
+        "sampling_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "partition": "train"
+      },
+      "best": {
+        "iteration": 900,
+        "vel": 0.4370139449475155,
+        "loss": 0.46908438205718994,
+        "lr": 3.4227024433899e-06,
+        "wall_s": 754.6064939498901,
+        "sampling_sha256": "9b8e897cefb0b64b221e1007a5f73929b3ef2807a536e3fa8135321e1dc4334f",
+        "partition": "train"
+      },
+      "last": {
+        "iteration": 1000,
+        "vel": 0.4386672798464141,
+        "loss": 0.4612942636013031,
+        "lr": 1e-06,
+        "wall_s": 838.4771673679352,
+        "sampling_sha256": "4c592c0d542ed3b2956ebf4560f408da94df77d1b1b71bf4d08895790457c550",
+        "partition": "train"
+      },
+      "gate": {
+        "passed": false,
+        "max_relative_l2": 0.25,
+        "min_relative_reduction": 0.5,
+        "relative_reduction": 0.5623874392471596,
+        "purpose": "Substantial single-training-geometry fitting check; not a clinical or generalization target"
+      },
+      "wall_s": 838.5390872955322,
+      "cohort_preflight_peak_vram_gb": 18.713557504
+    }
+  }
+}

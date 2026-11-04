@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "kind": "abgatr_geometry_anchor_replay",
+  "frozen_before_training": true,
+  "case_ids": [
+    "1005",
+    "4698",
+    "3967"
+  ],
+  "reference_run": "/workspace/aneumo-wss_pooling_20261006/runs/pooling_stage_20261006/queue/confirm_seed2345_nearest",
+  "checkpoint_sha256": "a64d1f3518ca73555052f7b83e68947407e2808928d1a2e2e3b9f6ab4c0f153b",
+  "manifest_sha256": "97cc32aacf7e57804d711ba5a02cdcfa61a12b9e1aabd855c91567158594de6d",
+  "completed_queue_status_sha256": "a3691b936202a82727c266bc77d95956b3a48bc10f81219e4db6e81955bb190f",
+  "eval_anchor_policy": "geometry_fps",
+  "regions": [
+    "surface",
+    "interior",
+    "both"
+  ],
+  "permutations": [
+    {
+      "name": "identity_repeat",
+      "kind": "identity"
+    },
+    {
+      "name": "reverse",
+      "kind": "reverse"
+    },
+    {
+      "name": "shuffle_1",
+      "kind": "shuffle",
+      "seed": 610701
+    },
+    {
+      "name": "shuffle_2",
+      "kind": "shuffle",
+      "seed": 610702
+    },
+    {
+      "name": "shuffle_3",
+      "kind": "shuffle",
+      "seed": 610703
+    }
+  ],
+  "thresholds": {
+    "baseline_jitter": 1e-06,
+    "permutation_prediction_disagreement": 1e-05,
+    "rotation_prediction_disagreement": 0.0001,
+    "raw_rebuild_prediction_disagreement": 0.0001
+  },
+  "require_exact_physical_anchor_order": true,
+  "require_exact_graph_edges": true,
+  "raw_rebuild": true,
+  "rotations": [
+    {
+      "name": "axis_z_90",
+      "matrix": [
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "quaternion_1_2_3_4",
+      "matrix": [
+        [
+          -0.6666666666666666,
+          0.13333333333333333,
+          0.7333333333333333
+        ],
+        [
+          0.6666666666666666,
+          -0.3333333333333333,
+          0.6666666666666666
+        ],
+        [
+          0.3333333333333333,
+          0.9333333333333333,
+          0.13333333333333333
+        ]
+      ]
+    },
+    {
+      "name": "quaternion_2_minus1_3_1",
+      "matrix": [
+        [
+          -0.3333333333333333,
+          -0.6666666666666666,
+          0.6666666666666666
+        ],
+        [
+          -0.13333333333333333,
+          0.7333333333333333,
+          0.6666666666666666
+        ],
+        [
+          -0.9333333333333333,
+          0.13333333333333333,
+          -0.3333333333333333
+        ]
+      ]
+    }
+  ],
+  "test_evaluations": 0,
+  "optimizer_updates": 0,
+  "scope": "Prespecified three TRAIN clouds and fixed checkpoint; not universal symmetry, arbitrary meshing, density robustness, validation improvement, or novelty.",
+  "candidate_source_sha256": {
+    "src/abgatr_adapter.py": "2dd6ccf82bdac8b3911075b6ca6a92e3c8fd63bb9efb3e78305eb0a2d66b5d96",
+    "src/abgatr_anchors.py": "06d56a71c6479a6aa5f97c91e9e14449c444ee541361a0b89181c35d05feaba8",
+    "src/abgatr_pooling.py": "71bddd14eeb7a685e3289d5bd6289fc970e562d4f136e63626b8e6b3fc96038f",
+    "src/aneumo.py": "89beda6ba6cf1392e8593787fa70949071ae58f35a6754faf3915210c9e1756e",
+    "src/augment.py": "cb9041f88e7cb855b90b506070a422f767e864fbe45871d31bce267ca376f2bc",
+    "src/benchmark.py": "2b605bf554bbc5900cec750589754b548320c03ebea5fff40019b82e711b8572",
+    "src/constants.py": "6528abb96dac112e5cbd75565a26bf09f002b56279fbdd982224c41217433039",
+    "src/dataset.py": "c92cb196c4ce1da92ff9d0b60ead202b0a7f12ac145c767ded0cb16715fd19c5",
+    "src/downsample.py": "a2e4f0910467a738d04ed5fea4d1280a1511c8389bb69bbb818cbe937b4e03dc",
+    "src/geometry_cache.py": "167af20d08216910aa23f79f7d961d88cba0270a057d121ea27b133f3b22410c",
+    "src/models.py": "7edeb1b2d5c4b2e79fa69d37d3c0999a611b631d56170b6175ff1742dd4f9d93",
+    "src/physics.py": "108dfb906cc09ea7db297458712b2d6622e1d9b9daa1e1540e6f0ab2cce6fa79",
+    "src/train_dd.py": "0bf240cd650739c066aeeaf525383cec1e196d1b21991daed8bb7b523a0241f1",
+    "src/train_gen.py": "4e0c6895088d0ede6868a74796dc19c9f051d3f4cb970a082a57e45577a93d2e",
+    "src/wss.py": "5feccf50d4982838e7a8d17380c6f953098a2347970eb0819cb416ba72f94e28",
+    "scripts/analyze_context_queue.py": "b15b87226e12200b3a86ce79da9ce75800148fb0dcd5ee88efea072277f13501",
+    "scripts/analyze_model.py": "cdac3db83e2dfed8d80d25ee1a5882e66919d5610a2820c3540249aed1a9f8f8",
+    "scripts/analyze_parent_queue.py": "600b2d96ef836a221780d8e91271d3c2c2d11099feb0d263cbb42734d2cb34a5",
+    "scripts/audit_figures.py": "7f0a8da97ce32edef18c9f2249371534f4528d7654c614560976f70091f0996c",
+    "scripts/audit_inventory.py": "d00cdbf475a18e641e0efd8b0e3ffcd07f5b10c2a6f8bfa8456fcc29e55a7448",
+    "scripts/audit_parent_training_data.py": "f9d7a75f63ef5292ba526195312de7f38aa20d02545266f93bf79135bc12ce30",
+    "scripts/audit_wss.py": "9f6db8f92c44de53f675f2bb6982747b5bcec85086aa01bbf286b3427d534e24",
+    "scripts/build_working_set.py": "bfa9cac7840eb60230579cf2c189caea655e49b2b6dafc4985d163b4daf05750",
+    "scripts/check_abgatr.py": "20cd440a8687621ab2cb7e5da6518548bc1b694e5f344e6e9e91e291d5670cc0",
+    "scripts/diagnose_gt_residual.py": "61170da7b02f39880695fb8c97f23490591a7c52f7070cd5167f23ced5c293f0",
+    "scripts/eval_ckpt.py": "dd28814bc3c217455f3868a79bc59b9e0bae56255920586f142008eb37258898",
+    "scripts/evaluate_benchmark.py": "6baecc7c82a4852327ff18ea807e668a994ce93a194ca78ea138930dbf15c7f0",
+    "scripts/family_split.py": "1b9e166806c647305afb1fa3aec0927fa8f3b51e783d9b4d2421fa2a5035c3aa",
+    "scripts/gen_ladder_split.py": "38be5382fa6beaf539f8abc91a00f5d8a44dad1cca910e48c812231c4115227d",
+    "scripts/generate_wss.py": "aa9fffa834c805faedf08e1e526940d876b095af608f9ba8f20b796d3792818e",
+    "scripts/make_dashboard.py": "142de3d422f060960eb4e67ede2d5d9c5a875b55cea2403f05afe2709a008659",
+    "scripts/make_working_set.py": "af5a7b79bf788ce494dfe37a361f6f5dac10425a6f7c8223fa0c3e9c85cd7851",
+    "scripts/many_parent_build.py": "e08aa4a6124e17b73e1d9640d3f320dab8c5493cc240bab3b501d2fc780ff1c1",
+    "scripts/overfit_gate.py": "380cb7f907ef306f301f062fe2d7aa800b9aefbb10b747616c0e98dd1447b946",
+    "scripts/physics_overfit_gate.py": "56aacc1ba0fe7d0aaaabb239160db2258fd215f4af8cec5c8614fb8a51be85f2",
+    "scripts/physics_sparse_recon.py": "d46be00cc386d673d459e20219ddc4458b1ffc4c17e64c13ec282ea0dd88ed14",
+    "scripts/prepare_active_volume_dataset.py": "37c06a56ff351c400a73b6b3e58b60bca91ecc8e1972adb058b011bc6911d679",
+    "scripts/prepare_ancestry_dataset.py": "5614740b323d4d273e1b76469964e3b5f215e9a2b019bcd5acc7cb4d71fcb1e5",
+    "scripts/prepare_benchmark.py": "ad51fcb7fd88d8ffc8640bd873f2ee40e01c5678602dbb732b22747d6f86c025",
+    "scripts/prepare_parent_diversity.py": "09c9e8a96e23fd6f4afa2b7289162f01ff3629dfa90b09ef7614f8d49b4b7052",
+    "scripts/prepare_parent_stage.py": "6f23d8f8153457c239db6984818b3b2d3b3890759d2ab88c62efc187829414da",
+    "scripts/run_cluster_pilot.py": "380c086cf4ab5f3e9c9d63636bdc5a1fdb84fd69146f9876c088b187db79b235",
+    "scripts/run_context_queue.py": "af9e7b52689e22e4c127c793f9da8dacfb635c862fb0636237adc7a74cce663c",
+    "scripts/run_generalization.py": "87f0777eb5b145e4112ecaa8d001e378c3c3c201fb48874b771e031784834364",
+    "scripts/run_parent_fit_gate.py": "610d0904e9f2d044af69cc2e1420c8043429c5025126a83b64b8ba87b78b4c0a",
+    "scripts/run_parent_preparation.py": "2cd9779fc42973103ad5d10a839e29073d1acf8bd815661b31e34d0eda864869",
+    "scripts/run_parent_queue.py": "542776207a52e97c4ff121e5214b2115a7888e06d5b3aeb88fd8e6ee07bbfc5f",
+    "scripts/run_parent_stage.py": "56c21340e9fac2bc4c5b84e0a8d53a6299973910b7337ab6dc1fecfdb55a8dda",
+    "scripts/run_pilot_queue.py": "2b4d093ec51330394069d8aa2f58f3abefd537d18919f750cef0fbb13a707726",
+    "scripts/run_retrieval.py": "d6791643c3a7177142d3307503cd3ec671609e44923df5de7ad382fc5befec2a",
+    "scripts/smoke_benchmark.py": "1143cc8cb9463d1162520fa49ad2c761cb6aa365d5da105f429b3519bc2cf0ad",
+    "scripts/validate_physics_poiseuille.py": "7461d80a792248803ea197c48f6e68a4517bbc53685de39fde0e845343272d75",
+    "scripts/validate_wss_poiseuille.py": "df0d3fd57b875361fe3c0f05247f17d171417c4f7c7d17c9f60df2dbb147399e",
+    "configs/abgatr.yaml": "232db57235354bbd56795d59cf6ed7e40cdb90d633f4bc59ddd33e9f62e0d5ae",
+    "configs/abgatr_geometry_fps.yaml": "92ff800e45ae9a007573841ee359aa7181d1e49ead926c55d06fb52a0ee8a91f",
+    "configs/abgatr_nearest32.yaml": "d9b1c7f2431f621cfedaa0b0807057b826fafcd52b20fc61dd701e3d6faae190",
+    "configs/deeponet.yaml": "fd59a491c649f4af67a8840df9798a3b6d9538650d82524b526a782ecbf22e6c",
+    "configs/transolver.yaml": "6cf87b57fd3d1a67f604172860f4f010db0f4331c3b534793091e458d8993199"
+  }
+}
