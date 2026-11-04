@@ -1,0 +1,380 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,booktabs,tabularx,array}
+\usepackage{xcolor,enumitem,titlesec,fancyhdr,tcolorbox}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{17324D}
+\definecolor{teal}{HTML}{087E8B}
+\definecolor{muted}{HTML}{526171}
+\definecolor{pale}{HTML}{EDF5F6}
+\definecolor{amber}{HTML}{8A551A}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\setlist[itemize]{leftmargin=16pt,itemsep=3pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=19pt,itemsep=5pt,topsep=4pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{5pt}{10pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}ANEUMO \enspace / \enspace DEVELOPMENT LOG}
+\fancyhead[R]{\small\color{muted}8 OCTOBER 2026}
+\fancyfoot[L]{\small\color{muted}Major decisions, evidence, and remaining questions}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Aneumo: Development since the family-leakage finding},
+ pdfauthor={Aneumo project development record},
+ pdfsubject={Major decisions, verified velocity results, and next experimental steps}}
+\newcommand{\ev}[1]{\textsuperscript{\textcolor{teal}{[#1]}}}
+\newcommand{\decision}[2]{\subsection*{#1}\textbf{Decision.} #2}
+\newcommand{\reportbox}[2]{\begin{tcolorbox}[colback=pale,colframe=pale,boxrule=0pt,arc=2pt,left=10pt,right=10pt,top=8pt,bottom=8pt]\textbf{\color{ink}#1}\par #2\end{tcolorbox}}
+\begin{document}
+
+{\color{teal}\sffamily\bfseries PROJECT RETROSPECTIVE}\par
+\vspace{5pt}
+{\Huge\bfseries\color{ink}After the family-\\leakage finding}\par
+\vspace{5pt}
+{\large Development log and current research assessment}\par
+{\color{muted}Verified through 8 October 2026. Major decisions only.}
+\vspace{9pt}
+
+\reportbox{The central change}{The project moved from pursuing low error on held-out geometry files to asking whether a flow predictor transfers to an unseen source anatomy. That change required rebuilding the split, the data audit, the baselines, and the interpretation of earlier results.}
+
+\section*{Where the project stands}
+The latest six-run experiment \textbf{finished successfully} at 09:57 UTC on
+8 October (4:57 a.m. Chicago time). It took about 9 hours 16 minutes. All six runs
+completed their planned training; no final-test evaluation was performed.\ev{10}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Geometry-anchor AB-GATr & Global scaling & Inlet-speed scaling\\
+\midrule
+Selected validation velocity error & \textbf{56.87\%} & 57.28\%\\
+Across-seed standard deviation (percentage points) & 3.03 & 2.14\\
+Final training velocity error & 21.25\% & 21.18\%\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{The evaluation-stability correction passed.} Geometry-based evaluation
+anchors removed the large row-order effect on the prescribed replay cases.
+\textbf{The normalization hypothesis failed its development gate.} Changing the
+velocity target scale did not reliably lower error on new validation parents.
+The recommended working baseline therefore keeps geometry-based evaluation and
+global target scaling.\ev{9,10}
+
+The current task is \textbf{supervised velocity prediction} from geometry and
+known boundary inputs, at mass flow 0.001 kg/s. PDE/physics loss is disabled;
+this is not yet a physics-informed or WSS prediction experiment.
+
+\subsection*{What is stronger now}
+The project has authoritative parent ancestry, separate training/validation/test
+parents, a corrected geometric domain, stronger geometric baselines, repeated
+seeds, and controlled tests that retain negative findings. Earlier attractive
+scores are no longer being presented as evidence of new-parent prediction.
+
+\subsection*{What remains unresolved}
+The roughly 21\% training versus 58\% final-validation error gap indicates a
+substantial transfer problem. Its cause is not uniquely identified. There is
+\textbf{no established new predictive method, SOTA result, or validated WSS
+prediction result} from the current experiments. The work has become a more
+credible research platform; a high-impact methodological contribution still
+has to be demonstrated.
+
+\newpage
+\section*{Development log: rebuilding the question}
+
+\decision{1. Leakage discovery: reinterpret the early success}{Treat related
+synthetic variants as one family when measuring transfer.}
+Separating geometry files had allowed variants of the same parent anatomy to
+appear in both training and evaluation. A surviving early result records about
+13.83\% reconstructed-WSS error and 19.86\% velocity error, but it belongs to the
+within-family regime. It cannot establish performance on an independent parent.
+An apparent later recovery to 28.9\% WSS error was withdrawn because rebuilding
+the data had overwritten the intended split.\ev{1}
+
+\textbf{Why this mattered.} The scientific question changed. A harder, honest
+split can produce much worse numbers without proving that the model code became
+worse. The original discovery date is not reliably established by the surviving
+run records; the old report's date is not used as a verified experiment date.
+
+\decision{2. September 28--October 1: use the literature to redesign evaluation}{
+Compare like-for-like prediction tasks and group by ancestry before stratifying.}
+The review separated forward prediction from flow inpainting, velocity from WSS,
+and relative-L2 error from other metrics. It also separated the information and
+training-set scale available to each method. The resulting plan favored explicit
+boundary information and an upstream equivariant AB-GATr baseline before adding
+new physics losses or proposing another PIDON architecture.\ev{2}
+
+The split review clarified that stratification balances categories; it does not
+prevent related variants from crossing partitions. All variants and flow
+conditions of an authoritative parent belong together. Known-parent
+interpolation, new-parent prediction, and deliberately different morphology
+remain separate evaluation questions.\ev{3}
+
+\decision{3. October 2--4: test the input-context explanation}{Run a controlled
+ablation instead of assuming that a representation correction solves transfer.}
+The early pilot and 15-run context experiment tested sampled versus full inputs
+and changing versus fixed coordinate centers. Full input with a fixed center
+improved final training error from 27.54\% to 22.66\%, but final validation changed
+from 98.82\% to 97.25\% inconsistently. AB-GATr was the strongest learned reference.
+These experiments used a much smaller, different cohort and are not directly
+comparable with the later 30-parent results.\ev{4}
+
+\decision{4. October 4: recover ancestry and rebuild the benchmark}{Move from
+provisional similarity groups to the dataset author's parent mapping.}
+The recovered mapping covers 10,660 geometries from 427 base anatomies and
+confirmed that the original first 40 geometries came from only two parents.
+A separate cohort acquired 30 additional parents with three variants each.
+The frozen split became \textbf{18 training, six validation, and six reserved-test
+parents}: 54/18/18 geometries at one fixed mass-flow condition. Parent IDs identify
+source anatomies; they do not independently establish unique patients.\ev{5}
+
+\newpage
+\section*{Development log: testing the explanations}
+
+\decision{5. October 4--6: correct the domain and establish fair baselines}{Use
+native mesh connectivity and compare models on one parent-exclusive task.}
+The exports contained vertices unused by any volume cell. A geometry-only rule
+excluded 6.33\% of source vertices while preserving selected cases, partitions,
+and field alignment. This was a domain correction, not a measured accuracy gain.
+The completed parent experiment then compared two Transolver settings, AB-GATr,
+and geometry retrieval. AB-GATr reached 61.34\% selected validation error versus
+86.37\% and 81.29\% for the two Transolver settings.\ev{6}
+
+At an equal count of 18 training geometries, 18 parents with one variant each
+outperformed six parents with three variants each in all three prescribed subset
+draws (69.16\% versus 73.90\% selected error). This supports prioritizing independent
+anatomies, with the limitation that those draws used one optimization seed.\ev{6}
+
+\decision{6. October 6--7: repair neighbor selection and separate its effect
+from learning rate}{Make local graph construction depend on geometry and isolate
+the changed factors.}
+Reordering the same physical anchor list changed predictions because the
+radius-based neighbor search could select different neighbors. A nearest-support policy removed
+that measured dependence. The resulting recipe reached 55.90\%, but its selected
+learning rate had also changed. Along this comparison sequence, the previous
+5.44-percentage-point gain separated into 3.45 points from learning rate and
+1.99 points from pooling at the matched rate; interactions were not fully
+tested.\ev{7,8}
+
+\decision{7. October 7--8: remove row-index dependence in evaluation anchors}{
+Choose evaluation anchors from geometry, then verify the complete prediction path.}
+A second diagnostic found that reordering mesh rows changed which physical
+points were chosen as anchors---representative points used inside the model---producing 2.21--10.96\% changes in fixed-weight
+predictions. Geometry-based farthest-point selection passed the prescribed
+permutation, rotation, and rebuilt-preprocessing replays on three training
+geometries. Selection itself also succeeded on all 72 training/validation
+meshes; the full replay was not repeated on all 72.\ev{8,9}
+
+Training still uses random anchors. This changes evaluation and checkpoint
+selection, not the training architecture or gradient rule. Three fresh global
+runs recovered the best-checkpoint comparison under the new evaluator. Their
+56.87\% score is slightly worse than the older order-sensitive 55.90\% result;
+the stability correction remains justified by the invariance evidence.\ev{10}
+
+The fresh runs did not reproduce identical learned weights despite paired seeds
+and training queries. The score change therefore mixes evaluation and
+optimization variation. A pure evaluation-policy accuracy comparison must use
+the same saved weights under both policies.
+
+\decision{8. October 8: test inlet-speed target scaling}{Change one training
+factor while retaining the split, anchors, learning rate, seeds, and budget.}
+Predicting velocity scaled by known inlet speed was intended to address scale
+imbalance and attenuated fast flow. Its selected error was 57.28\% versus 56.87\%
+for global scaling. It improved only one of three seeds and two of six parents.
+The predefined gate failed. The decision is to retain global scaling and record
+normalization as a negative result under this protocol.\ev{10}
+
+\newpage
+\section*{What the performance numbers mean}
+
+All rows below use the same corrected 30-parent cohort and six validation
+parents. They are successive controlled comparisons, \emph{not} one intervention
+or a single universal architecture ranking. Learning-rate choices and evaluation
+policies differ where stated. Lower error is better.\ev{6--10}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Model / experimental setting & Selected val. & Final val. & Final train\\
+\midrule
+Transolver, sampled context & $86.37\pm2.69$ & 86.93 & 30.64\\
+Transolver, full context & $81.29\pm0.57$ & 83.08 & 21.34\\
+AB-GATr, original pooling, LR $10^{-4}$ & $61.34\pm0.31$ & 62.00 & 28.92\\
+AB-GATr, original pooling, LR $3\!\times\!10^{-4}$ & $57.89\pm2.54$ & 58.11 & 18.78\\
+AB-GATr, nearest support, index anchors & $55.90\pm2.97$ & 56.26 & 17.91\\
+\textbf{AB-GATr, geometry anchors, global} & $\mathbf{56.87\pm3.03}$ & \textbf{57.79} & \textbf{21.25}\\
+AB-GATr, geometry anchors, inlet scaling & $57.28\pm2.14$ & 58.24 & 21.18\\
+\bottomrule
+\end{tabularx}
+\end{center}
+{\small All entries are percentages. $\pm$ is sample standard deviation across
+three optimization seeds, not a confidence interval over new anatomies. The last
+three rows use LR $3\times10^{-4}$.}
+
+\subsection*{How error is calculated}
+For each geometry, vector relative-L2 error is
+$100\,\|\widehat{\mathbf u}-\mathbf u\|_2/\|\mathbf u\|_2$.
+Sibling-geometry errors are averaged within each parent, then across the six
+validation parents. A zero-velocity prediction scores 100\%; 57\% error does
+\emph{not} mean 43\% classification accuracy. The current spatial metric is
+point-weighted, not volume-weighted. ``Selected'' uses the best validation
+checkpoint; ``final'' uses the end of the fixed training budget.
+
+\subsection*{The latest paired normalization result}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Seed & Global error & Inlet-scale error & Change (pp)\\
+\midrule
+2345 & 59.44\% & 56.69\% & $-2.75$\\
+3456 & 57.65\% & 59.66\% & $+2.01$\\
+4567 & 53.54\% & 55.49\% & $+1.96$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The mean increased by 0.41 percentage points, a 0.72\% relative worsening.
+The gate required at least 10\% relative mean improvement, all three seeds
+favorable, and at least four of six parents improved. \textbf{None of these
+three requirements was met.} This rejects this tested recipe as the next
+default; it does not prove that every normalization strategy is ineffective.
+
+\subsection*{Why the remaining problem is not just velocity scale}
+In the fastest 10\% of reference-speed points, the mean predicted-to-true speed ratio
+improved from 0.699 to 0.734 with inlet scaling. Direction error nevertheless
+worsened from 29.46$^\circ$ to 31.09$^\circ$ (with low-speed exclusions).
+The modest speed-magnitude improvement did not translate into lower vector
+error. For the global baseline, the worst mean validation-parent
+error remains 67.08\%. These spatial summaries are development diagnostics,
+not anatomical jet or clinical endpoints.\ev{10}
+
+\newpage
+\section*{Recommended next sequence}
+
+\subsection*{1. Freeze the corrected baseline and close the normalization branch}
+Keep nearest-support AB-GATr, geometry-based evaluation, and global target
+scaling as the reference. Close this normalization arm. Before attributing the
+accuracy shift to anchors, compare both evaluation policies using identical
+saved weights: paired seeds did not reproduce identical training outcomes.
+Report selected and final checkpoints; this is not a new learning algorithm.
+
+\subsection*{2. Test whether the conclusion survives different parent holdouts}
+The same six validation parents have now influenced many decisions. A useful
+next development study would rotate held-out groups within the existing
+\textbf{24 development parents}, keeping the six final-test parents reserved.
+Four predetermined folds could each hold out six parents and train on the other
+18, keeping siblings together and fitting normalization only on that fold's
+training parents. Start with the frozen baseline.
+
+This measures sensitivity to the held-out anatomies. It remains development
+evidence. Fix the folds, compute budget, metrics, and selection rule in advance.
+
+\subsection*{3. Prioritize independent anatomy coverage and diagnose the errors}
+The equal-count diversity comparison supports favoring more parents over more
+variants. Recheck that pattern with the corrected pipeline and additional
+holdouts, matching geometry count and training exposure; the earlier study used
+one optimization seed and the old anchor policy. Then consider bounded
+acquisition of independent parents. Extra variants are not new anatomies.
+
+Use saved fields to separate speed, direction, and regional errors and relate
+them to geometry and inlet information. The train--validation gap warrants
+investigating coverage and representation, but does not identify one cause.
+Any architecture or physics intervention should test a specific explanation
+against a matched baseline and budget.
+
+\subsection*{4. Reopen WSS only after validating the wall reference}
+Our WSS labels were reconstructed from CFD velocity gradients; they were not
+supplied as native solver wall-stress labels in the acquired working data.
+Analytic-pipe checks validate parts of the reconstruction, not its accuracy on
+curved aneurysm walls. Recover native or independently verified wall traction,
+resolve units/fluid conventions, check mesh and gradient sensitivity, and define
+a surface-area-weighted endpoint before claiming WSS prediction gains.\ev{1,2,6}
+
+\reportbox{What would justify a substantial contribution?}{A reproducible gain
+on independent parent holdouts, against strong matched baselines, connected to
+a validated physical endpoint and a clear methodological explanation. The
+current work supports a careful benchmark and useful negative results. It does
+not yet meet that higher predictive-method standard.}
+
+{\small\color{muted}These are recommended next experiments. They were not
+launched as part of preparing this development log. The completed normalization
+gate is a development threshold, not a statistical-significance or clinical test.}
+
+\newpage
+\section*{Evidence and scope of this log}
+
+This is a retrospective decision log reconstructed from preserved reports and
+run artifacts. It omits routine code edits, environment setup, and operational
+restarts. Dated milestones follow the experiment records; uncertain early dates
+are left uncertain. Completed findings are distinguished from recommended work.
+
+\subsection*{Source records}
+The identifiers used throughout the report refer to the following workspace
+records. Paths are relative to the project root, except where stated.
+
+\small
+\begin{enumerate}[label=\textcolor{teal}{[\arabic*]},leftmargin=24pt,itemsep=7pt]
+\item \textbf{Leakage finding and withdrawn recovery.}
+\nolinkurl{reports/family_leakage/family_leakage.tex}; surviving early result:
+\nolinkurl{runs/gen_g_pesdf_h512_warm/result.json}.
+The old report's abstract contains an outdated improvement claim that its
+later text retracts; that claim is excluded here.
+
+\item \textbf{Literature-informed decisions.}
+\nolinkurl{papers_review_aneumo/ASSESSMENT_AND_NEXT_STEPS.md} and
+\nolinkurl{papers_review_aneumo/DETAILED_NEXT_STEPS.md}.
+This log summarizes their role in the project; it is not a new exhaustive
+literature search or an audited external leaderboard.
+
+\item \textbf{Split methodology.}
+\nolinkurl{papers_review_aneumo/TRAIN_TEST_SPLIT_LITERATURE_REVIEW.md}.
+
+\item \textbf{Pilot and context experiment.}
+\nolinkurl{benchmarks/PILOT_RESULTS_20261004.md} and
+\nolinkurl{benchmarks/CONTEXT_RESULTS_20261004.md}.
+
+\item \textbf{Author ancestry and expanded cohort.}
+\nolinkurl{benchmarks/ancestry_recovery_20261004/ANCESTRY_RECOVERY.md}.
+
+\item \textbf{Domain correction and parent comparison.}
+\nolinkurl{benchmarks/PARENT_EXPERIMENT_20261004.md}; results:
+\nolinkurl{runs/parent_final_20261006/analysis/summary.md}.
+
+\item \textbf{Nearest-support comparison.}
+\nolinkurl{runs/pooling_followup_20261006/remote_snapshot/pooling_stage_20261006/queue/summary.json}
+and the completed support-comparison section of the parent execution record.
+
+\item \textbf{Matched-rate attribution and row-order diagnostic.}
+\nolinkurl{runs/parent_followup_20261007/matched_lr_snapshot/summary.json};
+\nolinkurl{runs/parent_followup_20261007/batch_order/results.json}.
+
+\item \textbf{Geometry-anchor stability evidence.}
+\nolinkurl{runs/parent_followup_20261008/geometry_replay_20261008/results.json}
+and \nolinkurl{runs/parent_followup_20261008/geometry_coverage_resolved.json}.
+
+\item \textbf{Completed six-run comparison and verification.}
+\nolinkurl{runs/parent_followup_20261008/completion_snapshot/}.
+Remote experiment:
+\nolinkurl{/workspace/aneumo-wss_geometry_20261008/runs/geometry_stage_20261008/}.
+\end{enumerate}
+\normalsize
+
+\subsection*{Interpretation boundaries}
+All current headline scores concern steady velocity at one flow condition on
+six repeatedly used validation parents. Seeds quantify optimization variation;
+they do not increase the number of independent anatomies. The final-test parents
+remain reserved. Geometry selection passed finite checks on the prescribed
+inputs; arbitrary meshing, symmetry, or morphology-shift robustness is not
+established. The project has not yet evaluated a deliberately shifted morphology
+cohort, external clinical flow, or validated aneurysm-wall WSS prediction.
+
+\end{document}

@@ -1,0 +1,494 @@
+ANEUMO / PROJECT HISTORY                                                                      8 OCTOBER 2026
+
+
+PROJECT HISTORY AND RESEARCH DIRECTION
+
+Learning blood flow
+in aneurysms
+From the original WSS goal to rigorous testing on unseen anatomies
+Project record through 8 October 2026.
+
+
+  The project in one paragraph
+  The project began by asking whether a neural model could learn aneurysm-flow simulations and
+  predict velocity, pressure, and wall shear stress (WSS) for other geometries. Early work improved how
+  those fields were represented and fitted. Family leakage then revealed that a held-out geometry could
+  still be a close synthetic relative of a training geometry. The work shifted toward a more demanding
+  question: what can the model predict when every variant of the underlying source anatomy is held
+  out?
+
+
+The original goal and the current task
+
+The long-term aim remains a trustworthy surrogate for CFD-based flow and wall measurements. A
+surrogate learns from simulations so that field predictions could be obtained without running a new CFD
+solve for every query. Faster and physically useful prediction is the motivation; clinical utility and an
+overall cost advantage have not been established.[2,11]
+
+
+Dimension         Starting approach                              Current approach
+Immediate         Velocity, pressure, and reconstructed WSS      Velocity first; wall-reference validation remains
+target                                                           a separate requirement
+Main models       Transolver and a simple DeepONet baseline      Adapted upstream AB-GATr, with Transolver
+                                                                 and retrieval references
+Held-out unit     Geometry IDs; their flow conditions kept       Whole author-identified parent anatomies
+                  together
+Main question     Can features and training lower field error?   Does the result transfer to unseen parents, and
+                                                                 which changes actually help?
+
+
+Current answer
+
+The latest six runs finished on 8 October. The corrected AB-GATr baseline with global target scaling
+achieved 56.87% selected validation velocity error; inlet-speed scaling gave 57.28% and failed its
+predefined improvement criterion. Evaluation is more reliable, but substantial transfer error remains.
+These are supervised velocity runs at one mass flow (0.001 kg/s), with physics/PDE loss disabled.[10]
+The six final-test parents remain reserved. The work currently establishes an audited benchmark and
+controlled findings about failure modes. It does not yet establish a new predictive method, SOTA
+performance, or validated aneurysm-wall WSS prediction. The following pages keep the early history broad
+and explain the post-leakage decisions in greater detail.
+
+
+
+
+Major decisions, evidence, and remaining questions                                                              1
+ANEUMO / PROJECT HISTORY                                                                     8 OCTOBER 2026
+
+
+
+How the project started
+
+The scientific motivation
+
+Aneumo supplied vessel geometries and CFD flow fields. The initial objective was to train a neural
+surrogate that could predict fields across geometries and flow conditions, with WSS as a motivating
+endpoint. WSS is the tangential viscous stress exerted by fluid on the vessel wall. Because it depends on
+near-wall velocity gradients, a model can look reasonable in the bulk flow while still predicting the wall
+quantity poorly.[11]
+
+Building a learning dataset was part of the work
+
+The acquired arrays contained coordinates, pressure, and velocity; they did not provide native WSS labels.
+WSS reference targets were therefore reconstructed from nearby CFD velocities, surface normals, and a
+local gradient estimate. Analytic pipe-flow and consistency tests helped check that calculation. They did
+not independently validate its accuracy on curved aneurysm walls. Working sets reduced the number of
+interior points while retaining dense wall information, reflecting the original emphasis on wall quantities.[11]
+
+The first model comparison
+
+The early implementation compared Transolver with a simple DeepONet. Transolver aggregates
+point-cloud information through attention. The local DeepONet combined a global flow-conditioning scalar
+with a network for pointwise features. It did not contain a separate whole-vessel geometry encoder, so it
+was not equivalent to the stronger DeepONet-SwinT models discussed later in the literature review. Both
+original models produced velocity, pressure, and WSS outputs.[11]
+The immediate sequence was practical: verify that a model could fit one case, move to several geometries,
+then test coordinate representations, wall-distance information, model capacity, augmentation, and training
+settings. Fourier features and wall-distance cues produced encouraging early results. These were useful
+representation experiments, but their evaluation question was later narrowed by the ancestry audit.
+
+Where physics-informed learning fit into the plan
+
+Physics-informed operator learning was an intended extension, and physics variants were explored. It
+was not an established outcome of the early model comparison. The original WSS output was directly
+supervised; it was not automatically constrained to equal stress computed from the model’s own predicted
+velocity gradient. Likewise, Transolver’s “Physics-Attention” name does not mean that its training loss
+enforced the Navier–Stokes equations. Current parent-held-out experiments deliberately keep that loss
+disabled.[6,11]
+
+  What survives from the early work
+  The project gained data-loading, label-reconstruction, representation, training, and evaluation infras-
+  tructure. Leakage did not make every fitting experiment meaningless. It changed the generalization
+  claim that the favorable held-out scores could support.
+
+
+
+
+Major decisions, evidence, and remaining questions                                                            2
+ANEUMO / PROJECT HISTORY                                                                       8 OCTOBER 2026
+
+
+
+The turning point: what family leakage changed
+
+1. A geometry ID stopped being the unit of independence
+
+Different synthetic geometries can descend from the same base anatomy. If a training set contains one
+variant and evaluation contains its close relatives, the model is being tested partly on a familiar anatomical
+family. The original split kept each geometry’s flow conditions together, but separating geometry IDs did
+not prevent shared ancestry across partitions.
+For example, if A1, A2, and A3 descend from parent A, the new-parent experiment must assign all three
+to the same partition. Additional flow conditions of those variants inherit that assignment. A different
+parent B can then be held out as a source anatomy, rather than merely as another geometry ID.[1,3]
+
+2. Earlier scores were reinterpreted, and an invalid recovery was withdrawn
+
+A surviving early result records 19.86% velocity error and 13.83% reconstructed WSS error. These are
+within-family results, not evidence of transfer to an independent parent. Historical family-holdout reports
+showed much worse errors, but some of those figures lack surviving run artifacts and are not used here as
+a newly verified leaderboard.[1,2]
+An apparent recovery to 28.9% WSS error was explicitly withdrawn: rebuilding the data had overwritten
+the intended split before training read it. This made the lesson broader than “choose a better split.” The
+experiment had to verify which data and partition were actually loaded, preserve its manifest, and fail
+when those records disagreed. The precise date of the first leakage finding is uncertain in the surviving
+evidence; the original report’s date is not treated as a verified run timestamp.[1]
+
+3. Grouping and stratification were separated
+
+Grouping establishes the independence rule. Stratification can balance categories while assigning whole
+parent groups to partitions; it cannot repair siblings split across training and evaluation. The recovered
+metadata did not supply anatomical-location categories, so no claim of anatomical-category stratification
+is made for the current 30-parent cohort.[3,5]
+
+
+Evaluation question        What must be distinguished
+Known-parent               Predicting new variants or conditions of a parent already represented in training
+interpolation
+New-parent prediction      Holding out every descendant of the scored parent from fitting
+Deliberate morphology      Excluding a predefined anatomical category or shape range, with ancestry separation
+shift                      still enforced
+
+
+4. The meaning of progress changed
+
+Lower error became meaningful only alongside the split, available inputs, target definition, selection rule,
+and independent parent count. A harder split can raise error without demonstrating that the model
+implementation regressed. The new objective was to explain transfer failure with controlled experiments,
+not to recover an attractive historical number on an easier question.
+
+
+
+
+Major decisions, evidence, and remaining questions                                                               3
+ANEUMO / PROJECT HISTORY                                                                  8 OCTOBER 2026
+
+
+
+Rebuilding the evidence and the data
+
+5. The literature review shaped the experimental design
+
+The September 28–October 1 review compared DeepONet-SwinT, AB-GATr/LaB-GATr, PICA, and
+flow inpainting, with additional context from Hemo-MPO, HyperFlow, and transportability work. Their
+numerical results were separated by prediction target, metric, data scale, ancestry evidence, and information
+supplied at inference. Some tasks supplied known flow context; some predicted velocity rather than
+WSS. Their headline numbers could not be treated as a common target for our small parent-held-out
+experiment.[2,3]
+Three design choices followed: use velocity first to avoid adding unresolved WSS-reference error; supply
+explicit geometry and boundary information; and implement a strong upstream geometric baseline before
+proposing a new physics-informed architecture. AB-GATr was a practical reference, not a promise that
+changing architecture would reproduce another paper’s accuracy.
+
+6. Authoritative ancestry made a meaningful split possible
+
+The October 4 recovery found the dataset author’s mapping for 10,660 geometries and 427 base
+anatomies. It confirmed that the original first 40 geometries represented only two parents. Such a set
+cannot provide three nonempty, independent parent pools for training, validation, and final testing. The
+project therefore acquired a separate cohort of 30 additional parents with three variants each, selected
+under a frozen rule before inspecting outcomes.[5]
+
+
+    Partition             Parents Geometries Role
+    Training                    18            54 Fit model parameters and normalization
+    Validation                   6            18 Choose models and checkpoints during development
+    Reserved final test          6            18 Remain unused for predictive evaluation
+
+
+One fixed mass flow, 0.001 kg/s, isolated the anatomy-transfer question. Parent IDs identify source
+anatomies; they do not independently establish unique patients. Case identities, ancestry, source data, and
+the actually loaded cohort were recorded with each experiment. The reserved test fields necessarily passed
+through deterministic data preparation and integrity checks, but no test predictions or errors were used
+for model selection.[5,6]
+
+7. Native mesh connectivity corrected the prediction domain
+
+The source exports included vertices not incident to any volume cell. Treating those points as ordinary
+volume targets changed the modeled domain. The repair retained exactly vertices belonging to three-
+dimensional cells, removing 6.33% of source vertices while preserving source-row alignment and all chosen
+parent assignments. It did not discard points because their velocities were small or remove valid no-slip
+boundary points.[6]
+The rule was defined from training-case diagnosis and applied consistently to the selected cohort. This was
+a geometric data correction. Its independent accuracy benefit was not measured, and it did not establish
+CFD convergence, volume-weighted integration, or validated WSS labels.
+
+
+
+
+Major decisions, evidence, and remaining questions                                                         4
+ANEUMO / PROJECT HISTORY                                                                8 OCTOBER 2026
+
+
+
+Redesigning training and testing the first hypotheses
+
+8. Inputs became explicit and comparable
+
+The adapted AB-GATr receives centered geometry; wall/interior identity; distances to the wall, inlet,
+and outlet; flow descriptors; displacement vectors relative to inlet/outlet centers; and the prescribed
+inlet-velocity vector. Unknown interior or outlet solution values are not supplied as inputs. Scalars and
+vectors enter through separate geometric representations.[6,11]
+This uses the upstream architecture through a local adapter. It is not an exact reproduction of the
+published Aneumo experiment: our cohort, features, anchor counts, and training recipe differ. A gain
+supports this model package on our task; it does not isolate equivariance as its sole cause.
+
+9. Input context was separated from supervised query points
+
+The model predicts values at query points, but those values can depend on all geometry points supplied
+alongside them. Training on a sampled cloud and evaluating a full cloud might therefore change the
+representation. The context experiment supplied either sampled or full geometry while keeping the same
+4,096 supervised interior queries. A separate fixed-center intervention stopped the coordinate frame from
+moving with each sampled subset.[4]
+Five arms and three seeds tested those choices on the early two-parent cohort. Full context with a fixed
+center improved final training error from 27.54% to 22.66%, but final validation changed from 98.82% to
+97.25% inconsistently. Prediction sensitivity decreased without a reliable validation gain. The conclusion
+was bounded: the context issue was measurable, but that experiment did not show it explained the transfer
+failure. These scores cannot be compared directly with the later 30-parent benchmark.
+
+10. The main comparison controlled the scientific question
+
+On the corrected cohort, all model arms used the same parents, one flow, velocity target, evaluation
+locations, and 4,096 supervised queries per update. Normalization was fitted on training data. A bounded
+learning-rate screen was followed by three fresh confirmation seeds, each with 6,750 updates. Small
+training-fit diagnostics checked learnability, and their weights were discarded before benchmark training.
+Initialization, selected checkpoints, and final checkpoints were reported separately.[6]
+AB-GATr achieved 61.34% selected validation error, versus 86.37% for sampled- context Transolver and
+81.29% for full-context Transolver. Geometry retrieval gave 124.40%. These results made AB-GATr the
+strongest tested learned reference. Equal update counts did not equalize compute or prove convergence;
+AB-GATr was substantially more expensive per run.
+
+11. Parent diversity was tested at equal geometry count
+
+The study compared 18 parents with one variant each against six parents with three variants each: 18
+training geometries in either arm. Three predetermined subset draws shared the validation set and training
+allowance. Wider parent coverage gave 69.16% selected error versus 73.90%, improving in all three draws.
+Those draws used one optimization seed and the earlier pooling/anchor policy. They motivate rechecking
+independent-parent coverage under corrected evaluation; they do not establish a general scaling law.[6]
+
+
+
+
+Major decisions, evidence, and remaining questions                                                      5
+ANEUMO / PROJECT HISTORY                                                                   8 OCTOBER 2026
+
+
+
+Two different ordering failures, two different repairs
+
+12. Local neighbor membership depended on anchor-list order
+
+Anchors are representative points used inside the model. In the first diagnostic, the weights and physical
+anchor set stayed fixed while their list order changed. The capped radius search could then assign a surface
+point to different anchors. Predictions changed by 6.27–13.66% even though the physical problem had
+not changed. These are prediction-disagreement measurements, not validation errors or promised
+accuracy gains.[6,7]
+The replacement selected the nearest eligible anchors within the radius, including exact cutoff ties. It
+corrected the measured neighbor-order effect, but changed the graph used by the model, so a new training
+baseline was required. The recipe reached 55.90% selected error, compared with 61.34% previously. Its
+selected learning rate had also changed.
+
+13. A matched-rate experiment limited the claimed improvement
+
+Three fresh original-pooling runs at the new rate reached 57.89%. Along the sequence tested, the 5.44-
+percentage-point gain separated into 3.45 points from raising the learning rate under original pooling and
+1.99 points from changing pooling at the matched rate. Interactions were not fully tested. Most of the
+initial apparent gain could therefore not be credited to the pooling change alone.[8]
+
+14. Mesh-row order still changed the physical anchors themselves
+
+Correct neighbor selection did not guarantee correct anchor selection. Evaluation anchors were chosen at
+evenly spaced row indices, so reordering the mesh changed which physical points became anchors. With
+fixed weights, surface/interior/joint row permutations changed predictions by 2.21–10.96%. A control
+remapped both ordered anchor lists to preserve their physical points; prediction disagreement then fell
+below 3.047 × 10−7 . This identified the remaining measured source of order sensitivity.[8]
+
+
+Failure            What arbitrary reordering changed            Repair
+Neighbor search    Which anchors received messages, with the    Choose nearest eligible neighbors
+                   physical anchor set unchanged
+Anchor selection   Which physical points became anchors         Choose evaluation anchors from geometry
+
+
+15. Geometry-based evaluation was verified before further training
+
+The new selector starts from the point farthest from an accurately summed centroid and adds farthest
+points. Ambiguous ties are rejected instead of broken using row identity. Frozen-weight permutation,
+rotation, and rebuilt-input replays passed on three prescribed training geometries. Selection itself passed
+on all 72 training/validation meshes; those full replays were not repeated on all 72. The evidence does not
+establish arbitrary-remeshing or universal finite-precision rotation invariance.[9]
+Training retains random anchors. The new rule changes evaluation and checkpoint selection. Fresh global
+reruns produced different learned weights despite paired seeds and query schedules, so their score shift also
+includes training variation. A pure accuracy attribution still requires comparing both evaluation policies
+at identical saved weights.
+
+
+
+
+Major decisions, evidence, and remaining questions                                                         6
+ANEUMO / PROJECT HISTORY                                                                           8 OCTOBER 2026
+
+
+
+The latest experiment and the current results
+
+16. Inlet-speed scaling tested a specific training hypothesis
+
+Global scaling divides velocity targets by one scalar fitted on training fields. The alternative divides each
+case’s targets by its known mean inlet speed U , then multiplies predictions by U to recover physical units.
+The boundary condition supplies U without revealing the unknown interior solution. Even at fixed mass
+flow, inlet speed can vary with inlet geometry.
+This changes learning, not just reporting units: squared normalized error weights physical errors approxi-
+mately by 1/U 2 . Geometry and boundary-input normalization remained unchanged; no governing-equation
+constraint was added. Three global and three inlet-scaled runs used the same parent split, seeds, query
+sequences, LR 3 × 10−4 , and 6,750-update budget.[10,11]
+
+
+Model / experimental setting                                                    Selected val.   Final val.   Final train
+Transolver, sampled context                                                     86.37 ± 2.69        86.93         30.64
+Transolver, full context                                                        81.29 ± 0.57        83.08         21.34
+AB-GATr, original pooling, LR 10−4                                              61.34 ± 0.31        62.00         28.92
+AB-GATr, original pooling, LR 3×10−4                                            57.89 ± 2.54        58.11         18.78
+AB-GATr, nearest support, index anchors                                         55.90 ± 2.97        56.26         17.91
+AB-GATr, geometry anchors, global                                              56.87 ± 3.03        57.79         21.25
+AB-GATr, geometry anchors, inlet scaling                                        57.28 ± 2.14        58.24         21.18
+
+
+All entries are percentages on the corrected 30-parent cohort. ± is sample standard deviation across three optimization
+seeds, not uncertainty over independent anatomy populations. These are successive comparisons with declared
+differences, not one isolated intervention. The last three rows use LR 3 × 10−4 .
+
+How to read the metric
+
+Each geometry’s vector error is 100∥ub − u∥2 /∥u∥2 . Errors are averaged within each parent, then across six
+validation parents. Spatial weighting is by points, not volume. A zero-velocity field scores 100%; 57% error
+does not mean 43% classification accuracy. “Selected” is the best validation checkpoint; “final” is the end
+of the fixed budget.[6,10]
+
+Outcome: the normalization hypothesis did not pass
+
+All six runs completed at 09:57 UTC on 8 October (4:57 a.m. Chicago), after about 9 hours 16 minutes.
+Inlet scaling increased selected error by 0.41 percentage points, a 0.72% relative worsening. Only one of
+three seeds and two of six mean parent errors improved. The gate required a 10% relative mean reduction,
+all three seeds favorable, and at least four parents improved. All three criteria failed.[10]
+The fastest-reference 10% speed ratio improved from 0.699 to 0.734, but direction error worsened from
+29.46◦ to 31.09◦ with low-speed exclusions. Better speed magnitude did not yield lower vector error. This
+rejects the tested fixed-rate, fixed-budget recipe as the new default; it does not prove all inlet-normalization
+strategies ineffective. The working reference remains geometry-based evaluation with global scaling.
+
+
+
+
+Major decisions, evidence, and remaining questions                                                                    7
+ANEUMO / PROJECT HISTORY                                                                    8 OCTOBER 2026
+
+
+
+What the project is doing now, and what comes next
+
+A more credible question, with a remaining transfer gap
+
+The project is now testing reliable velocity prediction across source anatomies, while preserving WSS
+as a longer-term endpoint. The roughly 21% final-training versus 58% final-validation gap points to a
+substantial transfer problem. Coverage, representation, and optimization remain possible contributors; the
+results neither identify one unique cause nor prove convergence.
+Authoritative ancestry, corrected evaluation, and strong baselines make later method claims testable. A
+substantial contribution still requires reproducible gains or capabilities on independent parent holdouts,
+validated physical outputs, and a methodological explanation. Those predictive-method claims remain
+unproven.
+
+1. Keep the corrected baseline and isolate evaluation effects
+
+Retain nearest-support AB-GATr with geometry-based evaluation and global scaling. Close this normaliza-
+tion arm. Before attributing the score change to anchor selection, compare both policies using the same
+saved weights; paired training seeds did not reproduce identical learned weights. Preserve selected and
+final metrics, and do not return to an order-sensitive evaluator merely because its reported score was lower.
+
+2. Strengthen parent-disjoint development replication
+
+The same six validation parents have influenced many decisions. Predetermined folds within the existing
+24 development parents could each hold out six parents and train on the remaining 18. Keep all siblings
+together and refit normalization only on each fold’s training data. Start with the frozen baseline, set
+the compute allowance and metrics in advance, and keep the six final-test parents reserved. These folds
+provide broader development evidence, not a newly untouched external test.
+
+3. Recheck the independent-parent coverage hypothesis
+
+Repeat the informative equal-count diversity comparison under the corrected pipeline and additional
+holdouts, controlling geometry count and training exposure. Use saved fields to distinguish speed, direction,
+and regional errors and relate them to geometry and inlet information. If the coverage pattern persists,
+prioritize a bounded acquisition of independent parents over more variants of familiar ones. Any new
+architecture or physics intervention should then address a specific diagnosed failure under a matched
+comparison.
+
+4. Return to WSS through reference validation
+
+Bulk-velocity accuracy does not validate a wall gradient. Recover native or independently verified wall
+traction, resolve units and fluid conventions, check mesh/gradient sensitivity, and define a surface-area-
+weighted wall endpoint. Only then compare direct WSS prediction, stress derived from predicted velocity,
+or physics-informed consistency losses.[2,6,11]
+These next experiments are recommendations. No new training was launched as part of revising this report.
+
+
+
+
+Major decisions, evidence, and remaining questions                                                          8
+ANEUMO / PROJECT HISTORY                                                                       8 OCTOBER 2026
+
+
+
+Evidence and interpretation boundaries
+
+This retrospective uses preserved project reports, implementation, and verified run artifacts. The early
+phase is summarized broadly; the post-leakage sequence explains what was changed, why, and what the
+results established. Routine setup, operational restarts, and small code edits are omitted. Uncertain early
+dates are left uncertain. The result snapshot is current through 8 October 2026.
+
+Source records
+Paths are relative to the project root unless stated otherwise.
+
+ [1] Leakage finding and withdrawn recovery. reports/family_leakage/family_leakage.tex; surviving
+     early result: runs/gen_g_pesdf_h512_warm/result.json. The old report’s abstract repeats an improvement
+     its later text retracts; that improvement is excluded here.
+
+ [2] Literature-informed reset. papers_review_aneumo/ASSESSMENT_AND_NEXT_STEPS.md and papers_revie
+     w_aneumo/DETAILED_NEXT_STEPS.md. Their role is summarized here; this is not a new exhaustive literature
+     search.
+
+ [3] Split methodology. papers_review_aneumo/TRAIN_TEST_SPLIT_LITERATURE_REVIEW.md.
+
+ [4] Pilot and context experiment. benchmarks/PILOT_RESULTS_20261004.md and benchmarks/CONTEXT_R
+     ESULTS_20261004.md.
+
+ [5] Ancestry and new cohort. benchmarks/ancestry_recovery_20261004/ANCESTRY_RECOVERY.md.
+
+ [6] Domain correction, baseline comparison, and diversity. benchmarks/PARENT_EXPERIMENT_20261004.
+     md; results: runs/parent_final_20261006/analysis/summary.md.
+
+ [7] Nearest-support comparison. runs/pooling_followup_20261006/remote_snapshot/pooling_stage_2
+     0261006/queue/summary.json.
+
+ [8] Matched-rate and row-order evidence. runs/parent_followup_20261007/matched_lr_snapshot/summ
+     ary.json; runs/parent_followup_20261007/batch_order/results.json.
+
+ [9] Geometry-anchor verification. runs/parent_followup_20261008/geometry_replay_20261008/results
+     .json; runs/parent_followup_20261008/geometry_coverage_resolved.json.
+
+[10] Latest completed comparison and independent audit. runs/parent_followup_20261008/completion
+     _snapshot/. Primary scores and gates recompute exactly; fresh spatial reductions differ only at floating-point
+     precision. The audit also records rerun weight differences.
+
+[11] Original project and executed model/data definitions. RESULTS.md; audit/DATA_AUDIT.md; src/wss.
+     py; src/models.py; src/dataset.py; src/train_gen.py. Old interpretations are not adopted uncritically;
+     current code resolves feature definitions, normalization, separate targets, and physics-loss settings.
+
+Limits that apply throughout
+
+Current headline results are steady-velocity development scores at one flow, on six repeatedly used
+validation parents. Repeated seeds do not add independent anatomies. Final-test predictive evaluation
+remains unused. Deliberately shifted morphology, external clinical flow, validated aneurysm-wall WSS,
+and universal mesh invariance have not been established. Parent ancestry is not proof of independently
+verified patient identity. Numerical stability, lower error, and scientific novelty are separate claims.
+
+
+
+
+Major decisions, evidence, and remaining questions                                                               9
+

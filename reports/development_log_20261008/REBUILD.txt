@@ -1,0 +1,15 @@
+Files
+  DEVELOPMENT_LOG.txt   Concise chronological development log
+  development_log.pdf   Expanded project history, methodology, results, and next steps
+  development_log.tex   Editable LaTeX source; no external figures required
+
+Build with a standard TeX Live installation or upload development_log.tex to
+Overleaf. From this directory:
+
+  pdflatex -interaction=nonstopmode -halt-on-error development_log.tex
+  pdflatex -interaction=nonstopmode -halt-on-error development_log.tex
+
+The report describes the project as of 8 October 2026. Its next experiments are
+recommendations, not newly executed work. Source records are on the final page.
+The early project is summarized broadly; the post-leakage work is explained
+in greater detail. The preceding shorter version is kept in previous_version/.

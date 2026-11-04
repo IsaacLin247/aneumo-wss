@@ -1,0 +1,89 @@
+ANEUMO DEVELOPMENT LOG — MAJOR DECISIONS
+Verified through 8 October 2026
+
+The project changed from optimizing held-out geometry scores to testing whether
+the model transfers to unseen source anatomies.
+
+1. FAMILY LEAKAGE DISCOVERED — initial execution date uncertain
+   Reclassified favorable earlier scores as within-family interpolation.
+   Related variants could cross the old split. A later apparent 28.9% WSS
+   recovery was withdrawn because rebuilding the data overwrote that split.
+   Decision: preserve the negative evidence and audit the executed partitions.
+
+2. LITERATURE AND SPLIT REVIEW — September 28–October 1
+   Separated velocity prediction, WSS, and context-assisted flow inpainting.
+   Compared available inputs, training scale, metrics, and ancestry evidence.
+   Decision: group by authoritative parents before optional stratification;
+   establish a boundary-conditioned, equivariant velocity baseline before new
+   PIDON/physics/WSS claims. Stratification alone does not remove family leakage.
+
+3. CONTEXT HYPOTHESIS TESTED — October 2–4
+   Tested full input and fixed coordinate centers in a 15-run experiment.
+   Training fit improved, but validation improvement was inconsistent.
+   Decision: retain the finding as a controlled negative result. These early
+   experiments used a different, much smaller cohort than the current benchmark.
+
+4. AUTHORITATIVE ANCESTRY AND NEW BENCHMARK — October 4
+   Recovered the author's mapping of 10,660 geometries to 427 base anatomies.
+   Confirmed that the first 40 geometries came from only two parents.
+   Acquired 30 additional parents × 3 variants and froze an 18/6/6 parent split:
+   54 training, 18 validation, 18 reserved-test geometries at one fixed flow.
+   Parent IDs identify source anatomies, not independently verified patients.
+
+5. GEOMETRIC DOMAIN AND STRONG BASELINES — October 4–6
+   Removed source vertices unused by volume cells, using connectivity rather
+   than velocity thresholds. Preserved case identities, field alignment, and
+   parent assignments. Compared Transolver, full-context Transolver, AB-GATr,
+   and geometry retrieval on the same parent-exclusive task.
+   Selected validation velocity errors: 86.37%, 81.29%, 61.34%, and 124.40%.
+   At equal geometry count, more independent parents beat more variants in all
+   three prescribed subset draws; one optimization seed limits that conclusion.
+
+6. POOLING REPAIR AND LEARNING-RATE ATTRIBUTION — October 6–7
+   Found prediction changes when the same physical anchors were reordered.
+   Replaced order-sensitive capped neighbor selection with nearest support.
+   Follow-up separated the apparent 5.44-point gain: 3.45 points came from the
+   learning-rate change; 1.99 points came from pooling at the matched rate.
+
+7. GEOMETRY-BASED EVALUATION ANCHORS — October 7–8
+   Found a second dependence on mesh row order through anchor selection.
+   Geometry-based selection passed the prescribed ordering, rotation, and raw
+   preprocessing replays. Training still uses the existing random anchors.
+   Decision: adopt the corrected evaluation despite a slightly worse score.
+   This is an evaluation correction, not a new architecture or gradient rule.
+   Fresh runs did not recreate identical learned weights despite paired seeds.
+   A same-checkpoint comparison is needed to isolate its accuracy effect.
+
+8. INLET-SPEED NORMALIZATION TESTED — October 8
+   All six fresh runs completed at 04:57 Chicago time (09:57 UTC), after about
+   9 hours 16 minutes. Three global-scale and three inlet-scale runs used the
+   same seeds, learning rate, training budget, and supervised query sequences.
+   Global: 56.87 ± 3.03% selected validation velocity error.
+   Inlet-scaled: 57.28 ± 2.14%.
+   Normalization improved only 1/3 seeds and 2/6 validation parents and failed
+   the declared gate. Better speed magnitude accompanied worse direction.
+   Decision: retain geometry-based evaluation with global target scaling.
+
+CURRENT STATE
+The pipeline and evaluation are much more credible, but generalization remains
+weak: roughly 21% final training error versus 58% final validation error. These
+are parent-macro relative-L2 velocity errors, not classification accuracy or WSS
+scores. The six validation parents have been reused extensively. The six final-
+test parents remain reserved. No SOTA or novel predictive method is established.
+Current runs are supervised velocity prediction at mass flow 0.001 kg/s;
+PDE/physics loss is disabled.
+
+RECOMMENDED NEXT STEPS — not launched by this documentation task
+1. Freeze the corrected global-scale baseline and close this normalization arm.
+   Compare anchor policies at identical saved weights before attributing their
+   accuracy difference to evaluation alone.
+2. Test robustness across predetermined parent-disjoint development folds,
+   preserving the reserved test parents.
+3. Revalidate the independent-parent coverage hypothesis with the corrected
+   pipeline, matched geometry count, and controlled training exposure. Use
+   saved fields to distinguish speed, direction, and regional failure modes.
+4. Reopen WSS only after independent wall-traction/label and mesh validation.
+   Current WSS labels were reconstructed from CFD velocity gradients.
+
+The companion development_log.pdf explains the decisions and evidence in six
+pages. development_log.tex is the editable, self-contained LaTeX source.

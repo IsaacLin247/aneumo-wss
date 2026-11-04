@@ -1,0 +1,34 @@
+{
+  "scope": "Nine-page expanded project history: broad origins, detailed post-leakage methodology, current results, and next steps. Primary metrics verified against completed artifacts; no new training launched.",
+  "as_of": "2026-10-08",
+  "verified_pages": 9,
+  "latex_layout_warnings": 0,
+  "evidence_paths_verified": 22,
+  "current_run_status": "complete",
+  "current_metrics_percent": {
+    "global": {
+      "selected_parent_macro": 56.87,
+      "last_parent_macro": 57.79,
+      "last_train_parent_macro": 21.25
+    },
+    "persample": {
+      "selected_parent_macro": 57.28,
+      "last_parent_macro": 58.24,
+      "last_train_parent_macro": 21.18
+    }
+  },
+  "metrics_source": "runs/parent_followup_20261008/completion_snapshot/",
+  "visual_review": "All nine rendered pages inspected; revised pages 1 and 3 reinspected after final factual corrections.",
+  "test_evaluations": 0,
+  "summary_sha256": {
+    "global": "2f93544518a7cb562a5a64fec17a1e72e98af388ab161959e3e72c908a5b4953",
+    "persample": "8ac0d80362cbf189855610b5930dafe5d828e326241dab77a16dabaf75bd171b"
+  },
+  "remote_audit_sha256": "ee6b55f658945dc4dbb9c12d9203a81b6c41a1310c946a801ad9f34772df5172",
+  "files_sha256": {
+    "development_log.pdf": "58f97f938f88eaf80c8d167e54ee4abf4f6b5db866a07151c3d7845a99014451",
+    "development_log.tex": "c91575651acd8e31a9cb369a594e50dab7cbda9588259280951b9efd1837448e",
+    "DEVELOPMENT_LOG.txt": "5ad8b1e545c28a64c54a9384ec52b047504ecf66b4e23a7f2105b79521368e8c",
+    "REBUILD.txt": "b176c61dda674170dbf970f57b2380fff035156fcf3fca5d1573d57d4cd6c227"
+  }
+}
