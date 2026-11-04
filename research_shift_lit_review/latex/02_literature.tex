@@ -1,0 +1,109 @@
+\section{Literature: what prediction studies have already achieved}
+
+\subsection{Large datasets help, but synthetic scale is not anatomical independence}
+
+The inspected Aneumo manuscript (arXiv:2505.14717v1) describes 10,660 aneurysm geometries generated from 427 anatomical parents and eight steady flow settings, totaling 85,280 simulations \cite{Li2025Aneumo}. Many morphed shapes can densely sample a small number of anatomical neighborhoods. Neither a random mesh split nor a large simulation count establishes generalization to new patients. The manuscript's real-case evaluation is not, by itself, verification of parent separation in this local working set.
+
+Dataset versions also affect what can be reused. The indexed Aneumo repository now advertises precomputed WSS for 95,940 flow cases, but mixed availability language and failed direct artifact retrieval did not establish a downloadable, version-pinned stress release during this review. The new project must inspect the actual acquired files, solver outputs, and provenance rather than treating either the old ``no WSS'' assumption or the new advertised availability as settled.
+
+AneuG-Flow supplies a complementary synthetic intracranial benchmark: the final paper reports 14,000 steady and 200 pulsatile cases from a generative model trained on 109 middle-cerebral anatomies, with velocity, pressure, and WSS outputs \cite{Ding2025AneuGFlow}. Released standardized surface WSS is interpolated from solver output, so it must not be treated as native traction at every sample. This generative construction also does not imply a simple independent-parent split for generated cases. Its value here is testing a different geometry/solver distribution. Source overlap and preprocessing compatibility must be checked before calling it an external test.
+
+AnXplore reports fluid--structure-interaction simulations for 101 real-derived aneurysm sacs attached to a shared idealized toroidal parent artery \cite{Goetz2024AnXplore}. These are not 101 independently observed complete vascular trees. Richer physical datasets exist, but their different wall assumptions and inputs can complicate a controlled steady-flow method study. Treat this resource as a possible later portability experiment, not as a reason to add wall mechanics to the initial scope.
+
+\subsection{Forward prediction: the architectural space is crowded}
+
+Suk and colleagues developed SE(3)-equivariant mesh networks for vector wall shear, with experiments on pulsatile flow, inflow conditioning, and remeshing \cite{suk2024equivariant}. Their predominantly synthetic coronary setting and limited real-anatomy evaluation leave important transfer questions, but rotation-aware WSS prediction is already established. Exact rotations remain a useful implementation property; they do not supply a new scientific claim.
+
+Lannelongue and colleagues' 2026 physics-constrained graph model is especially close to the original project \cite{lannelongue2026physics}. It uses 105 semi-idealized aneurysm geometries, predicts transient flow, derives WSS from velocity, and evaluates sac-related stress outputs. The reported 50-step velocity error rises from approximately 1.6\% in the original test setting to 11\% across four real cases. Its local WSS errors use maximum-based normalization rather than the local project's relative $L_2$ metric. This is evidence of a generalization challenge, not a directly comparable leaderboard number.
+
+Sheng and colleagues' geometry-aware PointNet uses wall-distance information on 984 idealized cerebral bifurcation aneurysms \cite{sheng2026pointnet}. The accessible abstract reports peak-systolic snapshot prediction and WSS relative $L_2$ error of 23.9\%, with degradation on non-idealized geometry. Full methods access was unavailable, so its split details and ambiguous out-of-distribution error pair are not overinterpreted here. A point network plus wall-distance features is already direct prior art.
+
+Rygiel and colleagues study abdominal-aortic WSS prediction with explicit geometry, mesh, inflow, and topological variations \cite{Rygiel2025WSS}. The inspected preprint distinguishes 100 training/validation patients from an external longitudinal collection of 118 scans belonging to 29 patients; scans must not be counted as 118 independent people. This broader evaluation challenges any claim that unseen-geometry or remeshing WSS generalization has never been investigated. Its anatomy and shift design nevertheless differ from intracranial sac-threshold measurements.
+
+D'Inverno and colleagues' mesh-informed reduced-order work further establishes learning of aneurysm hemodynamic indicators and related risk-oriented outputs \cite{DInverno2025Mesh}. The use of a clinically motivated output is therefore not sufficient novelty. Such outputs still require a clear distinction between prediction of a CFD quantity and validation of a clinical outcome.
+
+Weidner and colleagues' 2026 inpainting preprint uses Aneumo for context-conditioned velocity completion and local geometry edits \cite{weidner2026inpainting}. It deliberately separates nearby sequential geometry ranges and holds out flow conditions. That is stronger than a naive random split, although authoritative patient-parent independence is not established by the reported ranges alone. Its external AneuG test uses temporal averaging and fitted scale alignment; its limitations explicitly exclude pressure and WSS. The open opportunity is therefore more specific than ``reuse flow after a geometry change'': it concerns verified wall measurements and the decision to correct them.
+
+\subsection{Synthesis of the forward literature}
+
+Across these studies, the most credible unresolved problem is not the existence of a fast neural forward map. It is whether the map preserves the particular wall-derived measurement needed on an anatomy or input distribution that differs from training. This review infers that a measurement-focused study is a better use of the current project than another feature/architecture combination. That inference still needs a pilot: some normalized area measurements may already be robust even when local stress errors look severe.
+
+\section{Literature: the reference and endpoint are part of the problem}
+
+\subsection{Wall stress is a derived numerical quantity}
+
+Brunátová and colleagues directly study finite-element WSS evaluation, including stress projection and boundary-flux approaches \cite{Brunatova2025WSS}. Their results make polynomial order, mesh resolution, and the stress-evaluation procedure part of the measurement definition. A wall-gradient estimate from downsampled velocity cannot simply be treated as unquestioned ground truth. This is the most immediate methodological reading for the project.
+
+Evju and colleagues already examined the robustness of common hemodynamic indicators, including low-shear area, under numerical-resolution changes in 38 middle-cerebral aneurysms \cite{Evju2017Resolution}. Consequently, ``low-shear area is numerically sensitive'' is not a new discovery. A new study must identify a previously unestablished \emph{surrogate failure and remedy}, or provide a substantially stronger reusable evaluation, beyond reproducing that observation.
+
+The international aneurysm CFD challenge found substantial dispersion across participating workflows \cite{ValenSendstad2018Challenge}. Table 3 reports coefficients of dispersion for sac-mean WSS and low-shear area of approximately 48\%/63\%, versus 18\%/29\% for the corresponding normalized definitions. For low-shear area this changes an absolute stress cutoff to a parent-relative cutoff, rather than simply rescaling the area. These are workflow-dispersion statistics in a specific challenge, \emph{not universal CFD error floors} or uncertainty bounds on this project's labels. They motivate controlling the workflow and reporting dimensional as well as normalized outputs.
+
+MATCH examined how morphology extraction affects calculated hemodynamics \cite{Voss2019MATCH}. More recently, Voß and colleagues varied eight workflow factors in four cases, including choices related to the aneurysm ostium and parent-vessel reference \cite{Voss2025Workflow}. This creates a direct link to the proposed sac/parent measurements: the masks and normalization segment are scientific inputs. Freeze them for the central surrogate-error experiment, then vary them explicitly in a sensitivity study if time allows.
+
+\subsection{Boundary conditions and physiology cannot be hidden in a scalar}
+
+Patient-specific versus generalized inflow can change aneurysm hemodynamics \cite{Jansen2014Inflow}; cerebrovascular outflow strategy also warrants deliberate treatment \cite{Chnafa2018Outflow}. A surrogate conditioned only on Reynolds number cannot distinguish all different inlet profiles or outlet splits with that same number. Thus a generalization test is meaningful only when the input representation actually specifies the family of boundary-value problems being tested.
+
+Steady approximations have been studied as approximations to aneurysm flow \cite{Geers2014Steady}. Their existence supports a narrowly defined steady pilot, but not claims about cycle-resolved phenomena. If the final endpoint is TAWSS, the reference is the time average of stress \emph{magnitude}, not generally the stress derived from a time-averaged velocity field. Every data transformation should preserve that distinction.
+
+Multifidelity uncertainty is established in cardiovascular simulation. Gao, Zhu, and Wang combine high- and low-fidelity models with an empirical surrogate-error assessment \cite{gao2020bifidelity}. Fleeter and colleagues study multilevel/multifidelity uncertainty propagation and include thresholded low-WSS surface quantities \cite{Fleeter2020Multifidelity}. Therefore, neither uncertainty in hemodynamic endpoints nor reducing simulation expense through mixed fidelity is an untouched direction. The new project needs a different question about \emph{per-query surrogate error and correction under anatomy shift}.
+
+\subsection{Clinical motivation does not establish a clinical prediction task}
+
+The longitudinal study by Boussel and colleagues associated regional aneurysm growth with low WSS \cite{Boussel2008Growth}. Later work by Karnam and colleagues examines competing growth patterns and hemodynamic associations \cite{Karnam2025Growth}. Together these studies support biological motivation while warning against a universal ``low stress means growth'' rule. A model trained on CFD and synthetic morphs has no longitudinal outcome labels with which to validate growth or rupture prediction.
+
+MacDonald and colleagues use unsupervised shape interpolation to study sensitivity of hemodynamic indicators to aneurysm geometry \cite{MacDonald2023Morphing}. That is a direct precedent for morphology-sensitivity experiments. It also clarifies the valid interpretation of synthetic morphs: they can probe a computational response to controlled geometry variation, but they are not observations of biological progression. A growth-prediction pivot would need real longitudinal images, well-defined forecasting inputs, and outcome validation beyond the current folder.
+
+\subsection{Why inverse flow is not the preferred immediate pivot}
+
+Sparse-data near-wall reconstruction with PINNs is established by Arzani, Wang, and D'Souza \cite{Arzani2021NearWall}. Vascular denoising/super-resolution and inverse Navier--Stokes reconstruction from PC-MRI have also been developed \cite{Sautory2024Denoising,Kontogiannis2023PICS}. A forward model trained on subsampled CFD points does not become an inverse method unless measured values enter its inference problem.
+
+Recent 2026 preprints raise the novelty bar further: Gormezano and Shadden formulate Bayesian finite-element flow reconstruction with uncertainty; Elhadidy and colleagues reconstruct stress from concentration using differentiable physics and PINNs; Radišić and colleagues investigate high-resolution reconstruction of flow indicators \cite{Gormezano2026Bayesian,Elhadidy2026Concentration,Radisic2026Reconstruction}. These are promising research areas, but an immediate pivot would introduce observation modeling, unknown boundary conditions, identifiability, and experimental validation at once. Given the February target and the existing forward-data scaffold, the measurement-reliability direction is the more controlled first choice.
+
+\section{Literature: error estimation and uncertainty define the novelty boundary}
+
+\subsection{Goal-oriented estimation and neural adjoints}
+
+The dual-weighted-residual framework uses the sensitivity of a chosen output to weight residuals \cite{becker2001dwr}. Roth and colleagues already use neural networks in adjoint computation \cite{roth2022adjoint}. Minakowski and Richter study error estimation for neural variational approximations, while explicitly distinguishing useful estimates from guaranteed upper bounds \cite{minakowski2023deepritz}. An empirically accurate signed estimator is not automatically a certificate.
+
+E2N learns local goal-error indicators for mesh adaptation using coarse physics and adjoint information \cite{wallwork2022e2n}. Chakraborty and colleagues extend neural DWR ideas to multiple goals, including incompressible-flow examples \cite{chakraborty2025multigoal}. Recent goal-oriented PINN sampling is another adjacent direction, although this review inspected that preprint only at abstract level \cite{govoeyi2026sampling}. These precedents rule out broad first claims for learned adjoints, learned residual weights, multiple goals, or goal-directed sampling.
+
+\subsection{Residual correction and adaptive numerical intervention}
+
+Cao and colleagues analyze residual correction for neural operators in inverse problems, and Jha develops an architecture-independent corrector for nonlinear variational problems \cite{cao2023residual,jha2024corrector}. Their examples and analyses do not directly solve the curved-wall, hard-threshold aneurysm task, but they establish the principal numerical correction mechanism.
+
+Spectral-Refiner provides another route to physics-based operator refinement in spatiotemporal flow problems \cite{cao2025spectral}. The ANCHOR preprint uses monitored residual information to trigger temporary numerical interventions during operator time marching \cite{roy2026anchor}. Its adaptive handoff is relevant prior art even though its temporal benchmarks differ from steady sac measurements. Qiu and colleagues' variationally correct operator learning emphasizes residual norms with error equivalence under specified settings \cite{qiu2025variational}. None of these results licenses calling an arbitrary point-cloud residual an error bound for aneurysm traction.
+
+The implication is practical: a new learned estimator must beat conventional correction and a solver warm start, not just improve an uncorrected neural baseline. Otherwise the added model may be unnecessary.
+
+\subsection{Conformal inference, excursion sets, and active learning}
+
+Ma and colleagues establish calibrated uncertainty for operator learning \cite{ma2024conformal}. Jia and colleagues apply multi-granularity conformal methods to automotive pressure and WSS predictions from operator architectures, including Transolver variants \cite{jia2026conformal}. The latter's case score is a within-case percentile, not a spatial maximum, and its discussion does not establish arbitrary out-of-distribution coverage. This directly rules out a generic ``Transolver plus conformal WSS uncertainty'' novelty claim.
+
+Thresholded-field uncertainty also has established statistical foundations. Bolin and Lindgren study joint excursion and contour regions \cite{bolin2015excursion,bolin2018excursions}. Brunel and colleagues' September 2026 preprint develops active learning for confidence regions of functional excursion sets, including surface-field examples \cite{brunel2026excursion}. Treating low-shear regions as excursion sets is a useful formulation, but not a new mathematical concept.
+
+In hemodynamic learning specifically, Rygiel and colleagues compare acquisition strategies for reducing simulation requirements \cite{Rygiel2026Active}. Active learning should therefore be a later efficiency extension, not an additional novelty claim attached to an unvalidated core method. First show what error is being detected and corrected.
+
+\subsection{Closest-prior-art matrix}
+
+{\small
+\begin{longtable}{P{0.23\textwidth}P{0.33\textwidth}P{0.36\textwidth}}
+\toprule
+Prior work & Already established & What a new study must add \\
+\midrule
+\endfirsthead
+\toprule Prior work & Already established & What a new study must add \\
+\midrule
+\endhead
+Suk; Lannelongue; Sheng & Geometry-aware or physics-constrained WSS/flow prediction. & Verified measurement error on independent anatomy, not another feature combination. \\
+Rygiel; Weidner & Important geometry, input, or context-shift evaluations. & Anatomical provenance plus wall-measurement consistency and numerical recovery. \\
+Evju; Brunátová; Voß & Numerical and workflow sensitivity of wall-derived indicators. & A distinct surrogate-error mechanism and demonstrably useful response. \\
+Cao; Jha; ANCHOR & Residual correction and adaptive neural/numerical computation. & A superior complete error--cost tradeoff for the chosen wall measurement. \\
+Roth; E2N; Chakraborty & Neural adjoints, learned error indicators, and multiple goals. & Demonstrated benefit over one primal correction, reused classical solves, and direct error regression. \\
+Ma; Jia & Operator and surface-WSS conformal uncertainty. & Correct parent-level target, honest shift tests, and additional information beyond direct calibration. \\
+Bolin; Brunel & Spatial excursion uncertainty and targeted acquisition. & A specific, validated wall-traction problem; not threshold terminology alone. \\
+\bottomrule
+\end{longtable}
+}
+
+The located literature does not establish the exact proposed end-to-end combination on independently held-out intracranial anatomies. That observation is \emph{insufficient to prove novelty}. The defensible publication opportunity is the conjunction of a new demonstrated failure mechanism, a justified remedy, and a convincing numerical comparison. A final exact-method literature check is required once the pilot fixes the actual contribution.

@@ -1,0 +1,29 @@
+{
+  "validated_utc": "2026-09-18T04:34:06.445116+00:00",
+  "pdf": "reassessment.pdf",
+  "pages": 21,
+  "pdf_sha256": "630fe3916bf399377b6d7f808d0b01635c04dc70b3a8445da881f8a02be0ba14",
+  "cited_references": 45,
+  "printed_references": 45,
+  "missing_citations": [],
+  "duplicate_cited_dois": {},
+  "latex_warnings_or_layout_issues": [],
+  "biber_issues": [],
+  "visual_review": "All 21 pages rendered and inspected in two contact sheets; no clipping, blank pages, missing sections or unreadable diagrams observed.",
+  "prior_review_pdf_unchanged": true,
+  "prior_review_pdf_sha256": "84ee991a7005eaafd342d9580fe19b352d70cd686803687df3478c1e591372a2",
+  "legacy_snapshot_verification": {
+    "verified_utc": "2026-09-18T04:34:06.333615+00:00",
+    "files_checked": 348,
+    "symlinks_checked": 1,
+    "bytes_checked": 237630008,
+    "failures": [],
+    "passed": true
+  },
+  "original_archived_paths_changed": [],
+  "tracked_git_diff": "",
+  "new_experiments_performed": false,
+  "public_data_payloads_downloaded": false,
+  "scientific_status": "Literature-based advisory proposal; mechanism untested; novelty conditional on results and further prior-art checking.",
+  "passed": true
+}

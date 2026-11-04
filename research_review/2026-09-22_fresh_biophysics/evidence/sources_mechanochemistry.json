@@ -1,0 +1,152 @@
+[
+  {
+    "id": "MC01",
+    "title": "Enhanced processivity and collective force production of kinesin-1 at low radial forces",
+    "year": 2026,
+    "status": "peer-reviewed; eLife version of record July 20; earlier reviewed preprints",
+    "url": "https://elifesciences.org/articles/109012",
+    "access_level": "primary article, figures and version history",
+    "claim": "Assay radial force changes inferred motor processivity and collective force; biological result already published.",
+    "route": "motor_mechanochemistry"
+  },
+  {
+    "id": "MC02",
+    "title": "Enhanced processivity and collective force production of kinesin-1 at low radial forces: raw data",
+    "year": 2026,
+    "status": "public dataset; Dryad February 11",
+    "url": "https://datadryad.org/dataset/doi:10.5061/dryad.44j0zpcvz",
+    "access_level": "full landing-page README and file manifest; 16.07 GB ZIP not downloaded",
+    "claim": "Raw fixed-trap and force-feedback CSVs; motor-number/attachment conditions and nine signed loads; force-feedback arms confound construct with geometry.",
+    "route": "motor_mechanochemistry"
+  },
+  {
+    "id": "MC03",
+    "title": "Simulation-based inference of single-molecule force spectroscopy",
+    "year": 2023,
+    "status": "peer-reviewed; Machine Learning: Science and Technology 4:025009; preprint 2022",
+    "url": "https://arxiv.org/abs/2209.10392",
+    "access_level": "primary abstract and journal-reference metadata",
+    "claim": "Mechanistic simulation plus probabilistic neural inference already handles hidden molecular properties and non-Markovian force measurements.",
+    "route": "motor_mechanochemistry"
+  },
+  {
+    "id": "MC04",
+    "title": "Autoregressive HMM resolves biomolecular transitions from passive optical tweezer force measurements",
+    "year": 2025,
+    "status": "peer-reviewed; Biophysical Journal 124:3115–3123",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0006349524040578",
+    "access_level": "indexed publisher abstract and primary author-manuscript abstract; direct publisher opening intermittently failed",
+    "claim": "Autoregressive HMM corrects probe temporal correlations that white-noise HMM neglects.",
+    "route": "motor_mechanochemistry"
+  },
+  {
+    "id": "MC05",
+    "title": "Thermodynamic inference in molecular motors: A martingale approach",
+    "year": 2025,
+    "status": "peer-reviewed; Physical Review E 112:034114",
+    "url": "https://journals.aps.org/pre/abstract/10.1103/3htj-mzk3",
+    "access_level": "publisher abstract, metadata and references",
+    "claim": "Limited-observation motor thermodynamic inference is already studied with stopping-time fluctuation results; demonstration uses model F1-ATPase.",
+    "route": "motor_mechanochemistry"
+  },
+  {
+    "id": "MC06",
+    "title": "Riboformer: a deep learning framework for predicting context-dependent translation dynamics",
+    "year": 2024,
+    "status": "peer-reviewed; Nature Communications 15:2011, March 5",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10915169/",
+    "access_level": "full primary article",
+    "claim": "Context-dependent occupancy, artifact correction, eight circuit states and collision prediction are established.",
+    "route": "translation_dynamics"
+  },
+  {
+    "id": "MC07",
+    "title": "seq2ribo: structure-aware integration of machine learning and simulation to predict ribosome location profiles from RNA sequences",
+    "year": 2026,
+    "status": "peer-reviewed; Bioinformatics 42 Supplement 1:btag296, July 1; earlier preprint",
+    "url": "https://doi.org/10.1093/bioinformatics/btag296",
+    "access_level": "indexed publisher article excerpts, primary abstract and PubMed publication update; author repository",
+    "claim": "Structure-aware TASEP plus learned polisher directly occupies generic physics-informed translation-profile prediction.",
+    "route": "translation_dynamics"
+  },
+  {
+    "id": "MC08",
+    "title": "Genetic circuit characterization by inferring RNA polymerase movement and ribosome usage",
+    "year": 2020,
+    "status": "peer-reviewed; Nature Communications",
+    "url": "https://www.nature.com/articles/s41467-020-18630-2.pdf",
+    "access_level": "primary published PDF excerpts and data-availability statement",
+    "claim": "GSE152664 contains raw/processed RNA-seq, ribosome profiling and expression summaries for a three-input circuit; eight induction states.",
+    "route": "translation_dynamics"
+  },
+  {
+    "id": "MC09",
+    "title": "Enzyme expression kinetics by Escherichia coli during transition from rich to minimal media depends on proteome reserves",
+    "year": 2023,
+    "status": "peer-reviewed; Nature Microbiology 8:347–359",
+    "url": "https://escholarship.org/uc/item/8h5111s1",
+    "access_level": "author repository abstract/manuscript and primary indexed full-text excerpts",
+    "claim": "Amino-acid downshift quantitative proteomics and coarse-grained reserve/recovery model; two biological time-course replicates.",
+    "route": "whole_cell_allocation"
+  },
+  {
+    "id": "MC10",
+    "title": "PXD035278: amino-acid downshift proteomics data",
+    "year": 2023,
+    "status": "public ProteomeXchange/PRIDE dataset linked to Nature Microbiology 2023 study",
+    "url": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD035278",
+    "access_level": "primary dataset metadata page; raw files not downloaded",
+    "claim": "Exact public raw/processed mass-spectrometry corpus for resource-allocation recovery; not direct folded-state or flux measurements.",
+    "route": "whole_cell_allocation"
+  },
+  {
+    "id": "MC11",
+    "title": "Dynamic proteome trade-offs regulate bacterial cell size and growth in fluctuating nutrient environments",
+    "year": 2023,
+    "status": "peer-reviewed; Communications Biology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10163005/",
+    "access_level": "indexed primary full article and author GitHub data/code listing",
+    "claim": "Four-sector allocation model already explains dynamic growth/size; source data at BanerjeeLab/DynamicCellSize.",
+    "route": "whole_cell_allocation"
+  },
+  {
+    "id": "MC12",
+    "title": "An optimal regulation of fluxes dictates microbial growth in and out of steady state",
+    "year": 2023,
+    "status": "peer-reviewed; eLife",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10110240/",
+    "access_level": "indexed primary full article and published PDF abstract",
+    "claim": "Low-dimensional flux-parity regulation compared against approximately 60 datasets is a strong baseline, including transient growth.",
+    "route": "whole_cell_allocation"
+  },
+  {
+    "id": "MC13",
+    "title": "Bacterial proteostasis balances energy and chaperone utilization efficiently",
+    "year": 2017,
+    "status": "peer-reviewed; PNAS 114:E2654–E2661",
+    "url": "https://escholarship.org/uc/item/42s2k1qw",
+    "access_level": "primary author-repository abstract",
+    "claim": "Biophysical coupling of folding, aggregation, chaperone allocation and energy use already exists.",
+    "route": "whole_cell_allocation"
+  },
+  {
+    "id": "MC14",
+    "title": "Thermosensitivity of growth is determined by chaperone-mediated proteome reallocation",
+    "year": 2017,
+    "status": "peer-reviewed",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5664499/",
+    "access_level": "indexed primary article excerpts",
+    "claim": "FoldME already integrates genome-scale folding/chaperone processes and growth/proteome constraints.",
+    "route": "whole_cell_allocation"
+  },
+  {
+    "id": "MC15",
+    "title": "WholeCellEcoliRelease",
+    "year": 2022,
+    "status": "author software; publication-specific releases for 2020–2022 articles",
+    "url": "https://github.com/CovertLab/WholeCellEcoliRelease",
+    "access_level": "public repository README",
+    "claim": "Public mechanistic whole-cell simulation is available; repository warns releases reproduce specific publications rather than current development.",
+    "route": "whole_cell_allocation"
+  }
+]

@@ -1,0 +1,172 @@
+[
+  {
+    "id": "EE01",
+    "title": "Concurrent Temperature and Light Intensity Fluctuations Promote Stomatal Opening and Non-Steady State Photosynthesis",
+    "year": 2026,
+    "status": "peer-reviewed; Plant, Cell & Environment",
+    "url": "https://doi.org/10.1111/pce.70509",
+    "access_level": "Full primary article inspected through PMC13353751; data availability says available upon request; supplementary protocols public",
+    "claim": "Measured concurrent light/temperature effects and history dependence already demonstrated; public raw individual-leaf gas-exchange trajectories not established.",
+    "route": "photosynthesis"
+  },
+  {
+    "id": "EE02",
+    "title": "Diurnal Hyperspectral and Fluorescence Imaging Dataset of Solanum lycopersicum L. (cv. Moneymaker) Under Controlled Irradiance",
+    "year": 2025,
+    "status": "public dataset; Zenodo version 1",
+    "url": "https://zenodo.org/records/15920747",
+    "access_level": "API manifest and complete README fetched; two files, 429555 bytes; numeric reflectance file not decoded",
+    "claim": "Twenty plants over two days with standardized ascending/descending irradiance; reflectance and PAM fluorescence observables do not constitute measured carbon assimilation or yield.",
+    "route": "photosynthesis"
+  },
+  {
+    "id": "EE03",
+    "title": "Data-Driven Modeling of Photosynthesis Regulation Under Oscillating Light Condition - Part I: In-Silico Exploration",
+    "year": 2025,
+    "status": "preprint; arXiv 2511.04330; journal status unverified",
+    "url": "https://arxiv.org/abs/2511.04330",
+    "access_level": "Primary abstract inspected",
+    "claim": "Already fits second-order linear transfer functions and LPV representation to Basic DREAM model simulations; mandatory lightweight system-identification comparator.",
+    "route": "photosynthesis"
+  },
+  {
+    "id": "EE04",
+    "title": "Integrating simulated and experimental data to identify mitochondrial bioenergetic defects in Parkinson's Disease models",
+    "year": 2026,
+    "status": "peer-reviewed; PLOS One; January 5 2026",
+    "url": "https://doi.org/10.1371/journal.pone.0339326",
+    "access_level": "Full primary article inspected; linked code tree independently queried",
+    "claim": "Direct prior art for model-constrained mitochondrial defect inference from OCR, membrane potential and other perturbation responses; simulation resource is not an equally large experimental dataset.",
+    "route": "mitochondrial energetics"
+  },
+  {
+    "id": "EE05",
+    "title": "Modeling Mitochondrial Bioenergetics with Integrated Volume Dynamics",
+    "year": 2009,
+    "status": "peer-reviewed; PLOS Computational Biology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2793388/",
+    "access_level": "Full primary article inspected",
+    "claim": "Thermodynamic/kinetic mitochondrial models already integrate calcium, volume, and multiple perturbation datasets; 42 fitted parameters, four datasets and 32 curves illustrate data/parameter imbalance.",
+    "route": "mitochondrial energetics"
+  },
+  {
+    "id": "EE06",
+    "title": "Mitochondrial bioenergetics of TFP/LCHAD deficiency human fibroblasts evaluated by Seahorse XFe96 Extracellular Flux Analyzer",
+    "year": 2023,
+    "status": "public dataset; Mendeley Data version 1",
+    "url": "https://data.mendeley.com/datasets/8jch3rtcb2/1",
+    "access_level": "Primary repository metadata inspected; file inventory and per-donor replicate counts not verified; attempted public API path returned404",
+    "claim": "Concrete public Seahorse dataset exists, but accessible landing-page metadata alone does not establish sufficient independently replicated multi-observable dynamics.",
+    "route": "mitochondrial energetics"
+  },
+  {
+    "id": "EE07",
+    "title": "High potency of sequential therapy with only beta-lactam antibiotics",
+    "year": 2021,
+    "status": "peer-reviewed; eLife10:e68876",
+    "url": "https://doi.org/10.7554/eLife.68876",
+    "access_level": "Full primary article and four publisher source XLSX downloaded and parsed",
+    "claim": "Measured sequential perturbations, growth, extinction and sparse isolate resistance/genome data; six biological precultures times two technical replicates per treatment. Article's756 populations cannot be substituted for the180 lineage histories found in the inspected row-level table.",
+    "route": "antibiotic sequence evolution"
+  },
+  {
+    "id": "EE08",
+    "title": "Source data for Figure1 of eLife68876 (publisher XLSX)",
+    "year": 2021,
+    "status": "public primary source data; publisher version2",
+    "url": "https://cdn.elifesciences.org/articles/68876/elife-68876-fig1-data1-v2.xlsx",
+    "access_level": "Downloaded, XML-decoded, SHA256 recorded and original bytes retained locally",
+    "claim": "Fig1_C contains8498 data rows,180 distinct lineage IDs, experiment3 only, transfers1\u201348,15 drug treatment IDs;174 lineages have48 observations. Full schedule sheet covers16 protocols through96 transfers.",
+    "route": "antibiotic sequence evolution"
+  },
+  {
+    "id": "EE09",
+    "title": "Cellular hysteresis as a principle to maximize the efficacy of antibiotic therapy",
+    "year": 2018,
+    "status": "peer-reviewed; PNAS115:9767\u20139772",
+    "url": "https://doi.org/10.1073/pnas.1810004115",
+    "access_level": "Full primary article inspected via PMC6166819; data links present; TXT downloads returned HTML interstitial and were not decoded",
+    "claim": "Already combines drug-order hysteresis, evolution experiments, logistic genotype competition/mutation, periodic dilution, extinction cutoff, genomics and experimental follow-up; 'history matters' and population-dynamics constraint are not novel.",
+    "route": "antibiotic sequence evolution"
+  },
+  {
+    "id": "EE10",
+    "title": "Reinforcement learning informs optimal treatment strategies to limit antibiotic resistance",
+    "year": 2024,
+    "status": "peer-reviewed; PNAS121:e2303165121",
+    "url": "https://doi.org/10.1073/pnas.2303165121",
+    "access_level": "Full primary article inspected through publisher web extraction",
+    "claim": "RL already uses noisy population fitness and measured fitness landscapes; validation here is in silico, assumes strong-selection weak-mutation and lacks epigenetic factors; generic partial-observation RL proposal preempted.",
+    "route": "antibiotic sequence evolution"
+  },
+  {
+    "id": "EE11",
+    "title": "Reinforcement learning for adaptive control of phenotypically heterogeneous bacterial populations",
+    "year": 2025,
+    "status": "bioRxiv preprint; November21 2025; no journal version verified",
+    "url": "https://doi.org/10.1101/2025.11.21.689767",
+    "access_level": "Full primary preprint inspected through PMC12697725; code linked",
+    "claim": "Further prior art for simulated feedback control of hidden phenotypic mixtures using growth-rate feedback; prevents claiming heterogeneous population plus RL as a new principle.",
+    "route": "antibiotic sequence evolution"
+  },
+  {
+    "id": "EE12",
+    "title": "Collective dynamical regimes predict invasion success and impacts in microbial communities",
+    "year": 2025,
+    "status": "peer-reviewed; Nature Ecology & Evolution9:406\u2013416",
+    "url": "https://doi.org/10.1038/s41559-024-02618-y",
+    "access_level": "Full primary article inspected; public Dryad metadata and README inspected",
+    "claim": "Synthetic communities and measured invasions already explained by community dynamical regimes, survival fraction, and generalized Lotka\u2013Volterra theory;17 resident communities in initial20-species-pool experiment with7\u20139 invaders each.",
+    "route": "ecological invasion biophysics"
+  },
+  {
+    "id": "EE13",
+    "title": "Data: Collective dynamical regimes predict invasion success and impacts in microbial communities",
+    "year": 2024,
+    "status": "public dataset; Dryad",
+    "url": "https://doi.org/10.5061/dryad.8gtht76xz",
+    "access_level": "Landing-page inventory and README inspected;1.93GB archive not downloaded",
+    "claim": "Two listed files:1.93GB Invasion_data.zip plus2.02KB README.md; README describes FASTQ and sample sheet, not directly decoded longitudinal abundance matrices.",
+    "route": "ecological invasion biophysics"
+  },
+  {
+    "id": "EE14",
+    "title": "Biotic resistance predictably shifts microbial invasion regimes",
+    "year": 2025,
+    "status": "peer-reviewed; Nature Communications16:3952",
+    "url": "https://doi.org/10.1038/s41467-025-59285-1",
+    "access_level": "Full primary article inspected through PMC12034811 and publisher; source data linked but not decoded",
+    "claim": "Already predicts consistent, pulsed and pinned fronts using a parameter-free dispersal plus measured interaction-map model, a strong kill-test for learned invasion operators.",
+    "route": "ecological invasion biophysics"
+  },
+  {
+    "id": "EE15",
+    "title": "MitoExperiments_Interpret: simulation and analysis repository for Chenna et al.",
+    "year": 2026,
+    "status": "public author code and simulation data repository",
+    "url": "https://github.com/SandeepRed/MitoExperiments_Interpret",
+    "access_level": "Recursive GitHub API main tree fetched and inspected",
+    "claim": "Repository contains MATLAB mechanistic model, simulation CSVs and supplementary XLSX; independent experimental sample counts must not be inferred from file sizes or simulation count labels.",
+    "route": "mitochondrial energetics"
+  },
+  {
+    "id": "EE16",
+    "title": "Robust antibiotic sensitization of pathogenic Pseudomonas aeruginosa via negative hysteresis in the cell envelope",
+    "year": 2026,
+    "status": "peer-reviewed; Nature Communications17:4487; published March26 2026; version of record May20 2026",
+    "url": "https://doi.org/10.1038/s41467-026-71178-5",
+    "access_level": "Full primary article inspected; Source Data XLSX downloaded, workbook inventory inspected, original bytes and SHA256 retained; per-strain independence not audited",
+    "claim": "Already demonstrates cross-strain and patient-mixture hysteresis robustness and Cpx-related mechanism. Public source workbook is3451709bytes and26 worksheets; short-switch validation is distinct from long evolutionary sequence validation.",
+    "route": "antibiotic sequence evolution"
+  },
+  {
+    "id": "EE17",
+    "title": "Optimization of sequential therapies to maximize extinction of resistant bacteria through collateral sensitivity",
+    "year": 2026,
+    "status": "peer-reviewed; Physical Review E113:054404; May2026; earlier arXiv2510.01808",
+    "url": "https://doi.org/10.1103/zty8-yj5p",
+    "access_level": "Primary author abstract read via arXiv; journal status and DOI corroborated by PubMed42316613; full journal PDF not inspected",
+    "claim": "Four-genotype stochastic birth-death model, per-switch geometric extinction approximation, and switching-period optimization are mandatory classical comparators; novel extinction prediction cannot be claimed against deterministic-only baselines.",
+    "route": "antibiotic sequence evolution"
+  }
+]

@@ -1,0 +1,542 @@
+[
+  {
+    "id": "E01",
+    "title": "Inferring electrochemical performance and parameters of Li-ion batteries based on deep operator networks",
+    "year": 2022,
+    "status": "preprint",
+    "url": "https://arxiv.org/abs/2205.03508",
+    "access_level": "primary abstract",
+    "claim": "Composite battery DeepONets already map current curves to electrode/voltage response and support diffusivity inference.",
+    "route": "battery"
+  },
+  {
+    "id": "E02",
+    "title": "Parametrized physics-informed deep operator networks for Design of Experiments applied to Lithium-Ion-Battery cells",
+    "year": 2025,
+    "status": "journal article",
+    "url": "https://www.sciencedirect.com/science/article/pii/S2352152X25017682",
+    "access_level": "publisher abstract and sections",
+    "claim": "Physics-informed DeepONet learns single-particle-model families and Fisher information for current-profile experiment design. DOI10.1016/j.est.2025.117055.",
+    "route": "battery"
+  },
+  {
+    "id": "E03",
+    "title": "Physics-Informed DeepONet with Ensemble Pretraining and Dynamic Loss Weighting for Lithium-Ion Battery State of Health Estimation",
+    "year": 2026,
+    "status": "journal early access August 17",
+    "url": "https://ieeexplore.ieee.org/abstract/document/11657341/",
+    "access_level": "publisher abstract",
+    "claim": "State-of-health branch/trunk network with neural-ODE latent degradation and capacity regularization already exists.",
+    "route": "battery"
+  },
+  {
+    "id": "E04",
+    "title": "An asymptotic derivation of a single particle model with electrolyte",
+    "year": 2019,
+    "status": "journal article / author preprint",
+    "url": "https://arxiv.org/abs/1905.12553",
+    "access_level": "primary abstract",
+    "claim": "SPMe provides an asymptotically motivated classical reduced battery competitor.",
+    "route": "battery"
+  },
+  {
+    "id": "E05",
+    "title": "A Single Particle Model with Electrolyte and Side Reactions for degradation of lithium-ion batteries",
+    "year": 2022,
+    "status": "author preprint",
+    "url": "https://arxiv.org/abs/2206.05078",
+    "access_level": "primary abstract",
+    "claim": "Classical reduced electrochemistry already includes side-reaction degradation.",
+    "route": "battery"
+  },
+  {
+    "id": "E06",
+    "title": "Fast and Generalizable parameter-embedded Neural Operators for Lithium-Ion Battery Simulation",
+    "year": 2025,
+    "status": "preprint",
+    "url": "https://arxiv.org/abs/2508.08087",
+    "access_level": "primary abstract",
+    "claim": "Dynamic-load parameter-embedded neural operators provide an adjacent-architecture comparator.",
+    "route": "battery"
+  },
+  {
+    "id": "E07",
+    "title": "Data-driven prediction of battery cycle life before capacity degradation",
+    "year": 2019,
+    "status": "Nature Energy article",
+    "url": "https://petermattia.com/papers/Severson%2C%20Attia%20et%20al.%20-%202019%20-%20Data-driven%20prediction%20of%20battery%20cycle%20life%20before%20capacity%20degradation.pdf",
+    "access_level": "author manuscript PDF",
+    "claim": "Measured cycling under candidate charging policies; data availability links MATR. Dataset manifest not downloaded.",
+    "route": "battery"
+  },
+  {
+    "id": "E08",
+    "title": "Battery Archive metadata and bulk-download FAQ",
+    "year": 2026,
+    "status": "official repository pages accessed at cutoff",
+    "url": "https://www.batteryarchive.org/metadata.html",
+    "access_level": "full official page",
+    "claim": "Metadata distinguishes constant-current and application-specific duty cycles; FAQ directs bulk download to email.",
+    "route": "battery"
+  },
+  {
+    "id": "E09",
+    "title": "Physics-informed latent ensemble DeepONet with synthetic data for real-time thermal runaway prognosis of a lithium-ion battery",
+    "year": 2026,
+    "status": "journal article",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S2590116826000330",
+    "access_level": "publisher abstract",
+    "claim": "Synthetic-data latent ensemble PI-DeepONet thermal-runaway prognosis already exists; DOI10.1016/j.etran.2026.100575.",
+    "route": "thermal runaway"
+  },
+  {
+    "id": "E10",
+    "title": "Battery Failure Databank",
+    "year": 2024,
+    "status": "official dataset page; spreadsheet update February 2024",
+    "url": "https://nrel.sitefinity.cloud/transportation/battery-failure",
+    "access_level": "full official page",
+    "claim": "Hundreds of abuse tests with cell/trigger descriptions, heat partition, masses, trigger times and linked videos; dense synchronized histories not verified.",
+    "route": "thermal runaway"
+  },
+  {
+    "id": "E11",
+    "title": "Predicting the heat release variability of Li-ion cells under thermal runaway with few or no calorimetry data",
+    "year": 2024,
+    "status": "Nature Communications article",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11437010/",
+    "access_level": "full article",
+    "claim": "Existing ML predicts heat-release variability from Battery Failure Databank; not an untouched application.",
+    "route": "thermal runaway"
+  },
+  {
+    "id": "E12",
+    "title": "DeepM&Mnet: Inferring the electroconvection multiphysics fields based on operator approximation by neural networks",
+    "year": 2021,
+    "status": "journal article",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S0021999121001911",
+    "access_level": "publisher abstract and introduction",
+    "claim": "Pretrained operator modules already address electroconvection multiphysics and sparse observations.",
+    "route": "electrochemical interfaces"
+  },
+  {
+    "id": "E13",
+    "title": "Modeling the solvent effect on electric double layers using machine learning enhanced mesoscopic thermodynamics model",
+    "year": 2026,
+    "status": "Chemical Engineering Science article July1",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S0009250926005373",
+    "access_level": "publisher abstract and sections",
+    "claim": "Explicit-solvent density-functional thermodynamics with DeepONet predicts interface density/capacitance; DOI10.1016/j.ces.2026.123825.",
+    "route": "electrochemical interfaces"
+  },
+  {
+    "id": "E14",
+    "title": "Phase-Field DeepONet: Physics-informed deep operator neural network for fast simulations of pattern formation governed by gradient flows of free-energy functionals",
+    "year": 2023,
+    "status": "journal article / author preprint",
+    "url": "https://arxiv.org/abs/2302.13368",
+    "access_level": "primary abstract and publisher sections",
+    "claim": "Free-energy minimizing-movement DeepONet for Allen-Cahn/Cahn-Hilliard already exists.",
+    "route": "phase change"
+  },
+  {
+    "id": "E15",
+    "title": "Capturing the Diffusive Behavior of the Multiscale Linear Transport Equations by Asymptotic-Preserving Convolutional DeepONets",
+    "year": 2024,
+    "status": "CMAME article; preprint2023",
+    "url": "https://arxiv.org/html/2306.15891v2",
+    "access_level": "full text relevant equations and examples",
+    "claim": "AP loss plus convolutional DeepONet; learned initial function family; inflow example fixes incoming values 1 and 1/2. DOI10.1016/j.cma.2023.116531.",
+    "route": "kinetic boundaries"
+  },
+  {
+    "id": "E16",
+    "title": "AP-MIONet: Asymptotic-preserving multiple-input neural operators for capturing the high-field limits of collisional kinetic equations",
+    "year": 2024,
+    "status": "author preprint",
+    "url": "https://arxiv.org/html/2407.14921v1",
+    "access_level": "full text relevant sections",
+    "claim": "High-field kinetic multiple-input operator; all numerical examples explicitly use periodic spatial boundaries.",
+    "route": "kinetic boundaries"
+  },
+  {
+    "id": "E17",
+    "title": "Structure-Preserving Operator Learning: Modeling the Collision Operator of Kinetic Equations",
+    "year": 2024,
+    "status": "author preprint",
+    "url": "https://arxiv.org/abs/2402.16613",
+    "access_level": "primary abstract",
+    "claim": "DeepONet trunk constraints preserve collision invariants; collision learning/conservation alone is not new.",
+    "route": "kinetic transport"
+  },
+  {
+    "id": "E18",
+    "title": "Solving continuum and rarefied flows using differentiable programming",
+    "year": 2025,
+    "status": "Journal of Computational Physics article",
+    "url": "https://xiaotianbai.com/documents/publications/xiao2025-differentiable.pdf",
+    "access_level": "author full PDF relevant sections",
+    "claim": "Learned kinetic collision response appears in differentiable flow simulation.",
+    "route": "kinetic transport"
+  },
+  {
+    "id": "E19",
+    "title": "A Neural Operator Closure for Landau Damping in Electrostatic Plasma",
+    "year": 2026,
+    "status": "preprint July31",
+    "url": "https://arxiv.org/html/2607.29364v1",
+    "access_level": "full text relevant sections",
+    "claim": "Non-Markov FNO closure trained online for nonlinear Landau damping; authors acknowledge discretization/training-dependent effective flux. No echo text found.",
+    "route": "kinetic memory"
+  },
+  {
+    "id": "E20",
+    "title": "Machine-learning heat flux closure for multi-moment fluid modeling of nonlinear Landau damping",
+    "year": 2025,
+    "status": "preprint",
+    "url": "https://arxiv.org/abs/2503.11090",
+    "access_level": "primary abstract",
+    "claim": "Prior learned heat-flux closure for nonlinear Landau damping.",
+    "route": "kinetic memory"
+  },
+  {
+    "id": "E21",
+    "title": "Gkeyll: Computational Plasma Physics Package",
+    "year": 2026,
+    "status": "official open-source repository accessed at cutoff",
+    "url": "https://github.com/gkeyllorg/gkeyll",
+    "access_level": "repository landing and README",
+    "claim": "Public code supports computational kinetic reference generation; not an experimental dataset.",
+    "route": "kinetic transport"
+  },
+  {
+    "id": "E22",
+    "title": "TORAX: A Fast and Differentiable Tokamak Transport Simulator in JAX",
+    "year": 2024,
+    "status": "author preprint",
+    "url": "https://arxiv.org/abs/2406.06718",
+    "access_level": "primary abstract and official repository",
+    "claim": "Fast differentiable transport solver plus existing closures is mandatory comparator for fusion PIDON.",
+    "route": "fusion"
+  },
+  {
+    "id": "E23",
+    "title": "TORAX repository",
+    "year": 2026,
+    "status": "official repository accessed at cutoff",
+    "url": "https://github.com/google-deepmind/torax",
+    "access_level": "full README",
+    "claim": "Open transport simulation with coupled heat/particle/current equations and QLKNN closure integration.",
+    "route": "fusion"
+  },
+  {
+    "id": "E24",
+    "title": "Reconstruction of plasma equilibrium and separatrix using convolutional physics-informed neural operator",
+    "year": 2024,
+    "status": "Fusion Engineering and Design article",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0920379624000474",
+    "access_level": "publisher abstract and sections",
+    "claim": "Prior operator-based plasma equilibrium/separatrix reconstruction.",
+    "route": "fusion"
+  },
+  {
+    "id": "E25",
+    "title": "IAEA FEC2025 contribution by Yuhang Luo on physics-informed DeepONet equilibrium reconstruction",
+    "year": 2025,
+    "status": "conference contribution",
+    "url": "https://conferences.iaea.org/event/392/papers/36296/files/13411-Yuhang%20Luo-FEC.pdf",
+    "access_level": "conference PDF abstract",
+    "claim": "Direct conference prior art for physics-informed DeepONet Grad-Shafranov reconstruction; not verified journal publication.",
+    "route": "fusion"
+  },
+  {
+    "id": "E26",
+    "title": "Gkeyll TCV Miller Geometry Parameter Scan Dataset",
+    "year": 2026,
+    "status": "public dataset record May14",
+    "url": "https://zenodo.org/records/20146930",
+    "access_level": "full metadata; no bulk download",
+    "claim": "256 gyrokinetic simulations varying elongation triangularity and heating; approximately75TB hosted on NERSC, noncommercial reuse terms.",
+    "route": "fusion"
+  },
+  {
+    "id": "E27",
+    "title": "Physics-Informed Surrogates for Temperature Prediction of Multi-Tracks in Laser Powder Bed Fusion",
+    "year": 2025,
+    "status": "preprint",
+    "url": "https://arxiv.org/abs/2502.01820",
+    "access_level": "primary abstract",
+    "claim": "PI-DeepONet multi-track thermal prediction is directly occupied.",
+    "route": "manufacturing"
+  },
+  {
+    "id": "E28",
+    "title": "Advanced deep operator networks to predict multiphysics solution fields in materials processing and additive manufacturing",
+    "year": 2024,
+    "status": "Additive Manufacturing article",
+    "url": "https://doi.org/10.1016/j.addma.2024.104266",
+    "access_level": "publisher abstract and introduction",
+    "claim": "DeepONet variants already predict casting/DED multiphysics response under varying geometry/load.",
+    "route": "manufacturing"
+  },
+  {
+    "id": "E29",
+    "title": "Graph neural operator: A DeepONet-based framework for learning thermo-mechanical distortion in metallic additive manufacturing",
+    "year": 2026,
+    "status": "Additive Manufacturing article January5",
+    "url": "https://www.sciencedirect.com/science/article/pii/S2214860425004282",
+    "access_level": "publisher abstract",
+    "claim": "DeepONet-based thermo-mechanical manufacturing distortion surrogate already exists.",
+    "route": "manufacturing"
+  },
+  {
+    "id": "E30",
+    "title": "Deep neural operator for free boundary problems",
+    "year": 2026,
+    "status": "Nature Machine Intelligence article",
+    "url": "https://www.nature.com/articles/s42256-026-01233-9",
+    "access_level": "publisher page",
+    "claim": "Free-boundary operator learning is existing methodological territory.",
+    "route": "phase change"
+  },
+  {
+    "id": "E31",
+    "title": "DeepONet-accelerated Bayesian inversion for moving boundary problems",
+    "year": 2026,
+    "status": "CMAME article",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0045782526002616",
+    "access_level": "publisher abstract and methods sections",
+    "claim": "Multiple field/scalar branches predict pressure and filling factor for moving-boundary inversion.",
+    "route": "phase change"
+  },
+  {
+    "id": "E32",
+    "title": "AM Bench 2022 Challenge Problems and Measurement Results",
+    "year": 2022,
+    "status": "official benchmark page accessed2026",
+    "url": "https://www.nist.gov/ambench/am-bench-2022-challenge-problems-and-measurement-results",
+    "access_level": "full official page",
+    "claim": "Specific public AM challenge measurements; some linked datasets remain under review.",
+    "route": "manufacturing data"
+  },
+  {
+    "id": "E33",
+    "title": "AM Bench 2022 Residual Elastic Strain, Residual Stress, and Part Deflection Measurements for IN718 3D Builds",
+    "year": 2022,
+    "status": "public dataset record",
+    "url": "https://data.nist.gov/od/id/mds2-2711",
+    "access_level": "official landing; file manifest not parsed",
+    "claim": "Identifiable public strain/stress/deflection record DOI10.18434/mds2-2711.",
+    "route": "manufacturing data"
+  },
+  {
+    "id": "E34",
+    "title": "AMB2022-03 measurement and challenge descriptions version1.01",
+    "year": 2022,
+    "status": "official measurement protocol",
+    "url": "https://www.nist.gov/document/amb2022-03-measurement-and-challenge-descriptions-version-101",
+    "access_level": "official PDF relevant protocol excerpts",
+    "claim": "Thermography has repeated cases, processing and apparent-temperature limitations.",
+    "route": "manufacturing data"
+  },
+  {
+    "id": "E35",
+    "title": "Sequential deep operator neural networks for plastic and thermo-viscoplastic transient material behavior",
+    "year": 2026,
+    "status": "International Journal of Plasticity article June",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0749641926000835",
+    "access_level": "publisher abstract and data statement",
+    "claim": "Sequential DeepONet handles transient loading histories; data available on request, not verified public download.",
+    "route": "constitutive"
+  },
+  {
+    "id": "E36",
+    "title": "Material-Response-Informed DeepONet and its Application to Polycrystal Stress-strain Prediction in Crystal Plasticity",
+    "year": 2024,
+    "status": "preprint",
+    "url": "https://arxiv.org/abs/2401.09977",
+    "access_level": "primary abstract",
+    "claim": "Material-response branch and microstructure encoding predict crystal-plasticity response.",
+    "route": "constitutive"
+  },
+  {
+    "id": "E37",
+    "title": "A bi-fidelity DeepONet approach for modeling hysteretic systems under uncertainty",
+    "year": 2024,
+    "status": "Applied Mathematical Modelling article",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0307904X24003317",
+    "access_level": "publisher abstract and introduction",
+    "claim": "DeepONet correction of low-fidelity hysteresis already includes degradation/pinching; DOI10.1016/j.apm.2024.06.045.",
+    "route": "constitutive"
+  },
+  {
+    "id": "E38",
+    "title": "Magnetic Hysteresis Modeling With Neural Operators",
+    "year": 2024,
+    "status": "IEEE Transactions on Magnetics article DOI2024",
+    "url": "https://research.tue.nl/files/344270290/jndcxtxwtsrkhqmkvydbcmzfzvfcfjwy.pdf",
+    "access_level": "author PDF relevant excerpts",
+    "claim": "Compares neural operators including a variant called rate-independent FNO that removes time-coordinate input and tests sampling-rate changes; no arbitrary nonlinear time-reparameterization theorem verified.",
+    "route": "constitutive"
+  },
+  {
+    "id": "E39",
+    "title": "A DeepONet-based framework for efficient constitutive integration in structures with nonlinear material behavior",
+    "year": 2026,
+    "status": "SSRN preprint August16 revised17",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7268218",
+    "access_level": "full primary abstract",
+    "claim": "DeepONet replaces local return-mapping scalar solve and supplies differentiable consistent tangent.",
+    "route": "constitutive"
+  },
+  {
+    "id": "E40",
+    "title": "A physics-informed variational DeepONet for predicting crack path in quasi-brittle materials",
+    "year": 2022,
+    "status": "CMAME article; preprint2021",
+    "url": "https://arxiv.org/abs/2108.06905",
+    "access_level": "primary abstract and publisher sections",
+    "claim": "Energy-based variational DeepONet crack prediction is established.",
+    "route": "fracture"
+  },
+  {
+    "id": "E41",
+    "title": "Predicting crack nucleation and propagation in brittle materials using Deep Operator Networks with diverse trunk architectures",
+    "year": 2025,
+    "status": "CMAME article",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0045782525002567",
+    "access_level": "publisher abstract and introduction",
+    "claim": "Two-step DeepONet/trunk variants examine crack nucleation propagation and branching; DOI10.1016/j.cma.2025.117984.",
+    "route": "fracture"
+  },
+  {
+    "id": "E42",
+    "title": "Phase-field hydraulic fracturing operator network based on En-DeepONet with integrated physics-informed mechanisms",
+    "year": 2025,
+    "status": "CMAME article March15",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0045782525000222",
+    "access_level": "publisher abstract and introduction",
+    "claim": "Physics-informed DeepONet already models coupled hydraulic fracture; DOI10.1016/j.cma.2025.117750.",
+    "route": "fracture"
+  },
+  {
+    "id": "E43",
+    "title": "Crack Path Prediction With Operator Learning Using Discrete Particle System Data Generation",
+    "year": 2025,
+    "status": "preprint; journal article2026",
+    "url": "https://arxiv.org/abs/2506.01976",
+    "access_level": "primary abstract",
+    "claim": "Discrete-particle training and DeepONet fracture prediction with varying geometric defects.",
+    "route": "fracture"
+  },
+  {
+    "id": "E44",
+    "title": "Phase-Field Modeling of Fracture with Physics-Informed Deep Learning",
+    "year": 2024,
+    "status": "CMAME article / author preprint",
+    "url": "https://arxiv.org/abs/2404.13154",
+    "access_level": "primary abstract",
+    "claim": "Energy-based fracture learning faces nonconvex optimization and initialization difficulties.",
+    "route": "fracture"
+  },
+  {
+    "id": "E45",
+    "title": "Solving multiscale steady radiative transfer equation using neural networks with uniform stability",
+    "year": 2021,
+    "status": "author preprint revised2022",
+    "url": "https://arxiv.org/abs/2110.07037",
+    "access_level": "abstract plus full HTML relevant sections",
+    "claim": "Uniformly stable micro-macro PINN plus anisotropic-inflow boundary corrector already precedes proposed PIDON direction.",
+    "route": "kinetic boundaries"
+  },
+  {
+    "id": "E46",
+    "title": "PVD-ONet: A Multi-scale Neural Operator Method for Singularly Perturbed Boundary Layer Problems",
+    "year": 2025,
+    "status": "preprint revised April3 2026",
+    "url": "https://arxiv.org/abs/2507.21437",
+    "access_level": "primary abstract version2",
+    "claim": "Multiple DeepONets plus Prandtl/VanDyke matching already learn singularly perturbed families.",
+    "route": "kinetic boundaries"
+  },
+  {
+    "id": "E47",
+    "title": "Uniformly accurate structure-preserving neural surrogates for radiative transfer",
+    "year": 2025,
+    "status": "preprint November7",
+    "url": "https://arxiv.org/abs/2511.04991",
+    "access_level": "primary abstract",
+    "claim": "Uniform epsilon-error neural transport result with periodic boundaries and multiscale parity decomposition.",
+    "route": "kinetic boundaries"
+  },
+  {
+    "id": "E48",
+    "title": "A boundary matching micro/macro decomposition for kinetic equations",
+    "year": 2011,
+    "status": "Comptes Rendus article; preprint2010",
+    "url": "https://arxiv.org/abs/1012.2976",
+    "access_level": "abstract and publisher full PDF sections",
+    "claim": "Boundary-adapted classical micro-macro schemes preserve incoming data and diffusion boundary behavior.",
+    "route": "kinetic boundaries"
+  },
+  {
+    "id": "E49",
+    "title": "Micro-macro schemes for kinetic equations including boundary layers",
+    "year": 2012,
+    "status": "SIAM Journal on Scientific Computing article / author preprint",
+    "url": "https://arxiv.org/abs/1202.1994",
+    "access_level": "primary abstract",
+    "claim": "Classical boundary-AP approximation without boundary-layer mesh refinement.",
+    "route": "kinetic boundaries"
+  },
+  {
+    "id": "E50",
+    "title": "An Adaptive Angular Domain Compression Scheme For Solving Multiscale Radiative Transfer Equation",
+    "year": 2024,
+    "status": "preprint",
+    "url": "https://arxiv.org/abs/2408.08783",
+    "access_level": "primary abstract",
+    "claim": "Local optical-property-dependent angular compression with a posteriori analysis, including boundary/interface layers.",
+    "route": "kinetic boundaries"
+  },
+  {
+    "id": "E51",
+    "title": "Characterization of DeepONet Performance for Neutron Transport Modeling",
+    "year": 2026,
+    "status": "journal article January20",
+    "url": "https://www.tandfonline.com/doi/full/10.1080/00295639.2025.2586955",
+    "access_level": "publisher abstract",
+    "claim": "DeepONet learns source-distribution families and a parametric variant includes scattering cross sections.",
+    "route": "kinetic boundaries"
+  },
+  {
+    "id": "E52",
+    "title": "PINN-for-multiscale-RTE",
+    "year": 2022,
+    "status": "author code repository accessed2026",
+    "url": "https://github.com/woodssss/PINN-for-multiscale-RTE",
+    "access_level": "repository full listing and README",
+    "claim": "Public Lu/Wang/Xu implementation includes boundary-corrected, anisotropic, variable-coefficient and nonlinear examples.",
+    "route": "kinetic boundaries"
+  },
+  {
+    "id": "E53",
+    "title": "Surrogate modeling for radiative heat transfer using physics-informed deep neural operator networks",
+    "year": 2024,
+    "status": "journal article",
+    "url": "https://www.sciencedirect.com/science/article/pii/S1540748924000920",
+    "access_level": "publisher methods and abstract sections",
+    "claim": "Physics-informed DeepONet maps radiative material/source functions to intensity and derived flux/heat source.",
+    "route": "kinetic boundaries"
+  },
+  {
+    "id": "E54",
+    "title": "Half-space general multigroup transport theory",
+    "year": 1969,
+    "status": "Journal of Nuclear Energy article",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/0022310769900173",
+    "access_level": "publisher abstract",
+    "claim": "Classical half-space albedo, Milne, Green-function response machinery predates neural operator learning.",
+    "route": "kinetic boundaries"
+  }
+]

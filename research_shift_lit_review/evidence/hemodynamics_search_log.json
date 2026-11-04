@@ -1,0 +1,330 @@
+{
+  "review_date": "2026-09-17",
+  "scope": "Selective critical primary-source hemodynamics review for an aneurysm wall-shear research shift; datasets, generalization, numerical verification, uncertainty, morphology/longitudinal evidence, inverse reconstruction.",
+  "review_type": "Targeted narrative review with backward/forward adjacent-source searching; not systematic or exhaustive. No claim of guaranteed novelty.",
+  "query_history_representative": [
+    "aneurysm wall shear stress sparse measurements physics informed neural network uncertainty",
+    "wall shear stress reconstruction 4D flow MRI inverse Bayesian finite element",
+    "aneurysm morphology interpolation growth hemodynamic surrogate longitudinal",
+    "Wall Shear Stress Estimation in Abdominal Aortic Aneurysms Towards Generalisable Neural Surrogate Models",
+    "Active Learning for Deep Learning-Based Hemodynamic Parameter Estimation",
+    "Aneumo dataset CFD wall shear stress benchmark",
+    "AneuG-Flow NeurIPS 2025 dataset",
+    "AnXplore fluid structure interaction 101 intracranial aneurysms",
+    "On the Numerical Evaluation of Wall Shear Stress Using the Finite Element Method",
+    "Robustness common hemodynamic indicators numerical resolution 38 middle cerebral artery aneurysms",
+    "2015 International Aneurysm CFD Challenge real world variability",
+    "MATCH 2018 morphology hemodynamics segmentation uncertainty",
+    "Impact of workflow variability on image-based intracranial aneurysm hemodynamics",
+    "Generalized versus patient-specific inflow boundary conditions cerebral aneurysmal hemodynamics",
+    "Better Than Nothing Rational Approach Outflow Strategy Cerebrovascular Simulations",
+    "Competing pathways of intracranial aneurysm growth linking regional growth distribution hemodynamics authors",
+    "Sensitivity hostile hemodynamics aneurysm geometry unsupervised shape interpolation",
+    "Mesh-informed Reduced Order Models aneurysm rupture risk prediction",
+    "Bayesian finite element regression vascular flow reconstruction quantified uncertainty",
+    "Wall Shear Stress Reconstruction from Concentration Differentiable Physics Physics-Informed Neural Networks",
+    "Physics-Informed Neural Networks High-Resolution Reconstruction Flow Measurement Indicators Fluid Dynamics",
+    "Multilevel and multifidelity uncertainty quantification for cardiovascular hemodynamics"
+  ],
+  "metadata_verification": [
+    "Publisher and official conference pages",
+    "PubMed journal records",
+    "Author/institution publication records",
+    "arXiv submission and version pages",
+    "Crossref DOI metadata for titles/authors/volume/pages when available"
+  ],
+  "access_limitations": [
+    "Some PMC and publisher open calls returned recaptcha or access errors; full-text indexed excerpts, author manuscripts and arXiv were used where stated.",
+    "The large simultaneous Crossref metadata batch failed; BibTeX was assembled from individually verified publisher, PubMed, arXiv and prior successful Crossref reads.",
+    "Aneumo current repository search snippets and v1 paper have different simulation counts; a complete current release was not downloaded by this subagent.",
+    "No data or code of legacy project modified."
+  ],
+  "inclusion_criteria": [
+    "Primary research directly constraining the proposed project claim or reference validity.",
+    "Publication/preprint publicly available no later than search date.",
+    "Citable identifiable metadata and enough inspected content to delimit supported claim."
+  ],
+  "exclusion_and_inference_rules": [
+    "No review or news source used as substantive evidence.",
+    "Preprint is not labeled peer reviewed without confirmed publication.",
+    "Observed between-pipeline spread is not a universal CFD error floor.",
+    "Dataset parent structure is not proof that all published tests leaked.",
+    "Synthetic deformation order is not real longitudinal time.",
+    "Low-WSS descriptor is not a validated clinical risk or causal growth measure.",
+    "Optimizer failure is not proof of nonidentifiability.",
+    "Source notes remain under 200 words each; no long verbatim excerpts."
+  ],
+  "sources": [
+    {
+      "number": 1,
+      "bibtex_key": "Li2025Aneumo",
+      "focus": "large synthetic family dataset",
+      "primary_urls": [
+        "https://arxiv.org/html/2505.14717v1"
+      ],
+      "access_and_sections": "full text; dataset construction and benchmark appendix “Evaluation settings.”",
+      "note_word_count": 135,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 2,
+      "bibtex_key": "Ding2025AneuGFlow",
+      "focus": "synthetic cerebral anatomy and pulsatile subset",
+      "primary_urls": [
+        "https://papers.neurips.cc/paper_files/paper/2025/file/e2b8ff0035bc9f572a7deefbcbea85bc-Paper-Datasets_and_Benchmarks_Track.pdf"
+      ],
+      "access_and_sections": "full-text dataset construction/description, especially Sections 2–3 and benchmark abstract.",
+      "note_word_count": 129,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 3,
+      "bibtex_key": "Goetz2024AnXplore",
+      "focus": "controlled FSI comparison",
+      "primary_urls": [
+        "https://doi.org/10.3389/fbioe.2024.1433811"
+      ],
+      "access_and_sections": "Methods, dataset construction and CFD/FSI results.",
+      "note_word_count": 116,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 4,
+      "bibtex_key": "Rygiel2025WSS",
+      "focus": "direct external longitudinal surrogate precedent",
+      "primary_urls": [
+        "https://arxiv.org/html/2507.22817v1"
+      ],
+      "access_and_sections": "Sections 2.1–2.2, 3.5 and Discussion.",
+      "note_word_count": 121,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 5,
+      "bibtex_key": "Rygiel2026Active",
+      "focus": "active CFD labeling already exists",
+      "primary_urls": [
+        "https://pure.amsterdamumc.nl/en/publications/active-learning-for-deep-learning-based-hemodynamic-parameter-est/",
+        "https://arxiv.org/abs/2503.03453"
+      ],
+      "access_and_sections": "abstract and bibliographic record; not a full methods audit.",
+      "note_word_count": 124,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 6,
+      "bibtex_key": "Brunatova2025WSS",
+      "focus": "numerical WSS evaluation is itself a research issue",
+      "primary_urls": [
+        "https://doi.org/10.1002/cnm.70086",
+        "https://arxiv.org/html/2501.02987v1"
+      ],
+      "access_and_sections": "Theory/WSS evaluation, Methods, Results and Limitations.",
+      "note_word_count": 114,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 7,
+      "bibtex_key": "Evju2017Resolution",
+      "focus": "global correlation can hide per-case error",
+      "primary_urls": [
+        "https://doi.org/10.1371/journal.pone.0177566"
+      ],
+      "access_and_sections": "Methods, Results and Discussion.",
+      "note_word_count": 110,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 8,
+      "bibtex_key": "ValenSendstad2018Challenge",
+      "focus": "pipeline variability, not an error floor",
+      "primary_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6290689/"
+      ],
+      "access_and_sections": "Challenge design, centralized analysis, Results, Caveats.",
+      "note_word_count": 118,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 9,
+      "bibtex_key": "Voss2019MATCH",
+      "focus": "segmentation affects flow with common simulation conditions",
+      "primary_urls": [
+        "https://doi.org/10.1371/journal.pone.0216813"
+      ],
+      "access_and_sections": "Sections 2–4.",
+      "note_word_count": 112,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 10,
+      "bibtex_key": "Voss2025Workflow",
+      "focus": "normalized outputs retain workflow dependence",
+      "primary_urls": [
+        "https://doi.org/10.1016/j.compbiomed.2025.110018",
+        "https://pubmed.ncbi.nlm.nih.gov/40107023/"
+      ],
+      "access_and_sections": "abstract and publisher section snippets only.",
+      "note_word_count": 113,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 11,
+      "bibtex_key": "Jansen2014Inflow",
+      "focus": "measured and generalized inflows differ",
+      "primary_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/24651816/"
+      ],
+      "access_and_sections": "abstract; publisher full-text access unsuccessful.",
+      "note_word_count": 94,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 12,
+      "bibtex_key": "Chnafa2018Outflow",
+      "focus": "outlet strategy and model extent interact",
+      "primary_urls": [
+        "https://doi.org/10.3174/ajnr.A5484"
+      ],
+      "access_and_sections": "abstract and publisher excerpts; no complete methods audit.",
+      "note_word_count": 95,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 13,
+      "bibtex_key": "Geers2014Steady",
+      "focus": "steady flow supports a bounded claim",
+      "primary_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/24262847/"
+      ],
+      "access_and_sections": "abstract and author chapter excerpts.",
+      "note_word_count": 102,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 14,
+      "bibtex_key": "Fleeter2020Multifidelity",
+      "focus": "low-shear UQ and computational allocation precedent",
+      "primary_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7182133/",
+        "https://arxiv.org/html/1908.04875v2"
+      ],
+      "access_and_sections": "Methods, Results, especially Section 5.4/Figure 12.",
+      "note_word_count": 118,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 15,
+      "bibtex_key": "Boussel2008Growth",
+      "focus": "small longitudinal correlation, not a risk rule",
+      "primary_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2661849/"
+      ],
+      "access_and_sections": "Methods, Results and Discussion.",
+      "note_word_count": 101,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 16,
+      "bibtex_key": "Karnam2025Growth",
+      "focus": "competing flow-associated growth patterns",
+      "primary_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12129684/"
+      ],
+      "access_and_sections": "full-text indexed Methods, Results and Discussion; publisher metadata verified.",
+      "note_word_count": 113,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 17,
+      "bibtex_key": "MacDonald2023Morphing",
+      "focus": "synthetic shape sensitivity is established",
+      "primary_urls": [
+        "https://demacdo.github.io/files/macdonald_2023_morphing_2023-08-11.pdf"
+      ],
+      "access_and_sections": "abstract and author/publisher method/results excerpts; not a complete supplementary audit.",
+      "note_word_count": 110,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 18,
+      "bibtex_key": "DInverno2025Mesh",
+      "focus": "published synthetic scaling surrogate",
+      "primary_urls": [
+        "https://doi.org/10.1016/j.cam.2025.116727",
+        "https://arxiv.org/html/2410.03802v3"
+      ],
+      "access_and_sections": "geometry/scaling Methods, Results and limitations.",
+      "note_word_count": 113,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 19,
+      "bibtex_key": "Arzani2021NearWall",
+      "focus": "sparse velocity to WSS with PINNs",
+      "primary_urls": [
+        "https://doi.org/10.1063/5.0055600",
+        "https://arxiv.org/abs/2104.08249"
+      ],
+      "access_and_sections": "abstract and author manuscript excerpts, including sparse-data examples.",
+      "note_word_count": 115,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 20,
+      "bibtex_key": "Sautory2024Denoising",
+      "focus": "unsupervised flow enhancement already extends to WSS",
+      "primary_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/38529728/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12768327/"
+      ],
+      "access_and_sections": "abstract and indexed full-text methods/results excerpts.",
+      "note_word_count": 104,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 21,
+      "bibtex_key": "Gormezano2026Bayesian",
+      "focus": "direct WSS reconstruction with quantified uncertainty",
+      "primary_urls": [
+        "https://arxiv.org/html/2607.20224v1"
+      ],
+      "access_and_sections": "Sections 2.1.2, 2.5, 3.2–3.3 and Discussion.",
+      "note_word_count": 114,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 22,
+      "bibtex_key": "Elhadidy2026Concentration",
+      "focus": "inverse method choice can dominate WSS recovery",
+      "primary_urls": [
+        "https://arxiv.org/html/2606.06313v2"
+      ],
+      "access_and_sections": "Results Sections 3.1–3.2 and Discussion.",
+      "note_word_count": 97,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 23,
+      "bibtex_key": "Radisic2026Reconstruction",
+      "focus": "in-vitro aneurysm MRI and explicit WSS limitation",
+      "primary_urls": [
+        "https://arxiv.org/html/2607.11576v1"
+      ],
+      "access_and_sections": "Sections 3.1, 3.2 and 4.1 limitations.",
+      "note_word_count": 108,
+      "accessed": "2026-09-17"
+    },
+    {
+      "number": 24,
+      "bibtex_key": "Kontogiannis2023PICS",
+      "focus": "actual PC-MRI observation modeling",
+      "primary_urls": [
+        "https://mpj1001.user.srcf.net/papers/IEEE_Kont_Juniper_2022.pdf"
+      ],
+      "access_and_sections": "abstract and author manuscript methods excerpts.",
+      "note_word_count": 97,
+      "accessed": "2026-09-17"
+    }
+  ]
+}

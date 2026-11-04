@@ -1,0 +1,33 @@
+{
+  "evidence_cutoff_local": "2026-09-17",
+  "scope": "Supplementary primary-source novelty and feasibility review after a stricter Nature/ISEF assessment was requested.",
+  "record_type": "Reconstructed query families and access record, not an exact transcript or systematic-review screening flow.",
+  "query_families": [
+    {"topic": "Review standards", "terms": ["site.societyforscience.org isef judging criteria", "site.nature.com nature criteria referees policies processes"]},
+    {"topic": "Inverse ambiguity", "terms": ["wall shear stress identifiability", "aneurysm observability", "wall shear stress indistinguishable", "aneurysm ambiguity MRI flow", "wall shear stress minimax", "wall shear stress set membership estimation", "aneurysm non-identifiability flow"]},
+    {"topic": "Acquisition", "terms": ["wall shear stress optimal experimental design", "hemodynamic goal-oriented experimental design", "aneurysm measurement optimal Bayesian design", "wall shear stress optimal VENC", "goal oriented optimal experimental design blood flow MRI"]},
+    {"topic": "Alternative mechanisms", "terms": ["aneurysm wall shear ranking uncertainty", "wall shear stress adversarial", "aneurysm parent sac geometry uncertainty"]},
+    {"topic": "Validation data", "terms": ["aneurysm MRI PIV dataset Zenodo", "aneurysm flow MRI phantom open data repository velocity", "wall shear stress spatial resolution noise Castagna"]},
+    {"topic": "General mathematical predecessors", "terms": ["inverse problems identification interval modulus continuity optimal recovery Owhadi Scovel Sullivan", "goal oriented optimal experimental design nonlinear quantities of interest", "Likelihood based observability analysis confidence intervals predictions dynamic models"]}
+  ],
+  "key_primary_access": [
+    {"key": "natureCriteria", "url": "https://www.nature.com/nature/for-referees/policies-and-processes", "access": "official referee guidelines"},
+    {"key": "isefCriteria", "url": "https://www.societyforscience.org/isef/grand-award/criteria/", "access": "official science-project scoring rubric"},
+    {"key": "owhadi2013ouq", "doi": "10.1137/10080782X", "url": "https://users.cms.caltech.edu/~owhadi/index_htm_files/SIREV2013.pdf", "access": "author PDF, formulation and metadata checked"},
+    {"key": "zhong2026go", "doi": "10.1137/24M1649344", "url": "https://arxiv.org/abs/2403.18072", "access": "primary journal metadata and author manuscript; nonlinear goal-oriented design"},
+    {"key": "Attia2018GOODE", "doi": "10.1088/1361-6420/aad210", "url": "https://arxiv.org/abs/1802.06517", "access": "author manuscript and journal metadata"},
+    {"key": "kreutz2012profile", "doi": "10.1186/1752-0509-6-120", "url": "https://link.springer.com/article/10.1186/1752-0509-6-120", "access": "full publisher text, prediction-profile formulation, derived outputs, likelihood-threshold calibration and validation sections"},
+    {"key": "pravdivtseva2025mri", "doi": "10.5281/zenodo.14981710", "url": "https://zenodo.org/api/records/14981710", "access": "API metadata retrieved to local JSON; data ZIP not downloaded or inspected"},
+    {"key": "bautz2025models", "doi": "10.5281/zenodo.14987035", "url": "https://zenodo.org/api/records/14987034", "access": "API metadata retrieved; concept resolves to version 14987035; model ZIP not inspected"},
+    {"key": "amili2017data", "doi": "10.13020/D6WX0S", "url": "https://experts.umn.edu/en/datasets/hemodynamics-in-a-giant-intracranial-aneurysm-characterized-by-in/", "access": "university dataset record; raw payload and license not verified"}
+  ],
+  "companion_logs": ["identifiability_search_log.json", "instability_search_log.json", "robust_phenotype_searchlog.md"],
+  "interpretation_limits": [
+    "No paper-count or exhaustive search claim is made.",
+    "Recent preprints count as prior art but are labeled separately from peer-reviewed articles.",
+    "No exact duplicate found in inspected sources is weaker than a proof of novelty.",
+    "The proposed mechanism is untested; the review did not run new CFD, acquisition experiments or patient analysis.",
+    "Four H100 GPUs and existing files are confirmed; solver and mentor-provided measurement access are unconfirmed.",
+    "Public metadata availability does not establish data usability or independent WSS ground truth."
+  ]
+}

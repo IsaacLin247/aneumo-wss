@@ -1,0 +1,105 @@
+\section{A concrete research question and technical formulation}
+\label{sec:proposal}
+
+\subsection{Scope: known inputs, steady flow, explicit surface measurements}
+
+Begin with steady incompressible flow on a known rigid geometry with specified fluid properties, inlet profile, and outlet conditions. This is a controlled computational-science study. It does not recover unknown physiology, predict rupture, or establish clinical utility. A pulsatile extension is justified only after the central method works; steady flow cannot yield oscillatory shear index or a true cycle-averaged stress measurement.
+
+Let $s=(u,p)$ denote velocity and pressure. For a Newtonian fluid, tangential wall traction is
+\begin{equation}
+ \wss=\mu(I-nn^T)(\nabla u+\nabla u^T)n.
+\end{equation}
+The discrete stress operator $T_h(s)$ must match the chosen solver's verified traction evaluation. Differentiating an interpolated velocity field is not automatically equivalent to the native finite-element boundary-flux or projection procedure. The project must preserve wall connectivity, normals, physical units, and integration weights.
+
+For an anatomically defined sac $\Gamma_s$ and reference parent segment $\Gamma_p$, define
+\begin{equation}
+ M_p(s)=\frac{1}{|\Gamma_p|}\int_{\Gamma_p}|T_h(s)|\dd A,
+ \qquad q(s,x)=\frac{|T_h(s,x)|}{M_p(s)}.
+\end{equation}
+Require a positive, well-resolved parent denominator. Specify parent length, branch treatment, and neck/sac boundaries before model fitting. The primary proposed output is the normalized shear threshold curve
+\begin{equation}
+ L(c;s)=\frac{1}{|\Gamma_s|}\int_{\Gamma_s}\ind\{q(s,x)<c\}\dd A,
+ \qquad c\in\mathcal C.
+ \label{eq:curve}
+\end{equation}
+This is the area-weighted cumulative distribution of normalized sac shear. It exposes dependence on the selected low-shear threshold instead of reporting one favorable cutoff. The range $\mathcal C$ must be fixed using literature and development data before the final test. The curve is a computational measurement, not a validated clinical decision rule.
+
+Report dimensional sac-mean stress alongside normalized measurements. In nearly linear flow regimes, normalization can cancel a global inflow-amplitude change; apparently strong boundary-condition generalization may therefore be trivial. Include profile or outlet-split variations that can alter flow structure, and compare with simple scaling controls.
+
+An entire curve can be correct while the low-shear patches are in the wrong places. Retain a spatial endpoint such as area-weighted intersection-over-union of the low-shear region at predeclared thresholds. Document the convention for two empty regions. Measure interpolation/registration error when comparing different surface meshes.
+
+\subsection{The proposed mechanism: traction error interacting with a threshold}
+
+The following is a useful explanatory identity, \emph{not a new theorem}. If a common-surface normalized-stress approximation satisfies a deterministic bound
+$\|q-\widehat q\|_\infty\leq\delta$, then set inclusion implies
+\begin{equation}
+ \widehat L(c-\delta)\leq L(c)\leq\widehat L(c+\delta).
+ \label{eq:bracket}
+\end{equation}
+Thus errors near the cutoff matter in a way that average field error may obscure. A simple candidate diagnostic is the predicted area in a threshold neighborhood,
+\begin{equation}
+ B_\delta(c)=\widehat L(c+\delta)-\widehat L(c-\delta).
+\end{equation}
+An estimated $\delta$ does not make Equation~\eqref{eq:bracket} a certificate. The scientific question is whether measured traction inconsistency and threshold-neighborhood area jointly explain failures better than either quantity alone on independent anatomy. The simple $B_\delta$ diagnostic is itself a required baseline. Merely rediscovering threshold sensitivity would not establish novelty.
+
+Similarly, a \emph{simultaneous} spatial envelope $\ell(x)\leq q(x)\leq r(x)$ brackets the area by integrating $\ind\{r<c\}$ and $\ind\{\ell<c\}$. Pointwise marginal intervals do not establish that simultaneous premise. Prior excursion-set research addresses this distinction directly \cite{bolin2015excursion,bolin2018excursions,brunel2026excursion}.
+
+Define traction inconsistency as an inference-time observable, for example the area-weighted discrepancy between an independent WSS head and solver-derived traction from the projected velocity. This diagnostic applies only when both predictions exist. A state-derived-only model needs another independently specified recovery comparison; do not replace it with unknown true traction error. The falsifiable hypothesis is that bulk residual norms, ensemble spread, and pooled field scores miss measurement errors that these available features help identify. If standard scores work just as well, the specialized estimator loses its main justification.
+
+\subsection{Numerical correction first; learned adjoints only if needed}
+
+Let $R_h(s;b)=0$ be the \emph{complete} discrete flow problem for boundary data $b$. This branch requires volumetric velocity and pressure, not just a surface-stress prediction. Any volume/pressure reconstruction needed by a wall-only model adds cost and supervision that must be reported. Project a surrogate prediction $\widehat s$ into the solver's admissible state representation, including essential boundary conditions and pressure gauge. Record the cost and error of this projection. Set $A=R_h'(\widehat s;b)$. A conventional primal correction and a discrete adjoint satisfy
+\begin{align}
+ A\,\delta s&=-R_h(\widehat s;b), \label{eq:primal}\\
+ A^Tz_J&=\nabla_s J(\widehat s). \label{eq:adjoint}
+\end{align}
+Their first-order goal-error expressions agree:
+\begin{equation}
+ \eta_J=-z_J^T R_h(\widehat s;b)
+       =\nabla_s J(\widehat s)^T\delta s
+       \approx J(s_h^*)-J(\widehat s).
+ \label{eq:eta}
+\end{equation}
+This is established residual/adjoint machinery \cite{becker2001dwr,cao2023residual,jha2024corrector}. A large prediction error, inaccurate tangent, unstable linear solve, or omitted boundary term can invalidate the approximation. Test damping or ordinary solver iterations when a full Newton step overshoots; include failures and fallbacks in timings.
+
+\textbf{One primal correction updates every threshold at once.} It also permits direct evaluation of the hard curve on the corrected state, avoiding differentiation of its indicator. Separate adjoints for many thresholds can cost more. Shared factorization, block right-hand sides, and a low-rank adjoint basis are therefore necessary comparators to a learned goal-conditioned adjoint. A single weighted multigoal adjoint does not automatically control every component; weighted errors can cancel.
+
+For an adjoint experiment, replace the hard indicator temporarily with a smooth transition:
+\begin{equation}
+ J_{c,\epsilon}(s)=\frac{1}{|\Gamma_s|}\int_{\Gamma_s}
+ H_\epsilon\!\left(c-q(s,x)\right)\dd A.
+\end{equation}
+Evaluate headline performance against the \emph{hard} $L(c)$ and quantify smoothing bias over several $\epsilon$ values. Include differentiation of the parent reference:
+\begin{equation}
+ \delta q=\frac{\delta |T_h|}{M_p}
+ -\frac{|T_h|}{M_p^2}\,\delta M_p.
+\end{equation}
+If the magnitude near zero is regularized, document that additional approximation. Check derivatives numerically on simple and representative meshes before training an estimator. Separate the two endpoint smoothing biases from the smoothed-goal estimation error: writing $\Delta J=J(s_h^*)-J(\widehat s)$,
+\begin{equation}
+ |\Delta L-\eta|\leq|L(s_h^*)-J_\epsilon(s_h^*)|
+ +|\Delta J_\epsilon-\eta|+|J_\epsilon(\widehat s)-L(\widehat s)|.
+\end{equation}
+Otherwise smoothing failure could be misattributed to the learned estimator.
+
+The potential learned extension is specific: amortize the \emph{signed error profile across $c$}, using a goal-conditioned adjoint or an estimator informed by its local contributions, to decide whether paying for a primal correction is worthwhile. Compare it with direct error regression from the same geometry, boundary, stress, residual, and threshold-area features. Train error models using out-of-fold or held-out-parent surrogate predictions, not only unusually easy in-sample errors. Match supervision budgets and count adjoint-label generation. The network must add value in detecting failures \emph{before} incurring correction cost. A learned adjoint is a tool choice, not the research question.
+
+If independently correcting values of $L(c)$, enforce or check monotonicity and bounds $0\leq L\leq1$. Any clipping or isotonic projection changes the predictor; calibration and final evaluation must be performed on the resulting output. Correction through a physical state avoids some of these consistency problems, but does not eliminate discretization error.
+
+\subsection{Three distinct errors must remain separate}
+
+\begin{enumerate}
+\item \textbf{Surrogate error relative to one discrete problem:} compare $J(\widehat s)$ with the converged $J(s_h^*)$ on the same mesh, boundary conditions, and traction definition. Equations~\eqref{eq:primal}--\eqref{eq:eta} principally address this error.
+\item \textbf{Discretization and traction-evaluation error:} compare converged solutions and surface measurements across refined meshes or verified enriched spaces. A converged Galerkin solution can have zero algebraic residual in its test space while its WSS remains inaccurate. Same-space residual weighting cannot resolve that error by itself.
+\item \textbf{Physical/input uncertainty:} geometry, segmentation, inflow, outlet behavior, constitutive assumptions, and wall motion. Agreement with converged rigid-wall CFD does not measure these errors automatically.
+\end{enumerate}
+
+Report these separately instead of adding unrelated empirical quantities and calling the sum a guaranteed bound. The core paper can deliberately address the first error while quantifying the second and declaring the third outside scope.
+
+\subsection{Calibration: useful empirical protection with explicit assumptions}
+
+Use independent anatomical parents as the unit of calibration and inference. All morphs, boundary variants, and mesh levels from one parent remain together. To calibrate a whole curve, a simple baseline uses one score per parent: the maximum absolute curve error over the predeclared threshold grid and condition set. Fix the query bundle construction, including numbers and selection rules for morphs, BCs, and meshes, and match it between calibration and evaluation. This controls a clearly defined joint object if those parent objects are exchangeable; it does not automatically cover a larger bundle, arbitrary future waveform, or new anatomy distribution.
+
+With $m$ calibration parents, split conformal calibration uses rank
+$k=\lceil(m+1)(1-\alpha)\rceil$ with the usual augmented infinite score when $k>m$. Silently clipping $k$ to $m$ does not supply the unattainable finite-sample guarantee. Many correlated morphs are not a substitute for independent calibration parents. Hierarchical inference offers more specialized approaches when its assumptions match the sampling design \cite{lee2025hierarchical}.
+
+Coverage of a predictor before selection does not imply coverage among only cases an adaptive policy accepts. Define separately: curve-band coverage, fraction of queries accepted, conditional failure among accepted cases, and overall workflow error after correction/fallback. Freeze the policy on development data and evaluate its selected subset independently. Conformal risk-control results require the stated loss and sampling conditions; their guarantees cannot simply be transferred to every selective decision rule \cite{angelopoulos2024risk}.

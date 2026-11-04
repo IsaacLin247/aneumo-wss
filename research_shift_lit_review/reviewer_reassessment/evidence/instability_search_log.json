@@ -1,0 +1,129 @@
+{
+  "date": "2026-09-17",
+  "cutoff": "2026-09-17",
+  "purpose": "Adversarial bounded review of aneurysm physical instability and steady-to-pulsatile validity as a possible project pivot. Searches extend to adjacent vascular flow and ML stability/resolvent methods. Not a systematic-review claim.",
+  "search_engine": "web.search_query; followed primary article pages, institutional manuscripts and bibliographic metadata",
+  "queries": [
+    "intracranial aneurysm global linear stability Hopf bifurcation flow",
+    "aneurysm nonnormal transient growth flow stability",
+    "intracranial aneurysm flow instability Reynolds number 2025 2026",
+    "\"aneurysm\" \"non-normal\"",
+    "\"aneurysm\" \"transient growth\"",
+    "\"aneurysm\" \"resolvent\"",
+    "\"aneurysm\" \"global stability\" pulsatile",
+    "\"intracranial\" \"linear stability\"",
+    "\"aneurysm\" \"pulsatile\" \"Floquet\"",
+    "\"aneurysm\" \"instability\" \"machine learning\"",
+    "\"aneurysm\" \"stability\" \"resolvent analysis\"",
+    "intracranial aneurysm hydrodynamic global stability analysis eigenvalues",
+    "\"aneurysm\" \"Floquet\" fluid",
+    "\"aneurysm\" \"critical Reynolds\" flow",
+    "\"aneurysm\" \"linearized\" Navier Stokes stability",
+    "\"Resolving high frequency fluctuations\" aneurysm",
+    "\"On the prevalence of flow instabilities\" 2021",
+    "\"aneurysm\" \"frequency response\" pulsatile",
+    "\"aneurysm\" \"resolvent\" \"flow\"",
+    "\"Coherent structures modeling in stenotic transitional flow via resolvent analysis\"",
+    "\"On the Modal Analysis of Blood Flow Dynamics in Brain Aneurysms\"",
+    "neural operator hydrodynamic stability bifurcation resolvent learned 2025 2026",
+    "intracranial aneurysm steady pulsatile flow wall shear stress Geers 2014",
+    "\"Global stability analysis of flow through a fusiform aneurysm\" steady flows",
+    "\"aneurysm\" \"harmonic balance\" wall shear stress",
+    "\"aneurysm\" \"quasi-steady\" \"wall shear\" 2024 2025 2026",
+    "\"A non-dimensional parameter for classification\" \"aneurysms\" I",
+    "\"Decomposition of blood flow in a cerebral artery with an aneurysm\"",
+    "\"aneurysm\" \"resolvent analysis\" -researchgate -patent -sensor -stenotic",
+    "\"aneurysm\" \"stability\" \"neural\" \"2026\" flow",
+    "\"Decomposition of blood flow\" \"5.0270253\" site:pubs.aip.org",
+    "\"Turbulent blood flow in a cerebral artery\" 2024 Luciano",
+    "\"Effects of Reynolds and Womersley numbers\" aneurysms",
+    "\"aneurysm\" \"second-order\" \"steady\" pulsatile bias",
+    "\"aneurysm\" \"waveform shape\" wall shear stress",
+    "\"aneurysm\" \"time-reversed\" flow waveform",
+    "\"aneurysm\" \"phase\" \"harmonics\" wall shear waveform",
+    "\"aneurysm\" \"acceleration\" \"deceleration\" \"waveform\" sensitivity",
+    "\"Low-frequency harmonics in inlet flow rate\" \"cerebral\"",
+    "Bouillot 2014 aneurysm harmonics PIV pulsatile",
+    "\"Influence of aging-induced flow waveform variation\" authors doi",
+    "\"aneurysm\" \"time reversal\" hemodynamics",
+    "\"Experimental insights into flow impingement\" authors doi",
+    "\"Flow instability and wall shear stress variation\" Baek authors 2010 967",
+    "\"Steady Inflow Through a Model Aneurysm\" Sheard Blackburn 2010",
+    "\"Influence of aging-induced flow waveform variation\" DOI authors 26",
+    "\"On the use of steady flow rates for approximating flow instabilities and vibrations\"",
+    "\"Pulsatile pipe flow transition: Flow waveform effects\" authors",
+    "\"Decomposition of blood flow in a cerebral artery with an aneurysm\" \"071\"",
+    "\"Experimental insights into flow impingement\" \"doi\" \"2013\"",
+    "\"On the use of steady flow rates\" \"doi\"",
+    "\"On the use of steady flow rates\" \"2024\" \"112\"",
+    "\"A neural operator framework\" \"2604.19465\" Wang Chen Thuerey",
+    "\"On the use of steady flow rates\" pubmed"
+  ],
+  "decisive_primary_sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/39067183/",
+    "https://www.sciencedirect.com/science/article/pii/S0021929024003154",
+    "https://ris.utwente.nl/ws/files/199712648/Jain2015exploring.pdf",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6436177/",
+    "https://arxiv.org/html/2604.19465v1",
+    "https://arxiv.org/html/2606.15820v1"
+  ],
+  "access_cautions": [
+    "Several ScienceDirect direct opens returned HTTP403, but indexed publisher abstracts and section excerpts were accessible; claimed evidence level is explicitly limited.",
+    "Monash Sheard full-PDF fetch timed out; primary indexed abstract and institutional publication metadata were used.",
+    "PMC sporadically returned browser checks; successful primary full-text rendering is distinguished from failed fetches.",
+    "J-STAGE Xu PDF fetch timed out; publisher abstract and indexed discussion excerpts were accessible.",
+    "Crossref exact-DOI metadata batch had intermittent non-JSON responses; these failures were not treated as verified metadata.",
+    "No absence-of-search-result claim is used as proof of novelty."
+  ],
+  "additional_screened_primary_sources": [
+    {
+      "title": "Global stability analysis of flow through a fusiform aneurysm: steady flows",
+      "doi": "10.1017/jfm.2014.292",
+      "status": "2014 journal, primary abstract accessed",
+      "finding": "Further collision for global linear stability; not required for condensed adjudication."
+    },
+    {
+      "title": "Flow instability and wall shear stress variation in intracranial aneurysms",
+      "doi": "10.1098/rsif.2009.0476",
+      "status": "2010 journal; PubMed abstract and author-PDF metadata accessed",
+      "finding": "Old direct demonstration of WSS fluctuations under pulsatile flow; supports mature field."
+    },
+    {
+      "title": "Turbulent blood flow in a cerebral artery with an aneurysm",
+      "doi": "10.1016/j.jbiomech.2024.112214",
+      "status": "2024 journal; primary publisher excerpts and PubMed metadata accessed",
+      "finding": "Already explores simulation setup and flow decomposition."
+    },
+    {
+      "title": "Decomposition of blood flow in a cerebral artery with an aneurysm",
+      "doi": "10.1063/5.0270253",
+      "status": "2025 paper identified from primary cited bibliography; primary full article not accessed",
+      "finding": "Not relied upon as a confirmed detailed claim."
+    },
+    {
+      "title": "Cerebral aneurysm size and hemodynamic instability: A computational approach to rupture risk prediction",
+      "doi": "10.1063/5.0292538",
+      "status": "2026 journal; metadata verified by Crossref, primary abstract/minimal page opened",
+      "finding": "Not relied upon for precise instability evidence because methods not fully audited."
+    },
+    {
+      "title": "Pulsatile pipe flow transition: Flow waveform effects",
+      "doi": "10.1063/1.5021472",
+      "status": "2018 journal full PMC text accessed; adjacent pipe anatomy",
+      "finding": "Acceleration/deceleration waveform effects already studied experimentally; not novel general physics."
+    },
+    {
+      "title": "Influence of aging-induced flow waveform variation on hemodynamics in aneurysms present at the internal carotid artery: A computational model-based study",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0010482518302221",
+      "status": "2018 primary publisher abstract and introduction accessed",
+      "finding": "26 aneurysms and harmonic interpretation further pre-empt generic waveform sensitivity."
+    }
+  ],
+  "excluded_search_hits": [
+    "Clinical aneurysm growth/rupture labelled instability without fluid dynamical stability analysis.",
+    "Aortic wall fluttering as direct evidence for cerebral rigid-wall flow instability.",
+    "Software numerical stability mistaken for physical hydrodynamic instability.",
+    "Secondary ResearchGate/OpenAlex/review claims without primary confirmation."
+  ],
+  "overall_assessment": "Reject generic instability pivot as principal February project; retain only controlled, gated wall-output validity hypothesis."
+}

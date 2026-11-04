@@ -1,0 +1,62 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,longtable,tabularx,array,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz,fancyhdr}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=5,giveninits=true,doi=true,url=true,isbn=false]{biblatex}
+\addbibresource{references.bib}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17324D}
+\definecolor{accent}{HTML}{177E89}
+\definecolor{pale}{HTML}{EFF6F7}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,pdftitle={What do the images determine? A reviewer reassessment of aneurysm hemodynamics research},pdfauthor={AI-assisted advisory review prepared for Isaac Lin}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=*}
+\renewcommand{\arraystretch}{1.16}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\local}[1]{\texttt{\small\detokenize{#1}}}
+\newtcolorbox{decisionbox}[1]{colback=pale,colframe=accent,boxrule=0.6pt,arc=1mm,title={#1},fonttitle=\bfseries,breakable}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Aneurysm hemodynamics / reviewer reassessment}
+\fancyhead[R]{\small September 2026}
+\fancyfoot[L]{\footnotesize Advisory review / proposed findings are untested}
+\fancyfoot[R]{\thepage}\setlength{\headheight}{14pt}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\color{ink}\vspace*{0.8in}
+{\Large REVIEWER REASSESSMENT / DEEPER GAP SEARCH\par}
+\vspace{0.4in}
+{\Huge\bfseries What do the images determine?\par}
+\vspace{0.25in}
+{\LARGE A stronger research question about the limits of aneurysm wall-shear prediction\par}
+\vspace{0.45in}
+{\large Prepared for Isaac Lin\par}
+{\large Evidence cutoff: September 17, 2026\par}
+\vspace{0.3in}
+\begin{decisionbox}{Judgment and recommended next move}
+The earlier correction proposal is a plausible specialist-methods project, but it does not yet establish a major scientific advance. The stronger candidate is to identify materially different aneurysm shear outcomes that remain compatible with the same imaging evidence, then test which added measurement distinguishes those explanations. Investigate this through a short feasibility sprint before committing to a full pivot.
+\end{decisionbox}
+\vfill\color{black}\small
+This document is an AI-assisted advisory review, not a peer-review decision, promise of publication, prediction of an ISEF award, or competition submission. It preserves the prior review and revises its recommendation in response to a stricter novelty assessment. The new mechanism and proposed experiments have not been demonstrated.
+
+Confirmed resources: current project files and access to four H100 GPUs; February 2027 assumed deadline. A working vascular CFD solver and mentor-provided MRI or phantom data are \emph{not confirmed}. Public data leads are distinguished from downloaded and validated data.
+\end{titlepage}
+\pagenumbering{roman}\hypersetup{pageanchor=true}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage\pagenumbering{arabic}
+\input{sections/01_verdict}
+\input{sections/02_search}
+\input{sections/03_candidate}
+\input{sections/04_feasibility}
+\clearpage
+\printbibliography[heading=bibintoc,title={References}]
+\end{document}

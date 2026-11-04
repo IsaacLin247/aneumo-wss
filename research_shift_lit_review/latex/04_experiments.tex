@@ -1,0 +1,115 @@
+\section{Experiments that could support a publishable claim}
+\label{sec:experiments}
+
+\subsection{Predeclare three questions and their falsifiers}
+
+\textbf{H1: consequential measurement errors have a distinguishable structure.} On independent parent anatomies, traction inconsistency, parent-normalization error, and near-threshold area explain errors in the sac shear curve that simpler global diagnostics miss. Falsifier: the curve is already accurate, errors are dominated by unstable references, or a global residual/ensemble score predicts failures equally well.
+
+\textbf{H2: a goal-specific estimate improves decisions.} A classical or amortized measurement-error estimate ranks failures or estimates signed error more accurately than equally informed direct error regression and basic uncertainty calibration. Falsifier: a cheap regression model or threshold-area statistic matches it, or the estimator fails precisely on the large errors of interest.
+
+\textbf{H3: the complete workflow saves useful computation.} At a fixed measurement tolerance, selective correction achieves a better total cost--error tradeoff than the strongest ordinary solver workflow. Falsifier: one primal correction on every case, a short fixed iteration budget, or warm-started CFD is faster at equivalent accuracy.
+
+A positive H1 with negative H2 or H3 is still informative, but supports a different paper. The manuscript must follow the observed contribution rather than preserving an initially attractive method name.
+
+\subsection{A three-week development pilot}
+
+Use approximately 8--12 independent \emph{development} anatomies, a small set of declared boundary conditions, and three mesh levels on representative cases. These are planning ranges, not a power calculation or a claim that those data are already accessible. Reserve this entire panel for development; it cannot later become the untouched test set.
+
+\begin{longtable}{P{0.14\textwidth}P{0.41\textwidth}P{0.37\textwidth}}
+\toprule
+Stage & Deliverable & Decision criterion \\
+\midrule
+\endfirsthead
+\toprule Stage & Deliverable & Decision criterion \\
+\midrule
+\endhead
+Week 1 & Pin dataset/parent identities, choose mentor-supported solver, define units/BCs/masks, verify pipe or manufactured solution, and compare native traction across mesh levels. & Reference uncertainty in each target measurement is smaller than the effect the project intends to resolve. If not, fix references or narrow scope. \\
+Week 2 & Reproduce a modest forward model; evaluate hard sac curves; implement one primal correction and conventional adjoints first for a smooth sac mean, then smoothed thresholds. & Corrections and derivative checks work on actual development anatomies, with known damping/fallback behavior and measured cost. \\
+Week 3 & Compare failure ranking, simple threshold diagnostics, direct error regression, residual norms, and ordinary solver alternatives on development holdouts. & There is a reproducible missed-failure class and remaining cost worth amortizing. Decide whether learned adjoints are warranted. \\
+\bottomrule
+\end{longtable}
+
+For a concrete initial engineering target, discuss a maximum curve error of 0.05 (five percentage points of sac area) over the fixed threshold range, with reference differences substantially smaller, for example below one third of that value. This is a \emph{provisional numerical tolerance}, not a clinically justified threshold. Choose and record it before inspecting final tests; report results across a predeclared tolerance range so the conclusion does not depend on one favorable number. If reference error cannot be reduced enough, the target must change transparently.
+
+\subsection{Data design and independent evaluation}
+
+The source unit is an anatomical parent, not a mesh file or simulated flow condition. All synthetic morphs, original geometry, remeshings, and boundary variants of a parent stay in one partition. The source release must supply authoritative IDs or a documented reconstruction of provenance with manual checks. Simple filename ranges cannot be assumed to encode independence across every release.
+
+Use four partitions: training; development for architecture and policy choices; calibration for frozen uncertainty procedures; final test. If enough parents are verified, a main-study planning envelope is roughly 80--150 training parents, 20--30 development parents, 30--50 calibration parents, and 40--60 untouched test parents, with the exact size driven by availability, simulation cost, and the target interval precision. These ranges are not a requirement to run every Cartesian combination or evidence of statistical sufficiency. Prefer more independent parents to hundreds of nearly identical morphs.
+
+Precomputed data can make training affordable, but they are useful for the core numerical study only if meshes, boundary conditions, units, stress definition, and solver information are adequate. Run a smaller high-quality reference subset if the full release cannot support controlled refinement. An external dataset is valuable only after checking overlapping source anatomies, domain differences, masks, and boundary conventions; a different dataset name does not prove independence.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{P{0.19\textwidth}YY}
+\toprule
+Panel & Controlled change & Interpretation \\
+\midrule
+Held-out parents & New parent anatomies under the declared training-condition distribution & Main generalization estimate; potentially exchangeable at parent level. \\
+Boundary shift & New profile shapes or outlet splits, then amplitude changes; same solver and mesh policy & Tests physical-input encoding. Separate shape changes from simple scaling. \\
+Mesh shift & Remesh a fixed anatomy, preserve physical inputs, compare on a common surface & Separates representation sensitivity from reference discretization error. \\
+Compound shift & New parents plus a predeclared BC/mesh change & Stress test after isolated shifts; empirical coverage only unless additional assumptions hold. \\
+External data & Compatible independently sourced cases & Tests portability; record solver and cohort differences rather than attributing everything to anatomy. \\
+\bottomrule
+\end{tabularx}
+\caption{Proposed evaluation panels. These are experimental controls, not completed results.}
+\end{table}
+
+\subsection{The minimum credible comparison set}
+
+All methods must receive the information available at the intended time of use. A diagnostic cannot use the true target error or high-resolution CFD features that the proposed method claims to avoid. Oracle errors may define an explicitly labeled upper-bound comparison only.
+
+\begin{longtable}{P{0.28\textwidth}P{0.64\textwidth}}
+\toprule
+Comparator & Why it is necessary \\
+\midrule
+\endfirsthead
+\toprule Comparator & Why it is necessary \\
+\midrule
+\endhead
+Retrieval/scaling and a capable geometry-conditioned surrogate & Establish whether the task needs a more complex model and whether improvements survive true parent separation. \\
+Direct geometry/BC-to-measurement predictor & If only sac summaries are needed, full-field reconstruction may be unnecessary. Predict the curve with monotonicity constraints and compare spatial limitations explicitly. \\
+Uncorrected surrogate; residual norm; threshold-neighborhood area & Isolate benefits of correction and of the specific diagnostic over obvious inexpensive scores. \\
+Ensemble and direct parent-level curve calibration & Strong uncertainty comparisons. Match data partitions and include their extra inference cost. \\
+Direct signed-error/curve-error regressor & Tests whether a learned adjoint offers more than supervised error prediction using the same inputs and labels. \\
+Classical adjoints with reused factorization & Establish correctness and measure the true cost that an amortized adjoint aims to remove. \\
+One damped primal Newton correction & Updates all quantities simultaneously and evaluates the hard curve without smoothing. This is the central competitor. \\
+Fixed solver iterations and warm-started converged CFD & Tests whether an adaptive controller or special estimator is worth its overhead. Count unsuccessful warm starts. \\
+Coarse CFD with verified traction; converged refined CFD & Anchors accuracy and cost to credible numerical workflows, rather than only neural baselines. \\
+\bottomrule
+\end{longtable}
+
+Do not implement every published architecture. A fair representative geometry-conditioned model, a simple baseline, and strong numerical alternatives answer the central question more directly than a leaderboard of poorly tuned networks. Train additional model families only to test whether the proposed mechanism generalizes beyond one surrogate.
+
+\subsection{Ablations that identify the contribution}
+
+The essential ablations are: independent WSS head versus solver-derived traction; full versus frozen parent-denominator derivative; several threshold smoothing scales; field-based versus measurement-based gating; threshold-only versus traction-only versus combined diagnostics; correction alone versus calibration alone versus their combination; and conventional versus learned error estimation. Use the same training and test parents. Compare multiple seeds where training variability can change conclusions.
+
+Include deliberately degraded predictions on development cases to map the region in which linear correction remains useful. Such perturbation experiments clarify mechanisms but do not replace naturally occurring errors on held-out anatomies. Record if projection onto boundary constraints accounts for most of the apparent improvement.
+
+\subsection{Metrics and statistical precision}
+
+For the central output report $E_L=\sup_{c\in\mathcal C}|\widehat L(c)-L_{\rm ref}(c)|$, integrated curve error, dimensional/normalized sac-mean error, spatial low-shear overlap, and area-weighted WSS field error. Specify whether the supremum is computed exactly from finite weighted distributions or approximated on a frozen grid. Use absolute errors for near-zero outputs; relative errors require a declared scale and denominator handling.
+
+For diagnostics report signed error accuracy, calibration plots, precision/recall for tolerance violations, and error versus accepted fraction. Estimator effectivity $\eta_J/[J(s_h^*)-J(\widehat s)]$ is meaningful only away from a near-zero denominator; show absolute error as well. For intervals report parent-level coverage and width, with shifted panels separate.
+
+Aggregate and bootstrap at the parent level. Conditions and morphs within a parent are repeated observations, not independent replications. A small pilot cannot validate rare failures. For example, with zero failures in $n$ independent identically distributed accepted parent trials under a fixed policy, the one-sided 95\% binomial upper failure bound is $1-0.05^{1/n}$: approximately 9.5\% at $n=30$ and below 5\% only at $n\geq59$. This illustration does not apply unchanged to correlated variants or a repeatedly tuned policy.
+
+Report online wall-clock cost from geometry/input handling through the delivered measurement: transfers, boundary projection, residual assembly, traction evaluation, estimator inference, linear solves, and fallback. Specify hardware and concurrency. Report training/reference-generation cost separately and estimate a break-even query count. Four H100s do not make CPU meshing, sparse linear algebra, or reference validation free.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.45cm and 0.45cm,
+ box/.style={draw=accent,rounded corners,fill=pale,align=center,font=\small,minimum height=1cm,text width=3.1cm},
+ arr/.style={-{Latex[length=2mm]},thick,color=ink}]
+\node[box] (in) {Known anatomy, BCs,\ verified measurement};
+\node[box,right=of in] (sur) {Surrogate state\ + boundary projection};
+\node[box,right=of sur] (diag) {Cheap estimate of\ measurement error};
+\node[box,below=of diag] (corr) {Accept, correct,\ or complete solve};
+\node[box,left=of corr] (out) {Hard shear curve\ + spatial metric};
+\node[box,left=of out] (eval) {Independent parent\ error and total cost};
+\draw[arr] (in)--(sur); \draw[arr] (sur)--(diag);
+\draw[arr] (diag)--(corr); \draw[arr] (corr)--(out); \draw[arr] (out)--(eval);
+\end{tikzpicture}
+\caption{Proposed workflow, shown schematically. Adaptive solver handoff is established prior art. The research contribution must be the demonstrated wall-measurement mechanism and an improved, fairly measured tradeoff.}
+\end{figure}

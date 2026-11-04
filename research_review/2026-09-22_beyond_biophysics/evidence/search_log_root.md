@@ -1,0 +1,15 @@
+# Root search and synthesis log
+
+Review cutoff 2026-09-22 local; work continued 2026-09-23 UTC. This is a concise thematic log, not a complete browser-query export or systematic-review screening count. Source records distinguish abstract, selected-method, and repository access. Searches located many more results than were selected; the register does not count every hit as a paper read.
+
+Search families included combinations of DeepONet / physics-informed operator / neural operator with power-system dynamics, grid faults, Hamilton–Jacobi reachability, certified control, electromagnetic waves, Helmholtz inverse design, resonances, eigenvalue crossings, spectral projectors, Dirichlet-to-Neumann maps, mixed inf-sup stability, optimal tests, combustion closure, radiative transfer, shock-centered aerodynamics, nozzle inverse design, quantum control, many-body dynamics, and black-hole spectra. Exact-title and primary-host follow-ups were used for the retained sources.
+
+Method-focused checks included shock and weak-observable sensitivities, AP boundary/inflow layers, generalized shock tangents/adjoints and interactions, collision-law response maps, invariant subspace learning, bifurcation/deflation, analytic-principal-part decomposition, and temporal versus input derivatives. Spatial Sobolev regularization and a time-tangent architecture were not conflated with generalized derivatives with respect to an input function.
+
+Primary full/selected method inspections with particular influence: GMsFEM-NO (ICLR2026, local spectral subspaces/projectors); foundational physics-informed DeepONet; official PowerDeepONet and Quantum DeepONet code inventories. Paper abstracts and publisher excerpts were used for most root application-screening rows. The other three domain logs identify their deeper inspections and public-data manifest checks.
+
+Exclusions/limits: a January2027 photonic-crystal POD–DeepONet issue was not used as pre-cutoff novelty evidence without verified earlier public availability. Low-provenance ResearchGate-only boundary-map/contact manuscripts were not treated as decisive novelty killers. Abstract claims of certification or enormous speedup were not promoted to independently established results. Quantum hardware acceleration was kept separate from classical simulation of quantum physics.
+
+Older project records were read only to preserve resource constraints, previously rejected claims and failed-gate status. Current literature was checked afresh. No failed uncertainty-bound prototype was relabeled as a new method. No neural model, classical solver baseline, optimization task or theorem was implemented or validated during this literature review.
+
+Final synthesis resolves differing specialist rankings by preferring the bounded kinetic boundary-family audit for feasibility, retaining shock-response learning as a higher-risk alternative, and keeping plasma phase memory, wet/dry flux structure and reactive phase appearance as progressively weaker reserves. These are research hypotheses, not five new algorithms.

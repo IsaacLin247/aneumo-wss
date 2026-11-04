@@ -1,0 +1,80 @@
+\section{Closest prior art: what is already occupied}
+
+The important gap is not simply between machine learning and fluid mechanics. There is already a substantial literature coupling observations, geometry, PDE constraints, and uncertainty. The following comparisons identify what a reviewer could reasonably cite against the proposed novelty. ``Not identified'' means absent from the inspected material, not proved absent from the entire literature.
+
+\subsection{Inverse WSS is an established research problem}
+
+Egger and Teschner analyze stable geometry and wall-shear recovery from magnetic-resonance images, principally in a cylindrical axial-flow setting. Their conditional stability analysis rules out claiming that this project first recognizes the coupling between boundary uncertainty and WSS recovery \cite{Egger2019Stable}. The possible extension here is a nonlinear, three-dimensional aneurysm endpoint under explicitly shared image evidence.
+
+Kontogiannis and colleagues are the closest methodological predecessors. Their 2022 study jointly reconstructs flow and vessel boundaries and propagates uncertainty to shear; the 2025 work extends the Bayesian inverse Navier--Stokes formulation in three dimensions, including experimental magnetic-resonance velocimetry \cite{Kontogiannis2022Joint,Kontogiannis2025Bayesian}. A proposal that merely learns geometry and flow simultaneously would have a serious originality problem. The distinction being investigated is a verified endpoint-separating pair and its physical explanation, beyond a best reconstruction or local uncertainty approximation.
+
+Sparse-data recovery and physics-based correction also have direct precedents. Arzani and colleagues reconstruct near-wall flow using PINNs; Naudet and colleagues study simulation-based WSS imaging; Zhang and colleagues correct MRI-derived shear using Navier--Stokes constraints \cite{Arzani2021NearWall,Naudet2022SBI,Zhang2022Correction}. Zhang's publisher abstract and bibliographic information were checked, but its full methods were not inspected in this review. Its existence alone is enough to reject a broad ``first physics-corrected MRI WSS'' claim. It should be read fully before reproducing that baseline.
+
+This literature also prevents the opposite overclaim: coarse images do not automatically imply unrecoverable wall stress. Physical constraints and restrictive parameter assumptions can supply substantial information. Elhadidy and colleagues' 2026 concentration-reconstruction preprint illustrates why failure of a PINN cannot be equated with lack of information when a different PDE-constrained method succeeds \cite{Elhadidy2026Concentration}. Its scalar-transport setting differs from intracranial MRI; the relevant lesson is the need to separate algorithmic failure from ambiguity of the inverse problem.
+
+\subsection{Uncertainty and multiple compatible explanations are not new}
+
+Gormezano and Shadden's July 2026 preprint explicitly addresses vascular reconstruction with uncertainty, including derived WSS. Gralton and colleagues study uncertain segmentation boundaries in boundary-value problems \cite{Gormezano2026Bayesian,Gralton2024Boundaries}. These defeat novelty based solely on adding uncertainty bands or shape perturbations. Randomly perturbing a segmentation also does not establish that the perturbed solutions fit the original flow observations.
+
+Hemodynamic parameter ambiguity has earlier precedents in coronary parameter tuning and more recent InVAErt analysis of lumped-parameter cardiovascular models \cite{Tran2017Tuning,Tong2025InVAErt}. Therefore ``different digital twins can explain the same measurements'' is too broad a claim. The proposed distinction must be tied to spatially resolved wall traction, realistic image constraints, and a reproducible geometry--flow compensation mechanism.
+
+Extremizing an output over admissible models is likewise established. Optimal uncertainty quantification and PDE model-certification work already formulate bounds under specified information and assumptions \cite{owhadi2013ouq,McKerns2020Bounds}. A new name for that formulation would add little. The scientific value must come from a previously unresolved hemodynamic consequence, or from a demonstrably better and reliable computational method for finding it.
+
+Prediction-profile likelihood is an especially direct methodological predecessor: Kreutz, Raue and Timmer optimize data agreement at constrained prediction values to analyze observability and prediction uncertainty \cite{kreutz2012profile}. Their general formulation includes derived predictions, not just fitted parameters. Thus replacing posterior sampling with endpoint-constrained optimization is not a sufficient innovation. Include a low-dimensional prediction-profile comparator and calibrate likelihood thresholds for the actual noise/model setting.
+
+\subsection{MRI acquisition design is also occupied}
+
+L\"ocke and colleagues' December 2025 preprint is a particularly close collision: it optimizes k-space sampling for inverse hemodynamics using Fisher-information criteria. The inspected example uses fixed aortic geometry and four boundary parameters; its reported sampling gain is synthetic, not a prospectively verified clinical scan-time reduction \cite{Loecke2025Kspace}. It prevents claiming the first optimized MRI sampling for vascular inference. It does not, in the inspected text, resolve joint geometry uncertainty for a sac-shear endpoint.
+
+Goal-oriented experimental design is an established inverse-problems field. Attia and colleagues treat goal-oriented Bayesian linear design, while Zhong and colleagues address nonlinear quantities of interest through expected information gain \cite{Attia2018GOODE,zhong2026go}. Optimizing an acquisition for shear instead of velocity is therefore a scientifically motivated application, not by itself a new general idea. Even PINN sensor placement for carotid WSS appears in a September 2026 student-journal study \cite{Nie2026Sensors}; ideal point-sensor placement would be a weak central novelty claim.
+
+The stronger question is comparative: \emph{when does improved anatomical localization constrain a shear endpoint more than an equivalent expenditure on flow measurements?} This is an untested inference from the combined literature. It needs an honest acquisition/noise budget, uncertainty-class sensitivity, and a result that remains meaningful beyond a single constructed example.
+
+\subsection{Observation realism determines whether the finding matters}
+
+The January 2026 VAST preprint provides an intracranial MRI comparator with phase encoding, spatial point-spread effects and noise; its stated future work includes WSS estimation \cite{Singh2026VAST}. It is useful for designing a credible observation model, but does not establish a WSS ground truth for this project. Castagna and colleagues' LDV-based study directly addresses errors in MRI-derived wall shear, while Partin and colleagues analyze reconstruction noise and correlations \cite{Castagna2021LDV,Partin2023Noise}. Together they argue against treating a downsampled velocity array with independent additive noise as automatically equivalent to measured MRI.
+
+These are not peripheral implementation details. An apparent ambiguity can disappear when the anatomical image or joint likelihood is included. Conversely, an inverse method can appear confident because its shape basis or prior excludes the alternative explanation. Both outcomes are scientifically informative if stated honestly.
+
+\subsection{A compact novelty contract}
+
+\begin{longtable}{P{0.24\textwidth}P{0.34\textwidth}P{0.34\textwidth}}
+\toprule
+Possible headline & Existing collision & Claim that remains worth testing \\
+\midrule\endfirsthead
+\toprule Possible headline & Existing collision & Claim that remains worth testing \\
+\midrule\endhead
+First joint geometry/flow inference & Kontogiannis 2022/2025 & A specific compensated mechanism that changes a verified sac endpoint. \\
+First uncertainty-aware WSS & Egger; Kontogiannis; Gormezano & Endpoint-separated solutions satisfying the same complete observations. \\
+First physics-corrected WSS & Naudet; Zhang; near-wall PINNs & What the observations can distinguish after strong reconstruction baselines. \\
+First nonunique hemodynamic twin & Tran; Tong & Spatial 3D image-compatible ambiguity with anatomical correspondence. \\
+First optimal vascular MRI design & L\"ocke; general goal-oriented design & Geometry-versus-flow information allocation for the demonstrated mechanism. \\
+First compatible-model extrema & Prediction-profile likelihood; OUQ; PDE certification & Reliable witnesses and a new, reproducible hemodynamic consequence. \\
+\bottomrule
+\end{longtable}
+
+\section{Other promising-looking directions, and why they rank lower}
+
+\subsection{Instability and the limits of steady-flow surrogates}
+
+The appealing story is that a steady predictor fails because aneurysm flow becomes dynamically unstable. However, critical-Reynolds studies, aneurysm-number criteria, and comparisons of steady and pulsatile instability already exist \cite{jain2015critical,asgharzadeh2019number,bruneau2024steady}. Bruneau and colleagues' six-case study is particularly relevant: constant mean inlet forcing approximated TAWSS in those tested cases, while other forcing choices distorted fluctuations. Constant forcing need not imply a time-independent solution. This is neither universal validation nor evidence about normalized low-shear curves; a blanket assertion that steady CFD is useless would also not survive review.
+
+Two tempting mathematical shortcuts are invalid. A Hopf instability occurs at a nonzero oscillation frequency and need not make the zero-frequency steady Jacobian singular. Also, large linear oscillatory gain does not by itself establish bias in time-averaged WSS: mean changes involve nonlinear effects, and averaging traction magnitude differs from averaging its vector. These are basic distinctions, not potential new theorems.
+
+Recent preprints further crowd the methods angle: Wang and colleagues learn operators for stability/resolvent analysis, and Villi\'e and colleagues connect mean-flow resolvent analysis to stenotic wall-stress fluctuations \cite{wang2026stability,villie2026resolvent}. Neither should be treated as experimentally established simply because it is recent; both still count as prior art.
+
+A narrower surviving hypothesis is waveform-history dependence that all instantaneous steady models miss. A diagnostic pair $Q(t)$ and $Q(T-t)$ has the same distribution of flow values, so any memoryless map of $Q$ predicts the same time-averaged output. A converged unsteady difference would isolate temporal ordering. This is an elementary diagnostic, not a guaranteed discovery or a claim that reversed waveforms are physiological. Prior waveform/PIV studies mean that merely changing waveform shape is insufficient \cite{bouillot2014piv,xu2016harmonics}.
+
+\textbf{Decision: retain as a secondary idea.} It requires verified unsteady simulations, mesh and time convergence, and potentially spectral validation, while the current records are steady. No evidence in the repository establishes that the proposed history effect is both material and affordable to study before February.
+
+\subsection{Parent--sac counterfactuals and robust shear phenotypes}
+
+Another attractive proposal is to hold an aneurysm sac fixed while changing its parent vessel, then ask which shear features remain robust. Parent-vessel influence is already directly studied by Castro and Meng and colleagues \cite{RP_Castro2006,RP_Meng2006}. More decisively, Chassagne and colleagues conduct a crossed geometric study involving sac aspect ratio, neck diameter and parent curvature, with physical PIV measurements and untreated controls \cite{RP_Chassagne2023}. Generic factorial parent--sac swapping would therefore not establish priority.
+
+Population rankings, flow-rate variability, segmentation, and workflow reproducibility are also active topics, represented by Retarekar, Sarrami-Foroushani, the aneurysm CFD challenge, and Voss and colleagues \cite{RP_Retarekar2015,RP_Sarrami2016,RP_Challenge2018,RP_Voss2025}. A large perturbation matrix could be useful, but scale alone would not reveal a new causal biological relation. Synthetic shape changes are not longitudinal growth, and a robust computed phenotype is not automatically a clinically predictive phenotype.
+
+\textbf{Decision: do not make this the main pivot.} Use geometry-factor controls inside the measurement-ambiguity project. Without new outcome data or a specific untested physical law, a general ``which descriptors are robust?'' project has weaker novelty than the narrower information question.
+
+\subsection{Why the measurement-limits candidate ranks first}
+
+This ranking is a research judgment, not a bibliometric score. The candidate offers a clean falsifiable question, connects the existing WSS experience to a deeper inverse problem, and can begin with controlled computational counterexamples. Its largest weaknesses are also clear: the closest prior work is substantial, solver access is unconfirmed, and realistic image compatibility may eliminate the expected effect. Those weaknesses justify a short decision gate rather than an immediate large training campaign.

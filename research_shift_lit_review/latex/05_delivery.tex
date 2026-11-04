@@ -1,0 +1,82 @@
+\section{Direction choices, schedule, and publication standard}
+
+\subsection{Ranked choices for this project}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{P{0.25\textwidth}YY}
+\toprule
+Direction & Assessment & Decision \\
+\midrule
+Measurement-specific reliability and correction & Uses existing experience while testing a concrete, open empirical question; strong classical competitors can falsify its value early. & Recommended, beginning with a small numerical pilot. \\
+More architecture/features for forward WSS & Many close publications; existing local evaluation confounds remain. & Use only to provide a competent baseline or test a demonstrated mechanism. \\
+Sparse-measurement inverse reconstruction & Scientifically valuable but crowded, with observation and identifiability requirements absent from the present data pipeline. & Defer unless mentors can supply a sharply distinct task and validation resource. \\
+Biological growth forecasting & Requires longitudinal outcomes and well-defined forecasting inputs; synthetic morph order is inadequate. & Do not pursue from the current data alone. \\
+Reference/evaluation benchmark & Can produce a useful resource and rigorous negative findings if released reproducibly. & Fallback if a new learned method adds no benefit; publication remains evidence-dependent. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The strongest initial implementation is deliberately ordinary: a verified solver, a modest surrogate, a hard shear-curve evaluator, and one damped primal correction. Add learned error estimation only if the pilot establishes what it needs to predict and why ordinary computation is too expensive. This is a concrete project direction even if the best final algorithm is simpler than the initial proposal.
+
+\subsection{September to February milestones}
+
+Assume the user's February deadline means February 2027. The precise affiliated-fair deadline was not supplied. Plan for a completed study and submission-ready manuscript, not guaranteed journal acceptance by that date; editorial timing cannot be controlled.
+
+\begin{longtable}{P{0.20\textwidth}P{0.39\textwidth}P{0.33\textwidth}}
+\toprule
+Period & Main output & Scope decision \\
+\midrule
+\endfirsthead
+\toprule Period & Main output & Scope decision \\
+\midrule
+\endhead
+Sept. 18--Oct. 8 & Three-week pilot, pinned data/solver contract, reference checks, conventional correction timings. & Continue only with a measurable error mechanism and credible correction path. \\
+Oct. 9--31 & Frozen parent partitions, validated surface measurements, forward/numerical baselines, initial development results. & Decide whether the learned estimator has a defensible role. \\
+November & Train the chosen estimator if warranted; ablations and isolated shift experiments; record all total costs. & Drop components that do not improve the tradeoff. \\
+December & Freeze model/policy, independent calibration, final held-out and compatible external evaluation. & Do not tune on final tests; document unexpected failures. \\
+January & Replication, uncertainty analysis, released code/manifests where permitted, figures, student-written manuscript and fair materials. & Final novelty search and mentor review against the actual result. \\
+February & Submit completed work on the relevant schedule; prepare a clear demonstration and explanation of the student's contribution. & Report limitations and negative results rather than adding last-minute unvalidated scope. \\
+\bottomrule
+\end{longtable}
+
+Four H100 GPUs are ample for several moderate surrogate/estimator comparisons, but feasibility depends more immediately on solver access, independent anatomical references, CPU/mesh throughput, and careful experimental design. Do not assume the source dataset contains everything needed for a discrete adjoint. If only wall outputs are available, a volumetric flow residual requires an additional state reconstruction; include its cost and accuracy, or choose a measurement-only statistical study with correspondingly narrower claims.
+
+The first mentor discussion should settle three decisions: which solver/discretization has a trusted traction implementation and accessible tangent/adjoint; which data release provides authoritative parent mappings and usable boundary conditions; and which numerical measurement tolerances are scientifically meaningful. Ask for criticism of the one-primal-correction comparison before committing to an amortized-adjoint architecture.
+
+\subsection{What would make the work publishable}
+
+For a computational-biomedical paper, a defensible package is a reproducible aneurysm-specific failure analysis, verified reference measurements, an effective correction or decision procedure, independent-parent evaluation, and usable code/data manifests. \emph{Computer Methods and Programs in Biomedicine} or \emph{Computers in Biology and Medicine} are plausible venue families given the direct precedent papers; this is a fit assessment, not an acceptance prediction.
+
+A numerical-methods submission to venues such as \emph{Journal of Computational Physics} or \emph{Computer Methods in Applied Mechanics and Engineering} would need a more general contribution: for example, an analysis and algorithm explaining when an amortized threshold-family estimator outperforms existing multigoal and primal correction methods, with convincing additional problems. Applying established DWR and conformal calibration to a new dataset is unlikely to carry that broader claim by itself.
+
+Do not write ``first reliable aneurysm surrogate,'' ``certified WSS,'' or ``clinical safety'' based on the proposed evidence. A defensible result might instead be: a specified diagnostic identifies a reproducible class of sac-measurement failures missed by competing indicators, and a verified correction policy achieves a better total cost at the same error tolerance. Every clause requires its own experiment.
+
+\subsection{ISEF: preserve a clear record of independent contribution}
+
+The 2027 official rules require a substantive new investigation for continuation work; a fresh folder alone does not make the project new. Qualification proceeds through affiliated fairs, whose deadlines must be checked locally. The rules also restrict generative AI authorship of submission plans, abstracts, posters, and citations. Use this PDF as an advisory reading resource, read the primary sources, and independently write the submitted materials and bibliography. Record the student's work separately from mentor and AI assistance, and follow applicable continuation/institutional documentation requirements \cite{isef2027rules}. Neither publication nor this review guarantees qualification or an award.
+
+\section{Fresh workspace and preservation record}
+
+The requested folder is \local{research_shift_lit_review/}. The new investigation begins in \local{new_project/}; the old project was neither moved nor edited. The archive retains known bugs and historical claims exactly for traceability. Corrections belong in separately documented ports, not in an altered historical record.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{P{0.34\textwidth}Y}
+\toprule
+Artifact & Purpose \\
+\midrule
+\local{literature_review.pdf} & This compiled advisory review. \\
+\local{literature_review.tex}, \local{latex/} & Editable LaTeX source; \local{build.sh} rebuilds the bibliography and PDF. \\
+\local{references.bib} & Assembled bibliography; source entries live under \local{evidence/}. \\
+\local{evidence/} & Source-specific critical notes, access levels, search logs, and review limitations. \\
+\local{new_project/README.md} & Clean implementation workspace and experiment-recording contract. \\
+\local{legacy/snapshot/} & 348 preserved regular files, totaling 237,630,008 bytes, plus one untraversed data symlink. \\
+\local{legacy/git_history.bundle} & Verified tracked history: 27 reachable commits through the recorded original HEAD. \\
+\local{legacy/manifest.json}, \local{legacy/SHA256SUMS} & Original paths, exclusions, sizes, and hashes for integrity checking. \\
+\local{legacy/RUN_INVENTORY.md} & Result/checkpoint availability and report-only findings. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The snapshot includes source, scripts, configurations, audits, reports, logs, surviving weights, the 120-file derived working set, local VTK samples, and the previous review. Every regular file was compared against its source by SHA-256 and verified again. The original external dataset symlink was preserved without following it; the complete external data, old ephemeral checkpoints, and exact historical execution environments are not reconstructed. This archive preserves what is locally available, not an unsupported claim of complete reproducibility.

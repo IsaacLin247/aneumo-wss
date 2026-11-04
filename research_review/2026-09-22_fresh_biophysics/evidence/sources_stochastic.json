@@ -1,0 +1,532 @@
+[
+  {
+    "id": "SM01",
+    "title": "DeepCME: A deep learning framework for computing solution statistics of the chemical master equation",
+    "year": 2021,
+    "status": "peer-reviewed; PLoS Computational Biology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8687598/",
+    "access_level": "full primary manuscript and author code",
+    "claim": "Backward-equation neural solution statistics and parameter sensitivities predate new reaction-operator proposal.",
+    "route": "rare_biochemical"
+  },
+  {
+    "id": "SM02",
+    "title": "Interpretable Neural Approximation of Stochastic Reaction Dynamics with Guaranteed Reliability",
+    "year": 2025,
+    "status": "preprint; December 2025",
+    "url": "https://arxiv.org/html/2512.06294v1",
+    "access_level": "full text",
+    "claim": "DeepSKA spectral approximation plus simulation correction; parameter variability and partial-observation filtering explicitly future extensions.",
+    "route": "rare_biochemical"
+  },
+  {
+    "id": "SM03",
+    "title": "Neural Spline Operators for Risk Quantification in Stochastic Systems",
+    "year": 2025,
+    "status": "preprint version examined; venue not independently pinned",
+    "url": "https://arxiv.org/abs/2508.20288",
+    "access_level": "primary abstract and metadata",
+    "claim": "NeSO maps functional system dynamics to stochastic risk using constrained spline operators.",
+    "route": "rare_biochemical"
+  },
+  {
+    "id": "SM04",
+    "title": "A Generalizable Physics-informed Learning Framework for Risk Probability Estimation",
+    "year": 2023,
+    "status": "peer-reviewed; L4DC/PMLR 211",
+    "url": "https://proceedings.mlr.press/v211/wang23a.html",
+    "access_level": "primary proceedings abstract and paper links",
+    "claim": "PIPE already combines physics and Monte Carlo risk estimation and gradients across conditions.",
+    "route": "rare_biochemical"
+  },
+  {
+    "id": "SM05",
+    "title": "DeepONet-Based operator learning for quantifying escape dynamics and most probable transition paths in stochastic dynamical systems",
+    "year": 2026,
+    "status": "journal article; Applied Mathematical Modelling",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0307904X26001277",
+    "access_level": "publisher abstract and indexed section excerpts",
+    "claim": "Parameterized escape times, probabilities and paths already include a stochastic gene-regulation example.",
+    "route": "rare_biochemical"
+  },
+  {
+    "id": "SM06",
+    "title": "Rare Event Analysis via Stochastic Optimal Control",
+    "year": 2026,
+    "status": "preprint; April, revised July",
+    "url": "https://arxiv.org/html/2604.13213v3",
+    "access_level": "full text",
+    "claim": "REACT learns committors, reactive sampling and rates; appendix already extends control formulation to discrete chains.",
+    "route": "rare_biochemical"
+  },
+  {
+    "id": "SM07",
+    "title": "Learning-based importance sampling via stochastic optimal control for stochastic reaction networks",
+    "year": 2023,
+    "status": "peer-reviewed; Statistics and Computing",
+    "url": "https://link.springer.com/article/10.1007/s11222-023-10222-6",
+    "access_level": "publisher article text",
+    "claim": "Neural control-based importance sampling for rare reaction events; tau-leap discretization must not be confused with exact SSA.",
+    "route": "rare_biochemical"
+  },
+  {
+    "id": "SM08",
+    "title": "Control Variates for Stochastic Simulation of Chemical Reaction Networks",
+    "year": 2019,
+    "status": "preprint version examined",
+    "url": "https://arxiv.org/abs/1905.00854",
+    "access_level": "primary abstract",
+    "claim": "Moment-constraint chemical-network control variates are inexpensive relevant baselines.",
+    "route": "rare_biochemical"
+  },
+  {
+    "id": "SM09",
+    "title": "Neural-network solutions to stochastic reaction networks",
+    "year": 2023,
+    "status": "peer-reviewed; Nature Machine Intelligence",
+    "url": "https://www.nature.com/articles/s42256-023-00632-6",
+    "access_level": "publisher abstract",
+    "claim": "Autoregressive neural CME solutions cover multimodality, conservation and time-dependent rates.",
+    "route": "rare_biochemical"
+  },
+  {
+    "id": "SM10",
+    "title": "Tracking large chemical reaction networks and rare events by neural networks",
+    "year": 2025,
+    "status": "preprint; December",
+    "url": "https://arxiv.org/abs/2512.10309",
+    "access_level": "primary abstract",
+    "claim": "Natural-gradient variational neural CME training and rare-event enhanced sampling precede proposed generic new solver.",
+    "route": "rare_biochemical"
+  },
+  {
+    "id": "SM11",
+    "title": "Approximating solutions of the Chemical Master equation using neural networks",
+    "year": 2022,
+    "status": "peer-reviewed",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9474291/",
+    "access_level": "indexed primary full-text excerpts",
+    "claim": "Nessie learns probability distributions from relatively few simulations; another distribution-model baseline.",
+    "route": "rare_biochemical"
+  },
+  {
+    "id": "SM12",
+    "title": "Neural network aided approximation and parameter inference of non-Markovian models of gene expression",
+    "year": 2021,
+    "status": "peer-reviewed; Nature Communications",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8113478/",
+    "access_level": "primary abstract and indexed full-text excerpts",
+    "claim": "Non-Markovian gene-expression approximation and inference are established.",
+    "route": "rare_biochemical"
+  },
+  {
+    "id": "SM13",
+    "title": "A physics-informed neural SDE network for learning cellular dynamics from time-series scRNA-seq data",
+    "year": 2024,
+    "status": "peer-reviewed",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11373338/",
+    "access_level": "primary abstract and indexed full-text excerpts",
+    "claim": "PI-SDE already uses landscape-informed neural stochastic cell dynamics.",
+    "route": "cell_fate"
+  },
+  {
+    "id": "SM14",
+    "title": "Pseudodynamics+: Reconstructing Population Dynamics from Time-Resolved Single Cell Landscapes with Physics Informed Neural Networks",
+    "year": 2025,
+    "status": "preprint; posted December 2",
+    "url": "https://www.biorxiv.org/content/10.64898/2025.11.30.691399v1",
+    "access_level": "primary abstract; author code README",
+    "claim": "Population sizes and clonal data constrain growth versus state flux in a PINN model.",
+    "route": "cell_fate"
+  },
+  {
+    "id": "SM15",
+    "title": "Interpretable learning of temporal cellular dynamics from single-cell data",
+    "year": 2026,
+    "status": "peer-reviewed; published March",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13030976/",
+    "access_level": "primary abstract and introduction",
+    "claim": "NeuroVelo combines interpretable projections, neural ODEs and RNA velocity constraints.",
+    "route": "cell_fate"
+  },
+  {
+    "id": "SM16",
+    "title": "Density physics-informed neural networks reveal sources of cell heterogeneity in signal transduction",
+    "year": 2024,
+    "status": "peer-reviewed; online December 2023, collection February 2024",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38370126/",
+    "access_level": "indexed primary abstract and metadata",
+    "claim": "Distribution-level PINN inverse modeling of signaling heterogeneity already exists.",
+    "route": "cell_fate"
+  },
+  {
+    "id": "SM17",
+    "title": "Deep model predictive control of gene expression in thousands of single cells",
+    "year": 2024,
+    "status": "peer-reviewed; Nature Communications 15:2148",
+    "url": "https://www.nature.com/articles/s41467-024-46361-1",
+    "access_level": "full publisher text",
+    "claim": "Actual light-input and single-cell expression data; LSTM/control baselines; seven training/validation experiments; history saturation and tetA validation.",
+    "route": "controlled_cells"
+  },
+  {
+    "id": "SM18",
+    "title": "Deep model predictive control of gene expression in thousands of single cells: dataset",
+    "year": 2023,
+    "status": "public dataset; Zenodo v1.0.0",
+    "url": "https://zenodo.org/records/8114649",
+    "access_level": "record plus datasets.zip and experiments.zip preview manifests; arrays not downloaded",
+    "claim": "Seven dated training-data acquisitions, input/readout arrays, and historical sine/horizon/movie/tetA control experiments verified in archive manifests.",
+    "route": "controlled_cells"
+  },
+  {
+    "id": "SM19",
+    "title": "Bayesian filtering for model predictive control of stochastic gene expression in single cells",
+    "year": 2023,
+    "status": "peer-reviewed; Physical Biology 20:055003",
+    "url": "https://www.osti.gov/servlets/purl/1995686",
+    "access_level": "author manuscript",
+    "claim": "Finite-state chemical master equation plus Bayesian state estimates is a direct classical baseline for hidden-state stochastic gene control.",
+    "route": "controlled_cells"
+  },
+  {
+    "id": "SM20",
+    "title": "Optogenetic actuator–ERK biosensor circuits identify MAPK network nodes that shape ERK dynamics",
+    "year": 2022,
+    "status": "peer-reviewed; Molecular Systems Biology 18:e10670",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9189677/",
+    "access_level": "full primary article",
+    "claim": "Light-input ERK experiments with pulse/molecular perturbations; existing mechanistic pathway, explicit reporter observation and Bayesian inference.",
+    "route": "controlled_cells"
+  },
+  {
+    "id": "SM21",
+    "title": "Optogenetic actuator–ERK biosensor circuits identify MAPK network nodes that shape ERK dynamics: data and scripts",
+    "year": 2022,
+    "status": "public dataset; Mendeley v2, June 6",
+    "url": "https://data.mendeley.com/datasets/st36dd7k23/2",
+    "access_level": "primary dataset landing page; detailed file contents not downloaded",
+    "claim": "Public experimental data and R/Python scripts, CC BY 4.0.",
+    "route": "controlled_cells"
+  },
+  {
+    "id": "SM22",
+    "title": "LFNS_optoFGFR",
+    "year": 2022,
+    "status": "author software accompanying ERK study",
+    "url": "https://github.com/Mijan/LFNS_optoFGFR",
+    "access_level": "repository README and directory listing",
+    "claim": "Mechanistic model and Bayesian likelihood-free nested-sampling inference outputs are public baseline resources.",
+    "route": "controlled_cells"
+  },
+  {
+    "id": "SM23",
+    "title": "Evaluating the predictive power of combined gene expression dynamics from single cells on antibiotic survival",
+    "year": 2025,
+    "status": "peer-reviewed; mSystems",
+    "url": "https://www.sciencedirect.com/org/science/article/pii/S2379507725001187",
+    "access_level": "primary abstract",
+    "claim": "Multiple gene-expression reporter histories for survival prediction have already been tested.",
+    "route": "antibiotic_persistence"
+  },
+  {
+    "id": "SM24",
+    "title": "A link between aging and persistence",
+    "year": 2025,
+    "status": "peer-reviewed; Antimicrobial Agents and Chemotherapy",
+    "url": "https://journals.asm.org/doi/abs/10.1128/aac.01313-24",
+    "access_level": "publisher abstract",
+    "claim": "Mother-machine age/pole lineage and persistence study.",
+    "route": "antibiotic_persistence"
+  },
+  {
+    "id": "SM25",
+    "title": "A link between aging and persistence: data",
+    "year": 2025,
+    "status": "public dataset; Dryad",
+    "url": "https://datadryad.org/dataset/doi%3A10.5061/dryad.7d7wm3845",
+    "access_level": "primary dataset landing page and file manifest",
+    "claim": "Small public mother-machine tables for birth/division, growth, pole lineage and perturbation conditions; no new intervention evidence.",
+    "route": "antibiotic_persistence"
+  },
+  {
+    "id": "SM26",
+    "title": "Lineage-dependent variations in single-cell antibiotic susceptibility reveal selective inheritance of phenotypic resistance in bacteria",
+    "year": 2025,
+    "status": "peer-reviewed; Nature Communications 16:4655",
+    "url": "https://www.nature.com/articles/s41467-025-59807-x",
+    "access_level": "publisher full text and indexed primary excerpts",
+    "claim": "Kin-dependent susceptibility and a three-state genealogical model already exist; lineage is a leakage unit.",
+    "route": "antibiotic_persistence"
+  },
+  {
+    "id": "SM27",
+    "title": "Limited impact of Salmonella stress and persisters on antibiotic clearance",
+    "year": 2025,
+    "status": "peer-reviewed; Nature",
+    "url": "https://www.nature.com/articles/s41586-024-08506-6",
+    "access_level": "full publisher text",
+    "claim": "Challenges simple universality of stress/persister explanations and interpretation of survival endpoints.",
+    "route": "antibiotic_persistence"
+  },
+  {
+    "id": "SM28",
+    "title": "Survival of ampicillin-treated uropathogenic Escherichia coli is independent of single-cell growth rates",
+    "year": 2026,
+    "status": "peer-reviewed",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12864937/",
+    "access_level": "primary abstract and indexed excerpts",
+    "claim": "Single-cell slow growth is not a universal proxy for antibiotic survival.",
+    "route": "antibiotic_persistence"
+  },
+  {
+    "id": "SM29",
+    "title": "Memory kernel minimization-based neural networks for discovering slow collective variables of biomolecular dynamics",
+    "year": 2025,
+    "status": "peer-reviewed; Nature Computational Science 5:562–571",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40495006/",
+    "access_level": "primary abstract, figure captions and metadata",
+    "claim": "MEMnets minimizes integrated generalized-master-equation memory bound and evaluates biomolecular collective variables.",
+    "route": "thermodynamic_memory"
+  },
+  {
+    "id": "SM30",
+    "title": "Probabilistic Forecasting for Coarse-Grained Molecular Dynamics",
+    "year": 2026,
+    "status": "peer-reviewed; JCTC 22:4231–4246, April online/May issue",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42013207/",
+    "access_level": "primary abstract and indexed full-text excerpts; author repository README",
+    "claim": "Finite-history probabilistic coarse-grained dynamics tested on ensembles and kinetic observables; missing-state extrapolation and trajectory requirements limit applicability.",
+    "route": "thermodynamic_memory"
+  },
+  {
+    "id": "SM31",
+    "title": "PFCG_M01 software and data links",
+    "year": 2026,
+    "status": "author software",
+    "url": "https://gitlab.com/pak-group/pfcg_m01",
+    "access_level": "repository landing and indexed README",
+    "claim": "Public implementation; README specifies complete ensemble sampling and high-frequency trajectories for the demonstrated method.",
+    "route": "thermodynamic_memory"
+  },
+  {
+    "id": "SM32",
+    "title": "Data-driven construction of stochastic reduced dynamics encoded with non-Markovian features",
+    "year": 2023,
+    "status": "peer-reviewed; JCP; arXiv version linked",
+    "url": "https://arxiv.org/abs/2210.05814",
+    "access_level": "primary abstract and PubMed metadata",
+    "claim": "Latent-history reduced stochastic dynamics and generalized Langevin stability are established.",
+    "route": "thermodynamic_memory"
+  },
+  {
+    "id": "SM33",
+    "title": "Learning non-Markovian physics from data",
+    "year": 2021,
+    "status": "peer-reviewed; Journal of Computational Physics 428:109982",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S0021999120307567",
+    "access_level": "publisher abstract and introduction",
+    "claim": "GENERIC-based energy/entropy-constrained non-Markovian learning predates new memory-network proposals.",
+    "route": "thermodynamic_memory"
+  },
+  {
+    "id": "SM34",
+    "title": "Implicit Transfer Operator Learning: Multiple Time-Resolution Surrogates for Molecular Dynamics",
+    "year": 2023,
+    "status": "peer-reviewed; NeurIPS 2023",
+    "url": "https://arxiv.org/abs/2305.18046",
+    "access_level": "primary abstract and venue metadata",
+    "claim": "Multiple-timescale molecular transition-distribution learning, including partial observations.",
+    "route": "molecular_kinetics"
+  },
+  {
+    "id": "SM35",
+    "title": "Boltzmann priors for Implicit Transfer Operators",
+    "year": 2025,
+    "status": "peer-reviewed; ICLR 2025; preprint first 2024",
+    "url": "https://arxiv.org/abs/2410.10605",
+    "access_level": "primary abstract and metadata; venue cross-checked in author thesis",
+    "claim": "Equilibrium priors improve transition-model learning; equilibrium and kinetic guarantees must be distinguished.",
+    "route": "molecular_kinetics"
+  },
+  {
+    "id": "SM36",
+    "title": "Transferable generative models bridge femtosecond to nanosecond time-step molecular dynamics",
+    "year": 2026,
+    "status": "peer-reviewed; Science Advances 12(15):eaed2333; preprint first 2025",
+    "url": "https://arxiv.org/abs/2510.07589",
+    "access_level": "primary abstract plus published author PDF at research.chalmers.se",
+    "claim": "TITO learns transferable molecular propagators across molecules and timescales, undermining broad operator novelty.",
+    "route": "molecular_kinetics"
+  },
+  {
+    "id": "SM37",
+    "title": "Generative Modeling of Molecular Dynamics Trajectories",
+    "year": 2024,
+    "status": "peer-reviewed; NeurIPS 2024",
+    "url": "https://arxiv.org/abs/2409.17808",
+    "access_level": "primary abstract and official proceedings PDF",
+    "claim": "MDGen handles trajectories, transition paths, temporal upsampling and conditional molecular generation.",
+    "route": "molecular_kinetics"
+  },
+  {
+    "id": "SM38",
+    "title": "Spectral Diffusion for Protein Dynamics",
+    "year": 2026,
+    "status": "preprint; July 5",
+    "url": "https://arxiv.org/abs/2607.04134",
+    "access_level": "primary abstract",
+    "claim": "DynaMode uses spectral temporal representations for physics-informed temperature-conditioned protein dynamics; flexibility metrics do not prove rates.",
+    "route": "molecular_kinetics"
+  },
+  {
+    "id": "SM39",
+    "title": "Girsanov Reweighting for Uncertainty Propagation in Rare-Event Kinetics",
+    "year": 2026,
+    "status": "preprint; July 15, revised July 28",
+    "url": "https://arxiv.org/abs/2607.13757",
+    "access_level": "primary abstract",
+    "claim": "AMS plus path reweighting propagates uncertain potentials into rare-event kinetic quantities; generic kinetic UQ is not novel.",
+    "route": "molecular_kinetics"
+  },
+  {
+    "id": "SM40",
+    "title": "Accelerated descriptor-free path sampling for protein-ligand binding kinetics",
+    "year": 2026,
+    "status": "preprint; July 16",
+    "url": "https://arxiv.org/abs/2607.15101",
+    "access_level": "primary abstract and metadata",
+    "claim": "Shared equivariant committor and basin-restricted bias in AIMMD target broad efficient binding kinetics; claims not independently reproduced.",
+    "route": "binding_kinetics"
+  },
+  {
+    "id": "SM41",
+    "title": "Scalable emulation of protein equilibrium ensembles with generative deep learning",
+    "year": 2025,
+    "status": "peer-reviewed; Science",
+    "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/12/accepted_paper.pdf",
+    "access_level": "author-hosted accepted paper",
+    "claim": "BioEmu sets strong equilibrium ensemble baseline; it is not a kinetic transition model.",
+    "route": "protein_ensembles"
+  },
+  {
+    "id": "SM42",
+    "title": "mdCATH: A Large-Scale MD Dataset for Data-Driven Computational Biophysics",
+    "year": 2024,
+    "status": "peer-reviewed; Scientific Data",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11604666/",
+    "access_level": "indexed full primary text and author repository README",
+    "claim": "5398 domains, five temperatures and five replicas, approximately 62 ms aggregate; 1 ns saved interval limits fast-memory identification.",
+    "route": "molecular_data"
+  },
+  {
+    "id": "SM43",
+    "title": "ATLAS: protein flexibility description from atomistic molecular dynamics simulations",
+    "year": 2024,
+    "status": "peer-reviewed; Nucleic Acids Research",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10767941/",
+    "access_level": "indexed primary article text",
+    "claim": "Public triplicate 100 ns protein trajectories support flexibility analysis but do not guarantee rare-transition coverage.",
+    "route": "molecular_data"
+  },
+  {
+    "id": "SM44",
+    "title": "Inexact iterative numerical linear algebra for neural network-based spectral estimation and rare-event prediction",
+    "year": 2023,
+    "status": "peer-reviewed",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10328561/",
+    "access_level": "indexed primary full-text excerpts",
+    "claim": "Neural dynamical-Galerkin/spectral approaches are serious kinetic baselines.",
+    "route": "molecular_kinetics"
+  },
+  {
+    "id": "SM45",
+    "title": "Active learning of thermodynamics–dynamics trade-off in protein condensates",
+    "year": 2024,
+    "status": "peer-reviewed; PNAS",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10775998/",
+    "access_level": "primary abstract and indexed article excerpts",
+    "claim": "Simulation plus active learning already targets phase/mobility trade-offs and sequence design.",
+    "route": "condensates"
+  },
+  {
+    "id": "SM46",
+    "title": "Prediction of phase-separation propensities of disordered proteins from sequence",
+    "year": 2025,
+    "status": "peer-reviewed; PNAS",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12002312/",
+    "access_level": "primary article text",
+    "claim": "CALVADOS and active learning predict phase-separation free energies and sequence effects; generic phase predictor is occupied.",
+    "route": "condensates"
+  },
+  {
+    "id": "SM47",
+    "title": "Navigating protein landscapes with a machine-learned transferable coarse-grained model",
+    "year": 2025,
+    "status": "peer-reviewed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40681718/",
+    "access_level": "primary abstract and metadata",
+    "claim": "Transferable sequence-conditioned protein coarse graining already exists.",
+    "route": "protein_ensembles"
+  },
+  {
+    "id": "SM48",
+    "title": "Neural Controlled Differential Equations for Irregular Time Series",
+    "year": 2020,
+    "status": "peer-reviewed; NeurIPS",
+    "url": "https://papers.neurips.cc/paper/2020/hash/4a5876b450b45371f6cfe5047ac8cd45-Abstract.html",
+    "access_level": "official proceedings abstract",
+    "claim": "Partial observation, irregular time series and controlled neural latent dynamics are established.",
+    "route": "controlled_composition_prior_art"
+  },
+  {
+    "id": "SM49",
+    "title": "Generalizing Koopman Theory to Allow for Inputs and Control",
+    "year": 2018,
+    "status": "peer-reviewed; SIAM Journal on Applied Dynamical Systems",
+    "url": "https://epubs.siam.org/doi/10.1137/16M1062296",
+    "access_level": "publisher abstract and references",
+    "claim": "Controlled nonlinear input-output operator representations predate new composition claims.",
+    "route": "controlled_composition_prior_art"
+  },
+  {
+    "id": "SM50",
+    "title": "Learning Compositional Koopman Operators for Model-Based Control",
+    "year": 2020,
+    "status": "peer-reviewed; ICLR",
+    "url": "https://koopman.csail.mit.edu/",
+    "access_level": "author project page and abstract",
+    "claim": "Compositional graph-based latent Koopman control with transfer across physical parameters exists.",
+    "route": "controlled_composition_prior_art"
+  },
+  {
+    "id": "SM51",
+    "title": "Modeling partially observed nonlinear dynamical systems and efficient data assimilation via discrete-time conditional Gaussian Koopman network",
+    "year": 2025,
+    "status": "peer-reviewed; Computer Methods in Applied Mechanics and Engineering",
+    "url": "https://www.sciencedirect.com/science/article/pii/S004578252500461X",
+    "access_level": "indexed publisher abstract; direct open intermittently failed",
+    "claim": "Latent Koopman models with efficient filtering already address hidden-state dynamical prediction.",
+    "route": "controlled_composition_prior_art"
+  },
+  {
+    "id": "SM52",
+    "title": "KOFFI and Anabel 2.0—a new binding kinetics database and its integration in an open-source binding analysis software",
+    "year": 2019,
+    "status": "peer-reviewed; Database",
+    "url": "https://academic.oup.com/database/article/doi/10.1093/database/baz101/5585575",
+    "access_level": "publisher article abstract and sections",
+    "claim": "Public curated kinetic measurements exist; database availability does not establish homogeneous assays or trajectory labels.",
+    "route": "binding_kinetics"
+  },
+  {
+    "id": "SM53",
+    "title": "Experiment-Guided Refinement of Milestoning Network",
+    "year": 2025,
+    "status": "peer-reviewed; JCTC 21:1078–1088",
+    "url": "https://pubs.acs.org/doi/10.1021/acs.jctc.4c01436",
+    "access_level": "publisher abstract and supporting-information listing",
+    "claim": "Experimental kinetic data already refine milestoning networks; model discrepancy correction is not new in general.",
+    "route": "binding_kinetics"
+  }
+]

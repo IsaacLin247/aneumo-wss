@@ -1,0 +1,45 @@
+# Independent assessment of the three leading PIDON theses
+
+22 September 2026. Independent reading of `methods.md`, `energy_materials.md`, and `environment.md`; this is a comparative judgment, not another priority search. No additional literature search was needed. The claims below inherit those files' source-access limits.
+
+**Recommendation: audit the boundary-uniform kinetic operator first; retain shock sensitivity as the higher-risk competitor; place wet/dry flux learning third. None is presently a demonstrated new algorithm or a justified Nature-level project.** This ranking concerns the probability of obtaining a substantive, defensible contribution by February 2027 with the available mentors and hardware. Shock sensitivity has the more striking possible methodological payoff; flooding has the most immediately recognizable societal application. Those advantages do not remove their central technical obstacles.
+
+## 1. Boundary-uniform kinetic PIDON: strongest conditional project
+
+**Minimal substantive principle.** Learn a collision-law-conditioned representation of the *linear inflow-to-response operator*, with branch inputs comprising angular inflow and collision kernel and trunks resolving bulk and boundary response. Establish a useful joint approximation/training guarantee for macroscopic output and weighted outgoing trace as epsilon approaches zero. Its contribution can legitimately combine existing boundary correctors, operator factorization, and physics training: the necessary new result is that their interaction controls operator-family error, including finite input sensing, at useful cost. Every ingredient need not be unprecedented.
+
+The baseline literature already contains uniformly stable boundary-corrected PINNs, matched-asymptotic DeepONets, and boundary-AP numerical schemes. A theorem obtained simply by substituting a DeepONet residual into an existing stability estimate is probably too incremental unless it resolves a real family-encoding or approximation obstruction. See the [boundary-corrected PINN](https://arxiv.org/abs/2110.07037), [PVD-ONet](https://arxiv.org/abs/2507.21437), and [classical boundary-AP scheme](https://arxiv.org/abs/1202.1994).
+
+**Strongest simple killer.** For fixed kernel, compute the response matrix once. For varying kernels, interpolate or compress those matrices and compare against reduced-basis/angular-compression methods. If this meets the desired wall-flux tolerance and amortized workload more cheaply, a neural surrogate has not earned its place. Compare identical queried observables, not a neural scalar against a solver's entire distribution.
+
+**Hidden feasibility constraints.** Finite point sensors cannot uniformly encode arbitrary angular functions: an inflow perturbation can vanish at every sensor and still change the response. Specify regularity, resolution, and encoding error. Constants cannot be uniform over collision kernels whose spectral gap vanishes. Neither an unrestricted positive-kernel family nor ever more coefficients is automatically a scientifically meaningful challenge. Choose physically interpretable scattering classes. Also, flux may vanish in a limit; an epsilon-uniform absolute or appropriately scaled estimate does not imply uniformly small relative error.
+
+**Scientific test.** Across held-out scattering and illumination families, correctly rank boundary illumination designs by deposited energy or transmitted/reflected flux, using an independently converged transport reference. The boundary response must affect the decision; improved plots alone do not. This can support a serious computational-methods paper without biological or laboratory validation. It does not establish fusion-wall physics.
+
+**One-week decision.** First measure response-matrix rank, interpolation failure, and corrected-PIDON failure. Retain only if one explicit collision-conditioned encoding/training construction fixes a reproducible failure that these baselines retain, with a plausible uniform bound. Four H100s make the numerical gate realistic; the mentor-supported analysis is the scarce resource.
+
+## 2. Shock generalized-sensitivity PIDON: higher upside, lower completion probability
+
+**Minimal substantive principle.** A single function-conditioned primal/response representation whose learned moving interfaces and changing interaction sequence produce *consistent derivatives of that same learned forward map* for a class of smooth integral observables. Train through weak conservation and event compatibility, then generalize beyond a fixed shock-count template. An independent sensitivity head with attractive optimization results is insufficient: it may not differentiate any consistent forward operator.
+
+**Strongest simple killer.** Integrate the [Cut-DeepONet](https://arxiv.org/abs/2605.19823) regional solution with correctly moving integration limits, differentiate it, and add ordinary sensitivity supervision. The boundary-motion contribution then appears without a new tangent architecture. Classical shock-interaction calculus already exists ([Bressan–Shen](https://www.math.ntnu.no/conservation/2006/022.pdf)). Match front-position accuracy before crediting a new response method; otherwise the purported sensitivity advance may be ordinary state improvement.
+
+**Hidden infeasibility.** The target derivative may not exist at event-order changes, simultaneous collisions, or births. Restrict the first claim to stable separated transverse interactions and explicitly report excluded cases. Learning a variable event graph without dense front labels is a substantial research problem itself. Extending Burgers success to fully wet shallow water adds multiple characteristic families; adding dry fronts would introduce a third project. Finite sensing also limits the initial-function class.
+
+**Scientific test.** Repeated boundary-release optimization for hydraulic bores, with whole control functions and bathymetry families held out. Re-evaluate every proposed update using an independent solver; report wrong descent directions, attained objective, constraints, and total cost. This supports computational control methodology, not operational flood protection. If the practical workload uses one objective and a few solves, a classical generalized adjoint may be preferable.
+
+**One-week decision.** An analytic two-shock merger family plus correctly differentiated Cut/shift baseline is enough to expose the central issue. A single shock is not. Promote above kinetics only if this simple combination demonstrably fails for a specific representation/training reason and a concrete integrable response construction addresses it. Do not promote merely because its research question sounds more novel.
+
+## 3. Wet/dry positive well-balanced flux PIDON: consequential, currently least differentiated
+
+**Minimal substantive principle.** Function-conditioned integrated face fluxes queried through a DeepONet trunk, with a shared conservative update and a demonstrable accuracy/stability advantage across changing wet/dry connectivity. An interaction result linking the representation to consistent shoreline dynamics could be substantive even though conservation, positivity, and well balancing are classical.
+
+**Strongest simple killer.** A hydrostatic-reconstruction finite-volume decoder can supply the advertised structural guarantees; [Audusse et al.](https://publications.imp.fu-berlin.de/478/1/file_2004_siam.pdf) already provide the foundational machinery. Compare a matched-cost coarse solver with reconstruction and a learned-flux baseline. If the neural decoder is effectively running a solver, or the only contribution is three inherited guarantees, reject the thesis.
+
+**Hidden infeasibility.** Positivity and lake-at-rest preservation do not ensure correct inundation topology or arrival times. Near flat thresholds, tiny height errors can create false connections; an unconditional uniform shoreline bound is unrealistic. A projection can be nonlocal and expensive. Momentum/source balance and entropy remain necessary beyond the mass budget.
+
+**One-week decision.** Emergent-island equilibrium, dry dam break, and oscillating-basin cases with held-out terrain families suffice for the gate. Retain only with a specific failure of strong classical/learned-flux baselines and a new construction that fixes a meaningful inundation endpoint at competitive total cost.
+
+## Commitment criterion
+
+Do not spend the remaining months developing all three. Freeze an application tolerance and workload, run the two strongest baseline gates, then choose one. If neither reveals a reproducible unmet need, all three are too weak **as currently specified**. The replacement criterion is concrete: an existing PIDON must fail a physically meaningful operator-family task despite correct physics and adequate resolution; a simple classical reduction must also fail the relevant accuracy/cost target; and a proposed new branch–trunk learning construction must explain why it repairs that failure. A fresh application name, larger network, or broader parameter sweep is not a substitute.

@@ -1,0 +1,121 @@
+{
+  "cutoff": "2026-09-22",
+  "source_records": 147,
+  "distinct_exact_urls": 142,
+  "registry_counts": {
+    "Power, control, waves, combustion, quantum systems, and astrophysics": 23,
+    "Environmental and geophysical systems": 35,
+    "Energy, materials, and kinetic transport": 54,
+    "Cross-cutting PIDON methods and classical competitors": 35
+  },
+  "checks": {
+    "source_schema": "passed",
+    "unique_source_ids": "passed",
+    "local_markdown_targets": "failed",
+    "missing_targets": [
+      {
+        "file": "README.md",
+        "target": "REVIEW_MANIFEST.json"
+      }
+    ]
+  },
+  "scientific_validation": "Literature/data-manifest review only. No new model training, numerical baseline reproduction, physical experiment, or statistical validation was performed.",
+  "files": {
+    "COMPLETE_REVIEW.html": {
+      "bytes": 264898,
+      "sha256": "e01e22840487a8ba46fac4d5ab02eb7488fdaea7687334ef4863e907b3c4c753"
+    },
+    "COMPLETE_REVIEW.md": {
+      "bytes": 206878,
+      "sha256": "3c8d732df0e23084879859ae2b970d7666805be955738df5b507263291330886"
+    },
+    "PROJECT_BLUEPRINT.md": {
+      "bytes": 15168,
+      "sha256": "38191de1865a0377188d15864dcbb4b2b6b751f98fac2b70aa8a65d762e7b1a5"
+    },
+    "README.md": {
+      "bytes": 2982,
+      "sha256": "492ccb79f4460f133cd23966b595699cc03998902de567962cd6927a33421333"
+    },
+    "REVIEW.md": {
+      "bytes": 25852,
+      "sha256": "d29ec95c06049f169b3dff5f7f4de4fa7c646a08a55ea2f054dad5362686ed23"
+    },
+    "SEARCH_PROTOCOL.md": {
+      "bytes": 9857,
+      "sha256": "02382e8d6e9c15549e2244cd1d8b2090f9a273c2b62d9ca69e21854c49144fe4"
+    },
+    "SOURCES.md": {
+      "bytes": 66291,
+      "sha256": "8de27647880c989a15e00c9fac45b22ab533540378c7aee88bb694139d879c1e"
+    },
+    "build_review.py": {
+      "bytes": 7212,
+      "sha256": "606220de43e338891d4bb05c98bebecc581c7426f2003595587fba6e188b2bb9"
+    },
+    "evidence/INDEPENDENT_ASSESSMENT.md": {
+      "bytes": 9119,
+      "sha256": "81c744d9ed952441612df50ff8f4c02408b2fcd3659c01a55f787fb1d9836211"
+    },
+    "evidence/energy_materials.md": {
+      "bytes": 27154,
+      "sha256": "13ee7b0a417f35a206f06e87fc2a4bedb1f57cc5e47e0cd8e41930d8af7cf658"
+    },
+    "evidence/environment.md": {
+      "bytes": 17741,
+      "sha256": "3d03a30513783dd80e0df969eb423df6454d1e9acdb95b5c5e293140dcc848d1"
+    },
+    "evidence/environment_data_manifest.json": {
+      "bytes": 14155,
+      "sha256": "2832836e8f2a5e4e5bfcd149a9b58e9163796159b555b094ccd0ea98178ab069"
+    },
+    "evidence/methods.md": {
+      "bytes": 21987,
+      "sha256": "29320fc8f8e276308a2b12d4c48f7aa32dab02aac6012375d3b11b5f20f43925"
+    },
+    "evidence/other_domains.md": {
+      "bytes": 13670,
+      "sha256": "fc4b965fc3d594802fb127301d4e4220c1b58dd67a1bd069c646a913ec4ce386"
+    },
+    "evidence/search_log_energy.md": {
+      "bytes": 6892,
+      "sha256": "df2f92eb0b8262e8c75d7974f6285c32661cbf3cb39f8d5f10e5f24e69d45a7a"
+    },
+    "evidence/search_log_environment.md": {
+      "bytes": 5871,
+      "sha256": "83a246e8948abb16d561572d36fa918ee6778673c2e9308b4d5d04aee660d1bd"
+    },
+    "evidence/search_log_methods.md": {
+      "bytes": 6484,
+      "sha256": "67d2b4c1d5cc6ba054782923c4b4962c7fa6124b90521f5bda42498cbcb837e7"
+    },
+    "evidence/search_log_root.md": {
+      "bytes": 3063,
+      "sha256": "d672d97dd3852556c5258299b1f7e9792b61da984325915aeb9d2767d31c2737"
+    },
+    "evidence/sources_energy.json": {
+      "bytes": 24861,
+      "sha256": "ce5340aa83a88552f792b6f6bbe586e580972cadab930ff76f7d7bf9ea566208"
+    },
+    "evidence/sources_environment.json": {
+      "bytes": 18617,
+      "sha256": "204dd18c90686f426d2e8ffa8e988edd0d6c7055a811a84c3ca376f615c1ef4b"
+    },
+    "evidence/sources_methods.json": {
+      "bytes": 18495,
+      "sha256": "e2dcf2fdc61e0b8518d4cbd3d90789fc6271059f155d6e0ad2f8c3f18f3928a7"
+    },
+    "evidence/sources_root.json": {
+      "bytes": 11242,
+      "sha256": "37f300fc7967cbc5c0eb4e5cddf029351a183da0f33a6fea8e8fff2e36a450ce"
+    },
+    "review-style.html": {
+      "bytes": 1311,
+      "sha256": "b93fd65da6ea4d10c966037c09ed79b4087a9aa52e2f28ddd857c2b8d92c2856"
+    },
+    "sources.json": {
+      "bytes": 80414,
+      "sha256": "c8d22f03d886f91907fd1502b594def03886a4b8438f669ad9b127cd0ae114ce"
+    }
+  }
+}

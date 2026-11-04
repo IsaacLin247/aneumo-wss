@@ -1,0 +1,152 @@
+[
+  {
+    "id": "I01",
+    "title": "Progressive enhancement of kinetic proofreading in T cell antigen discrimination from receptor activation to DAG generation",
+    "year": 2022,
+    "status": "peer-reviewed; eLife",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9536835/",
+    "access_level": "full methods/data-availability search excerpts; companion repository inspected",
+    "claim": "Public per-cell occupancy, ligand half-life and reporter outputs plus tracked reporter lifetimes; binding start is not precisely controlled.",
+    "route": "immune_mechanics"
+  },
+  {
+    "id": "I02",
+    "title": "Mechanical forces impair antigen discrimination by reducing differences in T-cell receptor/peptide-MHC off-rates",
+    "year": 2023,
+    "status": "peer-reviewed; EMBO Journal 42:e111841",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10068313/",
+    "access_level": "primary fulltext search excerpts and author manuscript excerpts; direct PMC intermittently blocked",
+    "claim": "Force-dependent off-rate and kinetic proofreading analysis supports impaired discrimination in the studied systems; not a universal cross-assay statement.",
+    "route": "immune_mechanics"
+  },
+  {
+    "id": "I03",
+    "title": "Catch bond models may explain how force amplifies TCR signaling and antigen discrimination",
+    "year": 2023,
+    "status": "peer-reviewed; Nature Communications 14:2616",
+    "url": "https://www.nature.com/articles/s41467-023-38267-1",
+    "access_level": "full model/data-availability excerpts; official GitHub data/code directory inspected",
+    "claim": "Existing catch-bond models and summarized multi-lab force-lifetime data are direct baselines; different assays should not be pooled uncritically.",
+    "route": "immune_mechanics"
+  },
+  {
+    "id": "I04",
+    "title": "CD4+T-cells create a stable mechanical environment for force-sensitive TCR:pMHC interactions",
+    "year": 2025,
+    "status": "peer-reviewed; Nature Communications 16:7577; 15 August 2025",
+    "url": "https://www.nature.com/articles/s41467-025-62104-2",
+    "access_level": "full methods/results/data-availability excerpts",
+    "claim": "Single-molecule force/lifetime measurements with distinct force-registration conditions provide an empirical immune-mechanics resource.",
+    "route": "immune_mechanics"
+  },
+  {
+    "id": "I05",
+    "title": "Data related to CD4+ T-cells create a stable mechanical environment for force-sensitive TCR:pMHC interactions",
+    "year": 2025,
+    "status": "official open dataset; corrected version 1.0.1; 25 August 2025",
+    "url": "https://researchdata.tuwien.ac.at/records/y5yw4-ggn77",
+    "access_level": "README and complete file manifest inspected; files not downloaded",
+    "claim": "551.4 GiB total includes raw images, 24.0 GiB processed force data and 176.3 MiB lifetime data; original version omitted force archive.",
+    "route": "immune_mechanics"
+  },
+  {
+    "id": "I06",
+    "title": "Light-Induced Nanoscale Deformation in Azobenzene Thin Film Triggers Rapid Intracellular Ca2+ Increase via Mechanosensitive Cation Channels",
+    "year": 2023,
+    "status": "peer-reviewed; Advanced Science 10:e2206190",
+    "url": "https://doi.org/10.1002/advs.202206190",
+    "access_level": "author-institution metadata and deposited primary PDF excerpts",
+    "claim": "Light-responsive substrate deformation induces measured calcium responses; existing analysis/model provides a classical starting point.",
+    "route": "mechanosensitive_channels"
+  },
+  {
+    "id": "I07",
+    "title": "Light-induced nanoscale deformation in azobenzene thin film triggers rapid intracellular Ca2+ increase via mechanosensitive cation channels: dataset",
+    "year": 2023,
+    "status": "official dataset; record created August 2023; displayed publication date October 2022",
+    "url": "https://zenodo.org/records/8215150",
+    "access_level": "README and file manifest inspected; files not downloaded",
+    "claim": "46.2 GB with raw MDCK calcium imaging, AFM/DHM deformation, analysis code and model-fit archive; stimulus after ten frames, 1.23 seconds/frame.",
+    "route": "mechanosensitive_channels"
+  },
+  {
+    "id": "I08",
+    "title": "State-dependent binding of the wedge domain controls inactivation of the mechanosensitive ion channel PIEZO1",
+    "year": 2026,
+    "status": "peer-reviewed; Nature Communications 17:9057; 26 August 2026",
+    "url": "https://www.nature.com/articles/s41467-026-76927-0",
+    "access_level": "full publisher page, methods and data availability inspected",
+    "claim": "Mutagenesis and mechanical stimulation with current/calcium/structural observations; XLSX source data linked but raw-waveform completeness unverified.",
+    "route": "mechanosensitive_channels"
+  },
+  {
+    "id": "I09",
+    "title": "Quantifying a light-induced energetic change in bacteriorhodopsin by force spectroscopy",
+    "year": 2024,
+    "status": "peer-reviewed; PNAS 121:e2313818121",
+    "url": "https://doi.org/10.1073/pnas.2313818121",
+    "access_level": "primary NIST author page and deposited paper excerpts",
+    "claim": "Light perturbation, mutant and pH comparisons probe membrane-protein energetics and dynamics.",
+    "route": "force_spectroscopy"
+  },
+  {
+    "id": "I10",
+    "title": "Data: Quantifying a light-induced energetic change in bacteriorhodopsin by force spectroscopy",
+    "year": 2024,
+    "status": "official Dryad dataset",
+    "url": "https://datadryad.org/dataset/doi:10.5061/dryad.z08kprrm1",
+    "access_level": "README and file descriptions inspected; files not downloaded",
+    "claim": "Figure-associated CSVs include time/contour-length data for identified molecules; completeness of per-molecule trial archive still unverified.",
+    "route": "force_spectroscopy"
+  },
+  {
+    "id": "I11",
+    "title": "Quantitative and Predictive Folding Models from Limited Single-Molecule Data Using Simulation-Based Inference",
+    "year": 2026,
+    "status": "peer-reviewed; Physical Review Letters 137:088402; online 19 August 2026, issue 21 August",
+    "url": "https://doi.org/10.1103/yltb-6jkj",
+    "access_level": "publisher abstract and references inspected; code/data deposit identified but retrieval failed",
+    "claim": "Physics-based deep SBI already jointly estimates landscape, diffusion and linker/instrument uncertainty from short force traces; current model assumes 1D Markov dynamics.",
+    "route": "force_spectroscopy"
+  },
+  {
+    "id": "I12",
+    "title": "Model-based Bayesian inference of neural activity and connectivity from all-optical interrogation of a neural circuit",
+    "year": 2017,
+    "status": "peer-reviewed; NeurIPS 2017",
+    "url": "https://papers.nips.cc/paper_files/paper/2017/hash/f80bf05527157a8c2a7bb63b22f49aaa-Abstract.html",
+    "access_level": "official abstract and conference PDF excerpts",
+    "claim": "Joint activity/connectivity posterior under optogenetic perturbation already accounts for common inputs, off-target effects and photostimulation artifacts.",
+    "route": "calcium_neural"
+  },
+  {
+    "id": "I13",
+    "title": "A database and deep learning toolbox for noise-optimized, generalized spike inference from calcium imaging",
+    "year": 2021,
+    "status": "peer-reviewed; Nature Neuroscience 24:1324-1337",
+    "url": "https://www.nature.com/articles/s41593-021-00895-5",
+    "access_level": "publisher abstract/data availability plus official Cascade repository inspected",
+    "claim": "CASCADE supplies paired electrical/calcium ground truth and noise-adapted learned inference; repository records historical ground-truth corrections.",
+    "route": "calcium_neural"
+  },
+  {
+    "id": "I14",
+    "title": "Spike inference from calcium imaging data acquired with GCaMP8 indicators",
+    "year": 2026,
+    "status": "peer-reviewed; Nature Methods; 27 July 2026",
+    "url": "https://www.nature.com/articles/s41592-026-03183-x",
+    "access_level": "extensive full methods/results/data availability excerpts",
+    "claim": "Indicator linearity and domain adaptation already evaluated with CASCADE, OASIS and tuned MLSpike; public paired spike/calcium data.",
+    "route": "calcium_neural"
+  },
+  {
+    "id": "I15",
+    "title": "Data: Reactivation of memory-associated neurons induces downstream suppression of competing neuronal populations",
+    "year": 2025,
+    "status": "official Dryad dataset; 7 May 2025",
+    "url": "https://datadryad.org/dataset/doi:10.5061/dryad.xsj3tx9q0",
+    "access_level": "complete README and file manifest inspected",
+    "claim": "Only epoch-aggregated inferred firing rates and behavior are deposited; raw calcium traces on request, unsuitable as-is for latent dynamics training.",
+    "route": "calcium_neural"
+  }
+]

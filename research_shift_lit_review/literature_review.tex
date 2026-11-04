@@ -1,0 +1,75 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,booktabs,longtable,tabularx,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem,tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=6,giveninits=true,doi=true,url=true,isbn=false]{biblatex}
+\addbibresource{references.bib}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17324D}
+\definecolor{accent}{HTML}{177E89}
+\definecolor{pale}{HTML}{EFF6F7}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,pdftitle={A research shift in aneurysm hemodynamic prediction},pdfauthor={AI-assisted advisory review prepared for Isaac Lin}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=*}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\wss}{\boldsymbol{\tau}_{w}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\local}[1]{\texttt{\small\detokenize{#1}}}
+\newtcolorbox{decisionbox}[1]{colback=pale,colframe=accent,boxrule=0.6pt,arc=1mm,title={#1},fonttitle=\bfseries,breakable}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Aneurysm hemodynamics: research direction}
+\fancyhead[R]{\small September 2026}
+\fancyfoot[L]{\footnotesize Advisory review / proposed work is not a result}
+\fancyfoot[R]{\thepage}
+\setlength{\headheight}{14pt}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\color{ink}
+\vspace*{0.8in}
+{\Large RESEARCH SHIFT / CRITICAL LITERATURE REVIEW\par}
+\vspace{0.35in}
+{\Huge\bfseries Making aneurysm shear\\[0.15em]predictions trustworthy\par}
+\vspace{0.3in}
+{\LARGE Measurement-specific error, numerical correction, and evaluation on unseen anatomy\par}
+\vspace{0.5in}
+{\large Prepared for Isaac Lin\par}
+{\large Literature cutoff: September 17, 2026\par}
+\vspace{0.3in}
+\begin{decisionbox}{Recommended direction}
+Determine when a fast flow surrogate gives the wrong aneurysm-sac shear measurement, and whether a small, solver-consistent numerical correction can recover that measurement more economically than strong CFD baselines. Focus first on normalized sac shear and the low-shear-area curve, using genuinely unseen anatomical parents.
+\end{decisionbox}
+\vfill
+\color{black}
+\small
+This is an AI-assisted advisory review and project audit, not a student-authored paper, competition research plan, abstract, or evidence of completed new experiments. The bibliography is a reading aid. Novelty is assessed against the located literature, not guaranteed. Publication requires a distinct contribution supported by new results.
+
+Planning assumptions: February 2027 target; access to four H100 GPUs; mentorship from Sifan Wang and Lu Lu. CFD software, CPU allocation, meshes, and authoritative anatomical provenance still need to be established. Source files, evidence notes, and an independently verified archive accompany this PDF.
+\end{titlepage}
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
+\input{latex/01_decision_audit}
+\input{latex/02_literature}
+\input{latex/03_proposal}
+\input{latex/04_experiments}
+\input{latex/05_delivery}
+\clearpage
+\printbibliography[heading=bibintoc,title={References and primary reading sources}]
+\end{document}

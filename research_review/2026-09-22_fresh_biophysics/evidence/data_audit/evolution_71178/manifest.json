@@ -1,0 +1,138 @@
+{
+  "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-026-71178-5/MediaObjects/41467_2026_71178_MOESM18_ESM.xlsx",
+  "bytes": 3451709,
+  "sha256": "3edf3ad39993c3d3516a628e38bf1ffb8d30361294b244541f630f05c8e85f43",
+  "sheets": [
+    {
+      "name": "Overview",
+      "sheetId": "1",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId1"
+    },
+    {
+      "name": "Fig.1B-D",
+      "sheetId": "4",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId2"
+    },
+    {
+      "name": "Fig.1E",
+      "sheetId": "44",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId3"
+    },
+    {
+      "name": "Fig.1F",
+      "sheetId": "2",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId4"
+    },
+    {
+      "name": "Fig.1G",
+      "sheetId": "8",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId5"
+    },
+    {
+      "name": "Fig.2A",
+      "sheetId": "10",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId6"
+    },
+    {
+      "name": "Fig.2B",
+      "sheetId": "12",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId7"
+    },
+    {
+      "name": "Fig.3",
+      "sheetId": "18",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId8"
+    },
+    {
+      "name": "Fig.4B",
+      "sheetId": "64",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId9"
+    },
+    {
+      "name": "Fig.4C_and_Fig.S8A",
+      "sheetId": "27",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId10"
+    },
+    {
+      "name": "Fig.4D_and_Fig.S8B",
+      "sheetId": "31",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId11"
+    },
+    {
+      "name": "Fig.4E",
+      "sheetId": "35",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId12"
+    },
+    {
+      "name": "Fig.4F",
+      "sheetId": "37",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId13"
+    },
+    {
+      "name": "Fig.5A",
+      "sheetId": "38",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId14"
+    },
+    {
+      "name": "Fig.5B",
+      "sheetId": "40",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId15"
+    },
+    {
+      "name": "Fig.5C",
+      "sheetId": "56",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId16"
+    },
+    {
+      "name": "Fig.5D",
+      "sheetId": "58",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId17"
+    },
+    {
+      "name": "Fig.5E",
+      "sheetId": "42",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId18"
+    },
+    {
+      "name": "Fig.S1",
+      "sheetId": "45",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId19"
+    },
+    {
+      "name": "Fig.S2A",
+      "sheetId": "43",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId20"
+    },
+    {
+      "name": "Fig.S2B",
+      "sheetId": "61",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId21"
+    },
+    {
+      "name": "Fig.S4",
+      "sheetId": "46",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId22"
+    },
+    {
+      "name": "Fig.S5",
+      "sheetId": "62",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId23"
+    },
+    {
+      "name": "Fig.S7",
+      "sheetId": "47",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId24"
+    },
+    {
+      "name": "Fig.S9",
+      "sheetId": "53",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId25"
+    },
+    {
+      "name": "Fig.S10",
+      "sheetId": "55",
+      "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id": "rId26"
+    }
+  ],
+  "access": "source XLSX fetched; workbook names inspected; per-strain sample counts not yet decoded"
+}

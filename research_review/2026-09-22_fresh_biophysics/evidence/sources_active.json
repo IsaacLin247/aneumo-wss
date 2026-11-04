@@ -1,0 +1,302 @@
+[
+  {
+    "id": "AE01",
+    "title": "Machine learning active-nematic hydrodynamics",
+    "year": 2021,
+    "status": "peer-reviewed, PNAS",
+    "url": "https://doi.org/10.1073/pnas.2016708118",
+    "access_level": "Full primary text indexed; code public; some study data upon request",
+    "claim": "Neural inference of spatial activity and elastic parameters and forecasting already demonstrated on active-nematic experiments.",
+    "route": "active_nematics"
+  },
+  {
+    "id": "AE02",
+    "title": "Data-Driven Discovery of Active Nematic Hydrodynamics",
+    "year": 2022,
+    "status": "peer-reviewed, Physical Review Letters",
+    "url": "https://doi.org/10.1103/PhysRevLett.129.258001",
+    "access_level": "Author-hosted full published PDF and arXiv inspected; actnempy repository public",
+    "claim": "Sparse PDE discovery from experimental director and velocity fields is existing prior art.",
+    "route": "active_nematics"
+  },
+  {
+    "id": "AE03",
+    "title": "Physically informed data-driven modeling of active nematics",
+    "year": 2023,
+    "status": "peer-reviewed, Science Advances",
+    "url": "https://doi.org/10.1126/sciadv.abq6120",
+    "access_level": "Primary full text indexed in PMC; direct PMC open intermittently challenged",
+    "claim": "SPIDER obtains parsimonious physical relations from experiments; inferred dynamics differ from conventional assumed models.",
+    "route": "active_nematics"
+  },
+  {
+    "id": "AE04",
+    "title": "Learning fast, accurate, and stable closures of a kinetic theory of an active fluid",
+    "year": 2024,
+    "status": "peer-reviewed, Journal of Computational Physics",
+    "url": "https://doi.org/10.1016/j.jcp.2024.112869",
+    "access_level": "Publisher abstract/indexed excerpts and primary arXiv2308.06675 inspected",
+    "claim": "Invariant inputs and learned active-fluid closures are existing prior art.",
+    "route": "active_nematics"
+  },
+  {
+    "id": "AE05",
+    "title": "Tailoring interactions between active nematic defects with reinforcement learning",
+    "year": 2025,
+    "status": "peer-reviewed, Soft Matter",
+    "url": "https://doi.org/10.1039/D5SM00063G",
+    "access_level": "Publisher full text",
+    "claim": "Model-free reinforcement learning already controls active nematic fields in the studied model.",
+    "route": "active_nematics"
+  },
+  {
+    "id": "AE06",
+    "title": "A computational pipeline for spatial mechano-transcriptomics",
+    "year": 2025,
+    "status": "peer-reviewed, Nature Methods",
+    "url": "https://www.nature.com/articles/s41592-025-02618-1",
+    "access_level": "Publisher full text",
+    "claim": "Force inference coupled to spatial transcriptomics is established; synthetic known-force validation is not independent experimental force ground truth.",
+    "route": "force_inference"
+  },
+  {
+    "id": "AE07",
+    "title": "The actin cortex acts as a mechanical memory of morphology in confined migrating cells",
+    "year": 2025,
+    "status": "peer-reviewed, Nature Physics",
+    "url": "https://www.nature.com/articles/s41567-025-02980-z",
+    "access_level": "Publisher preview; full author-deposited PDF fetched and text-extracted; raw data and code upon request",
+    "claim": "Geometry and biochemical perturbations demonstrate cortical mechanical memory; strongest relevant raw data access is conditional.",
+    "route": "mechanomemory"
+  },
+  {
+    "id": "AE08",
+    "title": "Cell–matrix feedback controls stretch-induced cellular memory and fibroblast activation",
+    "year": 2025,
+    "status": "peer-reviewed, PNAS",
+    "url": "https://doi.org/10.1073/pnas.2322762122",
+    "access_level": "Primary full text indexed in PMC",
+    "claim": "Stretch-induced fibroblast memory and matrix-mediated dependence on loading already have mechanistic experimental/modeling evidence.",
+    "route": "mechanomemory"
+  },
+  {
+    "id": "AE09",
+    "title": "A machine learning framework for predicting and modulating condition-dependent protein phase separation",
+    "year": 2026,
+    "status": "peer-reviewed, Nature Communications; published 31 July 2026",
+    "url": "https://www.nature.com/articles/s41467-026-76248-2",
+    "access_level": "Publisher full text; model/data release linked, files not audited",
+    "claim": "LLPSense already combines protein embeddings with physicochemical conditions and experimental validation.",
+    "route": "condensates"
+  },
+  {
+    "id": "AE10",
+    "title": "Prediction of phase-separation propensities of disordered proteins from sequence",
+    "year": 2025,
+    "status": "peer-reviewed, PNAS",
+    "url": "https://doi.org/10.1073/pnas.2417920122",
+    "access_level": "PubMed primary abstract/figures inspected",
+    "claim": "Coarse-grained simulations plus active learning predict phase free energy/saturation concentration and were validated on new proteins.",
+    "route": "condensates"
+  },
+  {
+    "id": "AE11",
+    "title": "Automated navigation of condensate phase behavior with active machine learning",
+    "year": 2025,
+    "status": "peer-reviewed, Nature Communications",
+    "url": "https://www.nature.com/articles/s41467-025-64617-2",
+    "access_level": "Publisher full text; full confocal corpus available only upon request",
+    "claim": "Automated active phase mapping exists; standardized snapshot measurements should not be treated as a rich dynamics dataset.",
+    "route": "condensates"
+  },
+  {
+    "id": "AE12",
+    "title": "PhaseTransfer: A transfer learning framework for efficient phase diagram mapping",
+    "year": 2026,
+    "status": "peer-reviewed, npj Computational Materials; May 2026",
+    "url": "https://www.nature.com/articles/s41524-026-02154-2",
+    "access_level": "Publisher full text",
+    "claim": "Locally weighted transfer and active learning of phase diagrams, including experimental validation, already exist.",
+    "route": "condensates"
+  },
+  {
+    "id": "AE13",
+    "title": "Extended pseudo-spectral physics-informed neural networks for phase-field models",
+    "year": 2026,
+    "status": "preprint; arXiv posted June 2026",
+    "url": "https://arxiv.org/abs/2606.24660",
+    "access_level": "Primary arXiv abstract; indexed PDF excerpt",
+    "claim": "Recent phase-field PINN numerical/constitutive-inference prior art; not treated as established experimental biology.",
+    "route": "condensates"
+  },
+  {
+    "id": "AE14",
+    "title": "Protein pattern morphology and dynamics emerging from effective interfacial tension",
+    "year": 2025,
+    "status": "peer-reviewed, Nature Physics",
+    "url": "https://www.nature.com/articles/s41567-025-03101-6",
+    "access_level": "Publisher full text and PDF indexed",
+    "claim": "Effective interface laws and Turing foam morphology/coarsening already established; microscopic branch stabilization remains a stated challenge.",
+    "route": "reaction_diffusion"
+  },
+  {
+    "id": "AE15",
+    "title": "Physics-guided curriculum learning for the identification of reaction-diffusion dynamics from partial observations",
+    "year": 2026,
+    "status": "preprint; arXiv posted 24 January 2026",
+    "url": "https://arxiv.org/abs/2601.17382",
+    "access_level": "Primary arXiv page inspected",
+    "claim": "CLIP directly targets partial-observation parameter/state inference and includes Min dynamics.",
+    "route": "reaction_diffusion"
+  },
+  {
+    "id": "AE16",
+    "title": "Optogenetic patterning generates multi-strain biofilms with spatially distributed antibiotic resistance",
+    "year": 2024,
+    "status": "peer-reviewed, Nature Communications",
+    "url": "https://www.nature.com/articles/s41467-024-53546-1",
+    "access_level": "Publisher full text; public confocal deposit and GitHub tree independently verified",
+    "claim": "Patterned dose-response/time imaging and biophysical cross-protection model exist; fluorescence misses anaerobic depth and later background interferes.",
+    "route": "spatial_microbes"
+  },
+  {
+    "id": "AE17",
+    "title": "S-BIAD1341: Multipattern biofilm lithography confocal image data",
+    "year": 2024,
+    "status": "primary public dataset, BioImage Archive",
+    "url": "https://www.ebi.ac.uk/biostudies/BioImages/studies/S-BIAD1341",
+    "access_level": "Study API, info endpoint, and file manifest fetched successfully; image contents not downloaded",
+    "claim": "348 files, 116687598636 bytes, 162 raw timelapse files in six groups of 27; explicit dose and replicate labels; projections are duplicates of biological samples.",
+    "route": "spatial_microbes"
+  },
+  {
+    "id": "AE18",
+    "title": "Spatial population dynamics of bacterial colonies with social antibiotic resistance",
+    "year": 2025,
+    "status": "peer-reviewed, PNAS",
+    "url": "https://www.pnas.org/doi/10.1073/pnas.2417065122",
+    "access_level": "Publisher full text; Zenodo listing separately inspected",
+    "claim": "Experimental spatial protection under changing initial composition/density/dose, with stochastic lattice/PDE model; cell-associated rather than secreted enzyme.",
+    "route": "spatial_microbes"
+  },
+  {
+    "id": "AE19",
+    "title": "Simulation code associated with Spatial population dynamics of bacterial colonies with social antibiotic resistance",
+    "year": 2024,
+    "status": "primary public code deposit, Zenodo",
+    "url": "https://zenodo.org/records/14226310",
+    "access_level": "Live API file listing inspected",
+    "claim": "Six deposited files contain simulators, printing object and readme; no raw experimental microscopy files in this record.",
+    "route": "spatial_microbes"
+  },
+  {
+    "id": "AE20",
+    "title": "Spatially structured exchange of metabolites enhances bacterial survival and resilience in biofilms",
+    "year": 2024,
+    "status": "peer-reviewed, Nature Communications",
+    "url": "https://www.nature.com/articles/s41467-024-51940-3",
+    "access_level": "Publisher primary text indexed; raw repository not verified",
+    "claim": "Spatial metabolic exchange and antibiotic tolerance measured in microfluidic biofilms; biological model should not assume protection is only drug degradation.",
+    "route": "spatial_microbes"
+  },
+  {
+    "id": "AE21",
+    "title": "Inverse analysis of material parameters in coupled multi-physics biofilm models",
+    "year": 2022,
+    "status": "peer-reviewed, Advanced Modeling and Simulation in Engineering Sciences",
+    "url": "https://doi.org/10.1186/s40323-022-00220-0",
+    "access_level": "Publisher full text",
+    "claim": "Classical Levenberg–Marquardt shape-based inverse biofilm analysis and parameter compensation are known.",
+    "route": "spatial_microbes"
+  },
+  {
+    "id": "AE22",
+    "title": "AI-aided geometric design of anti-infection catheters",
+    "year": 2024,
+    "status": "peer-reviewed, Science Advances; 3 January 2024",
+    "url": "https://doi.org/10.1126/sciadv.adj1741",
+    "access_level": "Primary full article indexed in PMC; author-hosted published PDF verified; public CaltechData code deposit linked",
+    "claim": "Geometry-aware FNO-assisted anti-infection device design already occupies a superficially attractive operator application.",
+    "route": "transport"
+  },
+  {
+    "id": "AE23",
+    "title": "dAMN: a genome-scale neural-mechanistic hybrid model to predict bacterial growth dynamics",
+    "year": 2026,
+    "status": "peer-reviewed, Bioinformatics; May 2026",
+    "url": "https://doi.org/10.1093/bioinformatics/btag230",
+    "access_level": "PubMed primary abstract; public implementation README and data file tree inspected",
+    "claim": "Neural plus stoichiometric temporal growth prediction with lag phases and unseen media is direct prior art.",
+    "route": "metabolic_dynamics"
+  },
+  {
+    "id": "AE24",
+    "title": "dAMN reference implementation and datasets",
+    "year": 2026,
+    "status": "primary public code/data repository",
+    "url": "https://github.com/brsynth/dAMN-main-release",
+    "access_level": "Live GitHub API README and recursive tree fetched",
+    "claim": "OD-only versus measured-metabolite data distinguished; media, growth, small Millard concentration datasets and SBML files present.",
+    "route": "metabolic_dynamics"
+  },
+  {
+    "id": "AE25",
+    "title": "Accurate prediction of gene deletion phenotypes with Flux Cone Learning",
+    "year": 2025,
+    "status": "peer-reviewed, Nature Communications",
+    "url": "https://www.nature.com/articles/s41467-025-63436-9",
+    "access_level": "Publisher full text",
+    "claim": "Learning deletion phenotypes from samples of the feasible flux geometry is established.",
+    "route": "metabolic_dynamics"
+  },
+  {
+    "id": "AE26",
+    "title": "Flows on convex polytopes",
+    "year": 2025,
+    "status": "arXiv preprint; journal status not independently established",
+    "url": "https://arxiv.org/abs/2503.10232",
+    "access_level": "Primary arXiv abstract inspected",
+    "claim": "Normalizing flows over constrained polytopes with metabolic-flux motivation preempt generic supported-flux-distribution learning.",
+    "route": "metabolic_dynamics"
+  },
+  {
+    "id": "AE27",
+    "title": "Fast uncertainty quantification for dynamic flux balance analysis using non-smooth polynomial chaos expansions",
+    "year": 2019,
+    "status": "peer-reviewed, PLOS Computational Biology; 30 August 2019",
+    "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1007308",
+    "access_level": "Primary full article indexed; publisher opened for metadata",
+    "claim": "Classical fast dFBA uncertainty propagation predates new neural uncertainty proposals.",
+    "route": "metabolic_dynamics"
+  },
+  {
+    "id": "AE28",
+    "title": "Learning ecosystem-scale dynamics from microbiome data with MDSINE2",
+    "year": 2025,
+    "status": "peer-reviewed, Nature Microbiology; 9 September 2025",
+    "url": "https://www.nature.com/articles/s41564-025-02112-6",
+    "access_level": "Publisher/PMC full text; public repository readme; underlying count tables not downloaded",
+    "claim": "Bayesian measurement-aware perturbation dynamics/module learning already exist; leave-mouse-out evaluation is within human-donor-derived cohorts.",
+    "route": "microbial_ecology"
+  },
+  {
+    "id": "AE29",
+    "title": "Inferring Resource Competition in Microbial Communities from Time Series",
+    "year": 2025,
+    "status": "peer-reviewed, PRX Life; 30 June 2025",
+    "url": "https://doi.org/10.1103/8gkj-rdzy",
+    "access_level": "Publisher abstract",
+    "claim": "Temporal spectral methods infer resource-competition structure and are a necessary simple baseline against neural resource inference.",
+    "route": "microbial_ecology"
+  },
+  {
+    "id": "AE30",
+    "title": "Cilia.io: Computer vision and machine learning reveal spatial patterns of cilia beating dynamics in the spinal cord",
+    "year": 2025,
+    "status": "preprint; December 2025; peer-reviewed version not verified",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12710753/",
+    "access_level": "Primary preprint full text indexed in PMC",
+    "claim": "ML waveform quantification and genetic-perturbation analysis already exist; paired physical flow/rheology benchmark was not verified.",
+    "route": "transport"
+  }
+]

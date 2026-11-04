@@ -1,0 +1,352 @@
+[
+  {
+    "id": "M01",
+    "title": "Nonlinear Reconstruction for Operator Learning of PDEs with Discontinuities",
+    "year": 2023,
+    "status": "ICLR 2023; preprint 2022",
+    "url": "https://arxiv.org/abs/2210.01074",
+    "access_level": "primary abstract and author-hosted manuscript excerpts",
+    "claim": "Shift-DeepONet; nonlinear reconstruction overcomes unfavorable fixed-linear-reconstruction approximation bounds for moving discontinuities.",
+    "route": "shocks"
+  },
+  {
+    "id": "M02",
+    "title": "φ-DeepONet: A Discontinuity Capturing Neural Operator",
+    "year": 2026,
+    "status": "preprint; 2026-04-09",
+    "url": "https://arxiv.org/html/2604.08076v1",
+    "access_level": "full HTML inspected",
+    "claim": "Multiple branches, latent interface embeddings in trunk, physics/interface loss; interface discontinuities already addressed.",
+    "route": "shocks"
+  },
+  {
+    "id": "M03",
+    "title": "Smooth Piecewise Cutting for Neural Operator to Handle Discontinuities and Sharp Transitions",
+    "year": 2026,
+    "status": "preprint; 2026-05-19",
+    "url": "https://arxiv.org/html/2605.19823v1",
+    "access_level": "full HTML inspected",
+    "claim": "Cut-DeepONet predicts input-dependent discontinuity locations then smooth lifted pieces; tested single-shock Burgers/advection/sharp cardiac transitions; no demonstrated interaction sensitivities.",
+    "route": "shocks"
+  },
+  {
+    "id": "M04",
+    "title": "Learning Generic Solutions for Multiphase Transport in Porous Media via the Flux Functions Operator",
+    "year": 2023,
+    "status": "preprint version inspected; later publication status not established in this audit",
+    "url": "https://arxiv.org/abs/2307.01354",
+    "access_level": "primary abstract",
+    "claim": "Physics-informed DeepONet maps Buckley-Leverett flux functions to saturation solutions, including convex/concave/nonconvex families.",
+    "route": "shocks/transport"
+  },
+  {
+    "id": "M05",
+    "title": "Deep neural operator for free boundary problems",
+    "year": 2026,
+    "status": "Nature Machine Intelligence; 2026-05-21",
+    "url": "https://doi.org/10.1038/s42256-026-01233-9",
+    "access_level": "extensive indexed primary full-text methods and publication metadata; no code execution",
+    "claim": "FBNO learns coupled unknown geometry and fields using conjugacy and physics/data training; fixed-diffeomorphism approach does not itself solve topology changes.",
+    "route": "free boundaries"
+  },
+  {
+    "id": "M06",
+    "title": "DeepONet-accelerated Bayesian inversion for moving boundary problems",
+    "year": 2026,
+    "status": "published CMAME 2026; preprint 2025",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0045782526002616",
+    "access_level": "indexed primary methods/results excerpts; direct publisher open returned 403",
+    "claim": "DeepONet surrogate for moving-boundary Darcy/resin infiltration Bayesian inversion; substantial one-time offline cost acknowledged.",
+    "route": "free boundaries"
+  },
+  {
+    "id": "M07",
+    "title": "Enabling local neural operators to perform equation-free system-level analysis",
+    "year": 2026,
+    "status": "Nature Machine Intelligence 2026; preprint 2025",
+    "url": "https://doi.org/10.1038/s42256-026-01265-1",
+    "access_level": "primary indexed results excerpts, author repository README, institutional publication record; direct publisher open failed",
+    "claim": "Local operator/Krylov framework for equilibrium, stability and bifurcation analysis; explicitly shows inaccurate DeepONet spectra/spurious incomplete bifurcation diagram.",
+    "route": "bifurcations"
+  },
+  {
+    "id": "M08",
+    "title": "Deflation-PINNs: Learning Multiple Solutions for PDEs and Landau-de Gennes",
+    "year": 2026,
+    "status": "preprint; v1 2026-03-30; inspected v3 2026-08-28",
+    "url": "https://arxiv.org/abs/2603.27936",
+    "access_level": "primary abstract and version history",
+    "claim": "PINN/DeepONet framework with deflation seeks finitely many distinct solution branches; liquid crystals and Allen-Cahn.",
+    "route": "bifurcations"
+  },
+  {
+    "id": "M09",
+    "title": "Learning macroscopic internal variables and history dependence from microscopic models",
+    "year": 2023,
+    "status": "Journal of the Mechanics and Physics of Solids 178:105329",
+    "url": "https://doi.org/10.1016/j.jmps.2023.105329",
+    "access_level": "primary publisher indexed abstract and resolution/multiscale-method excerpts",
+    "claim": "Recurrent neural operator learns history and latent internal variables, resolution independence, deploys constitutive surrogate in FE multiscale simulations.",
+    "route": "history/plasticity"
+  },
+  {
+    "id": "M10",
+    "title": "Predictions of transient vector solution fields with sequential deep operator network",
+    "year": 2024,
+    "status": "Acta Mechanica journal article",
+    "url": "https://doi.org/10.1007/s00707-024-03991-2",
+    "access_level": "primary indexed abstract/method excerpts",
+    "claim": "S-DeepONet predicts vector fields at multiple history time steps.",
+    "route": "history/plasticity"
+  },
+  {
+    "id": "M11",
+    "title": "Physics-informed deep operator network for formability evaluation of dual-phase steels",
+    "year": 2026,
+    "status": "International Journal of Mechanical Sciences 317:111504; 2026-05-01",
+    "url": "https://doi.org/10.1016/j.ijmecsci.2026.111504",
+    "access_level": "primary publisher abstract and highlights",
+    "claim": "Physics-informed neural implicit flow and material-aware DeepONet encode microstructure and multipath plasticity; reports experimental validation.",
+    "route": "history/plasticity"
+  },
+  {
+    "id": "M12",
+    "title": "Learning the Constitutive Behavior of Materials via Neural Operators and Causal Attention: Case Studies in Plasticity and Damage",
+    "year": 2026,
+    "status": "preprint; 2026-09-02",
+    "url": "https://arxiv.org/abs/2609.02194",
+    "access_level": "primary abstract",
+    "claim": "Full-path causal material operator with spectral mixing and sinusoidal activations; rate-independent plasticity/damage and resolution testing.",
+    "route": "history/plasticity"
+  },
+  {
+    "id": "M13",
+    "title": "Magnetic Hysteresis Modeling with Neural Operators",
+    "year": 2025,
+    "status": "IEEE Transactions on Magnetics 61; DOI first online 2024",
+    "url": "https://doi.org/10.1109/TMAG.2024.3496695",
+    "access_level": "author-hosted full manuscript excerpts and arXiv abstract",
+    "claim": "DeepONet/FNO/WNO hysteresis modeling; RIFNO omits time-coordinate channel and tests varied sampling rates; claimed invariance needs precise distinction from arbitrary time reparametrization.",
+    "route": "history/hysteresis"
+  },
+  {
+    "id": "M14",
+    "title": "Learning the Helmholtz equation operator with DeepONet for non-parametric 2D geometries",
+    "year": 2026,
+    "status": "preprint; 2026-05-01",
+    "url": "https://arxiv.org/abs/2605.00760",
+    "access_level": "primary abstract",
+    "claim": "Physics-informed branch-trunk geometry-to-scattered-field operator using SDF geometry encoding without FEM training labels.",
+    "route": "waves"
+  },
+  {
+    "id": "M15",
+    "title": "Application of the Neural Operator for Physical Simulations of GENERIC Systems",
+    "year": 2023,
+    "status": "NOLTA 2023 proceedings; 2023-09-21",
+    "url": "https://doi.org/10.34385/proc.76.C1L-32",
+    "access_level": "primary proceedings abstract and author PDF excerpts",
+    "claim": "DeepONet predictions corrected to conserve energy and increase entropy for GENERIC dynamics.",
+    "route": "conservation"
+  },
+  {
+    "id": "M16",
+    "title": "GENERIC-FNO: Embedding Energy Conservation and Entropy Production into Fourier Neural Operators",
+    "year": 2026,
+    "status": "preprint; 2026-06-06; TMLR under-review version indexed",
+    "url": "https://arxiv.org/abs/2606.08343",
+    "access_level": "primary abstract and OpenReview manuscript excerpts",
+    "claim": "Function-space thermodynamic structure with degeneracy constraints; includes DeepONet backbone; structural guarantee applies to learned continuous-time quantities, time discretization still drifts.",
+    "route": "conservation"
+  },
+  {
+    "id": "M17",
+    "title": "An optimal Petrov–Galerkin framework for operator networks",
+    "year": 2026,
+    "status": "CMAME 458:119046; online 2026-05-08, issue 2026-08-15",
+    "url": "https://doi.org/10.1016/j.cma.2026.119046",
+    "access_level": "author/institution-hosted published PDF excerpts and primary abstract",
+    "claim": "PG-VarMiON emulates optimal Petrov-Galerkin structure, implicitly learns weighting functions, derives approximation errors, tests advection-diffusion.",
+    "route": "mixed constraints"
+  },
+  {
+    "id": "M18",
+    "title": "DeepONet Generated Optimal Test Functions for the Finite Element Method",
+    "year": 2021,
+    "status": "TU Delft MSc thesis; 2021-12-02",
+    "url": "https://repository.tudelft.nl/record/uuid%3A0051e66b-2a12-4b74-bf5d-2f1b486651cd",
+    "access_level": "institutional metadata/abstract and indexed primary thesis excerpts; direct PDF timeout",
+    "claim": "DeepONet-generated optimal tests for 1D/2D advection-diffusion; downstream FEM sensitivity to small test errors is explicitly noted.",
+    "route": "mixed constraints"
+  },
+  {
+    "id": "M19",
+    "title": "Capturing the Diffusive Behavior of the Multiscale Linear Transport Equations by Asymptotic-Preserving Convolutional DeepONets",
+    "year": 2024,
+    "status": "CMAME journal article; preprint 2023",
+    "url": "https://doi.org/10.1016/j.cma.2023.116531",
+    "access_level": "primary abstract/conclusion; direct DOI access failed",
+    "claim": "APCON DeepONets with AP loss target correct diffusion limit of multiscale linear transport.",
+    "route": "kinetic/AP"
+  },
+  {
+    "id": "M20",
+    "title": "AP-MIONet: Asymptotic-preserving multiple-input neural operators for capturing the high-field limits of collisional kinetic equations",
+    "year": 2024,
+    "status": "preprint version inspected; later publication status not verified",
+    "url": "https://arxiv.org/abs/2407.14921",
+    "access_level": "primary abstract",
+    "claim": "Multiple-input DeepONet with mass-conservation and kinetic AP loss handles VPFP and semiconductor Boltzmann high-field regimes without explicit equilibrium.",
+    "route": "kinetic/AP"
+  },
+  {
+    "id": "M21",
+    "title": "An asymptotic-preserving adjoint unified gas kinetic scheme for sensitivity analysis",
+    "year": 2026,
+    "status": "preprint; 2026-08-04",
+    "url": "https://arxiv.org/abs/2608.03236",
+    "access_level": "primary abstract",
+    "claim": "Classical discrete AP adjoint with moment projection/microscopic lifting and dual consistency for sensitivities across Knudsen regimes.",
+    "route": "kinetic/AP"
+  },
+  {
+    "id": "M22",
+    "title": "Derivative-enhanced Deep Operator Network",
+    "year": 2024,
+    "status": "preprint version v2 2024-10-30 inspected",
+    "url": "https://arxiv.org/abs/2402.19242",
+    "access_level": "primary abstract and version metadata",
+    "claim": "DE-DeepONet adds solution-to-parameter derivative supervision and linear input dimension reduction.",
+    "route": "sensitivities"
+  },
+  {
+    "id": "M23",
+    "title": "Sensitivity-Constrained Neural Operators for Data-Efficient Forward and Inverse Modeling of Partial Differential Equation Systems",
+    "year": 2026,
+    "status": "preprint; 2026-09-01 public listing; arXiv identifier 2608.29888",
+    "url": "https://arxiv.org/html/2608.29888v1",
+    "access_level": "full HTML inspected and targeted searches",
+    "claim": "Sampled solver-Jacobian supervision across FNO, WNO and DeepONet; inverse reconstruction and tsunami-source application; no inspected proof of distributional shock sensitivity consistency.",
+    "route": "sensitivities"
+  },
+  {
+    "id": "M24",
+    "title": "Algorithmic differentiation of hyperbolic flow problems",
+    "year": 2021,
+    "status": "Journal of Computational Physics 430:110110; preprint 2020",
+    "url": "https://doi.org/10.1016/j.jcp.2021.110110",
+    "access_level": "primary arXiv abstract and author institutional publication record",
+    "claim": "Modified shock-location equation/tangent plus AD computes correct sensitivities where black-box AD fails; Burgers and Euler demonstrations.",
+    "route": "shock sensitivities"
+  },
+  {
+    "id": "M25",
+    "title": "Discrete tangent and adjoint sensitivity analysis for discontinuous solutions of hyperbolic conservation laws",
+    "year": 2022,
+    "status": "RWTH doctoral dissertation; DOI10.18154/RWTH-2022-06229",
+    "url": "https://publications.rwth-aachen.de/record/848707/files/848707.pdf",
+    "access_level": "primary institutional abstract and thesis/table-of-contents excerpts",
+    "claim": "Discrete generalized sensitivities with numerical-viscosity-aware Rankine-Hugoniot approximation; extensive classical tangent/adjoint prior.",
+    "route": "shock sensitivities"
+  },
+  {
+    "id": "M26",
+    "title": "A numerical method for solving the generalized tangent vector of hyperbolic systems",
+    "year": 2024,
+    "status": "preprint; 2024-12-05 version inspected",
+    "url": "https://arxiv.org/html/2412.04251v1",
+    "access_level": "full HTML inspected",
+    "claim": "Conservative generalized-tangent solver/interface expression; explicitly assumes no interactions for multiple discontinuities.",
+    "route": "shock sensitivities"
+  },
+  {
+    "id": "M27",
+    "title": "Optimality Conditions for Solutions to Hyperbolic Balance Laws",
+    "year": 2007,
+    "status": "AMS Contemporary Mathematics 426:129-152; author manuscript 2006",
+    "url": "https://www.math.ntnu.no/conservation/2006/022.pdf",
+    "access_level": "full author manuscript inspected/searchable; publication confirmed author bibliographies",
+    "claim": "Classical tangent/cotangent calculus includes generic shock interactions, shifted collision time/location and outgoing shock counts, boundary/source control; excludes structurally unstable simultaneous events.",
+    "route": "shock sensitivities"
+  },
+  {
+    "id": "M28",
+    "title": "A variational calculus for discontinuous solutions of systems of conservation laws",
+    "year": 1995,
+    "status": "Communications in Partial Differential Equations 20:1491-1552",
+    "url": "https://doi.org/10.1080/03605309508821142",
+    "access_level": "author institutional bibliographic record; foundational role corroborated by full M26/M27",
+    "claim": "Foundational generalized tangent calculus; not a new neural-method ingredient.",
+    "route": "shock sensitivities"
+  },
+  {
+    "id": "M29",
+    "title": "Error estimates for DeepONets: a deep learning framework in infinite dimensions",
+    "year": 2022,
+    "status": "Transactions of Mathematics and Its Applications 6:tnac001",
+    "url": "https://doi.org/10.1093/imatrm/tnac001",
+    "access_level": "primary full-text indexed theory excerpts",
+    "claim": "DeepONet theory already includes L1 scalar entropy-solution operators with discontinuous fields and local-average encoders; discontinuous output is not automatically discontinuous operator.",
+    "route": "operator theory"
+  },
+  {
+    "id": "MD01",
+    "title": "DiscreteGeneralizedSensitivities.jl",
+    "year": 2022,
+    "status": "public author implementation associated with 2021 paper/2022 thesis; snapshot inspected 2026-09-22",
+    "url": "https://github.com/STCE-at-RWTH/DiscreteGeneralizedSensitivities.jl",
+    "access_level": "public README/file listing checked; not executed",
+    "claim": "Provides classical generalized-sensitivity implementation for a Burgers example with exact solution.",
+    "route": "shock sensitivities/data"
+  },
+  {
+    "id": "MD02",
+    "title": "Guiding AMR with adjoint flagging — Clawpack documentation",
+    "year": 2026,
+    "status": "official documentation snapshot inspected 2026-09-22; feature introduced v5.6.0",
+    "url": "https://www.clawpack.org/adjoint.html",
+    "access_level": "full official documentation read",
+    "claim": "Bundled adjoint AMR is for autonomous linear problems; GeoClaw implementation uses linearized deep-ocean shallow water and is not general nonlinear flood-design gradient solver.",
+    "route": "shallow water/data"
+  },
+  {
+    "id": "MD03",
+    "title": "Gallery of GeoClaw applications",
+    "year": 2020,
+    "status": "official version5.7 documentation; snapshot inspected 2026-09-22",
+    "url": "https://depts.washington.edu/clawpack/sampledocs/v570_gallery/gallery/gallery_geoclaw.html",
+    "access_level": "official example directory listing checked; data not downloaded",
+    "claim": "Public tsunami, storm-surge, bowl and shelf example configurations enable computational reference cases; not an experimental design-gradient dataset.",
+    "route": "shallow water/data"
+  },
+  {
+    "id": "MD04",
+    "title": "Cut-DeepONet reference implementation",
+    "year": 2026,
+    "status": "public author repository linked from May2026 preprint",
+    "url": "https://github.com/DangHa/cut-deeponet",
+    "access_level": "link verified in primary full manuscript; repository not independently executed or fully audited",
+    "claim": "Potential essential moving-interface baseline; code existence link alone is not reproducibility validation.",
+    "route": "shocks/data"
+  },
+  {
+    "id": "M30",
+    "title": "Adjoint-based goal-oriented implicit shock tracking using full space mesh optimization",
+    "year": 2025,
+    "status": "Journal of Computational Physics article; DOI assigned2024",
+    "url": "https://doi.org/10.1016/j.jcp.2024.113633",
+    "access_level": "primary indexed methods excerpts",
+    "claim": "Adjoint-weighted enriched residual drives shock-aligned mesh optimization for functional accuracy; strong classical goal-oriented shock baseline.",
+    "route": "shock sensitivities"
+  },
+  {
+    "id": "M31",
+    "title": "Network architecture follows coupling in multiphysics systems: single vs. multiple branches in DeepONet and S-DeepONet",
+    "year": 2026,
+    "status": "Communications Engineering; 2026-07-03",
+    "url": "https://doi.org/10.1038/s44172-026-00714-4",
+    "access_level": "primary abstract and author repository README",
+    "claim": "Single versus multiple branches evaluated in reaction-diffusion, thermoelectric and viscoplastic thermomechanics; simple branching redesign has direct prior.",
+    "route": "history/multiphysics"
+  }
+]

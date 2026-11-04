@@ -1,0 +1,402 @@
+[
+  {
+    "id": "T01",
+    "title": "Physics-Informed Neural Operators for Cardiac Electrophysiology",
+    "year": 2026,
+    "status": "peer-reviewed conference; L4DC/PMLR 331",
+    "url": "https://proceedings.mlr.press/v331/lydon26a.html",
+    "access_level": "publisher abstract and companion repository",
+    "claim": "Cardiac PINO propagation, rollout and resolution transfer already exist; repository uses Aliev-Panfilov simulated scenarios.",
+    "route": "cardiac"
+  },
+  {
+    "id": "T02",
+    "title": "EP-PINNs: Cardiac Electrophysiology Characterisation Using Physics-Informed Neural Networks",
+    "year": 2021,
+    "status": "peer-reviewed; Frontiers in Cardiovascular Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8850959/",
+    "access_level": "full text inspected in search extraction",
+    "claim": "Inverse electrophysiology and spatial heterogeneity plus in-vitro optical mapping under channel blockers already demonstrated.",
+    "route": "cardiac"
+  },
+  {
+    "id": "T03",
+    "title": "Physics-Informed Neural Networks for Cardiac Activation Mapping",
+    "year": 2020,
+    "status": "peer-reviewed; Frontiers in Physics",
+    "url": "https://www.frontiersin.org/journals/physics/articles/10.3389/fphy.2020.00042/full",
+    "access_level": "full methods excerpt",
+    "claim": "Eikonal PINN activation/conduction mapping already includes uncertainty and active sampling.",
+    "route": "cardiac"
+  },
+  {
+    "id": "T04",
+    "title": "Experimental Data and Geometric Analysis Repository—EDGAR",
+    "year": 2015,
+    "status": "peer-reviewed paper plus maintained official dataset catalogue",
+    "url": "https://www.ecg-imaging.org/edgar-database",
+    "access_level": "official catalogue inspected; individual datasets not downloaded",
+    "claim": "Cardiac/body surface potentials and geometries; mix of experimental and simulated datasets; free registration may be required.",
+    "route": "cardiac"
+  },
+  {
+    "id": "T05",
+    "title": "Neural Network Differential Equations For Ion Channel Modelling",
+    "year": 2021,
+    "status": "peer-reviewed; Frontiers in Physiology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8371386/",
+    "access_level": "full methods/results/discussion excerpts",
+    "claim": "Full and discrepancy neural ODE gating models already predict unseen protocols and expose poor excitation failures.",
+    "route": "ion_channels"
+  },
+  {
+    "id": "T06",
+    "title": "Learning Hybrid Biophysical Neuron Models with Neural ODEs",
+    "year": 2026,
+    "status": "preprint; arXiv submitted 15 June 2026",
+    "url": "https://arxiv.org/abs/2606.16693",
+    "access_level": "abstract and metadata only",
+    "claim": "Structured learned steady-state/time-constant kinetics, missing currents, and neuronal model reduction are already claimed.",
+    "route": "ion_channels"
+  },
+  {
+    "id": "T07",
+    "title": "Evaluating the predictive accuracy of ion-channel models using data from multiple experimental designs",
+    "year": 2025,
+    "status": "peer-reviewed; Philosophical Transactions A 383:20240211",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11904619/",
+    "access_level": "extensive fulltext search excerpts; direct page intermittently blocked",
+    "claim": "Multi-protocol hERG validation and model discrepancies; eight stringent-QC wells; paired pre/post blocker protocol collection.",
+    "route": "ion_channels"
+  },
+  {
+    "id": "T08",
+    "title": "Rapid Characterization of hERG Channel Kinetics I: Using an Automated High-Throughput System",
+    "year": 2019,
+    "status": "peer-reviewed; Biophysical Journal 117:2438-2454",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6990155/",
+    "access_level": "fulltext excerpts plus companion repository README",
+    "claim": "124 cell-specific hERG models validated against eight other protocols; hierarchical Bayesian variability already used.",
+    "route": "ion_channels"
+  },
+  {
+    "id": "T09",
+    "title": "Optimal experimental designs for characterising ion channel gating by filling the phase-voltage space of model dynamics",
+    "year": 2024,
+    "status": "peer-reviewed; Mathematics in Medical and Life Sciences",
+    "url": "https://doi.org/10.1080/29937574.2024.2375494",
+    "access_level": "publisher search excerpts and official source repository",
+    "claim": "Phase-voltage state-space filling protocol design exists; compare it rather than claiming generic active protocol novelty.",
+    "route": "ion_channels"
+  },
+  {
+    "id": "T10",
+    "title": "Resolving Artifacts in Voltage-Clamp Experiments with Computational Modeling: An Application to Fast Sodium Current Recordings",
+    "year": 2025,
+    "status": "peer-reviewed; Advanced Science 12:e00691",
+    "url": "https://doi.org/10.1002/advs.202500691",
+    "access_level": "author institution summary and deposited PDF excerpts",
+    "claim": "Physical artifact modeling with electrical model-cell validation is an established competitor to learned artifact correction.",
+    "route": "ion_channels"
+  },
+  {
+    "id": "T11",
+    "title": "Multi-laboratory comparisons of manual patch clamp hERG data generated using standardized protocols and following ICH S7B Q&A 2.1 best practices",
+    "year": 2025,
+    "status": "peer-reviewed; Scientific Reports 15:29995; 16 August 2025",
+    "url": "https://www.nature.com/articles/s41598-025-15761-8",
+    "access_level": "full methods/results/discussion search excerpts",
+    "claim": "Five laboratories and 28 drugs reveal persistent site variability; article makes original waveforms available at OSF a6k5t.",
+    "route": "ion_channels"
+  },
+  {
+    "id": "T12",
+    "title": "Electrophysiological characterization of the hERG R56Q LQTS variant and targeted rescue by the activator RPR260243",
+    "year": 2021,
+    "status": "peer-reviewed; Journal of General Physiology 153:e202112923",
+    "url": "https://github.com/CardiacModelling/R56Q-modelling",
+    "access_level": "official companion repository README fully inspected; paper cited there",
+    "claim": "Public 37C HEK-cell WT/mutant protocol-separated traces and fitting code; drug-condition completeness needs file audit.",
+    "route": "ion_channels"
+  },
+  {
+    "id": "T13",
+    "title": "Identifying Heterogeneous Micromechanical Properties of Biological Tissues via Physics-Informed Neural Networks",
+    "year": 2025,
+    "status": "peer-reviewed; Small Methods 9:e2400620; online 1 August 2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11747890/",
+    "access_level": "full text inspected, especially problem setup and inverse-FEA comparison",
+    "claim": "Tissue-pattern elasticity examples use assumed moduli and FEM-generated strain; reported adjoint baseline terminated after divergence.",
+    "route": "tissue_mechanics"
+  },
+  {
+    "id": "T14",
+    "title": "Physics-Informed Neural Operators for Tissue Elasticity Reconstruction",
+    "year": 2025,
+    "status": "peer-reviewed; MICCAI 2025",
+    "url": "https://papers.miccai.org/miccai-2025/0699-Paper2595.html",
+    "access_level": "official abstract/code link",
+    "claim": "Amortized inverse tissue elasticity operator already tested on box and abdominal simulations; code MRE-Hyper.",
+    "route": "tissue_mechanics"
+  },
+  {
+    "id": "T15",
+    "title": "Heterogeneous peridynamic neural operators: Discover biotissue constitutive law and microstructure from digital image correlation measurements",
+    "year": 2025,
+    "status": "peer-reviewed; Foundations of Data Science 7:226-270; early access September 2024",
+    "url": "https://www.aimsciences.org/article/doi/10.3934/fods.2024041?viewType=HTML",
+    "access_level": "publisher detailed abstract and table/PDF excerpts",
+    "claim": "Experimental DIC constitutive and fiber inference with momentum/objectivity constraints and independent polarized imaging comparison.",
+    "route": "tissue_mechanics"
+  },
+  {
+    "id": "T16",
+    "title": "Neural operators solve inverse problems for constitutive model discovery",
+    "year": 2026,
+    "status": "preprint; arXiv submitted 16 July 2026",
+    "url": "https://arxiv.org/abs/2607.15049",
+    "access_level": "abstract only",
+    "claim": "PANO/CANO map displacement and reaction forces to physically admissible strain-energy functions; direct novelty collision.",
+    "route": "tissue_mechanics"
+  },
+  {
+    "id": "T17",
+    "title": "Hyperelastic constitutive model discovery with differentiable finite elements and structure-preserving neural networks",
+    "year": 2026,
+    "status": "peer-reviewed; Computational Mechanics; 6 September 2026",
+    "url": "https://link.springer.com/article/10.1007/s00466-026-02850-2",
+    "access_level": "publisher abstract/introduction excerpt",
+    "claim": "Differentiable FEM constitutive discovery from partial and boundary-only displacement plus reaction-force observations.",
+    "route": "tissue_mechanics"
+  },
+  {
+    "id": "T18",
+    "title": "Identifiability of tissue material parameters from uniaxial tests using multi-start optimization",
+    "year": 2021,
+    "status": "peer-reviewed; Acta Biomaterialia 123:197-207",
+    "url": "https://doi.org/10.1016/j.actbio.2021.01.006",
+    "access_level": "abstract and publisher preview",
+    "claim": "Excellent stress-stretch fits do not guarantee identifiable tissue material parameters; lateral strains only partly resolve ambiguity.",
+    "route": "tissue_mechanics"
+  },
+  {
+    "id": "T19",
+    "title": "Physics-Informed Neural Networks for Tissue Elasticity Reconstruction in Magnetic Resonance Elastography",
+    "year": 2023,
+    "status": "peer-reviewed conference paper; author manuscript in PMC",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11141115/",
+    "access_level": "full methods excerpts and data availability search",
+    "claim": "Dual PINNs and anatomy-informed loss evaluated on simulations and patient liver MRE; public raw-data access not verified.",
+    "route": "tissue_mechanics"
+  },
+  {
+    "id": "T20",
+    "title": "A variational method for image-based inference of internal stress in epithelial tissues",
+    "year": 2020,
+    "status": "peer-reviewed; Physical Review X 10:011072",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7989596/",
+    "access_level": "full methods/results excerpts",
+    "claim": "VMSI jointly constrains geometry and force balance, with Drosophila imaging and open tissueAnalysisSuite code.",
+    "route": "morphogenesis"
+  },
+  {
+    "id": "T21",
+    "title": "ForSys: Non-invasive stress inference from time-lapse microscopy",
+    "year": 2025,
+    "status": "peer-reviewed; iScience 28:113685; online 3 October 2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12556342/",
+    "access_level": "full methods/data-availability excerpts; direct page intermittently blocked",
+    "claim": "Dynamic overdamped force inference and zebrafish applications; code public, article data on request.",
+    "route": "morphogenesis"
+  },
+  {
+    "id": "T22",
+    "title": "A computational pipeline for spatial mechano-transcriptomics",
+    "year": 2025,
+    "status": "peer-reviewed; Nature Methods 22:737-750; 17 March 2025",
+    "url": "https://www.nature.com/articles/s41592-025-02618-1",
+    "access_level": "extensive full methods/results/discussion excerpts",
+    "claim": "Spatial transcriptomics plus VMSI with spatial-confounding control, public Zenodo data/code, three regions from two analyzed embryos.",
+    "route": "morphogenesis"
+  },
+  {
+    "id": "T23",
+    "title": "Biologically-informed neural networks guide mechanistic modeling from sparse experimental data",
+    "year": 2020,
+    "status": "peer-reviewed; PLOS Computational Biology 16:e1008462",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7732115/",
+    "access_level": "fulltext excerpts and official code/data repository",
+    "claim": "BINNs learn diffusion, growth and delayed response terms from real scratch-assay data; public jlager/BINNs.",
+    "route": "cell_migration"
+  },
+  {
+    "id": "T24",
+    "title": "Practical parameter identifiability for spatio-temporal models of cell invasion",
+    "year": 2020,
+    "status": "peer-reviewed paper in PMC",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7115235/",
+    "access_level": "abstract/fulltext search excerpts",
+    "claim": "Practical identifiability of scratch-assay reaction-diffusion models is already studied with profile likelihood.",
+    "route": "cell_migration"
+  },
+  {
+    "id": "T25",
+    "title": "Physics-Informed Neural Networks for Biological 2D+t Reaction-Diffusion Systems",
+    "year": 2026,
+    "status": "preprint; arXiv April 2026",
+    "url": "https://arxiv.org/abs/2604.18548",
+    "access_level": "abstract only",
+    "claim": "2D+t BINN and symbolic discovery from experimental lung-cancer microscopy is already claimed.",
+    "route": "cell_migration"
+  },
+  {
+    "id": "T26",
+    "title": "Quantifying tissue growth, shape and collision via continuum models and Bayesian inference",
+    "year": 2023,
+    "status": "peer-reviewed paper in PMC",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10354467/",
+    "access_level": "fulltext excerpts",
+    "claim": "Bayesian inference and practical identifiability of Fisher/Porous-Fisher tissue growth and collision are prior art.",
+    "route": "cell_migration"
+  },
+  {
+    "id": "T27",
+    "title": "Personalized predictions of Glioblastoma infiltration: Mathematical models, Physics-Informed Neural Networks and multimodal scans",
+    "year": 2025,
+    "status": "peer-reviewed; Medical Image Analysis 101:103423",
+    "url": "https://doi.org/10.1016/j.media.2024.103423",
+    "access_level": "publisher abstract and methods/results preview",
+    "claim": "3D tumor growth PINN calibration from single snapshots and multimodal observations already exists.",
+    "route": "tumor"
+  },
+  {
+    "id": "T28",
+    "title": "Individualizing glioma radiotherapy planning by optimization of a data and physics-informed discrete loss",
+    "year": 2025,
+    "status": "peer-reviewed; Nature Communications 16:5982; 1 July 2025",
+    "url": "https://www.nature.com/articles/s41467-025-60366-4",
+    "access_level": "fulltext inspected including data availability",
+    "claim": "GliODIL uses soft discrete physics/data constraints; public 152-patient cohort including 58 pre-treatment PET scans and recurrence.",
+    "route": "tumor"
+  },
+  {
+    "id": "T29",
+    "title": "PREDICT-GBM: A multicenter platform advancing personalized glioblastoma radiotherapy planning",
+    "year": 2026,
+    "status": "peer-reviewed; npj Digital Medicine 9:686; 9 September 2026",
+    "url": "https://www.nature.com/articles/s41746-026-03194-0",
+    "access_level": "fulltext inspected including dataset and nnU-Net split details",
+    "claim": "243-patient multicenter platform with geometric recurrence coverage, nnU-Net and physical comparators; pooled folds stratify centers.",
+    "route": "tumor"
+  },
+  {
+    "id": "T30",
+    "title": "Zero-shot learning enables instant denoising and super-resolution in optical fluorescence microscopy",
+    "year": 2024,
+    "status": "peer-reviewed; Nature Communications",
+    "url": "https://www.nature.com/articles/s41467-024-48575-9",
+    "access_level": "publisher methods/abstract excerpts",
+    "claim": "Physics-based zero-shot fluorescence restoration already exists; generic restoration is crowded.",
+    "route": "microscopy"
+  },
+  {
+    "id": "T31",
+    "title": "A foundation model for multi-task cross-distribution restoration of fluorescence microscopy images",
+    "year": 2026,
+    "status": "peer-reviewed; Nature Communications; 10 March 2026",
+    "url": "https://www.nature.com/articles/s41467-026-70307-4",
+    "access_level": "publisher metadata and abstract only",
+    "claim": "Cross-distribution fluorescence restoration foundation-model prior art further raises the baseline.",
+    "route": "microscopy"
+  },
+  {
+    "id": "T32",
+    "title": "Modeling of 2D diffusion processes based on microscopy data: parameter estimation and practical identifiability analysis",
+    "year": 2013,
+    "status": "peer-reviewed paper in PMC",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3750519/",
+    "access_level": "abstract and full methods excerpts",
+    "claim": "Image-noise likelihood, PDE-constrained estimation, and diffusion profile likelihood predate PINNs.",
+    "route": "microscopy"
+  },
+  {
+    "id": "T33",
+    "title": "Parameter estimation and inference for stochastic reaction-diffusion systems: application to morphogenesis in D. melanogaster",
+    "year": 2010,
+    "status": "peer-reviewed; BMC Systems Biology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2848629/",
+    "access_level": "full abstract, identifiability and conclusions excerpts",
+    "claim": "Bayesian Bicoid reaction-diffusion inference already reveals scale/correlation ambiguities and approximate UQ limitations.",
+    "route": "morphogen"
+  },
+  {
+    "id": "T34",
+    "title": "Design of Turing Systems with Physics-Informed Neural Networks",
+    "year": 2022,
+    "status": "peer-reviewed; IEEE SSCI 2022; preprint version inspected",
+    "url": "https://arxiv.org/abs/2211.13464",
+    "access_level": "abstract; proceedings status corroborated by conference reference",
+    "claim": "PINN inverse stationary-pattern parameter design with multiple compatible alternatives is established.",
+    "route": "morphogen"
+  },
+  {
+    "id": "T35",
+    "title": "Key Features of Turing Systems are Determined Purely by Network Topology",
+    "year": 2018,
+    "status": "peer-reviewed; Physical Review X 8:021071",
+    "url": "https://doi.org/10.1103/PhysRevX.8.021071",
+    "access_level": "publisher abstract and author-deposited PDF excerpt",
+    "claim": "Strong analytical topology-based baselines exist for pattern-forming reaction networks.",
+    "route": "morphogen"
+  },
+  {
+    "id": "TD01",
+    "title": "hERGRapidCharacterisation source and data repository",
+    "year": 2019,
+    "status": "official companion code/data",
+    "url": "https://github.com/CardiacModelling/hERGRapidCharacterisation",
+    "access_level": "README and directory listing inspected; traces not downloaded",
+    "claim": "Processed protocol/cell CSVs, voltage waveform files, QC, temperature modules; raw subset only for named staircase recording.",
+    "route": "ion_channels"
+  },
+  {
+    "id": "TD02",
+    "title": "BINNs source and data repository",
+    "year": 2020,
+    "status": "official companion code/data",
+    "url": "https://github.com/jlager/BINNs",
+    "access_level": "README and directory listing inspected",
+    "claim": "Experimental cell-migration and simulated Fisher-KPP datasets, notebooks, modules and pretrained weights.",
+    "route": "cell_migration"
+  },
+  {
+    "id": "TD03",
+    "title": "PREDICT-GBM dataset",
+    "year": 2026,
+    "status": "official companion public dataset",
+    "url": "https://huggingface.co/datasets/LZimmer/PREDICT-GBM",
+    "access_level": "dataset page resolved; files not downloaded",
+    "claim": "Repository availability verified; clinical independent-patient and center manifest audit still required.",
+    "route": "tumor"
+  },
+  {
+    "id": "TD04",
+    "title": "GliODIL dataset",
+    "year": 2025,
+    "status": "official companion public dataset",
+    "url": "https://huggingface.co/datasets/m1balcerak/GliODIL",
+    "access_level": "dataset page resolved; files not downloaded",
+    "claim": "Public image-derived tumor/tissue/PET data; overlap with PREDICT must be checked before combined splitting.",
+    "route": "tumor"
+  },
+  {
+    "id": "TD05",
+    "title": "Space-filling optimal experimental designs for measuring ion channel kinetics",
+    "year": 2024,
+    "status": "official companion code",
+    "url": "https://github.com/CardiacModelling/space-filling-designs",
+    "access_level": "README inspected",
+    "claim": "CMA-ES phase-voltage space-filling protocols, existing comparators and identifiability results.",
+    "route": "ion_channels"
+  }
+]

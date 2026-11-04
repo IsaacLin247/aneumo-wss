@@ -1,0 +1,32 @@
+# Local preservation contains licensed data, old model weights, and Git history.
+# Keep the review/LaTeX sources, audit text, manifests, and small split files trackable.
+legacy/git_history.bundle
+legacy/snapshot/data
+legacy/snapshot/working_set/*
+!legacy/snapshot/working_set/split.json
+!legacy/snapshot/working_set/split_family.json
+!legacy/snapshot/working_set/downsample_check.csv
+legacy/snapshot/audit/vtk_samples/
+legacy/snapshot/**/*.pt
+legacy/snapshot/**/*.npy
+legacy/snapshot/**/*.npz
+legacy/snapshot/zhang2020.pdf
+
+# Snapshot's original .gitignore is retained byte-for-byte. Its old ignore
+# rules still apply beneath snapshot/; use the manifest to find local artifacts.
+
+# Temporary LaTeX output. The final PDF is intentionally trackable.
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+__pycache__/

@@ -1,0 +1,123 @@
+\section{Feasibility using only the confirmed resources}
+
+\subsection{What the current project supplies}
+
+The earlier audit and archive remain in the parent folder. The first local panel contains 40 geometries at three flow settings, but those geometries do not represent 40 independent parent anatomies. Surviving smoke weights, scripts, data readers, logs and simple baselines are useful infrastructure. Later reported campaign results without local raw artifacts remain report-only.
+
+The present records do \emph{not} establish a working, reproducible vascular CFD/adjoint pipeline for perturbed geometry, or an MRI measurement operator. Point subsampling from stored forward labels is not a physical image acquisition. A finite library of NPZ cases can screen possible pairs, but it cannot establish what unobserved admissible flows might do. New controlled solves are needed.
+
+Porting must also correct the documented viscosity/flow interpretation bug, preserve units and boundary-condition identities, and replace the independent WSS prediction head with a trustworthy traction reference for verification. The old analytic pipe check does not verify aneurysm surface stresses. Numerical WSS evaluation itself deserves care \cite{Brunatova2025WSS}. Keep the preserved snapshot intact and record fixes in new code.
+
+Four H100 GPUs are substantial training resources, but their effect on the actual CFD bottleneck is unknown. Meshing, shape changes, linear solvers and adjoints may depend on CPU memory and software that are not present. Measure wall-clock cost of a complete verified solve before choosing a training-set size or promising hundreds of perturbations. The mentors' expertise is valuable, but no solver, dataset, code contribution or experimental access should be assumed from their names.
+
+\subsection{Public data leads: useful, with explicit access limits}
+
+\begin{longtable}{P{0.24\textwidth}P{0.36\textwidth}P{0.32\textwidth}}
+\toprule
+Resource & What was verified & Appropriate role and limitation \\
+\midrule\endfirsthead
+\toprule Resource & What was verified & Appropriate role and limitation \\
+\midrule\endhead
+Pravdivtseva/Bautz 4D-flow MRI \cite{pravdivtseva2025mri} & Public Zenodo API metadata; CC-BY-4.0; 6.22 GB ZIP. Eight acquisitions from one anatomy: untreated plus three treatment configurations, each at two VENC settings. & Potential held-out observation test. It is not eight independent anatomies or independent WSS truth. ZIP contents and usable raw signals have not been inspected. \\
+Corresponding printable geometry \cite{bautz2025models} & Public API metadata; CC-BY-4.0; 183 MB model ZIP and manual; untreated and printed-stent models. & Potential geometry correspondence. Mesh suitability, registration and correspondence to usable MRI files still require checking. \\
+Amili and colleagues' giant-aneurysm flow data \cite{amili2017data} & University repository record describing time-resolved in-vitro measurements and linked study. & Additional validation lead. Raw download and license were not verified; do not make it a required resource. \\
+\bottomrule
+\end{longtable}
+
+For the first MRI record, metadata specifies 0.75 mm isotropic voxels and 20 phases; the untreated pair uses VENC values of 80 and 55 cm/s. This creates a plausible test in which one acquisition constrains a model and the other checks predictions. It does not ensure that raw complex channels, k-space, anatomical images, exact pump waveforms, or noise calibration are available. Those contents must be inspected before committing to the comparison. A held-out VENC acquisition may reject an explanation but cannot directly validate its wall stress.
+
+These are feasibility leads, not resources already integrated into the project. The review retrieved metadata rather than downloading the multi-gigabyte archives. A computational-only study remains possible, with claims restricted to its declared flow, anatomy and observation models. External image agreement strengthens observation realism; an independently characterized near-wall experiment would be needed for stronger physical WSS validation.
+
+\subsection{The first ten working days: a decision gate}
+
+\begin{decisionbox}{Recommended immediate action}
+Spend at most ten working days establishing whether the core experiment is possible. Extend into a third week only if the verified forward solver and observation model are working and candidate search is producing interpretable results. This is a feasibility test, not a promise that the full inverse problem can be solved in two weeks.
+\end{decisionbox}
+
+\begin{enumerate}
+\item \textbf{Days 1--3: prove the numerical foundation.} Inventory actual geometry/volume-mesh/boundary data and independent parent identities. Reproduce an analytical pipe flow and one aneurysm solve with mass balance, wall conditions, units, and solver-native traction. Select an existing solver that can actually run locally; do not begin by inventing a neural replacement. If no viable forward path exists, narrow or stop the pivot.
+\item \textbf{Days 4--6: build a controlled observation experiment.} Choose a low-dimensional smooth geometry basis and a small set of inlet/outlet parameters. Specify amplitude and smoothness limits before looking for a large effect. Build distinct anatomical and flow observation channels, with a declared noise/discrepancy model including relevant cross-channel covariance. Verify on manufactured signals and known synthetic parameters. Start steady for debugging; explicitly label that scope.
+\item \textbf{Days 7--10: search for a witness pair.} Use multistart optimization or continuation, guided by local sensitivities if available. Compare boundary-only, geometry-only and joint searches. Recompute a candidate pair on refined meshes, evaluate normalized endpoints, and test complete observation compatibility. Record unsuccessful searches as well as successful ones.
+\item \textbf{Optional week 3: decide whether the effect is worth a project.} Replicate on a few genuinely distinct development parents if present, quantify runtime, test plausible observation/shape-model changes, and identify one added measurement that can be simulated credibly. Inspect public data contents only if they support that specific experiment.
+\end{enumerate}
+
+The pilot should start with one anatomy and aim for approximately three to five independent development parents, subject to actual availability and runtime. The current local 40-geometry panel must not be assumed to supply them. If obtaining adequate independent anatomy requires an external dataset, that is a new dependency to resolve, not a resource already in hand.
+
+\subsection{Minimum evidence required before a full pivot}
+
+\begin{itemize}
+\item A verified forward calculation with a documented mesh-refinement estimate for the chosen wall endpoint. Pulsatile claims additionally require time-step and cycle-convergence evidence.
+\item At least one nontrivial pair with complete observation compatibility and a shear difference larger than the numerical and surface-processing uncertainty. As a provisional engineering gate, require a gap exceeding three times the estimated uncertainty in the difference, combining both solutions' numerical, normalization and surface-transfer errors; this multiplier is a project design choice, not a universal standard.
+\item Evidence that the effect survives normalization and does not arise solely from rough walls, arbitrary viscosity, changed sac annotations, or implausibly wide parameter bounds.
+\item A feasible replication and acquisition-test budget based on measured runtimes. A surrogate prediction alone cannot pass this gate.
+\end{itemize}
+
+If the gate fails, preserve the negative result and reconsider the earlier, narrower verification/correction project under its own feasibility gate. It is a fallback idea, not an already functioning solver pipeline. Do not rebrand an unsuccessful neural inverse fit as a proof that the data are insufficient. If only ordinary input-amplitude uncertainty is found, report that and reconsider novelty before adding more architecture.
+
+\section{A study that could survive technical review}
+
+\subsection{Validation hierarchy and fair comparisons}
+
+Use a deliberately staged claim hierarchy:
+\begin{enumerate}
+\item \textbf{Controlled numerical claim:} ambiguity exists within a specified steady or pulsatile model and observation class, with independent numerical verification.
+\item \textbf{Mechanistic claim:} geometry--flow compensation explains the effect across withheld parent anatomies, beyond individual uncertainty sources and simple amplitude scaling.
+\item \textbf{Measurement claim:} a feasible added acquisition improves discrimination at matched cost and under plausible noise/model variation.
+\item \textbf{External observational check:} a held-out public acquisition tests predicted signals. This supports image consistency, not clinical effectiveness or direct WSS truth.
+\end{enumerate}
+
+The study need not promise all four levels to start. Its title, abstract and conclusions must stop at the level actually demonstrated. A steady synthetic result cannot be presented as a general result about pulsatile patient MRI.
+
+Strong inverse baselines include fixed-geometry regularized CFD, joint geometry/flow maximum-a-posteriori inference, an appropriate posterior or sensitivity calculation, and low-dimensional prediction-profile likelihood. Use the Kontogiannis formulation as a methodological comparator; consider the Gormezano approach for uncertainty on a prescribed geometry. A PINN may be included, but should not be the only competitor. Reconstruction quality and observation fit must be compared under common model assumptions and computational budgets.
+
+For candidate search, compare simple multistart/continuation against any learned proposer. Report the cost of failed candidates, meshing, reference recomputation and search, not just neural inference. For acquisitions, compare random or uniform allocation, a near-wall heuristic, a velocity objective, parameter Fisher-information design and a goal-oriented criterion. Repeat multistart/profile searches for alternative compatible solutions after adding the observation; pair separation alone is insufficient, and unsuccessful search gives no global upper bound.
+
+\subsection{Endpoints, splits and uncertainty}
+
+Predeclare a primary smooth endpoint and the hard normalized low-shear-area curve used for interpretation. Record masks, area weights, parent normalization, geometry mapping and temporal averaging. Avoid choosing a threshold after seeing the largest discrepancy. Report dimensional and normalized results together, including spatial differences that area curves can conceal.
+
+Separate discovery anatomies from held-out tests at the \emph{parent} level. Modified descendants, flow variants, images and random seeds from one parent stay in the same partition. A potential later panel of 15--30 independent parents is a planning range, not an available dataset or a power calculation; determine attainable sample size after pilot runtime and effect variability are known. A mechanistic panel can support a reproducible counterexample but not a population-prevalence estimate.
+
+Repeat stochastic observation experiments and optimize with multiple starts. Quantify numerical error separately from measurement noise, admissible-class uncertainty and model discrepancy. Sensitivity to wall rigidity, flow rheology, uncertain boundary representations and observation mismatch should be reported according to the claim's scope. Expanding every uncertainty source at once would make the first experiment uninterpretable.
+
+\subsection{Results that would weaken or falsify the direction}
+
+\begin{itemize}
+\item Full anatomical constraints or covariance-aware likelihoods eliminate the apparent pair.
+\item Normalization removes the endpoint difference, or mesh refinement makes it comparable to numerical error.
+\item The effect requires inadmissible geometry, flow parameters, or a noise level selected to manufacture ambiguity.
+\item Added measurements separate only a selected pair while equally large alternatives remain after reoptimization.
+\item Acquisition rankings reverse under small plausible changes in the observation model, preventing a stable recommendation.
+\item Strong conventional inverse methods and design criteria already deliver the same result at equal or lower total cost.
+\end{itemize}
+
+The last result need not invalidate an independently new physical mechanism; it would invalidate a claim of superior new computational methodology. A failed finite search also does not prove global recoverability. These distinctions should remain explicit in any manuscript.
+
+\section{From September to February, with an honest publication target}
+
+\begin{longtable}{P{0.19\textwidth}P{0.43\textwidth}P{0.30\textwidth}}
+\toprule
+Period & Deliverable & Stop or scope decision \\
+\midrule\endfirsthead
+\toprule Period & Deliverable & Stop or scope decision \\
+\midrule\endhead
+Late September--early October & Verified solver, controlled observations, first candidate pair, measured cost. & No reliable numerical foundation: do not commit to this pivot. \\
+October & Mechanism controls and limited replication; lock admissible classes and endpoints. & Trivial or numerically fragile effect: narrow the claim or use the prior fallback. \\
+November & Withheld-parent tests, inverse baselines, realistic added-measurement comparisons. & No useful generalization: frame a bounded mechanistic result, not a broad rule. \\
+December & Public-data check if usable; observation-model sensitivity; freeze principal experiments. & External data unavailable: keep computational claims explicit. \\
+January & Complete analysis, reproducibility package, manuscript and student-authored presentation. & Remove claims unsupported by completed experiments. \\
+February 2027 & Submission-ready manuscript/preprint and competition materials by actual local deadlines. & Journal acceptance and ISEF qualification are outside a controllable schedule. \\
+\bottomrule
+\end{longtable}
+
+The local fair's registration, approval and qualifying deadlines have not been supplied or verified. They may precede February. The schedule above is a research target, not confirmation of competition eligibility.
+
+For publication, the most plausible initial audience is a specialist inverse-problems, computational biomechanics, or biomedical-imaging journal. The balance between mathematical advance, physical finding and real measurement validation should determine the venue. A computational witness study may fit an inverse-problems or mechanics audience; a strong MRI-methods claim generally needs convincing acquisition validation. The main journal \emph{Nature} remains an aspirational upper bar requiring a much broader and more consequential discovery than is currently established.
+
+For an ISEF judge, the strongest story would be: \emph{Can two blood-flow explanations fit the same images but impose different forces on an aneurysm wall? I tested that possibility, identified when it occurs, and compared measurements that resolve it.} That story is compelling only if the experiments and personal understanding support it. A negative answer under a well-controlled model can also be sound science; it should not be hidden to preserve an attractive narrative.
+
+Keep a dated record separating the student's implementation, interpretation and decisions from mentor contributions and AI assistance. Use this review as research guidance, read the cited sources, and independently author competition submissions under the applicable rules. The earlier review retains the official rules link. Neither a literature review nor a proposed mechanism establishes publication novelty or an award prospect on its own.
+
+\begin{decisionbox}{Final research recommendation}
+Prioritize a short, falsifiable investigation of \textbf{geometry--flow compensation under joint image constraints}. Continue only if verified witness pairs survive realistic observations and numerical controls. Make the discovery the main contribution; add a learned accelerator only when it improves a demonstrated bottleneck. Preserve the original project as a reference and the earlier correction idea as a lower-risk fallback.
+\end{decisionbox}

@@ -1,0 +1,314 @@
+{
+  "review_date": "2026-09-17",
+  "cutoff_date": "2026-09-17",
+  "review_type": "targeted adversarial primary-source scoping review, not systematic review",
+  "search_provider": "web.run scholarly/web search; primary metadata verification via publisher/arXiv/official proceedings; two Crossref API checks",
+  "query_count": 42,
+  "queries": [
+    {
+      "query": "\"neural operator\" \"adjoint\" \"error estimation\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"dual weighted residual\" \"neural network\" Roth",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"Residual-based corrector\" neural operators Jha",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"2607.17297\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"adjoint\" \"neural operator\" \"goal-oriented\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"neural operator\" \"error estimation\" \"2025\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"neural operator\" \"error estimation\" \"2026\" \"adjoint\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"goal-conditioned\" \"adjoint\" neural",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"goal-oriented\" \"neural operator\" aneurysm",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"learned adjoint\" \"error\" flow neural",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"dual weighted\" \"aneurysm\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"goal-oriented\" \"wall shear stress\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"neural\" \"adjoint\" \"low shear\" aneurysm",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"neural operator\" \"conformal\" \"risk control\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"wall shear stress\" \"error estimation\" adjoint aneurysm",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"aneurysm\" \"dual-weighted\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"threshold\" \"goal-oriented error estimation\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"level set\" \"dual weighted residual\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"Multigoal-oriented dual-weighted-residual error estimation using PINNs\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"Chen\" \"Fidkowski\" \"neural\" \"error\" adjoint",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"Wallwork\" \"machine learning\" \"goal-oriented\" 2022",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"excursion\" \"conformal\" \"sets\" PDE",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"E2N\" \"Error Estimation Networks\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"wall shear stress\" \"adjoint\" \"error\" \"aneurysm\" CFD",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"low shear area\" \"uncertainty\" surrogate",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"excursion set\" \"uncertainty\" neural operator",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"Calibrated Uncertainty Quantification for Operator Learning via Conformal Prediction\" ICLR 2024",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"Spectral-Refiner\" authors 2025",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"A priori and a posteriori error estimates for the Deep Ritz\" DOI",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"Conformal Risk Control\" Angelopoulos Bates Fisch Lei Schuster 2024",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"Spectral-Refiner: Accurate Fine-Tuning\" \"Cao\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"Residual-Based Error Correction for Neural Operator Accelerated\" DOI",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"A priori and a posteriori error estimates for the Deep Ritz method applied\" \"10.1016\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"E2N: Error Estimation Networks\" journal",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"aneurysm\" \"error correction\" \"neural\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"wall shear stress\" \"conformal\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"low shear area\" \"surrogate\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"goal-oriented\" \"threshold\" \"neural\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "aneurysm neural operator adjoint error estimation correction wall shear stress 2025 2026",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "hemodynamics low shear area threshold surrogate uncertainty correction",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"wall shear\" \"goal\" \"error estimator\"",
+      "date": "2026-09-17"
+    },
+    {
+      "query": "\"adjoint operator learning\" error estimation",
+      "date": "2026-09-17"
+    }
+  ],
+  "inclusion": "Primary research on learned adjoints/DWR, neural operator error correction, conformal operator reliability, and excursion-set functional uncertainty relevant to the proposed method. Older methodological precedents retained.",
+  "exclusion": "Secondary summaries not used as evidence. Unverifiable broad claims and irrelevant conformal-geometry results excluded. Publication status not inferred from search-engine crawl dates.",
+  "sources": [
+    {
+      "key": "roth2022adjoint",
+      "url": "https://link.springer.com/article/10.1007/s42452-022-04938-9",
+      "access_level": "publisher_fulltext",
+      "status": "journal",
+      "version_or_publication_date": "2022-01-31",
+      "locations": "Sections 2–4"
+    },
+    {
+      "key": "minakowski2023deepritz",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0377042722004435",
+      "access_level": "publisher_abstract_and_introduction",
+      "status": "journal",
+      "version_or_publication_date": "2023-03-15",
+      "locations": "Introduction; descriptions of Sections 3 and 5"
+    },
+    {
+      "key": "cao2023residual",
+      "url": "https://arxiv.org/html/2210.03008",
+      "access_level": "full_author_manuscript",
+      "status": "journal_verified",
+      "version_or_publication_date": "2022-10-19",
+      "locations": "Sections 3.3,4.1–4.4,5; 2023 journal DOI verified"
+    },
+    {
+      "key": "jha2024corrector",
+      "url": "https://prashjha.github.io/publication/jha-2023-corrector/jha-2023-corrector.pdf",
+      "access_level": "author_hosted_published_pdf",
+      "status": "journal",
+      "version_or_publication_date": "2024",
+      "locations": "Sections 2.1,3.1 and examples"
+    },
+    {
+      "key": "wallwork2022e2n",
+      "url": "https://arxiv.org/html/2207.11233v1",
+      "access_level": "full_preprint",
+      "status": "preprint",
+      "version_or_publication_date": "2022-07-22",
+      "locations": "Sections 3.1–3.4,4"
+    },
+    {
+      "key": "chakraborty2025multigoal",
+      "url": "https://link.springer.com/article/10.1007/s44379-025-00012-4",
+      "access_level": "publisher_fulltext",
+      "status": "journal",
+      "version_or_publication_date": "2025-02-17",
+      "locations": "Sections 3.1–3.3; Navier–Stokes example"
+    },
+    {
+      "key": "cao2025spectral",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/972eea97af7fe9a7588f5af136edef0c-Paper-Conference.pdf",
+      "access_level": "official_conference_pdf",
+      "status": "conference",
+      "version_or_publication_date": "2025",
+      "locations": "Abstract and method/contributions"
+    },
+    {
+      "key": "roy2026anchor",
+      "url": "https://arxiv.org/html/2512.19643",
+      "access_level": "full_preprint",
+      "status": "preprint",
+      "version_or_publication_date": "2026-06-14",
+      "locations": "Sections 2.1–2.3,3; v2 available before cutoff"
+    },
+    {
+      "key": "qiu2025variational",
+      "url": "https://arxiv.org/html/2512.21319",
+      "access_level": "full_preprint",
+      "status": "preprint",
+      "version_or_publication_date": "2025-12-24",
+      "locations": "Sections 3–5,7; norm-equivalence appendices"
+    },
+    {
+      "key": "ma2024conformal",
+      "url": "https://openreview.net/pdf/976d5b309c8175e4a6be5889eea5d2d9cd361676.pdf",
+      "access_level": "indexed_final_pdf_and_early_full_arxiv",
+      "status": "journal",
+      "version_or_publication_date": "2024-08",
+      "locations": "Final metadata and abstract; arXiv2402.01960v2 Sections2–3; final fourth author David Pitt verified"
+    },
+    {
+      "key": "jia2026conformal",
+      "url": "https://arxiv.org/html/2607.17297",
+      "access_level": "full_preprint",
+      "status": "preprint",
+      "version_or_publication_date": "2026-07-19",
+      "locations": "Sections 3.3–3.5,5.3–5.5"
+    },
+    {
+      "key": "brunel2026excursion",
+      "url": "https://arxiv.org/html/2605.29516v2",
+      "access_level": "full_preprint",
+      "status": "preprint_reviewed_forthcoming_journal_metadata",
+      "version_or_publication_date": "2026-09-14",
+      "locations": "Sections 2–4,5.3; Crossref journal date Jan2027 with no online date"
+    },
+    {
+      "key": "govoeyi2026sampling",
+      "url": "https://arxiv.org/abs/2604.01835",
+      "access_level": "abstract_only",
+      "status": "preprint",
+      "version_or_publication_date": "2026-04-02",
+      "locations": "Abstract; HTML unavailable (404)"
+    }
+  ],
+  "metadata_checks": [
+    {
+      "url": "https://api.crossref.org/works/10.1016/j.cma.2026.119349",
+      "finding": "CMAME463,119349; January2027 publication; no published-online field; primary arXiv v2 Sep14 2026 used for current novelty assessment"
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1016/j.jcp.2023.112104",
+      "finding": "Cao et al JCP486 112104, August2023; author/title/DOI verified"
+    },
+    {
+      "url": "https://research.nvidia.com/labs/lpr/publication/ma2024calibrated/",
+      "finding": "TMLR August2024 final author list includes David Pitt, unlike early arXiv version"
+    }
+  ],
+  "failed_access": [
+    {
+      "url": "https://arxiv.org/html/2604.01835v1",
+      "reason": "404 no HTML; abstract-only classification retained"
+    },
+    {
+      "url": "https://public.websites.umich.edu/~kfid/MYPUBS/Chen_Fidkowski_2020_SciTech.pdf",
+      "reason": "web open internal error; indexed discovery only; omitted from verified bibliography"
+    },
+    {
+      "url": "https://openreview.net/forum?id=cGpegxy12T",
+      "reason": "browser challenge; indexed static final PDF and author institution used"
+    }
+  ],
+  "novelty_limits": "No exact recovered implementation does not prove absence; refresh search before submission. All main ingredients have prior art. Proposed contribution remains a testable combination of wall-traction and threshold-error mechanism plus validated correction tradeoff."
+}

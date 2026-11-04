@@ -1,0 +1,352 @@
+[
+  {
+    "id": "ENV01",
+    "title": "Real-time flood forecasting using physics-informed deep operator network for solving the shallow water equations",
+    "year": 2026,
+    "status": "peer-reviewed; Engineering Applications of Computational Fluid Mechanics",
+    "url": "https://doi.org/10.1080/19942060.2026.2685992",
+    "access_level": "Full primary publisher text inspected; two small code/data ZIPs inspected",
+    "claim": "Already PI-DeepONet for 1D/2D rainfall, bathymetry and wet/dry flows; five cases and public code/data.",
+    "route": "flood wet/dry"
+  },
+  {
+    "id": "ENV02",
+    "title": "Physics-Informed Deep Operator Learning for Computational Hydraulics Modeling",
+    "year": 2026,
+    "status": "preprint; January13 2026; journal version unverified",
+    "url": "https://arxiv.org/abs/2601.08086",
+    "access_level": "Primary abstract inspected; linked public repository independently verified",
+    "claim": "Steady Sacramento River surrogate already compares physics-informed and supervised DeepONet and studies OOD behavior.",
+    "route": "flood wet/dry"
+  },
+  {
+    "id": "ENV03",
+    "title": "Learning 2D Shallow Water Equations With Physics-Informed Neural Operator Networks",
+    "year": 2026,
+    "status": "peer-reviewed; Water Resources Research; August11 2026",
+    "url": "https://doi.org/10.1029/2025WR042156",
+    "access_level": "Primary publisher text passages inspected; date corroborated with Crossref",
+    "claim": "Already addresses variable bed topography and wet/dry behavior; smooth AD residual statements do not prove correct entropy or dry-limit behavior.",
+    "route": "flood wet/dry"
+  },
+  {
+    "id": "ENV04",
+    "title": "HydroNet_for_Physics_Informed_DeepONet",
+    "year": 2026,
+    "status": "public author code/data deposit; January13 2026",
+    "url": "https://www.hydroshare.org/resource/04c9b3550747418fab242c59a302f652/",
+    "access_level": "HydroShare files API returned200; archive not downloaded",
+    "claim": "One HydroNet.zip file,1446326126bytes; independent terrain counts not decoded.",
+    "route": "flood wet/dry"
+  },
+  {
+    "id": "ENV05",
+    "title": "Dataset and Code for Real-time flood forecasting using Physics-Informed DeepONet for Solving the Shallow Water Equations",
+    "year": 2025,
+    "status": "public author dataset; December29 2025",
+    "url": "https://zenodo.org/records/18081767",
+    "access_level": "ZenodoAPI manifest fetched; Case1/Case2 ZIP and Python inspected; larger cases not downloaded",
+    "claim": "Five case archives; Case1/2 are steady1D code/data, not independent real floods.",
+    "route": "flood wet/dry"
+  },
+  {
+    "id": "ENV06",
+    "title": "A Fast and Stable Well-Balanced Scheme with Hydrostatic Reconstruction for Shallow Water Flows",
+    "year": 2004,
+    "status": "peer-reviewed; SIAM Journal on Scientific Computing25:2050\u20132065",
+    "url": "https://publications.imp.fu-berlin.de/478/1/file_2004_siam.pdf",
+    "access_level": "Primary author PDF abstract inspected",
+    "claim": "Classical hydrostatic reconstruction already combines nonnegative height, lake-at-rest preservation and semidiscrete entropy inequality under conditions.",
+    "route": "flood classical baseline"
+  },
+  {
+    "id": "ENV07",
+    "title": "SWASHES: Shallow Water Analytic Solutions for Hydraulic and Environmental Studies",
+    "year": 2013,
+    "status": "peer-reviewed compilation; public reference library",
+    "url": "https://www.idpoisson.fr/en/swashes/",
+    "access_level": "Author-maintained primary project page and primary preprint abstract inspected",
+    "claim": "Analytic wet/dry, steady, transient, rainfall, friction and shock cases supply solver-independent tests.",
+    "route": "flood public reference"
+  },
+  {
+    "id": "ENV08",
+    "title": "HypNO: A Graph-Based Neural Operator with Physics-Informed Message Passing for Hyperbolic Conservation Laws",
+    "year": 2026,
+    "status": "preprint; July10 2026",
+    "url": "https://arxiv.org/abs/2607.20541",
+    "access_level": "Primary abstract inspected",
+    "claim": "Space-time finite-volume graph with upwinding and entropy admissibility preempts generic physics-informed learned-flux claims.",
+    "route": "flood method prior"
+  },
+  {
+    "id": "ENV09",
+    "title": "Data-Driven Adaptive Gradient Recovery for Unstructured Finite Volume Computations",
+    "year": 2025,
+    "status": "preprint; journal version unverified",
+    "url": "https://arxiv.org/abs/2507.16571",
+    "access_level": "Primary abstract inspected",
+    "claim": "Modified DeepONet learns geometry-aware unstructured gradient recovery with entropy and TVD regularization.",
+    "route": "flood method prior"
+  },
+  {
+    "id": "ENV10",
+    "title": "wPINNs: Weak Physics Informed Neural Networks for Approximating Entropy Solutions of Hyperbolic Conservation Laws",
+    "year": 2024,
+    "status": "peer-reviewed; SIAM Journal on Numerical Analysis",
+    "url": "https://doi.org/10.1137/22M1522504",
+    "access_level": "Primary publisher metadata and abstract inspected",
+    "claim": "Weak/entropy formulations and theoretical analysis are established; replacing strong residual by weak residual is not a new principle.",
+    "route": "flood method prior"
+  },
+  {
+    "id": "ENV11",
+    "title": "Nonlinear Reconstruction for Operator Learning of PDEs with Discontinuities",
+    "year": 2023,
+    "status": "peer-reviewed; ICLR2023; original arXiv2022",
+    "url": "https://openreview.net/pdf?id=CrfhZAsJDsZ",
+    "access_level": "Primary abstract and conference PDF metadata inspected",
+    "claim": "Proves linear reconstruction limitations and introduces shift-DeepONet; moving fronts and nonlinear reconstruction already have precise prior art.",
+    "route": "flood method prior"
+  },
+  {
+    "id": "ENV12",
+    "title": "Physically Anchored Multi-Resolution Neural Operator Framework for Flood Inundation Prediction",
+    "year": 2026,
+    "status": "EGUsphere preprint; May12 2026",
+    "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-1982/",
+    "access_level": "Primary landing page and PDF appendix inspected",
+    "claim": "Already uses coarse/fine cell averaging and hydrostatic depth reconstruction; those operations alone cannot establish novelty.",
+    "route": "flood method prior"
+  },
+  {
+    "id": "ENV13",
+    "title": "U-DeepONet: U-Net enhanced deep operator network for geologic carbon sequestration",
+    "year": 2024,
+    "status": "peer-reviewed; Scientific Reports",
+    "url": "https://doi.org/10.1038/s41598-024-72393-0",
+    "access_level": "Primary full article inspected",
+    "claim": "Already improves saturation/pressure prediction using5500 synthetic radial-reservoir realizations; code upon request, dataset public.",
+    "route": "CO2 multiphase"
+  },
+  {
+    "id": "ENV14",
+    "title": "Hybrid DeepONet surrogates for multiphase flow in porous media",
+    "year": 2026,
+    "status": "peer-reviewed; Journal of Computational Physics561:114981; September15 2026",
+    "url": "https://doi.org/10.1016/j.jcp.2026.114981",
+    "access_level": "Primary publisher abstract inspected; date corroborated via Crossref",
+    "claim": "Already combines DeepONet/FNO/MLP/KAN for3D multiphase flow and SPE10; generic architecture hybridization is saturated.",
+    "route": "CO2 multiphase"
+  },
+  {
+    "id": "ENV15",
+    "title": "Benchmarking CO2 storage simulations: Results from the 11th Society of Petroleum Engineers Comparative Solution Project",
+    "year": 2025,
+    "status": "peer-reviewed; International Journal of Greenhouse Gas Control; December2025",
+    "url": "https://doi.org/10.1016/j.ijggc.2025.104519",
+    "access_level": "Primary publisher text inspected; Crossref publication date checked",
+    "claim": "Eighteen teams submitted valid results; common geometry across scales; no benchmark truth enabling correctness ranking.",
+    "route": "CO2 multiphase"
+  },
+  {
+    "id": "ENV16",
+    "title": "SPE11 full simulation results dataset",
+    "year": 2025,
+    "status": "public dataset; DaRUS",
+    "url": "https://doi.org/10.18419/DARUS-4750",
+    "access_level": "DaRUSAPI returned200; complete file manifest inspected; archives not downloaded",
+    "claim": "77archives,28229298449bytes. Archive count is not independent geology count or experimental truth.",
+    "route": "CO2 public reference"
+  },
+  {
+    "id": "ENV17",
+    "title": "The FluidFlower International Benchmark Study: Process, Modeling Results, and Comparison to Experimental Data",
+    "year": 2023,
+    "status": "primary preprint inspected; later journal status not independently verified in this pass",
+    "url": "https://arxiv.org/abs/2302.10986",
+    "access_level": "Primary abstract and author benchmark project description inspected",
+    "claim": "Nine simulation groups predicted repeated physical CO2 injection experiments; not a diverse field-reservoir training population.",
+    "route": "CO2 experimental validation"
+  },
+  {
+    "id": "ENV18",
+    "title": "Porous-DeepONet: Learning the Solution Operators of Parametric Reactive Transport Equations in Porous Media",
+    "year": 2024,
+    "status": "peer-reviewed; Engineering39:94\u2013103",
+    "url": "https://doi.org/10.1016/j.eng.2024.07.002",
+    "access_level": "Primary publisher abstract and primaryPDF inspected",
+    "claim": "CNN-enhanced DeepONet for porous structures and reactive transport already exists.",
+    "route": "reactive transport"
+  },
+  {
+    "id": "ENV19",
+    "title": "PRT-DeepONet: Geometry-aware neural operator for efficient prediction of pore-scale concentration fields",
+    "year": 2026,
+    "status": "peer-reviewed; Computers & Geosciences208:106098",
+    "url": "https://doi.org/10.1016/j.cageo.2025.106098",
+    "access_level": "Primary abstract inspected; authorGitHubREADME inspected",
+    "claim": "Geodesic geometry-aware branches/trunk cover sorption and Monod kinetics across Peclet/Damkohler conditions; public example models exist.",
+    "route": "reactive transport"
+  },
+  {
+    "id": "ENV20",
+    "title": "Capturing the diffusive behavior of the multiscale linear transport equations by Asymptotic-Preserving Convolutional DeepONets",
+    "year": 2024,
+    "status": "peer-reviewed; Computer Methods in Applied Mechanics and Engineering",
+    "url": "https://doi.org/10.1016/j.cma.2023.116531",
+    "access_level": "Primary publisher abstract inspected",
+    "claim": "Asymptotic-preserving losses for physics-informed DeepONet are established.",
+    "route": "reactive transport method prior"
+  },
+  {
+    "id": "ENV21",
+    "title": "AP-MIONet: Asymptotic-preserving multiple-input neural operators for capturing the high-field limits of collisional kinetic equations",
+    "year": 2024,
+    "status": "preprint; July20 2024; journal version unverified",
+    "url": "https://arxiv.org/abs/2407.14921",
+    "access_level": "Primary abstract inspected",
+    "claim": "Mass-conserving AP multiple-input DeepONet without explicit local equilibrium already proposed.",
+    "route": "reactive transport method prior"
+  },
+  {
+    "id": "ENV22",
+    "title": "AMORE: Adaptive Multi-Output Operator Network for Stiff Chemical Kinetics",
+    "year": 2025,
+    "status": "preprint; journal version unverified",
+    "url": "https://arxiv.org/abs/2510.12999",
+    "access_level": "Primary abstract inspected",
+    "claim": "Stiff chemical DeepONet and exact unity mass-fraction analytical mapping preempt generic stiff chemistry and normalization claims.",
+    "route": "reactive transport method prior"
+  },
+  {
+    "id": "ENV23",
+    "title": "Deep solution operators for variational inequalities via proximal neural networks",
+    "year": 2022,
+    "status": "peer-reviewed; Research in the Mathematical Sciences",
+    "url": "https://doi.org/10.1007/s40687-022-00327-1",
+    "access_level": "Primary publisher text inspected",
+    "claim": "Proximal learned solution operators already handle variational inequalities/complementarity; adding an active-set layer alone is insufficient.",
+    "route": "reactive transport method prior"
+  },
+  {
+    "id": "ENV24",
+    "title": "Description of Input and Examples for PHREEQC Version3",
+    "year": 2013,
+    "status": "USGS technical report and maintained software documentation",
+    "url": "https://pubs.usgs.gov/tm/06/a43/",
+    "access_level": "PrimaryUSGSmanual/index, transport and equilibrium documentation inspected",
+    "claim": "Open speciation/mineral equilibria/kinetics/1D transport reference with reproducible examples; classical solution handles phase assemblages.",
+    "route": "reactive transport classical reference"
+  },
+  {
+    "id": "ENV25",
+    "title": "GlobalTomo: A global dataset for physics-ML seismic wavefield modeling and FWI",
+    "year": 2025,
+    "status": "NeurIPS Datasets and Benchmarks2025 per current primary arXivrecord; original2024",
+    "url": "https://arxiv.org/abs/2406.18202",
+    "access_level": "Primary arXivmetadata/abstract inspected; full dataset not downloaded",
+    "claim": "Large3D synthetic seismic operator and FWI benchmark already includes physics-ML methods; synthetic earth family is leakage unit.",
+    "route": "seismic inverse"
+  },
+  {
+    "id": "ENV26",
+    "title": "Physics-Informed Fourier-DeepONet for a generalized eikonal solution",
+    "year": 2026,
+    "status": "peer-reviewed; Computers & Geosciences206:106026",
+    "url": "https://doi.org/10.1016/j.cageo.2025.106026",
+    "access_level": "Primary publisher abstract inspected",
+    "claim": "Eikonal physics-guided operator across seismic structures already exists; not full waveform truth.",
+    "route": "seismic inverse"
+  },
+  {
+    "id": "ENV27",
+    "title": "PhysLoc-DeepONet: Physics-Constrained DeepONet for Passive Seismic Source Localization With Limited Differential Travel-Time Data",
+    "year": 2025,
+    "status": "peer-reviewed; Journal of Geophysical Research: Machine Learning and Computation",
+    "url": "https://doi.org/10.1029/2025JH000729",
+    "access_level": "Primary publisher abstract inspected",
+    "claim": "Already sparse differential travel-time localization with synthetic problems and ToC2MEmicroseismic dataset.",
+    "route": "seismic inverse"
+  },
+  {
+    "id": "ENV28",
+    "title": "Spatio-temporal water wave reconstruction using physics-informed operator learning",
+    "year": 2026,
+    "status": "SSRNpreprint; June10 2026",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6914139",
+    "access_level": "Primary author abstract inspected",
+    "claim": "Wave2D-DeepONet maps single-gauge elevation history to variable-bathymetry wavefields; generic sparse-wave inverse PIDON preempted.",
+    "route": "tsunami inverse"
+  },
+  {
+    "id": "ENV29",
+    "title": "NOAA Center for Tsunami Research: Benchmark Methods for Tsunami Model Validation and Verification",
+    "year": 2007,
+    "status": "official primary benchmark documentation with laboratory and field datasets",
+    "url": "https://nctr.pmel.noaa.gov/benchmark/index.html",
+    "access_level": "Primary index and Monai Valley page inspected; raw wavefiles not downloaded",
+    "claim": "Analytical/laboratory/field benchmarks and measured runup exist; laboratory Monai isone1/400 model, not many coastal events.",
+    "route": "tsunami public validation"
+  },
+  {
+    "id": "ENV30",
+    "title": "Multifidelity deep operator networks for data-driven and physics-informed problems",
+    "year": 2023,
+    "status": "peer-reviewed; Journal of Computational Physics",
+    "url": "https://doi.org/10.1016/j.jcp.2023.112462",
+    "access_level": "Primary publisher abstract inspected",
+    "claim": "Already uses DeepONet for Humboldt glacier across model fidelities/resolutions; generic ice surrogate/multifidelity pitch preempted.",
+    "route": "ice fracture"
+  },
+  {
+    "id": "ENV31",
+    "title": "Results of the third Marine Ice Sheet Model Intercomparison Project (MISMIP+)",
+    "year": 2020,
+    "status": "peer-reviewed; The Cryosphere14:2283\u20132301",
+    "url": "https://tc.copernicus.org/articles/14/2283/2020/",
+    "access_level": "Primary full article and benchmark description inspected",
+    "claim": "Marine grounding-line/buttressing perturbation benchmark compares15participating models; simulations are not15observed glaciers.",
+    "route": "ice fracture"
+  },
+  {
+    "id": "ENV32",
+    "title": "ClimSim-Online: A Large Multi-Scale Dataset and Framework for Hybrid Physics-ML Climate Emulation",
+    "year": 2025,
+    "status": "peer-reviewed; Journal of Machine Learning Research26",
+    "url": "https://www.jmlr.org/beta/papers/v26/24-1014.html",
+    "access_level": "Primary abstract and authorGitHub/quickstart inspected",
+    "claim": "5.7billion synthetic column pairs plus public online coupling workflow; billion columns are notindependent climate regimes.",
+    "route": "weather closure"
+  },
+  {
+    "id": "ENV33",
+    "title": "Stable Machine-Learning Parameterization of Subgrid Processes in a Comprehensive Atmospheric Model Learned From Embedded Convection-Permitting Simulations",
+    "year": 2025,
+    "status": "peer-reviewed; Journal of Advances in Modeling Earth Systems",
+    "url": "https://doi.org/10.1029/2024MS004618",
+    "access_level": "Primary publisher passages and linked publiccode/data descriptions inspected",
+    "claim": "Already evaluates physically constrained learned convection online over multiyear climate; offline RMSE is insufficient.",
+    "route": "weather closure"
+  },
+  {
+    "id": "ENV34",
+    "title": "Predicting water movement in unsaturated soil using physics-informed deep operator networks",
+    "year": 2025,
+    "status": "peer-reviewed; Advances in Water Resources; August2025",
+    "url": "https://doi.org/10.1016/j.advwatres.2025.105001",
+    "access_level": "Primary abstract inspected; publication date corroborated via Crossref",
+    "claim": "Already PIDeepONet for time-varying infiltration boundary conditions; generic Richards operator proposal preempted.",
+    "route": "unsaturated hydrology"
+  },
+  {
+    "id": "ENV35",
+    "title": "Accelerating Reactive Transport Modeling: On-Demand Machine Learning Algorithm for Chemical Equilibrium Calculations",
+    "year": 2020,
+    "status": "peer-reviewed; Transport in Porous Media133:161\u2013204",
+    "url": "https://doi.org/10.1007/s11242-020-01412-1",
+    "access_level": "Primary author full abstract inspected",
+    "claim": "Reaktoro on-demand learning already conserves mass and accelerates equilibrium with adaptive full-solver fallback; essential practical comparator.",
+    "route": "reactive transport classical/ML baseline"
+  }
+]

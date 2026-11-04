@@ -1,0 +1,121 @@
+\section{The stronger candidate: measurement-compatible shear ambiguity}
+\label{sec:candidate}
+
+\subsection{The question in plain language}
+
+Can two anatomies and flow conditions that both explain the available images produce substantially different predicted wall-shear descriptors? If so, what additional observation distinguishes them? This moves the research question from how accurately a network reproduces its simulation labels to \emph{which conclusions the observations actually support}.
+
+The proposed scientific mechanism is specific and untested: a small, image-compatible displacement of the sac/neck wall could be compensated by an inlet-profile or outlet-split change, preserving much of the voxel-averaged velocity evidence while moving a near-wall jet-impingement or recirculation boundary. That could alter normalized sac shear even when the reconstructed bulk flow looks similar. A useful result must survive controls for simple flow scaling, arbitrary geometry noise, and uncertainty in the stress reference.
+
+The strongest defensible hypothesis is:
+\begin{quote}
+For a reproducible subset of independent aneurysm anatomies, joint geometry--flow uncertainty admits measurement-compatible solutions with materially different sac-shear endpoints, and an endpoint-directed additional observation distinguishes these alternatives more efficiently than a velocity- or parameter-directed acquisition baseline.
+\end{quote}
+Every clause needs evidence. There is no claim yet that such cases exist at a relevant resolution or occur often enough to matter.
+
+\subsection{What would count as new}
+
+The contribution cannot be ``MRI is noisy,'' ``WSS is ill-posed,'' ``geometry matters,'' ``multiple parameter settings fit observations,'' or ``optimize sensor placement.'' All have precedents. A useful contribution would instead link:
+\begin{enumerate}
+\item \textbf{A verified ambiguity example:} two independently recomputed CFD solutions that satisfy the same complete observation constraints yet differ in a specified wall-shear endpoint.
+\item \textbf{A reproducible physical explanation:} geometry and boundary changes compensate in the measured flow while changing a near-wall feature; this is demonstrated with controlled interventions across anatomies.
+\item \textbf{An actionable measurement comparison:} a feasible added observation separates those explanations, with an honest measurement budget and competitive acquisition baselines.
+\end{enumerate}
+
+That package could support a stronger computational-biomedical or inverse-problems paper than another small forward-prediction improvement. It still would not, by proposal alone, establish Nature-level significance. Broad prevalence, an experimentally supported consequence, and evidence that the finding changes measurement practice would strengthen that larger claim.
+
+\subsection{A precise computational formulation}
+
+Let $\theta=(a,b)$ contain bounded, smooth geometry parameters $a$ and declared boundary-condition parameters $b$. Let $G(a)$ be the lumen geometry and $s_\theta=(u_\theta,p_\theta)$ a solution of the chosen Navier--Stokes model. Initially fix density and viscosity to eliminate a trivial stress-scaling ambiguity. Specify wall assumptions, pressure gauge, inlet/outlet representation, and the temporal problem. Fix initial conditions or a verified periodic state and state the solution-branch assumption; if multiple flow states remain admissible, include the state itself among the unknowns instead of assuming a single-valued parameter-to-flow map.
+
+Let $d$ describe the observation protocol, and write
+\begin{equation}
+ y=\mathcal H_d(G(a),s_\theta)+e.
+\end{equation}
+Here $\mathcal H_d$ includes both available anatomical evidence and flow evidence. For a realistic MRI experiment it may need complex phase encoding, point-spread functions, spatial and temporal averaging, partial-volume effects, magnitude information, and a reconstruction/noise model. The voxel observation is not generally equivalent to querying CFD velocity at the voxel center. Existing MRI inverse/reconstruction work supplies relevant forward-observation models \cite{Egger2019Stable,Kontogiannis2025Bayesian,Singh2026VAST}.
+
+Define the model-dependent compatible set
+\begin{equation}
+ \mathcal A_d(y)=\{\theta\in\Theta:\ R(s_\theta;G(a),b)=0,
+ \ D_d(\mathcal H_d(G(a),s_\theta),y)\leq\varepsilon\}.
+ \label{eq:set}
+\end{equation}
+The admissible parameter set $\Theta$, discrepancy $D_d$, and tolerance $\varepsilon$ are scientific assumptions. Bounds cannot be selected after seeing which choices yield dramatic stress differences. Geometry modes must preserve topology and plausible surface smoothness; their amplitude should be tied to image evidence or a clearly labeled computational scenario. Boundary ranges must be specified separately from the data fit.
+
+For a scalar shear endpoint $J$, the compatible spread is
+\begin{equation}
+ \mathcal D_J(y;d)=\sup_{\theta_1,\theta_2\in\mathcal A_d(y)}
+ \left|J(s_{\theta_1},G(a_1))-J(s_{\theta_2},G(a_2))\right|.
+ \label{eq:diameter}
+\end{equation}
+Constrained optimization searches for large differences; a neural surrogate may propose candidates, but the final pair must be recomputed with a verified solver. This is connected to established inverse-problem and optimal-uncertainty ideas, not a newly invented general theory \cite{owhadi2013ouq,kreutz2012profile}.
+
+Suppose two validated members yield $J_1$ and $J_2$ with difference $\Delta$. Under the stated bounded-discrepancy model, any deterministic estimate $\widehat J(y)$ based on that same observation satisfies the elementary inequality
+\begin{equation}
+ \max\{|\widehat J(y)-J_1|,|\widehat J(y)-J_2|\}\geq\Delta/2.
+ \label{eq:half}
+\end{equation}
+This follows from the triangle inequality. The numerical values and their physical relevance, rather than the inequality itself, would be the discovery. A learned prior may favor one explanation; that does not mean the observations supplied the missing information. The statement is conditional on the chosen model and admissible set, not a universal impossibility theorem about all medical data.
+
+\subsection{Two distinctions that prevent an invalid headline}
+
+\textbf{A found pair is a lower bound on possible spread.} Nonconvex optimization generally supplies $\Delta\leq\mathcal D_J$, not the global maximum. Failure to find a large pair proves neither identifiability nor safety. A finite search interval is not a certified enclosing interval. Report achieved objective values, constraint violations, restarts, and independently verified candidates; reserve an upper bound for a method that can actually justify it.
+
+The equations above concern exact model solutions. For numerical witnesses, account for errors in both endpoint values and observation compatibility. If a rigorous endpoint error bound is $\eta$ for each solution, their exact gap is at least $\max(0,\Delta_{\rm num}-2\eta)$, provided both exact solutions remain compatible after numerical error is included. A compatibility margin is therefore required. Mesh-refinement evidence alone supports a numerically substantiated, model-conditional example; it does not convert the computation into a certified minimax bound.
+
+\textbf{Measurement-compatible is not automatically statistically indistinguishable.} Many per-voxel differences smaller than one noise standard deviation can be jointly detectable when combined. If the claim uses statistical indistinguishability, assess the full joint likelihood, including correlations. For example, for equal-covariance Gaussian observation models with means $h_1,h_2$ and covariance $\Sigma$,
+\begin{equation}
+ D_{\rm KL}(P_1\Vert P_2)=\tfrac12(h_1-h_2)^T\Sigma^{-1}(h_1-h_2).
+\end{equation}
+This illustration is not a license to treat reconstructed MRI voxels as independent Gaussians; spatial correlations and phase effects can matter \cite{Partin2023Noise}. Use repeated simulated acquisitions and a likelihood-based discrimination test to check the intended statement. If only bounded-noise compatibility is established, use that narrower wording throughout.
+
+\subsection{The endpoint must resist trivial counterexamples}
+
+Use smooth, area-weighted sac-mean stress only as an infrastructure pilot or initialization: a mean-stress objective can miss low-shear-area ambiguity. For the main hypothesis, optimize a smooth approximation of a predeclared normalized-shear-area endpoint or curve objective, then recompute the hard curve
+\begin{equation}
+ L(c;\theta)=\frac{1}{|\Gamma_s(a)|}\int_{\Gamma_s(a)}
+ \ind\left\{\frac{|\tau_w(s_\theta)|}{\overline{\tau}_{p}(\theta)}<c\right\}\dd A.
+\end{equation}
+Here $\overline{\tau}_p=|\Gamma_p|^{-1}\int_{\Gamma_p}|\tau_w|\dd A$ is the area-mean parent stress magnitude and must exceed a predeclared positive lower bound. The expression is for a specified steady or instantaneous field. For a pulsatile cycle endpoint, first form $\mathrm{TAWSS}(x)=T^{-1}\int_0^T|\tau_w(x,t)|\dd t$ and use that scalar field consistently in the sac and parent reference. The sac and parent definitions must be transported consistently across shape perturbations. Otherwise a changed annotation can masquerade as a flow mechanism. Include dimensional stress, normalized stress, and spatial overlap of low-shear regions. A distribution curve alone cannot locate the affected patch.
+
+Normalize specifically to test whether ambiguity survives simple amplitude scaling. If the entire result disappears when shear is normalized, it may be an already understood flow-rate uncertainty rather than the proposed geometry--flow mechanism. If absolute stress is the legitimate target, report that narrower result instead of hiding it.
+
+Do not use an arbitrary threshold crossing as evidence of a clinical reversal. There is no validated universal low-shear cutoff for aneurysm rupture established here. A computational endpoint difference, such as a predeclared sac-area difference, must be described as such. The relationship to clinical decisions remains future work without outcomes.
+
+\subsection{An experiment that distinguishes mechanism from optimizer artifacts}
+
+For each development anatomy compare four factorial controls:
+\begin{enumerate}
+\item Fixed geometry and fixed boundary conditions: numerical/observation sanity control.
+\item Fixed geometry with uncertain boundary conditions: tests ordinary physiological-input ambiguity.
+\item Image-compatible geometry variation with fixed boundary conditions: tests geometry alone.
+\item Joint geometry and boundary variation: searches for combined changes compatible with the same observations.
+\end{enumerate}
+
+This comparison must use consistent uncertainty budgets and observation tolerances. A larger joint spread alone does not demonstrate compensation: allowing more parameters already enlarges the admissible set. Add the four CFD interventions $(a_1,b_1)$, $(a_2,b_1)$, $(a_1,b_2)$ and $(a_2,b_2)$. Test whether the combined alternatives fit the observations while individual swaps disrupt that fit, and inspect whether their observation residual changes cancel while the wall endpoint changes. This is a mechanistic test, not merely a comparison of maximum values.
+
+Inspect velocity and traction changes in a common coordinate system, preserving anatomical correspondence. If the optimizer introduces high-frequency wall corrugations, near-singular elements, changed branches, or arbitrary viscosity changes, the result is not the intended mechanism. Refine the mesh and independently recompute both endpoints to exclude discretization artifacts.
+
+Local sensitivity analysis can help find candidate directions: compare the observation Jacobian with the endpoint gradient to identify parameter directions that strongly affect shear while weakly affecting the observations. That is an established observability/experimental-design idea, not sufficient novelty. The important test is whether the local suggestion survives nonlinear CFD and the full joint image constraints.
+
+\subsection{What additional measurement should be tested}
+
+Treat acquisition design as a second-stage test of the mechanism. Candidate additions include better anatomical boundary localization, a supplementary velocity-encoding setting, a selected velocity plane or cardiac phase, and a more informative sampling pattern. Each action must have a plausible acquisition or measurement cost. Arbitrarily placing perfect sensors next to the wall or improving voxel resolution without its noise/time tradeoff does not constitute a feasible MRI strategy.
+
+Compare with random/uniform allocation, a simple near-wall heuristic, a velocity-reconstruction objective, parameter-focused Fisher-information design, and a goal-oriented Bayesian criterion \cite{Attia2018GOODE,zhong2026go,Loecke2025Kspace}. The comparison should answer whether reducing uncertainty in the \emph{shear endpoint} changes which measurement is useful. Goal-oriented acquisition itself is already established.
+
+If an added observation rejects a found pair, it has distinguished \emph{that pair}. Re-run the search under the augmented observations: another compatible pair may remain. Initialize with all earlier witnesses and use equally thorough or stronger search, ideally checking a low-dimensional profiled benchmark. A smaller largest-discovered spread does not establish a smaller true supremum. A held-out acquisition offers a stronger check than another fit to the same data used to construct the pair; a different VENC does not automatically imply independent noise or systematic errors.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=0.5cm and 0.6cm,
+ box/.style={draw=accent,fill=pale,rounded corners,align=center,font=\small,text width=3cm,minimum height=1cm},
+ arr/.style={-{Latex[length=2mm]},thick,color=ink}]
+\node[box] (a) {Explanation A:\ geometry + flow};
+\node[box,below=of a] (b) {Explanation B:\ geometry + flow};
+\node[box,right=of a,yshift=-0.75cm] (y) {Both compatible with\ available observations};
+\node[box,right=of y] (j) {Different verified\ sac-shear endpoints};
+\node[box,below=of j] (d) {Added observation:\ can it distinguish them?};
+\draw[arr] (a)--(y);\draw[arr] (b)--(y);\draw[arr] (y)--(j);\draw[arr] (j)--(d);
+\end{tikzpicture}
+\caption{Proposed counterexample and intervention. This schematic represents an untested hypothesis; it is not a patient result or an assertion of statistical indistinguishability.}
+\end{figure}

@@ -1,0 +1,1946 @@
+{
+  "10.1017/jfm.2023.763": {
+    "DOI": "10.1017/jfm.2023.763",
+    "title": [
+      "Fluid dynamics in intracranial aneurysms treated with flow-diverting stents: effect of multiple geometrical parameters"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-4234-2784",
+        "authenticated-orcid": false,
+        "given": "Fanette",
+        "family": "Chassagne",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-5160-0119",
+        "authenticated-orcid": false,
+        "given": "Michael C.",
+        "family": "Barbour",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-3612-3347",
+        "authenticated-orcid": false,
+        "given": "Michael R.",
+        "family": "Levitt",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5832-2999",
+        "authenticated-orcid": false,
+        "given": "Alberto",
+        "family": "Aliseda",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Journal of Fluid Mechanics"
+    ],
+    "volume": "973",
+    "issue": null,
+    "page": null,
+    "article-number": "A45",
+    "published": {
+      "date-parts": [
+        [
+          2023,
+          10,
+          23
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2023,
+          10,
+          25
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2023,
+          10,
+          23
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1017/jfm.2023.763"
+  },
+  "10.1063/1.5033942": {
+    "DOI": "10.1063/1.5033942",
+    "title": "A non-dimensional parameter for classification of the flow in intracranial aneurysms. I. Simplified geometries",
+    "author": [
+      {
+        "given": "Hafez",
+        "family": "Asgharzadeh",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Mechanical and Aerospace Engineering, University at Buffalo, The State University of New York 1 , Buffalo, New York 14260, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7940-3168",
+        "authenticated-orcid": false,
+        "given": "Iman",
+        "family": "Borazjani",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Mechanical and Aerospace Engineering, University at Buffalo, The State University of New York 1 , Buffalo, New York 14260, USA"
+          },
+          {
+            "name": "J. Mike Walker \u201966 Department of Mechanical Engineering, Texas A&M University 2 , College Station, Texas 77843, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": "Physics of Fluids",
+    "volume": "31",
+    "issue": "3",
+    "page": null,
+    "article-number": "031904",
+    "published": {
+      "date-parts": [
+        [
+          2019,
+          3,
+          1
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2019,
+          3,
+          1
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2019,
+          3,
+          26
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2019,
+          3,
+          1
+        ]
+      ]
+    },
+    "URL": "http://dx.doi.org/10.1063/1.5033942"
+  },
+  "10.1063/1.5081451": {
+    "DOI": "10.1063/1.5081451",
+    "title": "A non-dimensional parameter for classification of the flow in intracranial aneurysms. II. Patient-specific geometries",
+    "author": [
+      {
+        "given": "Hafez",
+        "family": "Asgharzadeh",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Mechanical and Aerospace Engineering, University at Buffalo, The State University of New York 1 , Buffalo, New York 14260, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hossein",
+        "family": "Asadi",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "J. Mike Walker \u201966 Department of Mechanical Engineering, Texas A&M University 2 , College Station, Texas 77843, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hui",
+        "family": "Meng",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Mechanical and Aerospace Engineering, University at Buffalo, The State University of New York 1 , Buffalo, New York 14260, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7940-3168",
+        "authenticated-orcid": false,
+        "given": "Iman",
+        "family": "Borazjani",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Mechanical and Aerospace Engineering, University at Buffalo, The State University of New York 1 , Buffalo, New York 14260, USA"
+          },
+          {
+            "name": "J. Mike Walker \u201966 Department of Mechanical Engineering, Texas A&M University 2 , College Station, Texas 77843, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": "Physics of Fluids",
+    "volume": "31",
+    "issue": "3",
+    "page": null,
+    "article-number": "031905",
+    "published": {
+      "date-parts": [
+        [
+          2019,
+          3,
+          1
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2019,
+          3,
+          1
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2019,
+          3,
+          26
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2019,
+          3,
+          1
+        ]
+      ]
+    },
+    "URL": "http://dx.doi.org/10.1063/1.5081451"
+  },
+  "10.1016/j.compbiomed.2020.103759": {
+    "DOI": "10.1016/j.compbiomed.2020.103759",
+    "title": "Inter-patient variations in flow boundary conditions at middle cerebral artery from 7T PC-MRI and influence on Computational Fluid Dynamics of intracranial aneurysms",
+    "author": [
+      {
+        "given": "Hamidreza",
+        "family": "Rajabzadeh-Oghaz",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Pim",
+        "family": "van Ooij",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Sricharan S.",
+        "family": "Veeturi",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Vincent M.",
+        "family": "Tutino",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jaco JM.",
+        "family": "Zwanenburg",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hui",
+        "family": "Meng",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": "Computers in Biology and Medicine",
+    "volume": "120",
+    "issue": null,
+    "page": "103759",
+    "article-number": "103759",
+    "published": {
+      "date-parts": [
+        [
+          2020,
+          5
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2020,
+          5
+        ]
+      ]
+    },
+    "published-online": null,
+    "issued": {
+      "date-parts": [
+        [
+          2020,
+          5
+        ]
+      ]
+    },
+    "URL": "http://dx.doi.org/10.1016/j.compbiomed.2020.103759"
+  },
+  "10.1016/j.cmpb.2023.107762": {
+    "DOI": "10.1016/j.cmpb.2023.107762",
+    "title": "Sensitivity of hostile hemodynamics to aneurysm geometry via unsupervised shape interpolation",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-0404-8477",
+        "authenticated-orcid": false,
+        "given": "Daniel E.",
+        "family": "MacDonald",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Nicole M.",
+        "family": "Cancelliere",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Vitor M.",
+        "family": "Pereira",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7963-1168",
+        "authenticated-orcid": false,
+        "given": "David A.",
+        "family": "Steinman",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "container-title": "Computer Methods and Programs in Biomedicine",
+    "volume": "241",
+    "issue": null,
+    "page": "107762",
+    "article-number": "107762",
+    "published": {
+      "date-parts": [
+        [
+          2023,
+          11
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2023,
+          11
+        ]
+      ]
+    },
+    "published-online": null,
+    "issued": {
+      "date-parts": [
+        [
+          2023,
+          11
+        ]
+      ]
+    },
+    "URL": "http://dx.doi.org/10.1016/j.cmpb.2023.107762"
+  },
+  "10.1016/j.compbiomed.2025.110018": {
+    "DOI": "10.1016/j.compbiomed.2025.110018",
+    "title": [
+      "Impact of workflow variability on image-based intracranial aneurysm hemodynamics"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-9757-7564",
+        "authenticated-orcid": false,
+        "given": "Samuel",
+        "family": "Vo\u00df",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Uli",
+        "family": "Niemann",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Sylvia",
+        "family": "Saalfeld",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-4560-9640",
+        "authenticated-orcid": false,
+        "given": "G\u00e1bor",
+        "family": "Janiga",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Philipp",
+        "family": "Berg",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Computers in Biology and Medicine"
+    ],
+    "volume": "190",
+    "issue": null,
+    "page": "110018",
+    "article-number": "110018",
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          5
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2025,
+          5
+        ]
+      ]
+    },
+    "published-online": null,
+    "URL": "https://doi.org/10.1016/j.compbiomed.2025.110018"
+  },
+  "10.1007/s13239-018-00374-2": {
+    "DOI": "10.1007/s13239-018-00374-2",
+    "title": "Real-World Variability in the Prediction of Intracranial Aneurysm Wall Shear Stress: The 2015 International Aneurysm CFD Challenge",
+    "author": [
+      {
+        "given": "Kristian",
+        "family": "Valen-Sendstad",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Aslak W.",
+        "family": "Bergersen",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yuji",
+        "family": "Shimogonya",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Leonid",
+        "family": "Goubergrits",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jan",
+        "family": "Bruening",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jordi",
+        "family": "Pallares",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Salvatore",
+        "family": "Cito",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Senol",
+        "family": "Piskin",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Kerem",
+        "family": "Pekkan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Arjan J.",
+        "family": "Geers",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ignacio",
+        "family": "Larrabide",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Saikiran",
+        "family": "Rapaka",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Viorel",
+        "family": "Mihalef",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Wenyu",
+        "family": "Fu",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Aike",
+        "family": "Qiao",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Kartik",
+        "family": "Jain",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Sabine",
+        "family": "Roller",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Kent-Andre",
+        "family": "Mardal",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ramji",
+        "family": "Kamakoti",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Thomas",
+        "family": "Spirka",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Neil",
+        "family": "Ashton",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Alistair",
+        "family": "Revell",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Nicolas",
+        "family": "Aristokleous",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "J. Graeme",
+        "family": "Houston",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Masanori",
+        "family": "Tsuji",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Fujimaro",
+        "family": "Ishida",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Prahlad G.",
+        "family": "Menon",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Leonard D.",
+        "family": "Browne",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Stephen",
+        "family": "Broderick",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Masaaki",
+        "family": "Shojima",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Satoshi",
+        "family": "Koizumi",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Michael",
+        "family": "Barbour",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Alberto",
+        "family": "Aliseda",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hern\u00e1n G.",
+        "family": "Morales",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Thierry",
+        "family": "Lef\u00e8vre",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Simona",
+        "family": "Hodis",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yahia M.",
+        "family": "Al-Smadi",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Justin S.",
+        "family": "Tran",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Alison L.",
+        "family": "Marsden",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Sreeja",
+        "family": "Vaippummadhom",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "G. Albert",
+        "family": "Einstein",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Alistair G.",
+        "family": "Brown",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Kristian",
+        "family": "Debus",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Kuniyasu",
+        "family": "Niizuma",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Sherif",
+        "family": "Rashad",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Shin-ichiro",
+        "family": "Sugiyama",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "M.",
+        "family": "Owais Khan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Adam R.",
+        "family": "Updegrove",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Shawn C.",
+        "family": "Shadden",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Bart M. W.",
+        "family": "Cornelissen",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Charles B. L. M.",
+        "family": "Majoie",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Philipp",
+        "family": "Berg",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Sylvia",
+        "family": "Saalfield",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Kenichi",
+        "family": "Kono",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7963-1168",
+        "authenticated-orcid": false,
+        "given": "David A.",
+        "family": "Steinman",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": "Cardiovascular Engineering and Technology",
+    "volume": "9",
+    "issue": "4",
+    "page": "544-564",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2018,
+          9,
+          10
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2018,
+          12
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2018,
+          9,
+          10
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2018,
+          9,
+          10
+        ]
+      ]
+    },
+    "URL": "http://dx.doi.org/10.1007/s13239-018-00374-2"
+  },
+  "10.1080/10255842.2013.869322": {
+    "DOI": "10.1080/10255842.2013.869322",
+    "title": [
+      "Stratification of a population of intracranial aneurysms using blood flow metrics"
+    ],
+    "author": [
+      {
+        "given": "Rohini",
+        "family": "Retarekar",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Manasi",
+        "family": "Ramachandran",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Benjamin",
+        "family": "Berkowitz",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Robert E.",
+        "family": "Harbaugh",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "David",
+        "family": "Hasan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Robert H.",
+        "family": "Rosenwasser",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Christopher S.",
+        "family": "Ogilvy",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Madhavan L.",
+        "family": "Raghavan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Computer Methods in Biomechanics and Biomedical Engineering"
+    ],
+    "volume": "18",
+    "issue": "10",
+    "page": "1072-1082",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2014,
+          2,
+          7
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2015,
+          7,
+          27
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2014,
+          2,
+          7
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1080/10255842.2013.869322"
+  },
+  "10.1016/j.jbiomech.2016.10.005": {
+    "DOI": "10.1016/j.jbiomech.2016.10.005",
+    "title": [
+      "Uncertainty quantification of wall shear stress in intracranial aneurysms using a data-driven statistical model of systemic blood flow variability"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-8944-449X",
+        "authenticated-orcid": false,
+        "given": "Ali",
+        "family": "Sarrami-Foroushani",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-8947-1447",
+        "authenticated-orcid": false,
+        "given": "Toni",
+        "family": "Lassila",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ali",
+        "family": "Gooya",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7363-1095",
+        "authenticated-orcid": false,
+        "given": "Arjan J.",
+        "family": "Geers",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Alejandro F.",
+        "family": "Frangi",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Journal of Biomechanics"
+    ],
+    "volume": "49",
+    "issue": "16",
+    "page": "3815-3823",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2016,
+          12
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2016,
+          12
+        ]
+      ]
+    },
+    "published-online": null,
+    "URL": "https://doi.org/10.1016/j.jbiomech.2016.10.005"
+  },
+  "10.1002/cnm.3576": {
+    "DOI": "10.1002/cnm.3576",
+    "title": "A Bayesian approach to blood rheological uncertainties in aortic hemodynamics",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-8956-2576",
+        "authenticated-orcid": false,
+        "given": "Sascha",
+        "family": "Ranftl",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Institute of Theoretical and Computational Physics, Graz University of Technology Graz Austria"
+          },
+          {
+            "name": "Graz Center of Computational Engineering, Graz University of Technology Graz Austria"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Thomas Stephan",
+        "family": "M\u00fcller",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Graz Center of Computational Engineering, Graz University of Technology Graz Austria"
+          },
+          {
+            "name": "Institute of Fluid Mechanics and Heat Transfer, Graz University of Technology Graz Austria"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5800-9089",
+        "authenticated-orcid": false,
+        "given": "Ursula",
+        "family": "Windberger",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Center for Biomedical Research, Medical University of Vienna Vienna Austria"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7576-0790",
+        "authenticated-orcid": false,
+        "given": "G\u00fcnter",
+        "family": "Brenn",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Graz Center of Computational Engineering, Graz University of Technology Graz Austria"
+          },
+          {
+            "name": "Institute of Fluid Mechanics and Heat Transfer, Graz University of Technology Graz Austria"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7436-5078",
+        "authenticated-orcid": false,
+        "given": "Wolfgang",
+        "family": "von der Linden",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Institute of Theoretical and Computational Physics, Graz University of Technology Graz Austria"
+          },
+          {
+            "name": "Graz Center of Computational Engineering, Graz University of Technology Graz Austria"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": "International Journal for Numerical Methods in Biomedical Engineering",
+    "volume": "39",
+    "issue": "4",
+    "page": null,
+    "article-number": "e3576",
+    "published": {
+      "date-parts": [
+        [
+          2022,
+          2,
+          16
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2023,
+          4
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2022,
+          2,
+          16
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2022,
+          2,
+          16
+        ]
+      ]
+    },
+    "URL": "http://dx.doi.org/10.1002/cnm.3576"
+  },
+  "10.1007/s13239-023-00675-1": {
+    "DOI": "10.1007/s13239-023-00675-1",
+    "title": "Is Accurate Lumen Segmentation More Important than Outlet Boundary Condition in Image-Based Blood Flow Simulations for Intracranial Aneurysms?",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-0434-712X",
+        "authenticated-orcid": false,
+        "given": "Jana",
+        "family": "Korte",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Samuel",
+        "family": "Vo\u00df",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "G\u00e1bor",
+        "family": "Janiga",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Oliver",
+        "family": "Beuing",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Daniel",
+        "family": "Behme",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Sylvia",
+        "family": "Saalfeld",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Philipp",
+        "family": "Berg",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": "Cardiovascular Engineering and Technology",
+    "volume": "14",
+    "issue": "5",
+    "page": "617-630",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2023,
+          8,
+          15
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2023,
+          10
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2023,
+          8,
+          15
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2023,
+          8,
+          15
+        ]
+      ]
+    },
+    "URL": "http://dx.doi.org/10.1007/s13239-023-00675-1"
+  },
+  "10.3171/jns.2004.101.4.0676": {
+    "DOI": "10.3171/jns.2004.101.4.0676",
+    "title": "Effects of arterial geometry on aneurysm growth: three-dimensional computational fluid dynamics study",
+    "author": [
+      {
+        "given": "Yiemeng",
+        "family": "Hoi",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hui",
+        "family": "Meng",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Scott H.",
+        "family": "Woodward",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Bernard R.",
+        "family": "Bendok",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ricardo A.",
+        "family": "Hanel",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Lee R.",
+        "family": "Guterman",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "L. Nelson",
+        "family": "Hopkins",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": "Journal of Neurosurgery",
+    "volume": "101",
+    "issue": "4",
+    "page": "676-681",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2004,
+          10
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2004,
+          10
+        ]
+      ]
+    },
+    "published-online": null,
+    "issued": {
+      "date-parts": [
+        [
+          2004,
+          10
+        ]
+      ]
+    },
+    "URL": "http://dx.doi.org/10.3171/jns.2004.101.4.0676"
+  }
+}

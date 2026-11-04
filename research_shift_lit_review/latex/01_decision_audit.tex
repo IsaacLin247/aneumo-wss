@@ -1,0 +1,74 @@
+\section{Decision: change the scientific question before changing the network}
+
+The best next direction is \textbf{measurement-specific reliability and numerical correction of aneurysm wall-shear predictions}. The present evidence does not justify another large architecture sweep or a claim that a more elaborate network will solve the scientific problem. First establish what the model is supposed to measure, whether the CFD-derived reference supports that measurement, and whether an inexpensive diagnostic can identify the cases that need additional computation.
+
+A useful working question is:
+\begin{quote}
+On previously unseen aneurysm anatomies, can a solver-consistent estimate of error in normalized sac shear and low-shear-area curves identify and repair consequential surrogate failures at lower total computational cost than coarse CFD or CFD initialized by the surrogate?
+\end{quote}
+
+This changes the product of the research from a single average field-error number to a \emph{measured error--cost tradeoff for a specified hemodynamic quantity}. It also makes failure informative: if conventional numerical correction already wins, or if the reference uncertainty exceeds the apparent surrogate improvement, that finding prevents months of unproductive training.
+
+\subsection{What is established, and what remains a candidate contribution}
+
+Goal-oriented residual weighting, neural adjoints, multiple-output error estimation, residual correction, conformal operator uncertainty, and adaptive neural/numerical correction already exist \cite{becker2001dwr,roth2022adjoint,chakraborty2025multigoal,jha2024corrector,ma2024conformal,roy2026anchor}. A project that merely combines these names is not demonstrably novel. The revised direction must establish a \emph{wall-shear-specific scientific result}: why errors in traction reconstruction, parent-vessel normalization, or threshold classification make familiar confidence scores unreliable, and how a method that accounts for those effects improves a fair numerical comparison.
+
+The strongest possible paper would contain three linked contributions:
+\begin{enumerate}
+\item A reproducible evaluation showing which shear measurements fail under independently held-out anatomy and boundary conditions, even when ordinary field metrics look acceptable.
+\item An error estimator or correction strategy exploiting the demonstrated mechanism, with a justified treatment of normalized, thresholded surface measurements.
+\item A better end-to-end accuracy--cost frontier than strong numerical and statistical baselines, with documented limits under shift.
+\end{enumerate}
+
+These are \emph{research hypotheses}, not achievements of this review. If only the first contribution survives, a rigorous benchmark or numerical reliability study may still be useful, but its publication case must rest on the new evidence and reusable resource. It should not be marketed as a new general learning algorithm.
+
+\subsection{Review scope and strength of evidence}
+
+This is a targeted critical scoping review, combining local code/results inspection with primary literature searches through September 17, 2026. It covers forward surrogates, wall-stress numerical evaluation, generalization, inverse-flow alternatives, goal-oriented error estimation, numerical correction, and statistical uncertainty. Recent preprints are included because unpublished but public work still limits novelty. Companion evidence files record sources, search terms, access level, and important version distinctions.
+
+The review is not a registered systematic review or meta-analysis. Search coverage is substantial but not exhaustive; no invented screening count is provided. Where only an abstract or publisher record was accessible, conclusions are limited accordingly. Numerical results from different papers are not pooled: domains, flow assumptions, meshes, targets, and error definitions differ. The local audit is separate from literature evidence, and all future sample sizes and success thresholds below are planning choices.
+
+\section{What the existing project actually establishes}
+
+The project has built a useful experimental scaffold: data readers, downsampling, wall-stress reconstruction, geometry features, several surrogate baselines, training queues, and substantial audit notes. Its main obstacle is that the evaluation and physical interpretation have not consistently matched the intended scientific claims. The preserved artifacts support a narrower conclusion than some historical summaries.
+
+\subsection{Evidence that can be recovered}
+
+The working set contains 120 NPZ files: 40 geometries at three flow conditions. The nominal split is 32 training geometries and eight test geometries. Local indexing and prior audit findings indicate that this early subset contains variants from roughly two underlying anatomical families; authoritative source mapping remains necessary. Holding out a geometry identifier therefore does not establish independence from its parent anatomy.
+
+There are 35 surviving result JSON files. The strongest surviving JSON records approximately 13.83\% WSS relative $L_2$ error for \local{gen_g_pesdf_h512_warm}. A later 12.96\% result and the September cross-family error matrix are available as reports, without their corresponding raw campaign artifacts in this checkout. The previously withdrawn 28.9\% cross-family result remains withdrawn because a working-set overwrite invalidated its interpretation.
+
+The preservation inventory corrects an overstatement in the earlier review: \textbf{seven smoke-test checkpoints survive}, five alongside result JSONs. Thirty result-bearing runs lack local checkpoints, including the principal performance campaigns. The archive therefore preserves substantial evidence without claiming that all experiments can be rerun exactly.
+
+The read-only diagnostic in \local{research_review/2026-09-17/reproduce_audit.py} also provides an important control. A simple geometry-retrieval and WSS-transfer baseline achieved about 15.47\% on the same nominal early split, close to the approximately 15.99\% early learned baseline. Geometry selection used normalized Chamfer distance; transfer used three nearby wall samples in the original coordinate system and the known inlet-speed ratio. This is exploratory evidence of a strong interpolation baseline, not a validated head-to-head improvement or a comparison with the later 200-geometry campaign. It makes a parent-independent evaluation essential.
+
+\subsection{Gaps that change the interpretation of old experiments}
+
+\begin{longtable}{P{0.23\textwidth}P{0.37\textwidth}P{0.32\textwidth}}
+\toprule
+Gap & Local observation & Consequence for the fresh project \\
+\midrule
+\endfirsthead
+\toprule Gap & Local observation & Consequence for the fresh project \\
+\midrule
+\endhead
+Physical constants & The legacy trainer and one residual diagnostic use the flow parameter $m$ where viscosity belongs in diameter/nondimensionalization calculations. & Rebuild the unit/constant contract and residual verification before interpreting physics-loss results. \\
+Boundary specification & Inputs include geometry features and Reynolds number, but not a general inlet profile, boundary tags, or complete outlet conditions. & A scalar Reynolds number cannot uniquely describe an arbitrary boundary-value problem. Encode the actual conditions being varied. \\
+Stress consistency & A separately predicted WSS head is not constrained to equal traction derived from predicted velocity. & An interior Navier--Stokes residual cannot certify that independent WSS output. \\
+Wall-stress reference & Analytic polynomial-flow recovery and comparisons between reconstructions of the same velocity field are the principal checks. & These verify parts of the implementation; they do not independently establish aneurysm WSS accuracy. \\
+Augmentation & Rotation experiments also introduced coordinate jitter with unchanged labels; estimated jitter scale was large relative to near-wall distances. & The failed runs do not isolate rotation or prove Fourier features unsuitable. \\
+Measurement definition & Low-WSS terciles were used without anatomical sac masks or proper surface-area integration. & A low-value subset is not a sac. Relative error in near-zero stress can be large without establishing an inaccurate sac-area measurement. \\
+Evaluation design & Repeated use of a small test set and weak geometry-blind baselines reduced the value of comparisons. & Introduce parent-level train, development, calibration, and untouched test partitions; use capable geometry-conditioned and numerical controls. \\
+Provenance & Working-set regeneration and missing major checkpoints weakened historical reproducibility. & Hash inputs and splits, preserve per-parent predictions, and keep data generation immutable. \\
+\bottomrule
+\end{longtable}
+
+For a concrete physics example, the audited diameter calculation for one geometry should remain about 3.122\,mm across its flow conditions; the erroneous expression produced approximately 0.892, 3.122, and 3.568\,mm. The middle condition accidentally matched because its flow parameter numerically equaled the fixed dynamic-viscosity value. This bug affects the interpretation of those physics experiments; it does \emph{not} imply that every WSS label is wrong, because the label-generation path used the fixed viscosity.
+
+Similarly, a large residual estimated from a downsampled point cloud does not by itself establish that the original CFD is under-resolved. Differentiation error, omitted boundary information, nondimensionalization, and inconsistency with the source discretization can all contribute. A new project should distinguish these possibilities experimentally.
+
+\subsection{What should be retained}
+
+Retain the data-interface ideas, inventory/audit utilities, verified analytic checks, geometry-conditioned baseline, and explicit split-manifest approach. Port selected code into the fresh workspace with tests of physical units, boundary treatment, and surface quadrature. Keep old experiments as historical evidence. Do not reuse the old inspected test subset as a new final test, and do not execute the old queue scripts inside the preservation snapshot.
+
+The growth-oriented alternative in the old reports needs a different causal/data foundation. Ordering randomly morphed geometries by aneurysm volume does not create a longitudinal trajectory. If a future geometry is supplied, the task is conditional flow prediction on that geometry; if it is not supplied, baseline geometry and a volume scalar generally do not identify future morphology. That distinction should be resolved before claiming growth prediction.

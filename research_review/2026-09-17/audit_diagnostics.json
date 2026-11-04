@@ -1,0 +1,2514 @@
+{
+  "purpose": "Independent exploratory read-only project audit, 2026-09-17",
+  "software": {
+    "numpy": "2.2.6",
+    "scipy": "1.18.0"
+  },
+  "split": {
+    "path": "working_set/split.json",
+    "sha256": "a3b2f6f37b5098a7e3fba9e1069b580fa7c5d6ff6aac770c85918dfb69d079b0",
+    "content": {
+      "train_cases": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "14",
+        "15",
+        "17",
+        "18",
+        "19",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "27",
+        "28",
+        "29",
+        "30",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "test_cases": [
+        "11",
+        "12",
+        "13",
+        "16",
+        "20",
+        "26",
+        "31",
+        "40"
+      ],
+      "conds": [
+        "0.001",
+        "0.0035",
+        "0.004"
+      ],
+      "n_interior": 30000,
+      "seed": 1234,
+      "note": "geometry-level split; all conditions of a test geometry are test"
+    }
+  },
+  "working_set_npz_count": 120,
+  "input_npz_sha256": {
+    "working_set/10_m0.001.npz": "f7168f2b74577231490c8be97cf10a2fb4a5acf894b01ae72c4042ec238f5813",
+    "working_set/10_m0.0035.npz": "837fcae39a1e1161c3114f8abd96f55b1165faa6d262e418f12a36b43e344a25",
+    "working_set/10_m0.004.npz": "8aa400bc17572a008a1b680fe2a25f1e752f4c0f18ac206c1337b4c17bd156e9",
+    "working_set/11_m0.001.npz": "75b7822da762aea31f7a39cd0526717018f048a0d0cc7e51070ba95c7b2e01d0",
+    "working_set/11_m0.0035.npz": "69ccc48ba3e78403bf2127f5e69064425240d40981abab9752eef97c1738e0fb",
+    "working_set/11_m0.004.npz": "17635a6c384777f1d49d8796f59620e1c438c2ae6bf3e1505c1fcdbc3d6f258e",
+    "working_set/12_m0.001.npz": "0a85507848dd5228901da399ebbf4938fe69c764d2ad6f4a70cbe4a5c2c10eaf",
+    "working_set/12_m0.0035.npz": "5a00d8a956d99a812ee34995cda87fea37e2f19fddc4fec58c444799febb7cd3",
+    "working_set/12_m0.004.npz": "0cff726a1a865f5ce648c86767b2a4a63fd25a55dcb541e45f39a02f9e0451d4",
+    "working_set/13_m0.001.npz": "7ac8d09b23acfdb1a22f352c21e5976ab25090da0873d130c071e13049512a72",
+    "working_set/13_m0.0035.npz": "d32fa5cd8750ad3575070689b50ba0638c0f633b615ea22d2329d94153717f8a",
+    "working_set/13_m0.004.npz": "24d855ad19d7354ecf3d00c5f3142bb0bce7cbeae2f7b0ce11c710c2c961ec5e",
+    "working_set/14_m0.001.npz": "198e7d4106243d2bd2886d26e8d25b6a63e47478ab711143d544cf3bb03f3e97",
+    "working_set/14_m0.0035.npz": "17c8d78d937aeb4f27534a9e8ab6b0dfe63b9bcfb471ccb8f3e843154cf25c5a",
+    "working_set/14_m0.004.npz": "e408b7ef1158e9fc56ef2587948de8ae99fe2dfc5d7238167b4b936570e77a6b",
+    "working_set/15_m0.001.npz": "a4b10082d4a9596133102748be2f4f0c5738eee232dad4e7e72257509081a7b2",
+    "working_set/15_m0.0035.npz": "aa50e2c83b332940d6dd1fd4b5b97490206eccd721db026c3ee26fe64cf8322e",
+    "working_set/15_m0.004.npz": "ff09cd35fe086837b99ca3f5dd5d4406c0480625e4fafba4ec086cc776a9de09",
+    "working_set/16_m0.001.npz": "964d19e10d6e22a09f8ad26b7b7ba29785fdac6f6ab4d8f5def5fec450dbd7b9",
+    "working_set/16_m0.0035.npz": "60583a236b1797815fe9bc999f5cce351f05a0c7029246cfc1d243693dfd3d8c",
+    "working_set/16_m0.004.npz": "6ad69316027324edc1dd77373140f6c32917dad77d3654f524a02e6b27535b7a",
+    "working_set/17_m0.001.npz": "aec2901a055864619e73ccc041a8e9151c0b31338446a9f80494b6b4573af86a",
+    "working_set/17_m0.0035.npz": "4ff234502d8ee69653df8f27d6a67fd1da7b78f5bac2714ee9a2c4f9f156140b",
+    "working_set/17_m0.004.npz": "4c9cdafa5ee7f251057d1a18e3d1103cd08ec8b9f134e250c1b85c87c89c8921",
+    "working_set/18_m0.001.npz": "e670ffea91f1bac82f373adc99d0cc6a6f243918aa95914b6dc79f461a67e643",
+    "working_set/18_m0.0035.npz": "1ddf2adb914bfd7c9c511be5bc878971a722d60e602a4292a8fdcb89ae0c85da",
+    "working_set/18_m0.004.npz": "3c253f79861307fadae171c94430b485f5ab623849014625722d3404e8c10d98",
+    "working_set/19_m0.001.npz": "49cc4a4ff7adb16fe8448a3e5cc5813e202bd0260aeb2be0d758a5f3b90caa8c",
+    "working_set/19_m0.0035.npz": "09e6fb11bdf355b2dd303063b331c8bbfe807614b7cba4d3550be326c37ca435",
+    "working_set/19_m0.004.npz": "da469b77a884e6f8399de76042e43782914f57110405604d4785227b8efa75ff",
+    "working_set/1_m0.001.npz": "6cad6f534d9e61c3ac0927061cf93d40f0c8ebc577b557c72dfcf600276453f9",
+    "working_set/1_m0.0035.npz": "95fbe66f7b0b9910ee5ab3e8499ac4c1cb6b4cacedb4b3166eff09f3061fc9b2",
+    "working_set/1_m0.004.npz": "4d4a824571a4b29f69aa2a3f298ef55e1093814fffe0f4efcf993edae0ff247a",
+    "working_set/20_m0.001.npz": "8f1ac32fd7440619dea5cfc05328948c06d7868469557700a100046963a9e83f",
+    "working_set/20_m0.0035.npz": "19689bd74e8e9a21fa2f7437900b2cfad2a2360f2275f6598bb066ef466e3998",
+    "working_set/20_m0.004.npz": "fa636e67f3a39da72ec0a26ac594f7646e93c9d67fd91fa34d692678534e92cc",
+    "working_set/21_m0.001.npz": "83739db8f08bffaedd71aedfc457bbcce0d2a6356e537a5c8ea72c5bc41c82e9",
+    "working_set/21_m0.0035.npz": "d5cac4fdb4c5261926a7d7fec7e462011026f104c4be7701c79fe1afa3435d2e",
+    "working_set/21_m0.004.npz": "0e99a2d482ab990a53073ce53d9752f8937050661cb7d5f6facbeb159c27efe0",
+    "working_set/22_m0.001.npz": "132f54cad6e8094fb782d88a0fea27ae312ba1bcda88f27efb303e5895ee858a",
+    "working_set/22_m0.0035.npz": "1e5bd6802d47a4b173da91c4257976238f5f7e090bfcf6a8ef38b7e1c96ffc3b",
+    "working_set/22_m0.004.npz": "68e5256ab6ca2d9a07aca9e54993af7c9ae010c4cd6531c8b5f5abdabac479e8",
+    "working_set/23_m0.001.npz": "73a2f5f2b6038745489f7e69b8ab974d30d45928fe2a3f0ece0a9302ca42cf7b",
+    "working_set/23_m0.0035.npz": "8092d31612c4a5e6621952f973507ecb4dde380ac0969e60d7d81cada344eb95",
+    "working_set/23_m0.004.npz": "842036191ac6fa97d02e4f27158782a2e755b9061f276f7bb68394401475c707",
+    "working_set/24_m0.001.npz": "b074ba6cd7f2c58f5c8e817c4591e90dd3d84d877a3292926095c3c279928979",
+    "working_set/24_m0.0035.npz": "7899a89bcb6937ca6950d813f1ec2541454a5746777cc11db1fb4b00c817a76d",
+    "working_set/24_m0.004.npz": "0eef3ce62721d5a79e177675c73e7acf4b1fd2171291588568a530a30477fda5",
+    "working_set/25_m0.001.npz": "fc12f66b27771dbbcda48f884dda511448e049960c2cf4362c6942a95f5f99e8",
+    "working_set/25_m0.0035.npz": "59e72fa726f39f894fa0964d8887fc95b38add08db11e22a7df943a40c6d4ca2",
+    "working_set/25_m0.004.npz": "9c2790dab6f90511621d9eb02b4a3aea08b142a1d1a5be70a7cf87a04e5ce20b",
+    "working_set/26_m0.001.npz": "a2e60cc7100dd9e5a9cb92c3f992461c62e80f2036a9400c2b989cb532374114",
+    "working_set/26_m0.0035.npz": "78f44461f8829cb478e6ba403cfb8ac57a687847203b66772c46fa2ba22669e2",
+    "working_set/26_m0.004.npz": "50f719cc55337b685d5edadc6efb17b5bc85b2fcc60722bbbf9fe3b2495cf8ed",
+    "working_set/27_m0.001.npz": "222822b821780701830b027493dcb6dd34be0abbdd96c40c86013ff75524cb5e",
+    "working_set/27_m0.0035.npz": "9d6547f99ade9aeac7ee2bd07e76a2248336c556732b9a57b6a6c220f722928d",
+    "working_set/27_m0.004.npz": "18b1177d111670e9912f685b3a500295bade589cbf4957e684bfe1cc17b75046",
+    "working_set/28_m0.001.npz": "44bc90b808b99223f5239833dbdcd0ed7f375753b0f0b4cf8e3cc7adb32fd30f",
+    "working_set/28_m0.0035.npz": "bea6aa0424666bff32c1450c008672d09acf8efaef7e96b166e3b7d90d87b3f7",
+    "working_set/28_m0.004.npz": "a15c54bf8d2cfe2e211e55642462fd29d2136e093ae62d7e76f503b6b500344d",
+    "working_set/29_m0.001.npz": "ba79255a2080e300db615be60e5d09ce211acb42411e1ee68097fe60da5c7d23",
+    "working_set/29_m0.0035.npz": "2002421daa8469ac5deb4d08914080ca3aaaa17bc320ec9f5cf43d5924e20686",
+    "working_set/29_m0.004.npz": "52758c31b8ce60c2a77a6b736ef3b22eecf312e93f66343601476b30f58c71ce",
+    "working_set/2_m0.001.npz": "7c14ea1be26102e0cc785f31178c6c39da9c61e112930fbc22b1eacae5157532",
+    "working_set/2_m0.0035.npz": "53fd9e149cb04c6ca820088a02f47ba5a8995e589af386d8ff31b5dc08b93cc9",
+    "working_set/2_m0.004.npz": "f5aaeafad9d0ad68f7e54f64132ae772bd8bd609e0239254a5b2b000ff393f7e",
+    "working_set/30_m0.001.npz": "a16c329a3395c45e4e9674c11ba03e6c00a4b1789b0d940c5771654d862122a4",
+    "working_set/30_m0.0035.npz": "48a1a97a143551e8ef0ff8448eda34d5788058dad0fb527e228391a8dd5200a0",
+    "working_set/30_m0.004.npz": "0eb0ebb1966ed4c718f8f959648ebcd7d8b8f7a51c42f15bb1acfeb4f50a075a",
+    "working_set/31_m0.001.npz": "999f988a8c241c266b61f5203163a39c33faa4b009a4f120126b86cb77cbd656",
+    "working_set/31_m0.0035.npz": "a9610b7c3268d997a5b68471b6b2fb2499cc382dd71d09926bd58a6dd2f89791",
+    "working_set/31_m0.004.npz": "cf9bfd43cbb26ad7cd08f475c0cbd2b1f3caeff1b28099afac3780970ba45371",
+    "working_set/32_m0.001.npz": "62258d5a8298a1891e79cd7a858dd9686dcd6cb4c07acf8f41c4baf7ff461ebe",
+    "working_set/32_m0.0035.npz": "765ef149817e41d33587d6c3914b0d8b217f709b4b5f779c124f15c28216063c",
+    "working_set/32_m0.004.npz": "797043672ddfe9ccfc06c7bfb1cc750bbe7c0460fb91f89135cd526d3d56281f",
+    "working_set/33_m0.001.npz": "e8f7334e9320c1f4646eb06d9eaa1c73b5f324f6020806bc4ba4ee6b2a5a73df",
+    "working_set/33_m0.0035.npz": "ccf61516dd099c0d47b189848fffc232f24dcda49b2be5a766e18f65def13e88",
+    "working_set/33_m0.004.npz": "b291ff86b4500405a5586f0b7d9dd75c8b594cc43cb6aa25eefa990e1ad6310c",
+    "working_set/34_m0.001.npz": "44c1201c0ae951a7a24bd9c144409775d9fb279cb2c47eb90940489c057c44ca",
+    "working_set/34_m0.0035.npz": "59012a00e9d668d6315d52eb74067f9ab948c29cf95f3c4637c21f3f8177d548",
+    "working_set/34_m0.004.npz": "ec281e5f6659b134800c0b8a5917d602bc03c15a172e70bcbc4588de258f4ba4",
+    "working_set/35_m0.001.npz": "facf744866057c5c10902579a12770bb194cfeefd3470dbee0c1acc176b6c83d",
+    "working_set/35_m0.0035.npz": "f7e5a8124a7315d78b51d3a8c5fafd92542d0d37aab97f8d836037350130815c",
+    "working_set/35_m0.004.npz": "df88c57a9815940e02e32e85bbddac05729b0787f4b31eebca990747a0fed110",
+    "working_set/36_m0.001.npz": "ac4201fbf3e06353a8f6213a137104df608f5842989d70ba27dfb3394ee4c40f",
+    "working_set/36_m0.0035.npz": "4370ccb00eedf8672eaf96f7e897c0cfd77d147a754b0d7923bc53c015739db6",
+    "working_set/36_m0.004.npz": "52ffc240321dd050efd328fe988857d2876fedde50182418388a28083b2c9d4e",
+    "working_set/37_m0.001.npz": "485239ea1ba462e47649e4637e158ecd48567b06d68a892e9ff6110e1b95d04f",
+    "working_set/37_m0.0035.npz": "d266b09ff1a768d68589a5589061fd35c66b6226a0eea9afb5fd506fab57bca6",
+    "working_set/37_m0.004.npz": "4d026696e431298e1497771ba27d210655a7f1e5346b0939026820837c58904c",
+    "working_set/38_m0.001.npz": "bda9fa65491b08efc4689092dedcf70c64619b03c5b4db8dd8ef330f0054f97a",
+    "working_set/38_m0.0035.npz": "3b39a6a235b0daa973fe697b266d73f75569307ae6040f9ec9f537f025c385b1",
+    "working_set/38_m0.004.npz": "20234d25bed5b1e4266b942cb31fc13cd59f5e1d95d1c90a0844699177feb1a0",
+    "working_set/39_m0.001.npz": "a3fd7e9b2a1d968aef9f007904254a9230e9102d274b8975e6882841d9940429",
+    "working_set/39_m0.0035.npz": "da03b73ef68e3e6501a526447798634848a6c9761307bd5697fdf1e1a1f26a8b",
+    "working_set/39_m0.004.npz": "ef0abbfb7955680a44f490397cc172c8225fb24d42a61df545dfe5dd6a6f9196",
+    "working_set/3_m0.001.npz": "013cfa02a80d0bd8dab80d5b72cb6486eb385188f1214e423ae252323d740098",
+    "working_set/3_m0.0035.npz": "ff93b3a9c51316ea645a13529ff6131c8450dfd327013ebbbeb950b08da59513",
+    "working_set/3_m0.004.npz": "1b1abbb41aa27c9dae80b9452231f9d59ee72f104defdd7d8674e88f7f9e1f43",
+    "working_set/40_m0.001.npz": "93ceee395307803c6ecc7b82f529ececf55704977a7c486eaa217581c4b10c33",
+    "working_set/40_m0.0035.npz": "682227779e41a1bb18550ae63eded8594293504a773df70bdd7d45d2fa8df299",
+    "working_set/40_m0.004.npz": "f5afb8287dbd6b8f041231d02a8eb2ba531fdc612ad5c3574b9c2e136389c6e4",
+    "working_set/4_m0.001.npz": "4f99d5d2f91229fff6ebdf6ed60f6fd0288691d9fa53cd6ddbfe06e2b9abeb6a",
+    "working_set/4_m0.0035.npz": "e3e21337c8b74fec3e286f90997ca4dee8858892333bdec6fac83eee7d9b22a1",
+    "working_set/4_m0.004.npz": "15d1612152efb8a68fc17e57a05d6546a582c662a14416c217444334bb14dad9",
+    "working_set/5_m0.001.npz": "8733b0b10a3ff3184c9c89431d122e0a7c6e7c2268c9064b7c2f56356a0b9e8e",
+    "working_set/5_m0.0035.npz": "be4b10d1d58257e133a72762b7272e3f37c5ffb87d780fb830b6e11548b13e92",
+    "working_set/5_m0.004.npz": "82760b134caacbcd0d46bf25638bfc13ac1d0a93bb61510267bbd0a902965641",
+    "working_set/6_m0.001.npz": "e15025519ce27a30820d5695d22aeb4748b6cfa1021cf0e179653d6e104cda5e",
+    "working_set/6_m0.0035.npz": "63b85e9c72239244be240d2e629acde4a9a80689ca310dd2c475c2a73e35fd91",
+    "working_set/6_m0.004.npz": "8d62caff0b1de8ae0cde8c18009df2f3dd56d2bba57a87b9d8d78fed45c25898",
+    "working_set/7_m0.001.npz": "6ee2c88d3bc43fd59b532f6dca4d81c0259c1801e0d12432c03f7ac8473107ef",
+    "working_set/7_m0.0035.npz": "a0ff61b1d3ed309f70953ad887b4bd70627400e78d80feb090b89e88db262870",
+    "working_set/7_m0.004.npz": "e5afad78767a2441562b6e07f782eadc0436e7cb03d6690ed533c78f0f80f7be",
+    "working_set/8_m0.001.npz": "b29b9adcdfce52b6dbff74134bcecb9fecd3ee8a287331f1e80a6b45d96104c9",
+    "working_set/8_m0.0035.npz": "3d86c3fe387b417999fd14a86ea32afb2c12e27a6d459c9713fd1c44263bada3",
+    "working_set/8_m0.004.npz": "aac38466a4213252aaf9323befae115393c1a0bca6cebf73610e596c1038546f",
+    "working_set/9_m0.001.npz": "87f69c002abf10cbc74997e8fce1433bc54ba16bdd2df86dae3b7ec6db0575cc",
+    "working_set/9_m0.0035.npz": "a7662cf018158b1ce7e1e2e094aeafbc2a000d65d76f3bf9ef7475da79376dc4",
+    "working_set/9_m0.004.npz": "07183032b6f002663e6c36580bc46fc748b43c51cd031e6b259ba2bb5a554a66"
+  },
+  "source_sha256": {
+    "src/train_gen.py": "dc9f3d3b7748ef4b43a97c9e1dff42ac616380438b085d12526f692083efa619",
+    "src/dataset.py": "9f5d6b3015eef8283bb7c5f853f0acfba7edfd626d2a05f36654d337d3760b85",
+    "src/aneumo.py": "89beda6ba6cf1392e8593787fa70949071ae58f35a6754faf3915210c9e1756e",
+    "src/augment.py": "cb9041f88e7cb855b90b506070a422f767e864fbe45871d31bce267ca376f2bc",
+    "src/models.py": "635adf13919b7ffdfd185f2a93dfd2f2d4675724402b7ba01146993d6055e624",
+    "src/wss.py": "5feccf50d4982838e7a8d17380c6f953098a2347970eb0819cb416ba72f94e28",
+    "scripts/run_generalization.py": "a9698b159616f5ac5fb417e27a90e232934c92d4ea77422f9e6cb41c95362f17"
+  },
+  "retrieval_baseline": {
+    "scope": "Existing 32/8 geometry split, known to share parent families. No training, test-label fitting, or clinical validation.",
+    "geometry_selection": "Symmetric mean nearest-point distance on 2500 wall points sampled without replacement after centering and RMS normalization; seed=0; select minimum among training shapes.",
+    "field_transfer": "Three nearest source wall vertices, inverse distance weights 1/(d+1e-10), same flow condition; multiply WSS by target/source known inlet-speed ratio.",
+    "metric": "Unweighted vertex-wise relative L2 per geometry/flow, arithmetic mean over 24 test samples, matching src/train_gen.py. Not surface-area-weighted.",
+    "primary_mapping": "original_coordinates",
+    "alternative_mapping": "centered_rms_coordinates, exploratory sensitivity check; not used for headline selection",
+    "matches": [
+      {
+        "test_case": "11",
+        "retrieved_train_case": "10",
+        "normalized_chamfer": 0.04925834335373202
+      },
+      {
+        "test_case": "12",
+        "retrieved_train_case": "9",
+        "normalized_chamfer": 0.05941816269572244
+      },
+      {
+        "test_case": "13",
+        "retrieved_train_case": "14",
+        "normalized_chamfer": 0.07286119918830387
+      },
+      {
+        "test_case": "16",
+        "retrieved_train_case": "10",
+        "normalized_chamfer": 0.08180579943028915
+      },
+      {
+        "test_case": "20",
+        "retrieved_train_case": "19",
+        "normalized_chamfer": 0.04215469124816541
+      },
+      {
+        "test_case": "26",
+        "retrieved_train_case": "27",
+        "normalized_chamfer": 0.047355288693017784
+      },
+      {
+        "test_case": "31",
+        "retrieved_train_case": "30",
+        "normalized_chamfer": 0.041992035232749955
+      },
+      {
+        "test_case": "40",
+        "retrieved_train_case": "39",
+        "normalized_chamfer": 0.0397565994130913
+      }
+    ],
+    "per_sample": [
+      {
+        "test_case": "11",
+        "condition_m": "0.001",
+        "retrieved_train_case": "10",
+        "inlet_speed_ratio": 1.0027104616165161,
+        "wss_relative_l2": {
+          "original_coordinates": 0.10998504534975148,
+          "centered_rms_coordinates": 0.16453369454578154
+        }
+      },
+      {
+        "test_case": "11",
+        "condition_m": "0.0035",
+        "retrieved_train_case": "10",
+        "inlet_speed_ratio": 1.0027107000350952,
+        "wss_relative_l2": {
+          "original_coordinates": 0.10050263146225609,
+          "centered_rms_coordinates": 0.17595516442499054
+        }
+      },
+      {
+        "test_case": "11",
+        "condition_m": "0.004",
+        "retrieved_train_case": "10",
+        "inlet_speed_ratio": 1.0027107000350952,
+        "wss_relative_l2": {
+          "original_coordinates": 0.1013567713669311,
+          "centered_rms_coordinates": 0.17798794290271985
+        }
+      },
+      {
+        "test_case": "12",
+        "condition_m": "0.001",
+        "retrieved_train_case": "9",
+        "inlet_speed_ratio": 0.9964785575866699,
+        "wss_relative_l2": {
+          "original_coordinates": 0.1358739368896386,
+          "centered_rms_coordinates": 0.22119276049993394
+        }
+      },
+      {
+        "test_case": "12",
+        "condition_m": "0.0035",
+        "retrieved_train_case": "9",
+        "inlet_speed_ratio": 0.9964787364006042,
+        "wss_relative_l2": {
+          "original_coordinates": 0.14366553983356695,
+          "centered_rms_coordinates": 0.19416634235647284
+        }
+      },
+      {
+        "test_case": "12",
+        "condition_m": "0.004",
+        "retrieved_train_case": "9",
+        "inlet_speed_ratio": 0.9964785575866699,
+        "wss_relative_l2": {
+          "original_coordinates": 0.14806988316413472,
+          "centered_rms_coordinates": 0.1963388222541636
+        }
+      },
+      {
+        "test_case": "13",
+        "condition_m": "0.001",
+        "retrieved_train_case": "14",
+        "inlet_speed_ratio": 1.0004305839538574,
+        "wss_relative_l2": {
+          "original_coordinates": 0.10914656203466977,
+          "centered_rms_coordinates": 0.3442782806179651
+        }
+      },
+      {
+        "test_case": "13",
+        "condition_m": "0.0035",
+        "retrieved_train_case": "14",
+        "inlet_speed_ratio": 1.0004305839538574,
+        "wss_relative_l2": {
+          "original_coordinates": 0.1613569240106961,
+          "centered_rms_coordinates": 0.37803881192838956
+        }
+      },
+      {
+        "test_case": "13",
+        "condition_m": "0.004",
+        "retrieved_train_case": "14",
+        "inlet_speed_ratio": 1.0004305839538574,
+        "wss_relative_l2": {
+          "original_coordinates": 0.1761534584735585,
+          "centered_rms_coordinates": 0.3853920338484531
+        }
+      },
+      {
+        "test_case": "16",
+        "condition_m": "0.001",
+        "retrieved_train_case": "10",
+        "inlet_speed_ratio": 1.000550627708435,
+        "wss_relative_l2": {
+          "original_coordinates": 0.15646985479560277,
+          "centered_rms_coordinates": 0.22164148825942212
+        }
+      },
+      {
+        "test_case": "16",
+        "condition_m": "0.0035",
+        "retrieved_train_case": "10",
+        "inlet_speed_ratio": 1.000550627708435,
+        "wss_relative_l2": {
+          "original_coordinates": 0.2064379237720632,
+          "centered_rms_coordinates": 0.28211707675085773
+        }
+      },
+      {
+        "test_case": "16",
+        "condition_m": "0.004",
+        "retrieved_train_case": "10",
+        "inlet_speed_ratio": 1.0005508661270142,
+        "wss_relative_l2": {
+          "original_coordinates": 0.2172730433626059,
+          "centered_rms_coordinates": 0.2927670788163561
+        }
+      },
+      {
+        "test_case": "20",
+        "condition_m": "0.001",
+        "retrieved_train_case": "19",
+        "inlet_speed_ratio": 0.9985573291778564,
+        "wss_relative_l2": {
+          "original_coordinates": 0.17065811445377657,
+          "centered_rms_coordinates": 0.22842175450454064
+        }
+      },
+      {
+        "test_case": "20",
+        "condition_m": "0.0035",
+        "retrieved_train_case": "19",
+        "inlet_speed_ratio": 0.9985573887825012,
+        "wss_relative_l2": {
+          "original_coordinates": 0.1872707470888519,
+          "centered_rms_coordinates": 0.25818992409916214
+        }
+      },
+      {
+        "test_case": "20",
+        "condition_m": "0.004",
+        "retrieved_train_case": "19",
+        "inlet_speed_ratio": 0.9985572099685669,
+        "wss_relative_l2": {
+          "original_coordinates": 0.18898435511849176,
+          "centered_rms_coordinates": 0.26056854675861013
+        }
+      },
+      {
+        "test_case": "26",
+        "condition_m": "0.001",
+        "retrieved_train_case": "27",
+        "inlet_speed_ratio": 0.9974335432052612,
+        "wss_relative_l2": {
+          "original_coordinates": 0.11783303774374541,
+          "centered_rms_coordinates": 0.23927065175940482
+        }
+      },
+      {
+        "test_case": "26",
+        "condition_m": "0.0035",
+        "retrieved_train_case": "27",
+        "inlet_speed_ratio": 0.9974334836006165,
+        "wss_relative_l2": {
+          "original_coordinates": 0.2005144944768539,
+          "centered_rms_coordinates": 0.3104718785275518
+        }
+      },
+      {
+        "test_case": "26",
+        "condition_m": "0.004",
+        "retrieved_train_case": "27",
+        "inlet_speed_ratio": 0.9974332451820374,
+        "wss_relative_l2": {
+          "original_coordinates": 0.20733102796968256,
+          "centered_rms_coordinates": 0.31700455426618124
+        }
+      },
+      {
+        "test_case": "31",
+        "condition_m": "0.001",
+        "retrieved_train_case": "30",
+        "inlet_speed_ratio": 0.9996921420097351,
+        "wss_relative_l2": {
+          "original_coordinates": 0.08577111853480407,
+          "centered_rms_coordinates": 0.1874531916945055
+        }
+      },
+      {
+        "test_case": "31",
+        "condition_m": "0.0035",
+        "retrieved_train_case": "30",
+        "inlet_speed_ratio": 0.9996923804283142,
+        "wss_relative_l2": {
+          "original_coordinates": 0.215816310894662,
+          "centered_rms_coordinates": 0.2581809615098828
+        }
+      },
+      {
+        "test_case": "31",
+        "condition_m": "0.004",
+        "retrieved_train_case": "30",
+        "inlet_speed_ratio": 0.9996923208236694,
+        "wss_relative_l2": {
+          "original_coordinates": 0.240723710992009,
+          "centered_rms_coordinates": 0.2757555547722166
+        }
+      },
+      {
+        "test_case": "40",
+        "condition_m": "0.001",
+        "retrieved_train_case": "39",
+        "inlet_speed_ratio": 1.000557541847229,
+        "wss_relative_l2": {
+          "original_coordinates": 0.06512554233729964,
+          "centered_rms_coordinates": 0.15252094967898625
+        }
+      },
+      {
+        "test_case": "40",
+        "condition_m": "0.0035",
+        "retrieved_train_case": "39",
+        "inlet_speed_ratio": 1.0005574226379395,
+        "wss_relative_l2": {
+          "original_coordinates": 0.11697423399144527,
+          "centered_rms_coordinates": 0.1664293871933678
+        }
+      },
+      {
+        "test_case": "40",
+        "condition_m": "0.004",
+        "retrieved_train_case": "39",
+        "inlet_speed_ratio": 1.0005574226379395,
+        "wss_relative_l2": {
+          "original_coordinates": 0.14983219489739194,
+          "centered_rms_coordinates": 0.18875391378420006
+        }
+      }
+    ],
+    "per_case": {
+      "11": {
+        "original_coordinates": 0.10394814939297957,
+        "centered_rms_coordinates": 0.17282560062449734
+      },
+      "12": {
+        "original_coordinates": 0.1425364532957801,
+        "centered_rms_coordinates": 0.2038993083701901
+      },
+      "13": {
+        "original_coordinates": 0.1488856481729748,
+        "centered_rms_coordinates": 0.36923637546493593
+      },
+      "16": {
+        "original_coordinates": 0.19339360731009062,
+        "centered_rms_coordinates": 0.26550854794221196
+      },
+      "20": {
+        "original_coordinates": 0.18230440555370675,
+        "centered_rms_coordinates": 0.249060075120771
+      },
+      "26": {
+        "original_coordinates": 0.17522618673009394,
+        "centered_rms_coordinates": 0.28891569485104596
+      },
+      "31": {
+        "original_coordinates": 0.1807703801404917,
+        "centered_rms_coordinates": 0.24046323599220162
+      },
+      "40": {
+        "original_coordinates": 0.11064399040871227,
+        "centered_rms_coordinates": 0.16923475021885137
+      }
+    },
+    "mean": {
+      "original_coordinates": 0.1547136026256037,
+      "centered_rms_coordinates": 0.2448929485730882
+    },
+    "matching_local_neural_comparison": {
+      "path": "runs/gen_rep_pesdf_full/result.json",
+      "reported_test_wss_relative_l2": 0.1598574509844184,
+      "caveat": "Same nominal 32/8 split from run logs; model not reevaluated. Its checkpoint is not locally present. This is an exploratory comparison, not a new locked benchmark."
+    }
+  },
+  "jitter_check": {
+    "sample": "1_m0.0035",
+    "jitter_frac": 0.5,
+    "formula": "jitter_frac * norm(ptp(interior_xyz)) / n_interior**(1/3)",
+    "sigma_mm": 0.25882288813591003,
+    "distance_to_wall_quantiles": [
+      0,
+      0.1,
+      0.16666666666666666,
+      0.5,
+      1
+    ],
+    "distance_to_wall_quantile_values_mm": [
+      0.0,
+      0.012706549046393225,
+      0.029012329836700254,
+      0.16312905727998736,
+      1.8439560339195242
+    ],
+    "caveat": "This measures the unrotated sample. The actual pre-jitter rotation can change its axis-aligned bounding box and jitter scale."
+  },
+  "m_viscosity_checks": [
+    {
+      "case": 1,
+      "m": 0.001,
+      "inlet_speed_m_per_s": 0.12440752983093262,
+      "Re": 117.63095644711144,
+      "diameter_using_fixed_viscosity_mm": 3.1220304912744825,
+      "diameter_using_current_train_gen_formula_mm": 0.8920087117927092,
+      "correct_kinematic_viscosity_m2_per_s": 3.30188679245283e-06,
+      "current_train_gen_kinematic_viscosity_m2_per_s": 9.433962264150943e-07
+    },
+    {
+      "case": 1,
+      "m": 0.0035,
+      "inlet_speed_m_per_s": 0.43542638421058655,
+      "Re": 411.7083570164216,
+      "diameter_using_fixed_viscosity_mm": 3.1220303492622516,
+      "diameter_using_current_train_gen_formula_mm": 3.1220303492622516,
+      "correct_kinematic_viscosity_m2_per_s": 3.30188679245283e-06,
+      "current_train_gen_kinematic_viscosity_m2_per_s": 3.30188679245283e-06
+    },
+    {
+      "case": 1,
+      "m": 0.004,
+      "inlet_speed_m_per_s": 0.49763011932373047,
+      "Re": 470.523819687339,
+      "diameter_using_fixed_viscosity_mm": 3.1220304507922787,
+      "diameter_using_current_train_gen_formula_mm": 3.5680348009054614,
+      "correct_kinematic_viscosity_m2_per_s": 3.30188679245283e-06,
+      "current_train_gen_kinematic_viscosity_m2_per_s": 3.7735849056603773e-06
+    }
+  ],
+  "m_viscosity_interpretation": "Under this repository's documented fixed dynamic viscosity, current train_gen.py uses the flow parameter m as viscosity for residuals and inferred diameter. Resolve against source CFD provenance before retraining physics experiments.",
+  "local_run_results": [
+    {
+      "path": "runs/gen_cap_big_n8/result.json",
+      "sha256": "17117043b826383f65e6e10f30c1fdbd543f11357ee051f8c79367a50e41ab41",
+      "checkpoint_present": false,
+      "result": {
+        "params": 11673013,
+        "wall_s": 4873.118527412415,
+        "train": {
+          "vel": 0.2920900086561839,
+          "p": 0.28863056500752765,
+          "wss": 0.14296113327145576,
+          "vel_by_dist": [
+            1.3824198842048645,
+            0.44219595193862915,
+            0.35045402745405835,
+            0.367912620306015,
+            0.30209024747212726,
+            0.14706548551718393
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.9013226131598154,
+          "p": 0.7692136925955614,
+          "wss": 0.7549997276316086,
+          "vel_by_dist": [
+            4.316958998640378,
+            1.6693714931607246,
+            1.147301418085893,
+            0.9177699809273084,
+            0.7868583065768083,
+            0.6825433267901341
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 50000,
+        "peak_vram_gb": 7.480932864
+      }
+    },
+    {
+      "path": "runs/gen_cap_h384_n8/result.json",
+      "sha256": "d34505920fd17756daefa2197466dfa046288e8552231778c39c21e47a1e0965",
+      "checkpoint_present": false,
+      "result": {
+        "params": 5524429,
+        "wall_s": 2853.8390226364136,
+        "train": {
+          "vel": 0.1035609704752763,
+          "p": 0.12305898281435172,
+          "wss": 0.03126844515403112,
+          "vel_by_dist": [
+            0.27380406608184177,
+            0.11450185254216194,
+            0.08904374515016873,
+            0.15594169373313585,
+            0.12449665802220504,
+            0.044129555424054466
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.8091952341298262,
+          "p": 0.6396457056204478,
+          "wss": 0.7484226959447066,
+          "vel_by_dist": [
+            3.5501123815774918,
+            1.4100320773820083,
+            0.9884553104639053,
+            0.8561524674296379,
+            0.7371179517358541,
+            0.6070008743554354
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 50000,
+        "peak_vram_gb": 4.566739968
+      }
+    },
+    {
+      "path": "runs/gen_deeponet_base/result.json",
+      "sha256": "68b1e1dfd6d37edf4d965d89974d3fb305be730c04597699cb4e3f620836bfef",
+      "checkpoint_present": false,
+      "result": {
+        "params": 447925,
+        "wall_s": 453.6115155220032,
+        "train": {
+          "vel": 0.3703734676043193,
+          "p": 0.3144366145133972,
+          "wss": 0.21627410252888998,
+          "vel_by_dist": [
+            1.3893591960271199,
+            0.5518400569756826,
+            0.4506359746058782,
+            0.4307046631971995,
+            0.37058280408382416,
+            0.2560061762730281
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.3711573506395022,
+          "p": 0.3125050477683544,
+          "wss": 0.20026789605617523,
+          "vel_by_dist": [
+            1.5297458916902542,
+            0.49751585101087886,
+            0.3817304770151774,
+            0.41136101509133977,
+            0.36168479546904564,
+            0.2958333622664213
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 60000,
+        "peak_vram_gb": 0.864197632
+      }
+    },
+    {
+      "path": "runs/gen_deeponet_base_c/result.json",
+      "sha256": "742e6b4d9a383506e00d67d9908c6bc980304d3e745a5d5b3aa865c6309dd181",
+      "checkpoint_present": false,
+      "result": {
+        "params": 447925,
+        "wall_s": 448.4499042034149,
+        "train": {
+          "vel": 0.36787672837575275,
+          "p": 0.31579454243183136,
+          "wss": 0.21291669954856238,
+          "vel_by_dist": [
+            1.358372648557027,
+            0.5417587260405222,
+            0.440680851538976,
+            0.43043678005536395,
+            0.370256632566452,
+            0.25502970814704895
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.37030190726121265,
+          "p": 0.30990439963837463,
+          "wss": 0.19602042995393276,
+          "vel_by_dist": [
+            1.508641004562378,
+            0.49575110152363777,
+            0.37745734055836994,
+            0.41261784732341766,
+            0.36188605055212975,
+            0.29448364675045013
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 60000,
+        "peak_vram_gb": 0.864318464
+      }
+    },
+    {
+      "path": "runs/gen_g_512_scaled/result.json",
+      "sha256": "264b08a3cceb8b8693b780655496bdfa9411fdec2db966eac46c412435d1bd61",
+      "checkpoint_present": false,
+      "result": {
+        "params": 11789557,
+        "wall_s": 15054.778849840164,
+        "train": {
+          "vel": 0.0991455689072609,
+          "p": 0.16419095546007156,
+          "wss": 0.06677680090069771,
+          "vel_by_dist": [
+            0.243520920475324,
+            0.10968590031067531,
+            0.09926357492804527,
+            0.1339953877031803,
+            0.10221708131333192,
+            0.07480038081606229
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.2065311117718617,
+          "p": 0.2625190193454425,
+          "wss": 0.157247562892735,
+          "vel_by_dist": [
+            0.3115381555010875,
+            0.20319533503303924,
+            0.20935186743736267,
+            0.2564238868653774,
+            0.22230172622948885,
+            0.15472717583179474
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 150000,
+        "peak_vram_gb": 7.848178176
+      }
+    },
+    {
+      "path": "runs/gen_g_pesdf_aug/result.json",
+      "sha256": "47ee2499e0641e8d572e350d0476526315dea5c1fe32eb8cdf694421ba1b3a6c",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2527437,
+        "wall_s": 5197.462350130081,
+        "train": {
+          "vel": 0.9999809563159943,
+          "p": 0.5997040271759033,
+          "wss": 0.5996513764063517,
+          "vel_by_dist": [
+            1.000611037015915,
+            0.999646802743276,
+            0.9997398356596628,
+            0.9998855888843536,
+            0.9999570647875468,
+            1.0000008642673492
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.999928260842959,
+          "p": 0.5514342995981375,
+          "wss": 0.7328837191065153,
+          "vel_by_dist": [
+            0.9999152173598608,
+            0.9996953631440798,
+            0.9998029122749964,
+            0.9998553966482481,
+            0.9999261374274889,
+            0.999968945980072
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 80000,
+        "peak_vram_gb": 3.455728128
+      }
+    },
+    {
+      "path": "runs/gen_g_pesdf_aug_full120/result.json",
+      "sha256": "757390184c5ecb94790cc5d1d5062ca3573ec96aef5027556a726afd95fc44f5",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2527437,
+        "wall_s": 6568.279180526733,
+        "train": {
+          "vel": 1.002900759379069,
+          "p": 1.8213950594266255,
+          "wss": 0.777308722337087,
+          "vel_by_dist": [
+            1.0105292995770772,
+            1.0049201051394145,
+            1.0029428799947102,
+            1.0024515390396118,
+            1.0026367704073589,
+            1.0031915108362834
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 1.0002477740248044,
+          "p": 1.8687482252717018,
+          "wss": 1.1129970078667004,
+          "vel_by_dist": [
+            1.0058412378033001,
+            1.0012594734628995,
+            1.0005936026573181,
+            1.0003645022710164,
+            1.0001499156157176,
+            1.0000618994235992
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 100000,
+        "peak_vram_gb": 3.602311168
+      }
+    },
+    {
+      "path": "runs/gen_g_pesdf_aug_unorm/result.json",
+      "sha256": "9609fb87a340c6a78868bed9788b7b2fa44ba513e07ad0dda83e70f1576f527f",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2527437,
+        "wall_s": 5145.315479040146,
+        "train": {
+          "vel": 0.9981225430965424,
+          "p": 2.4416911204655967,
+          "wss": 0.8557570477326711,
+          "vel_by_dist": [
+            0.9991898437341055,
+            0.9987980127334595,
+            0.9991603394349416,
+            0.9989138841629028,
+            0.9982522428035736,
+            0.9972469011942545
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 1.000346024831136,
+          "p": 1.9678930416703224,
+          "wss": 1.0856527412931125,
+          "vel_by_dist": [
+            1.0061948398749034,
+            1.0014150440692902,
+            1.000592517356078,
+            1.0004100327690442,
+            1.000228427350521,
+            1.000191127260526
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 80000,
+        "peak_vram_gb": 3.602311168
+      }
+    },
+    {
+      "path": "runs/gen_g_pesdf_full120/result.json",
+      "sha256": "cdfbb9a9f35ffe98e4df62ac2d5df7915cccddedd982570b9f950ce89f385422",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2527437,
+        "wall_s": 7390.863657712936,
+        "train": {
+          "vel": 0.2288597673177719,
+          "p": 0.3073061754306157,
+          "wss": 0.12280362968643506,
+          "vel_by_dist": [
+            0.483587051431338,
+            0.2730567008256912,
+            0.2351722146073977,
+            0.316069816549619,
+            0.26003273328145343,
+            0.12602549294630686
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.26861145968238515,
+          "p": 0.2997485150893529,
+          "wss": 0.18112802257140478,
+          "vel_by_dist": [
+            0.507137767970562,
+            0.2895339870204528,
+            0.2814536150544882,
+            0.34248358259598416,
+            0.28904655886193115,
+            0.18437959719449282
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 100000,
+        "peak_vram_gb": 3.602311168
+      }
+    },
+    {
+      "path": "runs/gen_g_pesdf_h384_full120/result.json",
+      "sha256": "3663640246fb58e25a30621db615bdb5025bd850c4adf2c37edc2ed0af37bf0e",
+      "checkpoint_present": false,
+      "result": {
+        "params": 5621197,
+        "wall_s": 11793.416464328766,
+        "train": {
+          "vel": 0.17570932706197104,
+          "p": 0.23514071851968765,
+          "wss": 0.09850853929917018,
+          "vel_by_dist": [
+            0.4094218313694,
+            0.20213795204957327,
+            0.18247478206952414,
+            0.24638007084528604,
+            0.1882105196515719,
+            0.10961129392186801
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.23454652292033037,
+          "p": 0.2552666657914718,
+          "wss": 0.15938884889086088,
+          "vel_by_dist": [
+            0.4434533230960369,
+            0.24142896508177122,
+            0.23724830647309622,
+            0.29807371584077674,
+            0.25124639986703795,
+            0.16835212086637816
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 150000,
+        "peak_vram_gb": 5.154722816
+      }
+    },
+    {
+      "path": "runs/gen_g_pesdf_h512L6_warm/result.json",
+      "sha256": "a099958ff31fc126ed30be001b830db61e93edbd459019ea0b4b3dcddc610868",
+      "checkpoint_present": false,
+      "result": {
+        "params": 11789557,
+        "wall_s": 19540.58761382103,
+        "train": {
+          "vel": 0.05466827439765135,
+          "p": 0.098186194896698,
+          "wss": 0.03733048401772976,
+          "vel_by_dist": [
+            0.1574683114886284,
+            0.06660112055639426,
+            0.05622494500130415,
+            0.06836025913556416,
+            0.05160180603464445,
+            0.04768213753898939
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.19470321480184793,
+          "p": 0.25790570117533207,
+          "wss": 0.14118212896088758,
+          "vel_by_dist": [
+            0.25684942801793414,
+            0.18126210166762272,
+            0.1974684875458479,
+            0.24209647874037424,
+            0.20742809462050596,
+            0.14880402168879905
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 200000,
+        "peak_vram_gb": 7.848068608
+      }
+    },
+    {
+      "path": "runs/gen_g_pesdf_h512_full120/result.json",
+      "sha256": "ffaf2886efc3b12460d2b2a7ba7563667ff69976639f47be4cc872cfb0c81886",
+      "checkpoint_present": false,
+      "result": {
+        "params": 11789557,
+        "wall_s": 18437.10591483116,
+        "train": {
+          "vel": 0.880781501531601,
+          "p": 0.6154442230860392,
+          "wss": 0.6078864137331644,
+          "vel_by_dist": [
+            2.8476519187291465,
+            1.2277786135673523,
+            0.9735198616981506,
+            0.8791697919368744,
+            0.8430196245511373,
+            0.8087309797604879
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.8807573864857355,
+          "p": 0.5918230563402176,
+          "wss": 0.6428051789601644,
+          "vel_by_dist": [
+            2.7656263013680777,
+            1.1300869509577751,
+            0.9206911524136862,
+            0.8686802933613459,
+            0.8495741312702497,
+            0.8283678914109865
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 200000,
+        "peak_vram_gb": 7.848068608
+      }
+    },
+    {
+      "path": "runs/gen_g_pesdf_h512_warm/result.json",
+      "sha256": "5bfd5eee3f7d1dc6c7b3d14a933c77cd79cdb975859cee91b6bcef296760d7d8",
+      "checkpoint_present": false,
+      "result": {
+        "params": 9935053,
+        "wall_s": 17474.47232055664,
+        "train": {
+          "vel": 0.06439824899037679,
+          "p": 0.11234986037015915,
+          "wss": 0.04048942277828852,
+          "vel_by_dist": [
+            0.18087798357009888,
+            0.07411095996697743,
+            0.06722490737835567,
+            0.08134147586921851,
+            0.06225548995037874,
+            0.054258630300561585
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.1986128150795897,
+          "p": 0.26341444191833335,
+          "wss": 0.1383426908093194,
+          "vel_by_dist": [
+            0.27653590341409046,
+            0.18727966801573834,
+            0.19947575808813175,
+            0.24875323536495367,
+            0.21512917273988327,
+            0.1448263836403688
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 200000,
+        "peak_vram_gb": 6.683173888
+      }
+    },
+    {
+      "path": "runs/gen_g_pesdf_unorm/result.json",
+      "sha256": "a658ada4b99828ed25f84bb153058edda6a332ab076cf191cf7c0fb24b39c855",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2527437,
+        "wall_s": 6117.253308773041,
+        "train": {
+          "vel": 0.6405048668384552,
+          "p": 0.4094211757183075,
+          "wss": 0.07070940112074216,
+          "vel_by_dist": [
+            3.1148010889689126,
+            1.0088365972042084,
+            0.7153140405813853,
+            0.6071836054325104,
+            0.5806217094262441,
+            0.5557609448830286
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.5810911630590757,
+          "p": 0.33266209810972214,
+          "wss": 0.17714709353943667,
+          "vel_by_dist": [
+            2.9808809657891593,
+            0.8857939889033636,
+            0.6295929501454035,
+            0.5650564953684807,
+            0.5219590676327547,
+            0.4924090926845868
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 80000,
+        "peak_vram_gb": 3.602311168
+      }
+    },
+    {
+      "path": "runs/gen_osweep_n2/result.json",
+      "sha256": "5d63c29b6b8dbeedeb66b046384e5a0216c62c68fd87e72d28a070f8f02f0048",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2462925,
+        "wall_s": 1050.6882753372192,
+        "train": {
+          "vel": 0.09581684445341428,
+          "p": 0.12287488641838233,
+          "wss": 0.030248431488871574,
+          "vel_by_dist": [
+            0.2826867252588272,
+            0.11702693874637286,
+            0.08880812985201676,
+            0.14026346802711487,
+            0.11616490532954533,
+            0.041999081460138164
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 1.0602804099520047,
+          "p": 1.8357434446612995,
+          "wss": 0.9229411420722803,
+          "vel_by_dist": [
+            5.157159825166066,
+            2.0246713707844415,
+            1.3710861255725224,
+            1.0731579512357712,
+            0.9151897157231966,
+            0.8096042399605116
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 25000,
+        "peak_vram_gb": 3.041258496
+      }
+    },
+    {
+      "path": "runs/gen_osweep_n4/result.json",
+      "sha256": "f63eaaeba26de1d73bd58c1b45fd7031916bf3acd40cbb63ca35c063ac269a7d",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2462925,
+        "wall_s": 1456.47718334198,
+        "train": {
+          "vel": 0.10763379683097203,
+          "p": 0.1301076536377271,
+          "wss": 0.03343824731806914,
+          "vel_by_dist": [
+            0.30328550189733505,
+            0.1282960263391336,
+            0.09913972578942776,
+            0.16092228144407272,
+            0.1266041168322166,
+            0.04831869155168533
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.8790327459573746,
+          "p": 0.6992610084513823,
+          "wss": 0.8362510167062283,
+          "vel_by_dist": [
+            4.0111324936151505,
+            1.5557817394534748,
+            1.0891644457976024,
+            0.9176630626122156,
+            0.7909476471443971,
+            0.6655999794602394
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 35000,
+        "peak_vram_gb": 3.078433792
+      }
+    },
+    {
+      "path": "runs/gen_osweep_n8/result.json",
+      "sha256": "0801b4ae03d275a4b71fbc33985622c5bac44f3ba47d3d9bdd3be600109d12ba",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2462925,
+        "wall_s": 2077.361083507538,
+        "train": {
+          "vel": 0.11418623725573222,
+          "p": 0.13580662508805594,
+          "wss": 0.034510766776899494,
+          "vel_by_dist": [
+            0.31281735996405285,
+            0.13096011181672415,
+            0.1062541442612807,
+            0.17126586909095445,
+            0.13469046354293823,
+            0.04853142177065214
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.7744311292966207,
+          "p": 0.8862797319889069,
+          "wss": 0.6929194039354721,
+          "vel_by_dist": [
+            3.287038341164589,
+            1.3184709834555786,
+            0.94065027932326,
+            0.8199954020480315,
+            0.7093393101046482,
+            0.5904118303830425
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 50000,
+        "peak_vram_gb": 3.177080832
+      }
+    },
+    {
+      "path": "runs/gen_rep_pe_n8/result.json",
+      "sha256": "db52771f1e2faab5f57a215982ded24784f265a2774023000c26ca1cf55b6da4",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2526925,
+        "wall_s": 2141.140823841095,
+        "train": {
+          "vel": 0.06386597144107024,
+          "p": 0.08347693023582299,
+          "wss": 0.02231602797595163,
+          "vel_by_dist": [
+            0.19847216829657555,
+            0.08054904888073604,
+            0.060227335430681705,
+            0.09589044439295928,
+            0.06916782663514216,
+            0.0348434184367458
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.8281965864201387,
+          "p": 0.565230612953504,
+          "wss": 0.5678454637527466,
+          "vel_by_dist": [
+            2.711919844150543,
+            1.2145847131808598,
+            0.9237617825468382,
+            0.8410043579836687,
+            0.783587126682202,
+            0.7056772491584221
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 50000,
+        "peak_vram_gb": 3.199110144
+      }
+    },
+    {
+      "path": "runs/gen_rep_pesdf_full/result.json",
+      "sha256": "4a2a242d117160078b91708e67c52f3e5dc1f80b10d3d00317bf0651089e60ba",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2527437,
+        "wall_s": 6321.325670957565,
+        "train": {
+          "vel": 0.07021753676235676,
+          "p": 0.07710835834344228,
+          "wss": 0.04204633645713329,
+          "vel_by_dist": [
+            0.2178379346927007,
+            0.08776807226240635,
+            0.0687586007018884,
+            0.08890389278531075,
+            0.07017298601567745,
+            0.057245466858148575
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.21604700634876886,
+          "p": 0.26914885950585204,
+          "wss": 0.1598574509844184,
+          "vel_by_dist": [
+            0.33413153886795044,
+            0.21377421729266644,
+            0.22665641518930593,
+            0.2705500517040491,
+            0.22948302825291952,
+            0.15935249719768763
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 80000,
+        "peak_vram_gb": 3.455728128
+      }
+    },
+    {
+      "path": "runs/gen_rep_pesdf_n8/result.json",
+      "sha256": "58db9846ecfb3e8aa9e60293c990974a2666672c5dc7faeed077a8964087b7d8",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2527437,
+        "wall_s": 4102.679643630981,
+        "train": {
+          "vel": 0.05882357185085615,
+          "p": 0.06239255300412575,
+          "wss": 0.021121358033269644,
+          "vel_by_dist": [
+            0.13998370617628098,
+            0.05892708090444406,
+            0.04855950797597567,
+            0.08912479349722464,
+            0.06772102601826191,
+            0.03171030959735314
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.8019547698398432,
+          "p": 0.5576289941867193,
+          "wss": 0.5472553186118603,
+          "vel_by_dist": [
+            0.9387953579425812,
+            0.8238848720987638,
+            0.8211707100272179,
+            0.8404368087649345,
+            0.7920353474716345,
+            0.7668089761088291
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 50000,
+        "peak_vram_gb": 3.19961088
+      }
+    },
+    {
+      "path": "runs/gen_rep_sdf_n8/result.json",
+      "sha256": "0de4a82da97cfbc4a4ab1e05fb93c2d81068d0009358252b3c0b0431476afa68",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2463437,
+        "wall_s": 4106.549255609512,
+        "train": {
+          "vel": 0.04388024906317393,
+          "p": 0.04336596420034766,
+          "wss": 0.026984645053744316,
+          "vel_by_dist": [
+            0.1162878933052222,
+            0.053429062167803444,
+            0.04475416708737612,
+            0.056156811925272145,
+            0.041395328007638454,
+            0.03729550230006377
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.8076111779858669,
+          "p": 0.8191242019335429,
+          "wss": 0.6958810047556957,
+          "vel_by_dist": [
+            0.9512792689104875,
+            0.8386291911204656,
+            0.8217911155273517,
+            0.8445945171018442,
+            0.8155448039372762,
+            0.7681743549183011
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 50000,
+        "peak_vram_gb": 3.177416704
+      }
+    },
+    {
+      "path": "runs/gen_s_sweep_1k/result.json",
+      "sha256": "b2e86c03688114917c0ab4fb114f562e225f554a42be629e55bb045ab2a61032",
+      "checkpoint_present": false,
+      "result": {
+        "params": 11789557,
+        "wall_s": 6954.89152097702,
+        "train": {
+          "vel": 0.15749663611253104,
+          "p": 0.22961538036664328,
+          "wss": 0.08606954415639241,
+          "vel_by_dist": [
+            0.34580816825230914,
+            0.1585653362174829,
+            0.14919303357601166,
+            0.22230184823274612,
+            0.18017038454612097,
+            0.09296966592470805
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.22928822971880436,
+          "p": 0.265547380472223,
+          "wss": 0.16501239407807589,
+          "vel_by_dist": [
+            0.3718228011081616,
+            0.2221613066891829,
+            0.22777875481794277,
+            0.2902789314587911,
+            0.25316642100612324,
+            0.16122786855945984
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 70000,
+        "peak_vram_gb": 7.848178176
+      }
+    },
+    {
+      "path": "runs/gen_s_sweep_2k/result.json",
+      "sha256": "c2c57f052be93dd580d0dbfc5587b58618754f0df2a7adfb47f42b9caf131281",
+      "checkpoint_present": false,
+      "result": {
+        "params": 11789557,
+        "wall_s": 6947.948338508606,
+        "train": {
+          "vel": 0.15749663611253104,
+          "p": 0.22961538036664328,
+          "wss": 0.08606954415639241,
+          "vel_by_dist": [
+            0.34580816825230914,
+            0.1585653362174829,
+            0.14919303357601166,
+            0.22230184823274612,
+            0.18017038454612097,
+            0.09296966592470805
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.22928822971880436,
+          "p": 0.265547380472223,
+          "wss": 0.16501239407807589,
+          "vel_by_dist": [
+            0.3718228011081616,
+            0.2221613066891829,
+            0.22777875481794277,
+            0.2902789314587911,
+            0.25316642100612324,
+            0.16122786855945984
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 70000,
+        "peak_vram_gb": 7.848178176
+      }
+    },
+    {
+      "path": "runs/gen_s_sweep_500/result.json",
+      "sha256": "2d0ec289f8e06c3ce4b7c7e16ee7b81eced545e18b30923ce49db43de5b59459",
+      "checkpoint_present": false,
+      "result": {
+        "params": 11789557,
+        "wall_s": 6961.9520807266235,
+        "train": {
+          "vel": 0.15749663611253104,
+          "p": 0.22961538036664328,
+          "wss": 0.08606954415639241,
+          "vel_by_dist": [
+            0.34580816825230914,
+            0.1585653362174829,
+            0.14919303357601166,
+            0.22230184823274612,
+            0.18017038454612097,
+            0.09296966592470805
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.22928822971880436,
+          "p": 0.265547380472223,
+          "wss": 0.16501239407807589,
+          "vel_by_dist": [
+            0.3718228011081616,
+            0.2221613066891829,
+            0.22777875481794277,
+            0.2902789314587911,
+            0.25316642100612324,
+            0.16122786855945984
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 70000,
+        "peak_vram_gb": 7.848178176
+      }
+    },
+    {
+      "path": "runs/gen_smoke_diag/result.json",
+      "sha256": "0f04774e1a6ace0fb7e5f2498c8af9cc767faccbe2c38105107483f6e350cfb8",
+      "checkpoint_present": true,
+      "result": {
+        "params": 386125,
+        "wall_s": 38.80015778541565,
+        "train": {
+          "vel": 0.9548395077387491,
+          "p": 2.071516513824463,
+          "wss": 1.4297859966754913,
+          "vel_by_dist": [
+            3.543574571609497,
+            1.6254612505435944,
+            1.1830931305885315,
+            0.9511828521887461,
+            0.8567019601662954,
+            0.7947911818822225
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 1.1863467569152515,
+          "p": 1.8293757264812787,
+          "wss": 1.6979088137547176,
+          "vel_by_dist": [
+            4.5394433587789536,
+            1.971261630455653,
+            1.4098356912533443,
+            1.1747354194521904,
+            1.072284422814846,
+            1.0413125877579053
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 3,
+        "peak_vram_gb": null
+      }
+    },
+    {
+      "path": "runs/gen_smoke_fnorm/result.json",
+      "sha256": "2b60d60fd0633d61230a553f914310df5d7a5d6fad48e49296a806a2d850dee8",
+      "checkpoint_present": true,
+      "result": {
+        "params": 2527437,
+        "wall_s": 124.8645703792572,
+        "train": {
+          "vel": 0.9990685780843099,
+          "p": 0.7259079217910767,
+          "wss": 0.7897921005884806,
+          "vel_by_dist": [
+            1.455363353093465,
+            1.0719399054845173,
+            1.0181004007657368,
+            0.9987260202566782,
+            0.991102526585261,
+            0.9890679319699606
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 1.0133645286162694,
+          "p": 0.74109764645497,
+          "wss": 0.8215796649456024,
+          "vel_by_dist": [
+            1.5625963260730107,
+            1.0885761231184006,
+            1.0257115811109543,
+            1.0084099769592285,
+            1.0057059700290363,
+            1.0061010395487149
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 3,
+        "peak_vram_gb": null
+      }
+    },
+    {
+      "path": "runs/gen_smoke_frame/result.json",
+      "sha256": "f6922e17806bd4cd697e400306477297ebbd8035bade102f75abe24f5e424605",
+      "checkpoint_present": true,
+      "result": {
+        "params": 68517,
+        "wall_s": 6.939783573150635,
+        "train": {
+          "vel": 0.9197548528512319,
+          "p": 1.3914544582366943,
+          "wss": 0.874382088581721,
+          "vel_by_dist": [
+            2.7361984650293985,
+            1.3409349222977955,
+            1.0556128919124603,
+            0.8920919895172119,
+            0.8496706485748291,
+            0.849627822637558
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 1.107183960576852,
+          "p": 1.502772758404414,
+          "wss": 0.9649324292937914,
+          "vel_by_dist": [
+            3.5388350039720535,
+            1.65961621205012,
+            1.2677396436532338,
+            1.0956291034817696,
+            1.0293062676986058,
+            1.0121312662959099
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 2,
+        "peak_vram_gb": null
+      }
+    },
+    {
+      "path": "runs/gen_smoke_pe/result.json",
+      "sha256": "1c85a1b977d25f1baceb5ac5b753a38ad564a0f81bbcee50d066113ac0b7f0ec",
+      "checkpoint_present": true,
+      "result": {
+        "params": 2527437,
+        "wall_s": 98.1373360157013,
+        "train": {
+          "vel": 1.2896819313367207,
+          "p": 2.888526121775309,
+          "wss": 1.4457112749417622,
+          "vel_by_dist": [
+            5.696105698744456,
+            2.5225263436635337,
+            1.7390695412953694,
+            1.30796151359876,
+            1.1299327313899994,
+            1.0041472713152568
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 1.573839435974757,
+          "p": 2.5485333700974784,
+          "wss": 1.699406586587429,
+          "vel_by_dist": [
+            7.401443511247635,
+            3.0457716981569924,
+            2.029444992542267,
+            1.575258692105611,
+            1.363193579018116,
+            1.2692975476384163
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 2,
+        "peak_vram_gb": null
+      }
+    },
+    {
+      "path": "runs/gen_smoke_warm/result.json",
+      "sha256": "c075449a5897604c69bc7522ec45191c3da15958be52c65bfdf1594ef845e74f",
+      "checkpoint_present": true,
+      "result": {
+        "params": 653773,
+        "wall_s": 33.05589437484741,
+        "train": {
+          "vel": 0.9989672005176544,
+          "p": 1.825050373872121,
+          "wss": 1.1168369054794312,
+          "vel_by_dist": [
+            3.2913410464922586,
+            1.578564723332723,
+            1.1925799647967021,
+            1.0042977929115295,
+            0.933534969886144,
+            0.8786929051081339
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 1.2114117244879405,
+          "p": 1.583779126405716,
+          "wss": 1.3323587377866108,
+          "vel_by_dist": [
+            4.275841861963272,
+            1.9267692863941193,
+            1.4158955365419388,
+            1.204580542941888,
+            1.11757197479407,
+            1.0853036666909854
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 8,
+        "peak_vram_gb": null
+      }
+    },
+    {
+      "path": "runs/gen_transolver_aug/result.json",
+      "sha256": "7ecee594d181260f83edd1636ea2e20faa3fbcbcb1f6a9642d313e5a36fcc693",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2462925,
+        "wall_s": 3329.497478723526,
+        "train": {
+          "vel": 0.9225354492664337,
+          "p": 0.6036092340946198,
+          "wss": 0.546660840511322,
+          "vel_by_dist": [
+            2.0678439140319824,
+            1.0122078955173492,
+            0.9415048460165659,
+            0.9136178890864054,
+            0.9075636068979899,
+            0.9090171456336975
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.9298453430334727,
+          "p": 0.49078410242994625,
+          "wss": 0.588594276458025,
+          "vel_by_dist": [
+            2.6730535427729287,
+            1.1623371640841167,
+            0.9748260006308556,
+            0.9199582263827324,
+            0.8972656801342964,
+            0.8881715387105942
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 80000,
+        "peak_vram_gb": 3.431427072
+      }
+    },
+    {
+      "path": "runs/gen_transolver_aug_c/result.json",
+      "sha256": "7db61227a36efac6d9539e4d9577c4ced7cc54a4c1cd790e2cdfa3900296b370",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2462925,
+        "wall_s": 3298.3281857967377,
+        "train": {
+          "vel": 1.0009913841883342,
+          "p": 0.6008147696654002,
+          "wss": 0.5943085253238678,
+          "vel_by_dist": [
+            1.0439166029294331,
+            1.0096371074517567,
+            1.003599872191747,
+            1.001204013824463,
+            1.0002997716267903,
+            0.9987029433250427
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.9816675757368406,
+          "p": 0.520148828625679,
+          "wss": 0.73152328034242,
+          "vel_by_dist": [
+            1.1393746087948482,
+            0.997323195139567,
+            0.9880438099304835,
+            0.9841109737753868,
+            0.9787634263435999,
+            0.9748374794920286
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 80000,
+        "peak_vram_gb": 3.431547904
+      }
+    },
+    {
+      "path": "runs/gen_transolver_aug_long/result.json",
+      "sha256": "b20563563c33d4f0b92f807a5e8f208d7c2311a389b13a6ba40b984c001c0369",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2462925,
+        "wall_s": 6143.42501950264,
+        "train": {
+          "vel": 0.9833431939284006,
+          "p": 0.6374924182891846,
+          "wss": 0.6149084369341532,
+          "vel_by_dist": [
+            1.2579486171404521,
+            1.0289025505383809,
+            1.0051396290461223,
+            0.9928153355916342,
+            0.981573204199473,
+            0.9684571822484335
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.9575578222672144,
+          "p": 0.5414986486236254,
+          "wss": 0.6604825742542744,
+          "vel_by_dist": [
+            1.9822042683760326,
+            1.1079127465685208,
+            0.9992536952098211,
+            0.9633449837565422,
+            0.9399376188715299,
+            0.9203178013364474
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 150000,
+        "peak_vram_gb": 3.431427072
+      }
+    },
+    {
+      "path": "runs/gen_transolver_aug_s10k/result.json",
+      "sha256": "ee25c5c36c215e551fcea265ddb54cce7b7e2ff7478e54b117c981637d9358fa",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2462925,
+        "wall_s": 2278.797155380249,
+        "train": {
+          "vel": 0.9553760389486948,
+          "p": 0.572203516960144,
+          "wss": 0.5902111828327179,
+          "vel_by_dist": [
+            1.7482377489407857,
+            1.0415294071038563,
+            0.9837964177131653,
+            0.9585914413134257,
+            0.9470131893952688,
+            0.9377615451812744
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.9427530442674955,
+          "p": 0.5046357909838358,
+          "wss": 0.607743381212155,
+          "vel_by_dist": [
+            2.204596315821012,
+            1.095254582663377,
+            0.97576371828715,
+            0.9412844652930895,
+            0.9222776542107264,
+            0.9080023914575577
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 80000,
+        "peak_vram_gb": 1.90320128
+      }
+    },
+    {
+      "path": "runs/gen_transolver_base/result.json",
+      "sha256": "ee64cba240cf4de1190dee7548d51c46bd2481a7e0f7c494447a7fa8821e3982",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2462925,
+        "wall_s": 3307.8823812007904,
+        "train": {
+          "vel": 0.38450632492701214,
+          "p": 0.2907530665397644,
+          "wss": 0.1488310918211937,
+          "vel_by_dist": [
+            2.1453851660092673,
+            0.5988445530335108,
+            0.45541585485140484,
+            0.4290648450454076,
+            0.36039890348911285,
+            0.25426244735717773
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.401883306602637,
+          "p": 0.2929679621011019,
+          "wss": 0.20021301011244455,
+          "vel_by_dist": [
+            2.38360067208608,
+            0.670961165179809,
+            0.4768679179251194,
+            0.43245850627621013,
+            0.35996144140760106,
+            0.26162512103716534
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 80000,
+        "peak_vram_gb": 3.431427072
+      }
+    },
+    {
+      "path": "runs/gen_transolver_base_c/result.json",
+      "sha256": "d5e375cb04bb29181e8053378994c358feba77a765bdbcd777d575de86b2d1d4",
+      "checkpoint_present": false,
+      "result": {
+        "params": 2462925,
+        "wall_s": 3267.3899364471436,
+        "train": {
+          "vel": 0.5669126311937968,
+          "p": 0.3915975441535314,
+          "wss": 0.30443782607714337,
+          "vel_by_dist": [
+            2.631646911303202,
+            0.7843203941980997,
+            0.5962556054194769,
+            0.5586733917395273,
+            0.5234079013268153,
+            0.4574855218331019
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.02982306212837127,
+            0.08666542004589288,
+            0.16731708061706793,
+            0.2923746676202413,
+            0.4906448068785123,
+            1.9184129033295936
+          ]
+        },
+        "test": {
+          "vel": 0.580414891242981,
+          "p": 0.33458405298491317,
+          "wss": 0.3539267908781767,
+          "vel_by_dist": [
+            3.1423835158348083,
+            0.9659333725770315,
+            0.6658022490640482,
+            0.5665821346143881,
+            0.50407550111413,
+            0.4411881286650896
+          ],
+          "dist_edges_mm": [
+            0.0,
+            0.031590866250514556,
+            0.09190219560493361,
+            0.17828782569603008,
+            0.31214253170357104,
+            0.5282333499721148,
+            2.554274793119707
+          ]
+        },
+        "iter": 80000,
+        "peak_vram_gb": 3.431427072
+      }
+    }
+  ],
+  "provenance_limit": "September reports mention 12.96% within-family WSS and roughly 74.5-128% cross-family WSS; corresponding raw result.json/xfam runs are absent from this checkout. They remain report-only evidence here."
+}

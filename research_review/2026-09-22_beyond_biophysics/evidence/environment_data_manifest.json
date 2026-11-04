@@ -1,0 +1,567 @@
+[
+  {
+    "url": "https://zenodo.org/api/records/18081767",
+    "status": 200,
+    "checked_date": "2026-09-22",
+    "title": "Dataset and Code for Real-time flood forecasting using Physics-Informed DeepONet for Solving the Shallow Water Equations",
+    "date": "2025-12-29",
+    "files": [
+      {
+        "name": "Case1.zip",
+        "size": 667907,
+        "url": "https://zenodo.org/api/records/18081767/files/Case1.zip/content"
+      },
+      {
+        "name": "Case5.zip",
+        "size": 797537927,
+        "url": "https://zenodo.org/api/records/18081767/files/Case5.zip/content"
+      },
+      {
+        "name": "Case4.zip",
+        "size": 178369208,
+        "url": "https://zenodo.org/api/records/18081767/files/Case4.zip/content"
+      },
+      {
+        "name": "Case3.zip",
+        "size": 402786924,
+        "url": "https://zenodo.org/api/records/18081767/files/Case3.zip/content"
+      },
+      {
+        "name": "Case2.zip",
+        "size": 667809,
+        "url": "https://zenodo.org/api/records/18081767/files/Case2.zip/content"
+      }
+    ],
+    "file_count": 5,
+    "bytes": 1380029775
+  },
+  {
+    "url": "https://zenodo.org/api/records/20974604",
+    "status": 200,
+    "checked_date": "2026-09-22",
+    "title": "Tsunami-Surrogate Benchmark: Processed Multi-Reference Dataset for Neural-Operator Emulation of Tsunami-Like Wave Propagation",
+    "date": "2026-07-04",
+    "files": [
+      {
+        "name": "res32_processed.tar.zst",
+        "size": 159819625,
+        "url": "https://zenodo.org/api/records/20974604/files/res32_processed.tar.zst/content"
+      },
+      {
+        "name": "res128_processed.tar.zst",
+        "size": 3070897698,
+        "url": "https://zenodo.org/api/records/20974604/files/res128_processed.tar.zst/content"
+      },
+      {
+        "name": "muscl_hr_ood_processed.tar.zst",
+        "size": 744631727,
+        "url": "https://zenodo.org/api/records/20974604/files/muscl_hr_ood_processed.tar.zst/content"
+      },
+      {
+        "name": "hydrostatic_ood_processed.tar.zst",
+        "size": 726002336,
+        "url": "https://zenodo.org/api/records/20974604/files/hydrostatic_ood_processed.tar.zst/content"
+      },
+      {
+        "name": "muscl_hr_processed.tar.zst",
+        "size": 8419375185,
+        "url": "https://zenodo.org/api/records/20974604/files/muscl_hr_processed.tar.zst/content"
+      },
+      {
+        "name": "manifests.tar.zst",
+        "size": 2377,
+        "url": "https://zenodo.org/api/records/20974604/files/manifests.tar.zst/content"
+      },
+      {
+        "name": "README.md",
+        "size": 3885,
+        "url": "https://zenodo.org/api/records/20974604/files/README.md/content"
+      },
+      {
+        "name": "res64_processed.tar.zst",
+        "size": 599371956,
+        "url": "https://zenodo.org/api/records/20974604/files/res64_processed.tar.zst/content"
+      },
+      {
+        "name": "main_morphology_processed.tar.zst",
+        "size": 1423678,
+        "url": "https://zenodo.org/api/records/20974604/files/main_morphology_processed.tar.zst/content"
+      },
+      {
+        "name": "derived_inputs.tar.zst",
+        "size": 15153,
+        "url": "https://zenodo.org/api/records/20974604/files/derived_inputs.tar.zst/content"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 2223,
+        "url": "https://zenodo.org/api/records/20974604/files/SHA256SUMS.txt/content"
+      },
+      {
+        "name": "boussinesq_processed.tar.zst",
+        "size": 9639014448,
+        "url": "https://zenodo.org/api/records/20974604/files/boussinesq_processed.tar.zst/content"
+      },
+      {
+        "name": "coastline_stress_processed.tar.zst",
+        "size": 1501382,
+        "url": "https://zenodo.org/api/records/20974604/files/coastline_stress_processed.tar.zst/content"
+      },
+      {
+        "name": "ARCHIVE_CONTENTS.txt",
+        "size": 1021,
+        "url": "https://zenodo.org/api/records/20974604/files/ARCHIVE_CONTENTS.txt/content"
+      },
+      {
+        "name": "hydrostatic_strict_holdout_processed.tar.zst",
+        "size": 28548393537,
+        "url": "https://zenodo.org/api/records/20974604/files/hydrostatic_strict_holdout_processed.tar.zst/content"
+      },
+      {
+        "name": "eval_processed.tar.zst",
+        "size": 80,
+        "url": "https://zenodo.org/api/records/20974604/files/eval_processed.tar.zst/content"
+      },
+      {
+        "name": "paper_results.tar.zst",
+        "size": 2462762,
+        "url": "https://zenodo.org/api/records/20974604/files/paper_results.tar.zst/content"
+      },
+      {
+        "name": "sources.tar.zst",
+        "size": 152827,
+        "url": "https://zenodo.org/api/records/20974604/files/sources.tar.zst/content"
+      },
+      {
+        "name": "boussinesq_ood_processed.tar.zst",
+        "size": 778883011,
+        "url": "https://zenodo.org/api/records/20974604/files/boussinesq_ood_processed.tar.zst/content"
+      },
+      {
+        "name": "hydrostatic_processed.tar.zst",
+        "size": 8522076806,
+        "url": "https://zenodo.org/api/records/20974604/files/hydrostatic_processed.tar.zst/content"
+      },
+      {
+        "name": "coastline_fully_wet_processed.tar.zst",
+        "size": 1432382,
+        "url": "https://zenodo.org/api/records/20974604/files/coastline_fully_wet_processed.tar.zst/content"
+      },
+      {
+        "name": "main_morphology_suite_10_processed.tar.zst",
+        "size": 19977783,
+        "url": "https://zenodo.org/api/records/20974604/files/main_morphology_suite_10_processed.tar.zst/content"
+      }
+    ],
+    "file_count": 22,
+    "bytes": 61235441882
+  },
+  {
+    "url": "https://www.hydroshare.org/hsapi/resource/04c9b3550747418fab242c59a302f652/files/",
+    "status": 200,
+    "checked_date": "2026-09-22",
+    "files": [
+      {
+        "name": "HydroNet.zip",
+        "size": 1446326126,
+        "url": "http://www.hydroshare.org/resource/04c9b3550747418fab242c59a302f652/data/contents/HydroNet.zip"
+      }
+    ],
+    "file_count": 1,
+    "bytes": 1446326126
+  },
+  {
+    "url": "https://darus.uni-stuttgart.de/api/datasets/:persistentId/?persistentId=doi:10.18419/DARUS-4750",
+    "status": 200,
+    "checked_date": "2026-09-22",
+    "files": [
+      {
+        "name": "spe11a_calgary1.zip",
+        "size": 27220311,
+        "id": 375690
+      },
+      {
+        "name": "spe11a_cau-kiel1.zip",
+        "size": 43928576,
+        "id": 375708
+      },
+      {
+        "name": "spe11a_csiro1.zip",
+        "size": 121372326,
+        "id": 375709
+      },
+      {
+        "name": "spe11a_csiro2.zip",
+        "size": 103329121,
+        "id": 375710
+      },
+      {
+        "name": "spe11a_ctc-cne1.zip",
+        "size": 39415384,
+        "id": 375701
+      },
+      {
+        "name": "spe11a_geos1.zip",
+        "size": 40375938,
+        "id": 375717
+      },
+      {
+        "name": "spe11a_geos2.zip",
+        "size": 39961482,
+        "id": 375720
+      },
+      {
+        "name": "spe11a_ifpen1.zip",
+        "size": 42493255,
+        "id": 375706
+      },
+      {
+        "name": "spe11a_opengosim1.zip",
+        "size": 40142971,
+        "id": 375705
+      },
+      {
+        "name": "spe11a_opm1.zip",
+        "size": 103843537,
+        "id": 375715
+      },
+      {
+        "name": "spe11a_opm2.zip",
+        "size": 103741542,
+        "id": 375719
+      },
+      {
+        "name": "spe11a_opm3.zip",
+        "size": 122847365,
+        "id": 375716
+      },
+      {
+        "name": "spe11a_opm4.zip",
+        "size": 106496336,
+        "id": 375707
+      },
+      {
+        "name": "spe11a_pau-inria1.zip",
+        "size": 25778140,
+        "id": 375711
+      },
+      {
+        "name": "spe11a_pflotran1.zip",
+        "size": 42368518,
+        "id": 375703
+      },
+      {
+        "name": "spe11a_slb1.zip",
+        "size": 33927198,
+        "id": 375712
+      },
+      {
+        "name": "spe11a_slb2.zip",
+        "size": 38727342,
+        "id": 375704
+      },
+      {
+        "name": "spe11a_tetratech1.zip",
+        "size": 39540456,
+        "id": 375714
+      },
+      {
+        "name": "spe11a_ut-csee1.zip",
+        "size": 39761822,
+        "id": 375713
+      },
+      {
+        "name": "spe11a_ut-csee2.zip",
+        "size": 38962889,
+        "id": 375718
+      },
+      {
+        "name": "spe11a_ut-csee3.zip",
+        "size": 37045104,
+        "id": 375702
+      },
+      {
+        "name": "spe11b_calgary1.zip",
+        "size": 195770164,
+        "id": 375695
+      },
+      {
+        "name": "spe11b_cau-kiel1.zip",
+        "size": 185458312,
+        "id": 375747
+      },
+      {
+        "name": "spe11b_csiro1.zip",
+        "size": 573044300,
+        "id": 375749
+      },
+      {
+        "name": "spe11b_ctc-cne1.zip",
+        "size": 167150313,
+        "id": 375697
+      },
+      {
+        "name": "spe11b_darts1.zip",
+        "size": 189914895,
+        "id": 375737
+      },
+      {
+        "name": "spe11b_geos1.zip",
+        "size": 194583545,
+        "id": 375744
+      },
+      {
+        "name": "spe11b_geos2.zip",
+        "size": 183233230,
+        "id": 375727
+      },
+      {
+        "name": "spe11b_ifpen1.zip",
+        "size": 958251334,
+        "id": 375736
+      },
+      {
+        "name": "spe11b_ifpen2.zip",
+        "size": 1025726597,
+        "id": 375734
+      },
+      {
+        "name": "spe11b_kfupm1.zip",
+        "size": 186898669,
+        "id": 375753
+      },
+      {
+        "name": "spe11b_opengosim1.zip",
+        "size": 236076183,
+        "id": 375739
+      },
+      {
+        "name": "spe11b_opengosim2.zip",
+        "size": 227789028,
+        "id": 375733
+      },
+      {
+        "name": "spe11b_opengosim3.zip",
+        "size": 221081502,
+        "id": 375743
+      },
+      {
+        "name": "spe11b_opm1.zip",
+        "size": 495025462,
+        "id": 375740
+      },
+      {
+        "name": "spe11b_opm2.zip",
+        "size": 670957406,
+        "id": 375725
+      },
+      {
+        "name": "spe11b_opm3.zip",
+        "size": 664427326,
+        "id": 375754
+      },
+      {
+        "name": "spe11b_opm4.zip",
+        "size": 473858997,
+        "id": 375726
+      },
+      {
+        "name": "spe11b_pau-inria1.zip",
+        "size": 275176751,
+        "id": 375745
+      },
+      {
+        "name": "spe11b_pflotran1.zip",
+        "size": 250770476,
+        "id": 375738
+      },
+      {
+        "name": "spe11b_rice1.zip",
+        "size": 117967065,
+        "id": 375721
+      },
+      {
+        "name": "spe11b_rice2.zip",
+        "size": 136562812,
+        "id": 375741
+      },
+      {
+        "name": "spe11b_sintef1.zip",
+        "size": 224104466,
+        "id": 375751
+      },
+      {
+        "name": "spe11b_sintef2.zip",
+        "size": 226172342,
+        "id": 375748
+      },
+      {
+        "name": "spe11b_sintef3.zip",
+        "size": 219111866,
+        "id": 375723
+      },
+      {
+        "name": "spe11b_sintef4.zip",
+        "size": 221091884,
+        "id": 375750
+      },
+      {
+        "name": "spe11b_slb1.zip",
+        "size": 177002330,
+        "id": 375722
+      },
+      {
+        "name": "spe11b_stuttgart1.zip",
+        "size": 268639254,
+        "id": 375746
+      },
+      {
+        "name": "spe11b_stuttgart2.zip",
+        "size": 259239722,
+        "id": 375732
+      },
+      {
+        "name": "spe11b_stuttgart3.zip",
+        "size": 260089028,
+        "id": 375752
+      },
+      {
+        "name": "spe11b_stuttgart4.zip",
+        "size": 222983197,
+        "id": 375742
+      },
+      {
+        "name": "spe11b_tetratech1.zip",
+        "size": 209747508,
+        "id": 375735
+      },
+      {
+        "name": "spe11b_tetratech2.zip",
+        "size": 206732708,
+        "id": 375694
+      },
+      {
+        "name": "spe11b_ut-csee1.zip",
+        "size": 181959022,
+        "id": 375724
+      },
+      {
+        "name": "spe11b_ut-csee2.zip",
+        "size": 257720348,
+        "id": 375698
+      },
+      {
+        "name": "spe11c_calgary1.zip",
+        "size": 321961458,
+        "id": 375795
+      },
+      {
+        "name": "spe11c_cau-kiel1.zip",
+        "size": 590424582,
+        "id": 375789
+      },
+      {
+        "name": "spe11c_csiro1.zip",
+        "size": 1516958245,
+        "id": 375780
+      },
+      {
+        "name": "spe11c_ctc-cne1.zip",
+        "size": 337208173,
+        "id": 375779
+      },
+      {
+        "name": "spe11c_geos1.zip",
+        "size": 366218742,
+        "id": 375792
+      },
+      {
+        "name": "spe11c_geos2.zip",
+        "size": 377359659,
+        "id": 375793
+      },
+      {
+        "name": "spe11c_ifpen1.zip",
+        "size": 2554752256,
+        "id": 375800
+      },
+      {
+        "name": "spe11c_opengosim1.zip",
+        "size": 538244149,
+        "id": 375788
+      },
+      {
+        "name": "spe11c_opengosim2.zip",
+        "size": 458696262,
+        "id": 375786
+      },
+      {
+        "name": "spe11c_opm1.zip",
+        "size": 1143364570,
+        "id": 375791
+      },
+      {
+        "name": "spe11c_opm2.zip",
+        "size": 1448081680,
+        "id": 375796
+      },
+      {
+        "name": "spe11c_opm3.zip",
+        "size": 1475529697,
+        "id": 375787
+      },
+      {
+        "name": "spe11c_opm4.zip",
+        "size": 1327717772,
+        "id": 375799
+      },
+      {
+        "name": "spe11c_pau-inria1.zip",
+        "size": 584524016,
+        "id": 375783
+      },
+      {
+        "name": "spe11c_pflotran1.zip",
+        "size": 455225916,
+        "id": 375798
+      },
+      {
+        "name": "spe11c_sintef1.zip",
+        "size": 515714826,
+        "id": 375781
+      },
+      {
+        "name": "spe11c_sintef2.zip",
+        "size": 519796333,
+        "id": 375790
+      },
+      {
+        "name": "spe11c_sintef3.zip",
+        "size": 522028744,
+        "id": 375794
+      },
+      {
+        "name": "spe11c_slb1.zip",
+        "size": 346931381,
+        "id": 375797
+      },
+      {
+        "name": "spe11c_tetratech1.zip",
+        "size": 332061779,
+        "id": 375782
+      },
+      {
+        "name": "spe11c_tetratech2.zip",
+        "size": 340588002,
+        "id": 375784
+      },
+      {
+        "name": "spe11c_ut-csee1.zip",
+        "size": 360312552,
+        "id": 375785
+      }
+    ],
+    "file_count": 77,
+    "bytes": 28229298449
+  }
+]

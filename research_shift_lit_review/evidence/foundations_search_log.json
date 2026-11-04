@@ -1,0 +1,24 @@
+{
+  "cutoff_local": "2026-09-17 America/Chicago",
+  "review_type": "targeted critical scoping review, not systematic review",
+  "queries": [
+    "neural operator goal-oriented adjoint",
+    "wall shear stress error estimation neural",
+    "low shear area surrogate uncertainty",
+    "neural dual weighted residual 2025 2026 operator",
+    "Bolin Lindgren excursion contour uncertainty regions 2015",
+    "Becker Rannacher optimal control a posteriori error estimation 2001",
+    "Conformal Risk Control ICLR 2024 authors",
+    "conformal grouped hierarchical data Lee Barber Willett",
+    "site.societyforscience.org 2027 rules artificial intelligence research plan abstract"
+  ],
+  "sources": [
+    {"key":"gao2020bifidelity","access":"primary ScienceDirect abstract, highlights and section excerpts; author publication list; arXiv abstract","url":"https://www.sciencedirect.com/science/article/pii/S0045782520302310","focus":"hemodynamic multifidelity uncertainty and empirical error estimation already established"},
+    {"key":"becker2001dwr","access":"primary Cambridge publisher abstract and bibliographic record","url":"https://www.cambridge.org/core/journals/acta-numerica/article/abs/an-optimal-control-approach-to-a-posteriori-error-estimation-in-finite-element-methods/5C67A03F528C6FA69F37A97DF5C3BE19","note":"2001 volume; later online posting date not used as publication year"},
+    {"key":"bolin2015excursion","access":"author deposited peer-reviewed manuscript","url":"https://www.pure.ed.ac.uk/ws/files/31304840/Excursion_and_contour_uncertainty_regions_for_latent_Gaussian_models.pdf","focus":"marginal versus simultaneous spatial excursion uncertainty"},
+    {"key":"bolin2018excursions","access":"primary Journal of Statistical Software article record","url":"https://www.jstatsoft.org/article/view/v086i05"},
+    {"key":"angelopoulos2024risk","access":"primary ICLR conference PDF and author publication record","url":"https://openreview.net/pdf?id=33XGfHLtZg","focus":"expected monotone loss risk control; not automatically conditional selective risk"},
+    {"key":"lee2025hierarchical","access":"author preprint abstract and version history; no theorem-specific guarantee asserted","url":"https://arxiv.org/abs/2306.06342v4","note":"later journal DOI inaccessible; cite inspected preprint"},
+    {"key":"isef2027rules","access":"official current rules page","url":"https://www.societyforscience.org/isef/international-rules/rules-for-all-projects/","focus":"AI use, continuation, student contribution, qualification via affiliated fairs"}
+  ]
+}

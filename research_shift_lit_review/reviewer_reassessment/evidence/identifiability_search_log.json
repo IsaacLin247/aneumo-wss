@@ -1,0 +1,276 @@
+{
+  "audit_date": "2026-09-17",
+  "scope": "Adversarial primary-source novelty search for joint anatomy/flow measurement-conditioned aneurysm WSS identifiability; independent component of reviewer reassessment.",
+  "completeness": "Targeted scoping/collision audit, not systematic review. Query families below reconstruct the search strategy; they are not asserted to be an exact tool-transcript dump. No result counts or screening counts invented.",
+  "query_families": [
+    {
+      "topic": "WSS identifiability and stability",
+      "terms": [
+        "wall shear stress identifiability MRI",
+        "wall shear stress stable estimation flow geometry Egger Teschner",
+        "inverse hemodynamics observability geometry boundary conditions"
+      ]
+    },
+    {
+      "topic": "Joint geometry and flow inference",
+      "terms": [
+        "Kontogiannis joint reconstruction segmentation noisy velocity inverse Navier Stokes",
+        "Bayesian inverse Navier Stokes boundary position uncertainty",
+        "Gormezano Bayesian finite element regression wall shear uncertainty"
+      ]
+    },
+    {
+      "topic": "MRI acquisition and noise",
+      "terms": [
+        "optimal experimental design k-space inverse hemodynamics",
+        "VAST vascular flow analysis segmentation intracranial 4D flow MRI",
+        "Partin reconstruction noise undersampled 4D flow MRI covariance"
+      ]
+    },
+    {
+      "topic": "Direct WSS correction and measurement validation",
+      "terms": [
+        "simulation based imaging wall shear Naudet Toger Zahr",
+        "Zhang Navier Stokes equation correction wall shear MRI",
+        "LDV PC MRI wall shear error Castagna"
+      ]
+    },
+    {
+      "topic": "Nonidentifiable hemodynamic states",
+      "terms": [
+        "coronary parameter identifiability uncertainty Tran Schiavazzi",
+        "InVAErt hemodynamic identifiability",
+        "random boundaries segmentation uncertainty wall shear"
+      ]
+    },
+    {
+      "topic": "Existing general theory and placement",
+      "terms": [
+        "goal oriented optimal experimental design Bayesian quantity of interest",
+        "optimal uncertainty quantification nonlinear PDE experimental design",
+        "PINN sensor layout WSS carotid Nie"
+      ]
+    }
+  ],
+  "primary_sources_only": true,
+  "limitations": [
+    "No absolute novelty claim follows from search non-detection.",
+    "Some PMC endpoints returned access checks; previews or indexed sections are marked accurately.",
+    "Journal publication was not inferred from an arXiv preprint; known journal/chapter versions use verified DOIs.",
+    "Several full-text reads were completed in the preceding hemodynamics audit and explicitly labeled as carried forward.",
+    "Public phantom data metadata availability is audited by root; this subtask did not download or validate those files.",
+    "Known Gaussian-noise and geometry parameterizations define conditional model results, not universal clinical identifiability."
+  ],
+  "sources": [
+    {
+      "key": "Egger2019Stable",
+      "doi": "10.1088/1361-6420/ab23d5",
+      "arxiv": "1812.09848",
+      "url": "https://arxiv.org/abs/1812.09848",
+      "publication_year": "2019",
+      "access": "full_author_preprint",
+      "inspected_support": "Sections 2, 4, 5, experiments and Appendix B; main axial/2D geometry setting",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Kontogiannis2022Joint",
+      "doi": "10.1017/jfm.2022.503",
+      "arxiv": "2207.01368",
+      "url": "https://doi.org/10.1017/jfm.2022.503",
+      "publication_year": "2022",
+      "access": "full_publisher_text",
+      "inspected_support": "Bayesian formulation, reconstruction experiments, WSS uncertainty",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Kontogiannis2025Bayesian",
+      "doi": "10.1088/1361-6420/ad9cb7",
+      "arxiv": "2406.18464",
+      "url": "https://arxiv.org/html/2406.18464v3",
+      "publication_year": "2025",
+      "access": "full_author_preprint",
+      "inspected_support": "Sections 2-5; v2 read then latest v3 cross-checked; publisher DOI verified",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Naudet2022SBI",
+      "doi": "10.1007/s00366-022-01723-5",
+      "arxiv": "2109.14650",
+      "url": "https://doi.org/10.1007/s00366-022-01723-5",
+      "publication_year": "2022",
+      "access": "publisher_selected_text_and_preprint_metadata",
+      "inspected_support": "Synthetic methods and selected results; no claim of exhaustive full-text audit",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Zhang2022Correction",
+      "doi": "10.1007/s10439-022-02993-2",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s10439-022-02993-2",
+      "publication_year": "2022",
+      "access": "publisher_abstract_metadata_references",
+      "inspected_support": "Publisher explicitly shows subscription preview; full methods not inspected; author first names rechecked",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Loecke2025Kspace",
+      "doi": null,
+      "arxiv": "2512.06712",
+      "url": "https://arxiv.org/html/2512.06712v1",
+      "publication_year": "2025",
+      "access": "full_arxiv_v1",
+      "inspected_support": "Sections 2-6, known magnitude/background phase/VENC, fixed geometry, Fisher criteria, limitations",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Singh2026VAST",
+      "doi": null,
+      "arxiv": "2601.13393",
+      "url": "https://arxiv.org/html/2601.13393v1",
+      "publication_year": "2026",
+      "access": "full_arxiv_v1",
+      "inspected_support": "Methods, synthetic validation, Appendix B and future work",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Gralton2024Boundaries",
+      "doi": "10.1007/978-3-031-64632-4_3",
+      "arxiv": "2302.06842",
+      "url": "https://arxiv.org/html/2302.06842v3",
+      "publication_year": "2024",
+      "access": "full_arxiv_and_institutional_metadata",
+      "inspected_support": "v2 read; latest v3 cross-checked; journal/chapter status verified via University of Western Australia repository",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Castagna2021LDV",
+      "doi": "10.1038/s41598-021-83633-y",
+      "arxiv": null,
+      "url": "https://www.nature.com/articles/s41598-021-83633-y",
+      "publication_year": "2021",
+      "access": "full_publisher_text",
+      "inspected_support": "Methods, MRI/LDV comparisons and discussion",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Partin2023Noise",
+      "doi": "10.1016/j.bspc.2023.104800",
+      "arxiv": "2201.03715",
+      "url": "https://arxiv.org/abs/2201.03715",
+      "publication_year": "2023",
+      "access": "full_preprint_and_publisher_metadata",
+      "inspected_support": "Reconstruction covariance and numerical MRI experiments; preprint 2022, journal 2023",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Tran2017Tuning",
+      "doi": "10.1016/j.compfluid.2016.05.015",
+      "arxiv": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28163340/",
+      "publication_year": "2017",
+      "access": "publisher_abstract_and_indexed_manuscript_sections",
+      "inspected_support": "PMC returned access check; no exhaustive full-text claim",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Tong2025InVAErt",
+      "doi": "10.1098/rsta.2024.0215",
+      "arxiv": null,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12105793/",
+      "publication_year": "2025",
+      "access": "indexed_pmc_manuscript_and_primary_metadata",
+      "inspected_support": "Introduction, methods and results; lumped model scope",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Attia2018GOODE",
+      "doi": "10.1088/1361-6420/aad210",
+      "arxiv": "1802.06517",
+      "url": "https://arxiv.org/abs/1802.06517",
+      "publication_year": "2018",
+      "access": "primary_institutional_abstract_and_preprint_metadata",
+      "inspected_support": "Generic goal-oriented design collision only, detailed proof not audited",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Owhadi2013OUQ",
+      "doi": "10.1137/10080782X",
+      "arxiv": "1009.0679",
+      "url": "https://doi.org/10.1137/10080782X",
+      "publication_year": "2013",
+      "access": "primary_abstract_metadata",
+      "inspected_support": "Generic extremal uncertainty framework only; detailed proof not audited",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "McKerns2020Bounds",
+      "doi": "10.1142/9789811204579_0014",
+      "arxiv": "2009.06626",
+      "url": "https://arxiv.org/abs/2009.06626",
+      "publication_year": "2020",
+      "access": "primary_abstract_metadata",
+      "inspected_support": "Book chapter status/DOI verified; nonlinear PDE bounds collision only",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Nie2026Sensors",
+      "doi": "10.59720/25-261",
+      "arxiv": null,
+      "url": "https://emerginginvestigators.org/articles/25-261",
+      "publication_year": "2026",
+      "access": "publisher_metadata_and_indexed_abstract",
+      "inspected_support": "Full methods not inspected",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Gaidzik2021Assimilation",
+      "doi": "10.1007/s00062-020-00959-2",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s00062-020-00959-2",
+      "publication_year": "2021",
+      "access": "publisher_and_indexed_manuscript_material",
+      "inspected_support": "PMC restricted; no complete manuscript-access claim",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Gormezano2026Bayesian",
+      "doi": null,
+      "arxiv": "2607.20224",
+      "url": "https://arxiv.org/abs/2607.20224",
+      "publication_year": "2026",
+      "access": "full_arxiv_v1_previous_audit",
+      "inspected_support": "Formulation, vascular experiments, WSS uncertainty; prior evidence file retained",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Arzani2021NearWall",
+      "doi": "10.1063/5.0055600",
+      "arxiv": "2104.08249",
+      "url": "https://doi.org/10.1063/5.0055600",
+      "publication_year": "2021",
+      "access": "full_preprint_previous_audit",
+      "inspected_support": "Sparse near-wall reconstruction; prior evidence file retained",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Brunatova2025WSS",
+      "doi": "10.1002/cnm.70086",
+      "arxiv": "2501.02987",
+      "url": "https://doi.org/10.1002/cnm.70086",
+      "publication_year": "2025",
+      "access": "full_preprint_previous_audit",
+      "inspected_support": "Numerical wall-stress evaluation and discretization; prior evidence file retained",
+      "access_date": "2026-09-17"
+    },
+    {
+      "key": "Elhadidy2026Concentration",
+      "doi": null,
+      "arxiv": "2606.06313",
+      "url": "https://arxiv.org/abs/2606.06313",
+      "publication_year": "2026",
+      "access": "full_arxiv_v2_previous_audit",
+      "inspected_support": "Concentration-based inverse WSS and differentiable physics; prior evidence file retained",
+      "access_date": "2026-09-17"
+    }
+  ]
+}

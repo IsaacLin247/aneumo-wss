@@ -1,0 +1,217 @@
+{
+  "checked_date": "2026-09-22",
+  "article": "https://doi.org/10.7554/eLife.68876",
+  "files": [
+    {
+      "filename": "elife-68876-fig1-data1-v2.xlsx",
+      "url": "https://cdn.elifesciences.org/articles/68876/elife-68876-fig1-data1-v2.xlsx",
+      "bytes": 877440,
+      "sha256": "3700e23bac8bcf9a257c4d2d0959097e86d0d2c244c5860ec303980217fc0717",
+      "sheets": [
+        {
+          "name": "Fig1_A",
+          "dimension": "A1:Q98",
+          "populated_rows_including_headers": 98
+        },
+        {
+          "name": "Fig1_B_D",
+          "dimension": "A1:G5",
+          "populated_rows_including_headers": 5
+        },
+        {
+          "name": "Fig1_C",
+          "dimension": "A1:R8499",
+          "populated_rows_including_headers": 8499,
+          "data_rows": 8498,
+          "columns": [
+            "Experiment",
+            "Drug",
+            "Antibiotic",
+            "Transfer",
+            "Treatment_group",
+            "Treatment",
+            "Culture",
+            "Lineage",
+            "Extinction",
+            "auc_bg",
+            "auc_rel",
+            "auc_in",
+            "end_od_bg",
+            "rgr",
+            "log_rgr",
+            "Well",
+            "Plate",
+            "Reader"
+          ],
+          "Experiment_counts": {
+            "Exp. 3": 8498
+          },
+          "Transfer_counts": {
+            "1": 177,
+            "2": 177,
+            "3": 177,
+            "4": 177,
+            "5": 177,
+            "6": 177,
+            "7": 177,
+            "8": 177,
+            "9": 177,
+            "10": 177,
+            "11": 177,
+            "12": 177,
+            "13": 177,
+            "14": 177,
+            "15": 177,
+            "16": 177,
+            "17": 177,
+            "18": 177,
+            "19": 177,
+            "20": 177,
+            "21": 177,
+            "22": 177,
+            "23": 177,
+            "24": 177,
+            "25": 177,
+            "26": 177,
+            "27": 177,
+            "28": 177,
+            "29": 178,
+            "30": 178,
+            "31": 177,
+            "32": 177,
+            "33": 177,
+            "34": 177,
+            "35": 177,
+            "36": 177,
+            "37": 177,
+            "38": 177,
+            "39": 177,
+            "40": 177,
+            "41": 177,
+            "42": 177,
+            "43": 177,
+            "44": 177,
+            "45": 177,
+            "46": 177,
+            "47": 177,
+            "48": 177
+          },
+          "Treatment_group_counts": {
+            "mono": 1869,
+            "fast_regular": 1690,
+            "slow_regular": 1555,
+            "random": 3384
+          },
+          "Culture_counts": {
+            "a2": 1440,
+            "b2": 1440,
+            "c2": 1440,
+            "d2": 1440,
+            "e2": 1392,
+            "f2": 1346
+          },
+          "Treatment_counts": {
+            "1": 576,
+            "2": 576,
+            "3": 576,
+            "5": 576,
+            "6": 574,
+            "7": 576,
+            "8": 538,
+            "9": 554,
+            "10": 496,
+            "11": 576,
+            "12": 576,
+            "13": 576,
+            "14": 576,
+            "15": 576,
+            "16": 576
+          },
+          "Reader_counts": {
+            "14031212": 4349,
+            "1403101": 4149
+          },
+          "Plate_counts": {
+            "2": 119,
+            "3": 58,
+            "3a": 4230,
+            "3b": 4091
+          },
+          "unique_lineages": 180,
+          "observations_per_lineage_distribution": {
+            "48": 174,
+            "46": 1,
+            "40": 1,
+            "34": 1,
+            "10": 1,
+            "8": 2
+          }
+        },
+        {
+          "name": "Fig1_E",
+          "dimension": "A1:F18",
+          "populated_rows_including_headers": 18
+        }
+      ]
+    },
+    {
+      "filename": "elife-68876-fig2-data1-v2.xlsx",
+      "url": "https://cdn.elifesciences.org/articles/68876/elife-68876-fig2-data1-v2.xlsx",
+      "bytes": 357375,
+      "sha256": "543e7bb93b3928fed206bce9eae884bf723432a828364fa170413a2855d70921",
+      "sheets": [
+        {
+          "name": "Fig_2A",
+          "dimension": "A1:I1438",
+          "populated_rows_including_headers": 1438
+        },
+        {
+          "name": "Fig_2BC",
+          "dimension": "A1:L4071",
+          "populated_rows_including_headers": 4071
+        }
+      ]
+    },
+    {
+      "filename": "elife-68876-fig3-data1-v2.xlsx",
+      "url": "https://cdn.elifesciences.org/articles/68876/elife-68876-fig3-data1-v2.xlsx",
+      "bytes": 30882,
+      "sha256": "7632fc93b40874cb9997907feba513cf46a43b0fe2f91518ade23c36759353ad",
+      "sheets": [
+        {
+          "name": "Fig3_A DOR-CAR Hys",
+          "dimension": "A1:G157",
+          "populated_rows_including_headers": 157
+        },
+        {
+          "name": "Fig3_A CAR-DOR Hys",
+          "dimension": "A1:G157",
+          "populated_rows_including_headers": 157
+        },
+        {
+          "name": "Fig3_B",
+          "dimension": "A1:C10",
+          "populated_rows_including_headers": 10
+        }
+      ]
+    },
+    {
+      "filename": "elife-68876-table1-data1-v2.xlsx",
+      "url": "https://cdn.elifesciences.org/articles/68876/elife-68876-table1-data1-v2.xlsx",
+      "bytes": 15816,
+      "sha256": "637e5a2826a9b2f87bda15bbfce55ecab0f96c0e644a80ead176f31b24e9c6ff",
+      "sheets": [
+        {
+          "name": "Coding_variants",
+          "dimension": "A1:Q39",
+          "populated_rows_including_headers": 34
+        },
+        {
+          "name": "Non-coding_variants",
+          "dimension": "A1:M5",
+          "populated_rows_including_headers": 5
+        }
+      ]
+    }
+  ]
+}

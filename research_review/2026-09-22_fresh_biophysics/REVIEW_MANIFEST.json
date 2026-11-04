@@ -1,0 +1,147 @@
+{
+  "cutoff": "2026-09-22",
+  "source_records": 209,
+  "distinct_exact_urls": 207,
+  "registry_counts": {
+    "Vascular systems, general methods, and official criteria": 39,
+    "Stochastic and molecular biophysics": 53,
+    "Tissue, electrical measurements, and inverse problems": 40,
+    "Active matter, microbial systems, and metabolism": 30,
+    "Additional coverage: immunity, mechanics, and calcium": 15,
+    "Additional coverage: energetics, plants, and evolution": 17,
+    "Additional coverage: motors, translation, and resource allocation": 15
+  },
+  "checks": {
+    "source_schema": "passed",
+    "unique_source_ids": "passed",
+    "local_markdown_targets": "passed",
+    "missing_targets": []
+  },
+  "scientific_validation": "Literature/data-manifest review only. No new model training, numerical baseline reproduction, biological experiment, or statistical validation was performed.",
+  "files": {
+    "COMPLETE_REVIEW.html": {
+      "bytes": 353351,
+      "sha256": "199cb9c8b6c3c671e134aea1da96deb838def2f56e245a4bc61ce4b449f550f9"
+    },
+    "COMPLETE_REVIEW.md": {
+      "bytes": 272506,
+      "sha256": "2b5b4824ed96b73d3b1e767b94146f30715e4be71de5a8cc6773e0488d9fbc19"
+    },
+    "README.md": {
+      "bytes": 2225,
+      "sha256": "408efeac36adf2d72c55c7fffb9c3bf884207635b2e3fa25c317f6e66671c0ac"
+    },
+    "REVIEW.md": {
+      "bytes": 47666,
+      "sha256": "a32ac9ea2e2ce87f19b71bb5d7f8661038a721d9e0533b1fde4ba84953b3f307"
+    },
+    "SEARCH_PROTOCOL.md": {
+      "bytes": 7028,
+      "sha256": "25103a807c2c8590d5e78fb14084384d7a1b658839506774e8ed01fef416b5ab"
+    },
+    "SOURCES.md": {
+      "bytes": 96553,
+      "sha256": "dfa59b88420e1857d1f762a573969bb1ebedd12e258ff85c6b8bfb487f030e7e"
+    },
+    "build_review.py": {
+      "bytes": 7555,
+      "sha256": "33e03e47dcdb3af7119a3f1d8c44517cc07d0d73d40ee7496dc94edb3e4307ce"
+    },
+    "evidence/active_ecological.md": {
+      "bytes": 19127,
+      "sha256": "509e7c192e3b03b7a48634d84bee3bec0c19685814a553d9b2af2e51f068d769"
+    },
+    "evidence/coverage_energy_evolution.md": {
+      "bytes": 12390,
+      "sha256": "ba151db2fb795d07f7c90cf74b6bddf01d93edb94153aacaf2f83a9b7b4cc743"
+    },
+    "evidence/coverage_immune_mechanics.md": {
+      "bytes": 9872,
+      "sha256": "beda00d6dcc87db81e865100499ba61544f16799e9b0d444355e2ecb44e4998f"
+    },
+    "evidence/coverage_mechanochemistry.md": {
+      "bytes": 10148,
+      "sha256": "9ba7691600ed6e2a4a3ad422d202a31fd9ccc6479fbcc4f68dbc576b677527cc"
+    },
+    "evidence/data_audit/evolution_68876/audit.py": {
+      "bytes": 3133,
+      "sha256": "ad8b2723580059559b82452a032f1dea15a46288fc400b401599b6b66fc6a2da"
+    },
+    "evidence/data_audit/evolution_68876/manifest.json": {
+      "bytes": 5656,
+      "sha256": "dce4f189c85c27600d86e2cfd28cc3ebab7e49b005ddf872762cbc0a2658224e"
+    },
+    "evidence/data_audit/evolution_71178/manifest.json": {
+      "bytes": 4271,
+      "sha256": "df4a077abd742acba86fcdf94851bc6813eaf10a8b569e98f24c7780cb96b545"
+    },
+    "evidence/search_log_active.md": {
+      "bytes": 6374,
+      "sha256": "e27ba0d78184074f83d5e4e142d60cfb3ff7674b8a2af27c9f01c56d29ce7b52"
+    },
+    "evidence/search_log_mechanochemistry.md": {
+      "bytes": 2881,
+      "sha256": "45c0331d5dc96ac2bcafdada9dc2d04966f77feca4b51468526624618aa540fa"
+    },
+    "evidence/search_log_root.md": {
+      "bytes": 6094,
+      "sha256": "563a8909c3724d0482991e40fa62597350e4a290d422ed5f761a59f72bce9a33"
+    },
+    "evidence/search_log_stochastic.md": {
+      "bytes": 10545,
+      "sha256": "c439079525b4b446686b540e25003313c401e454fa7a639bdd3be5eb197f8f40"
+    },
+    "evidence/search_log_tissue.md": {
+      "bytes": 7050,
+      "sha256": "cceeb68e63e605834f7d1511c9a4024ecf117b871750d7fb12ccf779afc82098"
+    },
+    "evidence/sources_active.json": {
+      "bytes": 15171,
+      "sha256": "17be748c6a3df14965934b6bb1a29afeb9dd377f6cd8c6972c1fce2af34dd27e"
+    },
+    "evidence/sources_energy.json": {
+      "bytes": 11084,
+      "sha256": "5e22125e8985670eae1769bb62cfa08c5ef6ef9d5e386f968ba8f59f6571f2d4"
+    },
+    "evidence/sources_immune.json": {
+      "bytes": 8724,
+      "sha256": "509b4aa3e8956c308ffefb91fd9e7cf6be4122d37c488fa8a1d8f799db02ae92"
+    },
+    "evidence/sources_mechanochemistry.json": {
+      "bytes": 8041,
+      "sha256": "640fff6bca460747a9bdccde7b42a86befee62281f1005d18af511a9b99508f0"
+    },
+    "evidence/sources_root.json": {
+      "bytes": 19606,
+      "sha256": "75ff971df5eb842eb2510cedaade80f4cd86b187f2e2dbb8e420d11c1b2337e4"
+    },
+    "evidence/sources_stochastic.json": {
+      "bytes": 25202,
+      "sha256": "64ca9113429ea4f062e2ea0edc18917967dc49e3dfb31455f688f67eeb5b5b73"
+    },
+    "evidence/sources_tissue.json": {
+      "bytes": 20027,
+      "sha256": "fb314f2f7bffca7e0c5a4a4c49eb33144784b70da43fe0477f8ad49104b3c3a3"
+    },
+    "evidence/stochastic_molecular.md": {
+      "bytes": 28316,
+      "sha256": "0c035145c3c7271e4a0f5f2113eadd4087f906ee851d64e54e45f3a7ed4e7074"
+    },
+    "evidence/tissue_inverse.md": {
+      "bytes": 25551,
+      "sha256": "abbca6e8324382fa70499246b411e54933d726d519b64e333512444a276ae501"
+    },
+    "evidence/vascular_methods.md": {
+      "bytes": 16919,
+      "sha256": "2146664375695fbbc56f1f5129df3f11f7a19ae85c17cc92a119d9bdbd8a0653"
+    },
+    "review-style.html": {
+      "bytes": 1311,
+      "sha256": "b93fd65da6ea4d10c966037c09ed79b4087a9aa52e2f28ddd857c2b8d92c2856"
+    },
+    "sources.json": {
+      "bytes": 118138,
+      "sha256": "11ba08e75a3aec13ca8cb8821ffca1e8772e4a7166e09d842be65bdda86a8782"
+    }
+  }
+}

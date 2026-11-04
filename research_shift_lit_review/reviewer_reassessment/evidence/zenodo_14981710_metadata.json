@@ -1,0 +1,145 @@
+{
+  "created": "2025-03-07T09:53:40.127585+00:00",
+  "modified": "2025-03-07T10:02:38.898952+00:00",
+  "id": 14981710,
+  "conceptrecid": "14981709",
+  "doi": "10.5281/zenodo.14981710",
+  "conceptdoi": "10.5281/zenodo.14981709",
+  "doi_url": "https://doi.org/10.5281/zenodo.14981710",
+  "metadata": {
+    "title": "4D Flow MRI data of a reference aneurysm model with an inserted commercial flow-diverter and combined 3D-printed aneurysm-flow-diverter models",
+    "doi": "10.5281/zenodo.14981710",
+    "publication_date": "2025-03-06",
+    "description": "<p>This repository contains eight in vitro 4D Flow MRI datasets acquired from four aneurysm models. Each model was imaged twice using different velocity encoding (venc) settings, resulting in two datasets per model. One aneurysm model represents the untreated case, while the remaining three correspond to the same aneurysm after treatment with flow diverter stents.</p>\n<p>The datasets were used in the publication \"Development of 3D-printed flow diverting implants for studying the effect of aneurysm treatment <em>in vitro</em>,\" published in Annals of 3D Printed Medicine, DOI: 10.1016/j.stlm.2025.100196 (Bautz, 2025)</p>\n<p>In the paper, we utilized 4D Flow MRI to assess flow conditions in 3D-printed patient-specific aneurysm models induced by flow diverter stents. Three different flow diverters were studied, including a commercially available (DERIVO Embolisation Device, ACANDIS GmbH, Pforzheim, Germany) and two 3D-printed stents with a number of wires of 6 and 16. The 3D-printed stents were designed and fabricated in-house using the developed protocol described in the paper (Bautz, 2025).</p>\n<p><strong>Please cite the associated paper when using the data in your work (Bautz, 2025).</strong></p>\n<p>__________________________________________________________________________</p>\n<p><strong>Investigated aneurysm models</strong></p>\n<p>A digital model of a paraophthalmic aneurysm of the left internal carotid arteries was designed out of clinical 3D rotational angiography data (x-ray angiography system, Allura Xper FD20/10 biplane, Philips Healthcare, Best, Netherlands). Segmentation and simplification of the vascular system and the necessary extensions to create flow models were carried out according to a workflow previously published by our group (Pravdivtseva, 2021). The aneurysm models were produced using stereolithography 3D printing (Form 3B, Formlabs, Somerville, Massachusetts, USA).</p>\n<p>Two models were printed empty, while two more contained mesh-like structures covering the aneurysm orifice and thereby mimicking flow diverters. The design of the flow diverter replicas comprises these main steps: 1) reconstruction of the healthy vessel, 2) design of the braided stent structure, and 3) integration into the digital patient-specific vasculature. More specific design descriptions can be found in the associated paper (Bautz, 2025) and manual (DOI:&nbsp;<a href=\"https://doi.org/10.5281/zenodo.14987034\">10.5281/zenodo.14987034</a>). All models were equipped with connectors and MRI-visible makers to ensure reproducible placement of the MR imaging volume and 2D planes. Before MRI, the models were placed in containers filled with agarose gel</p>\n<p>In total, four models were investigated with 4D Flow MRI:&nbsp;<strong>M1-empty</strong> without any flow diverter and was used to assess flow before treatment, <strong>M2-commercial</strong> had an inserted commercial flow diverter. The models with a 3D-printed flow diverter were distinguished by the number of wires: <strong>M4-printed-16</strong> contained 16 wires, and <strong>M5-printed-6</strong> contained six wires. The digital aneurysm models finalized for 3D printing (M1-empty, M4-printed-16 and M5-printed-6) can be downloaded here (DOI:&nbsp;<a href=\"https://doi.org/10.5281/zenodo.14987034\">10.5281/zenodo.14987034</a>).</p>\n<p>__________________________________________________________________________</p>\n<p><strong>Magnetic Resonance Imaging&nbsp;</strong></p>\n<p>MR Imaging was performed on a clinical 3T MR system equipped with a 32-channel head coil (Ingenia CX, R5 V6.1, Philips Healthcare, Best, Netherlands). The aneurysm models were integrated into a flow pump setup and supplied with a flow rate of 4.2ml/s at a constant period of 0.8s (PD-1100, BDC Laboratories, Wheat Ridge, Colorado, USA). The imaging protocol used consisted of three angiographic pulse sequences: Time-of-Flight (ToF), 2D Phase-Contrast (2D PC), and 4D Flow MRI.&nbsp;</p>\n<p><strong>4D Flow MRI&nbsp;</strong>was used to measure velocities within the 3D imaging volume covering the aneurysm sac and parental vessel. Due to different flow conditions in the aneurysm and parental vessel, two 4D Flow sequences with different venc values were performed per model. To accurately acquire velocities in the parental vessel, venc values of 80cm/s (M1-empty), 100cm/s (M2-commercial), and 50cm/s (M4-printed-16/M5-printed-6) were used. To minimize the noise in the aneurysm sac, venc values of 55cm/s (M1-empty), 20cm/s (M2-commercial), 5cm/s (M4-printed), and 25cm/s (M5-printed-6) were chosen. The optimal venc values were determined by acquiring a series of 2D phase-contrast datasets with varying venc values.</p>\n<p>4D Flow MRI is based on a 3D spoiled gradient-echo sequence and was accelerated with the compressed-sensing technique (Philips). The 4D Flow MRI sequence comprised the following parameters: echo time (TE) /repetition time (TR) &ndash; 5.0/8.3ms; field of view &ndash; (110 x 100 40.125) mm3; voxel size (0.75 x 0.75 x 0.75) mm3; acceleration factor &ndash; 4.5. A number of 20 cardiac phases were acquired in a total scan time of about 26min.</p>\n<p>&nbsp;</p>\n<p><strong>References</strong></p>\n<ol>\n<li>Bautz, L. <em>et. al. </em>Development of 3D-printed flow-diverting stents for studying the effect of aneurysm treatment in vitro. <em>Ann. 3D Print. Med. </em>(2025)<em> </em>DOI: 10.1016/j.stlm.2025.100196&nbsp;</li>\n<li>Pravdivtseva, M. S. <em>et al.</em> 3D\u2010printed, patient\u2010specific intracranial aneurysm models: From clinical data to flow experiments with endovascular devices. <em>Med. Phys.</em> <strong>48,</strong> 1469&ndash;1484 (2021). DOI: 10.1002/mp.14714</li>\n</ol>\n<p>&nbsp;</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Pravdivtseva, Mariya",
+        "affiliation": "Christian-Albrechts-Universit\u00e4t zu Kiel",
+        "orcid": "0000-0001-9442-088X"
+      },
+      {
+        "name": "Bautz, Lana",
+        "affiliation": "Klinikum Dortmund"
+      }
+    ],
+    "keywords": [
+      "4D flow MRI",
+      "dataset",
+      "aneurysm",
+      "endovascular treatment",
+      "flow diversion"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.1016/j.stlm.2025.100196",
+        "relation": "isSupplementTo",
+        "resource_type": "publication",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.1002/mp.14714",
+        "relation": "cites",
+        "resource_type": "publication",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.14987035",
+        "relation": "isSupplementTo",
+        "resource_type": "physicalobject",
+        "scheme": "doi"
+      }
+    ],
+    "language": "eng",
+    "resource_type": {
+      "title": "Dataset",
+      "type": "dataset"
+    },
+    "journal": {
+      "title": "Annals of 3D Printed Medicine"
+    },
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "relations": {
+      "version": [
+        {
+          "index": 0,
+          "is_last": true,
+          "parent": {
+            "pid_type": "recid",
+            "pid_value": "14981709"
+          }
+        }
+      ]
+    }
+  },
+  "title": "4D Flow MRI data of a reference aneurysm model with an inserted commercial flow-diverter and combined 3D-printed aneurysm-flow-diverter models",
+  "links": {
+    "self": "https://zenodo.org/api/records/14981710",
+    "self_html": "https://zenodo.org/records/14981710",
+    "preview_html": "https://zenodo.org/records/14981710?preview=1",
+    "doi": "https://doi.org/10.5281/zenodo.14981710",
+    "self_doi": "https://doi.org/10.5281/zenodo.14981710",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14981710",
+    "reserve_doi": "https://zenodo.org/api/records/14981710/draft/pids/doi",
+    "parent": "https://zenodo.org/api/records/14981709",
+    "parent_html": "https://zenodo.org/records/14981709",
+    "parent_doi": "https://doi.org/10.5281/zenodo.14981709",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14981709",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:14981710/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:14981710/sequence/default",
+    "files": "https://zenodo.org/api/records/14981710/files",
+    "media_files": "https://zenodo.org/api/records/14981710/media-files",
+    "archive": "https://zenodo.org/api/records/14981710/files-archive",
+    "archive_media": "https://zenodo.org/api/records/14981710/media-files-archive",
+    "latest": "https://zenodo.org/api/records/14981710/versions/latest",
+    "latest_html": "https://zenodo.org/records/14981710/latest",
+    "versions": "https://zenodo.org/api/records/14981710/versions",
+    "draft": "https://zenodo.org/api/records/14981710/draft",
+    "access_links": "https://zenodo.org/api/records/14981710/access/links",
+    "access_grants": "https://zenodo.org/api/records/14981710/access/grants",
+    "access_users": "https://zenodo.org/api/records/14981710/access/users",
+    "access_request": "https://zenodo.org/api/records/14981710/access/request",
+    "access": "https://zenodo.org/api/records/14981710/access",
+    "communities": "https://zenodo.org/api/records/14981710/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/14981710/communities-suggestions",
+    "request_deletion": "https://zenodo.org/api/records/14981710/request-deletion",
+    "file_modification": "https://zenodo.org/api/records/14981710/file-modification",
+    "quota_increase": "https://zenodo.org/api/records/14981710/quota-increase",
+    "requests": "https://zenodo.org/api/records/14981710/requests"
+  },
+  "updated": "2025-03-07T10:02:38.898952+00:00",
+  "recid": "14981710",
+  "revision": 10,
+  "files": [
+    {
+      "id": "4e64a0c8-b35a-4d22-bbd1-4cc1e202fac8",
+      "key": "4D_flow_MRI.zip",
+      "size": 6218491225,
+      "checksum": "md5:6e2437d0107677ad38708e01772db85d",
+      "links": {
+        "self": "https://zenodo.org/api/records/14981710/files/4D_flow_MRI.zip/content"
+      }
+    }
+  ],
+  "swh": {},
+  "owners": [
+    {
+      "id": "185402"
+    }
+  ],
+  "status": "published",
+  "stats": {
+    "downloads": 340,
+    "unique_downloads": 138,
+    "views": 536,
+    "unique_views": 495,
+    "version_downloads": 340,
+    "version_unique_downloads": 138,
+    "version_unique_views": 495,
+    "version_views": 536
+  },
+  "state": "done",
+  "submitted": true
+}
