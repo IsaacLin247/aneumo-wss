@@ -1,5 +1,11 @@
 # Project audit — 4 November 2026
 
+> **Superseded in part on 6 November 2026.** Several statements below are wrong
+> or overstated: the fold 3 failure cause, the "~6×" inflation claim, the
+> diversity framing, and the trust-gate threshold. See
+> [../2026-11-06_holes_audit/AUDIT.md](../2026-11-06_holes_audit/AUDIT.md),
+> section 3, before relying on this file.
+
 Audit of the repository state, development logs, writeups, and review corpus,
 with next steps sized for an ISEF-affiliated fair in February 2027. Sources:
 `reports/development_log_20261008/`, `BENCHMARK_RUNBOOK.md`, the

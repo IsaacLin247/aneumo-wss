@@ -1,5 +1,9 @@
 # Execution plan — 4 Nov 2026 → February fair
 
+> **Replaced on 6 November 2026** by
+> [../2026-11-06_holes_audit/PLAN.md](../2026-11-06_holes_audit/PLAN.md). The
+> decision gate below rests on premises the later audit found to be wrong.
+
 Companion to [AUDIT.md](AUDIT.md). One flagship is chosen on **Fri Nov 14**
 by a pre-registered evidence gate, not by preference. Everything before that
 date is common to both branches. Time assumption: 10–15 h/week until winter
