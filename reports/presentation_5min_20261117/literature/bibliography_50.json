@@ -1,0 +1,1341 @@
+{
+  "title": "Aneumo project: curated 50-paper reference library",
+  "prepared_date": "2026-11-17",
+  "scope_notes": [
+    "Curated project reference library, not a claim that 50 papers were read cover to cover by the student or assistant. Existing-review status records what the project files document; new additions record bounded abstract, metadata, or named-section checks.",
+    "Scope: current Aneumo steady-velocity surrogate project, source-parent generalization, anatomical diversity, order-sensitive pooling/anchors, credible evaluation and bounded physical interpretation. Abandoned biochemical projects are excluded.",
+    "Each paper lineage is counted once. Aneumo and AB-GATr have materially revised 2026 titles; pinned original versions support local implementation history, while revised versions must be considered for current novelty.",
+    "Direct scientific roles are interpretations for this project, not findings newly established here. A citation is not evidence that this implementation used or reproduced that paper.",
+    "Presentation usage: show the six cornerstone references legibly on slide 7; provide all 50 in linked bibliography/notes. Do not describe steady velocity fit as validated wall shear stress, patient-risk prediction, or clinical performance."
+  ],
+  "papers": [
+    {
+      "id": "Li2025Aneumo",
+      "title": "Aneumo: A Large-Scale Multimodal Aneurysm Dataset with Computational Fluid Dynamics Simulations and Deep Learning Benchmarks",
+      "authors": "Xigui Li et al.",
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2505.14717v1",
+      "category": "Dataset and direct prior art",
+      "role": "Historical dataset release used by this project; source ancestry defines the unit for generalization. The revised benchmark is direct prior art for parent-disjoint and fixed-budget anatomy-allocation studies.",
+      "review_status": "Existing review discussed; v1 dataset construction and benchmark appendix inspected previously; v2 abstract and metadata checked 2026-11-17.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": null,
+      "arxiv": "2505.14717",
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://arxiv.org/abs/2505.14717",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        },
+        {
+          "url": "https://arxiv.org/abs/2505.14717v2",
+          "access": "Abstract and metadata",
+          "date": "2026-11-17"
+        }
+      ],
+      "version_note": "One paper lineage, counted once. The local historical release and v1 describe 427 source anatomies and 10,660 geometries. v2 (2026-09-30) is titled AneumoBench: A Source-Linked Benchmark for Synthetic-Geometry Transfer in Aneurysm CFD; its abstract describes 401 sources, 9,693 descendants, family-disjoint tests and a fixed-fields/fixed-updates source-diversity study. Do not mix release counts or claim these evaluation ideas are new.",
+      "versions": [
+        {
+          "version": "v1",
+          "year": 2025,
+          "title": "Aneumo: A Large-Scale Multimodal Aneurysm Dataset with Computational Fluid Dynamics Simulations and Deep Learning Benchmarks",
+          "url": "https://arxiv.org/abs/2505.14717v1"
+        },
+        {
+          "version": "v2",
+          "year": 2026,
+          "date": "2026-09-30",
+          "title": "AneumoBench: A Source-Linked Benchmark for Synthetic-Geometry Transfer in Aneurysm CFD",
+          "url": "https://arxiv.org/abs/2505.14717v2",
+          "access": "Abstract and bibliographic metadata checked; not a full new methods audit."
+        }
+      ],
+      "number": 1,
+      "publication_status": "Preprint; peer-reviewed publication not asserted.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Rygiel2026ABGATr",
+      "title": "Symmetry in the Wild: The Role of Equivariance in Neural Fluid Surrogates",
+      "authors": "Patryk Rygiel, Julian Suk, Kak Khee Yeung, Christoph Brune, Jelmer M. Wolterink",
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2605.18816v1",
+      "category": "Architecture and implementation",
+      "role": "AB-GATr architecture and original Aneumo baseline; establishes the model being audited, not a new architecture proposed here.",
+      "review_status": "Existing review discussed v1 experiments; revised v2 abstract and metadata checked 2026-11-17.",
+      "local_evidence": [
+        "papers_review_aneumo/ASSESSMENT_AND_NEXT_STEPS.md"
+      ],
+      "arxiv": "2605.18816",
+      "versions": [
+        {
+          "version": "v1",
+          "title": "Symmetry in the Wild: The Role of Equivariance in Neural Fluid Surrogates",
+          "url": "https://arxiv.org/abs/2605.18816v1"
+        },
+        {
+          "version": "v2",
+          "date": "2026-09-28",
+          "title": "When Does Equivariance Help? Canonical Alignment in Neural Fluid Surrogates",
+          "url": "https://arxiv.org/abs/2605.18816v2",
+          "access": "Abstract and metadata checked."
+        }
+      ],
+      "version_note": "One paper lineage, counted once. v1 is the implementation-history citation; the current v2 title explicitly emphasizes canonical alignment. Equivariance alone does not guarantee generalization.",
+      "number": 2,
+      "source_checks": [
+        {
+          "url": "https://arxiv.org/abs/2605.18816v1",
+          "access": "Existing review discussed v1 experiments; revised v2 abstract and metadata checked 2026-11-17.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Preprint; peer-reviewed publication not asserted.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Wu2024Transolver",
+      "title": "Transolver: A Fast Transformer Solver for PDEs on General Geometries",
+      "authors": "Haixu Wu, Huakun Luo, Haowen Wang, Jianmin Wang, Mingsheng Long",
+      "year": 2024,
+      "venue": "ICML; PMLR 235:53681–53705",
+      "url": "https://proceedings.mlr.press/v235/wu24r.html",
+      "category": "Architecture and implementation",
+      "role": "Existing global geometry-conditioned baseline; Physics-Attention aggregates points into learned slices.",
+      "review_status": "Cited and implementation discussed locally; primary abstract and metadata checked 2026-11-17.",
+      "local_evidence": [
+        "papers_review_aneumo/ASSESSMENT_AND_NEXT_STEPS.md"
+      ],
+      "number": 3,
+      "source_checks": [
+        {
+          "url": "https://proceedings.mlr.press/v235/wu24r.html",
+          "access": "Cited and implementation discussed locally; primary abstract and metadata checked 2026-11-17.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Qi2017PointNetPlusPlus",
+      "title": "PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space",
+      "authors": "Charles R. Qi, Li Yi, Hao Su, Leonidas J. Guibas",
+      "year": 2017,
+      "venue": "Advances in Neural Information Processing Systems 30",
+      "url": "https://arxiv.org/abs/1706.02413",
+      "category": "Architecture and implementation",
+      "role": "Sampling, neighborhood grouping and hierarchical point features underpin the pooling/anchor audit.",
+      "review_status": "Cited locally as a point-cloud method; primary abstract and metadata checked 2026-11-17. No full-paper reading claim.",
+      "local_evidence": [
+        "reports/tangential_ideas.md"
+      ],
+      "arxiv": "1706.02413",
+      "number": 4,
+      "source_checks": [
+        {
+          "url": "https://arxiv.org/abs/1706.02413",
+          "access": "Cited locally as a point-cloud method; primary abstract and metadata checked 2026-11-17. No full-paper reading claim.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Shen2020Quaternion",
+      "title": "3D-Rotation-Equivariant Quaternion Neural Networks",
+      "authors": "Wen Shen, Binbin Zhang, Shikun Huang, Zhihua Wei, Quanshi Zhang",
+      "year": 2020,
+      "venue": "European Conference on Computer Vision (ECCV)",
+      "url": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123650528.pdf",
+      "category": "Permutation and geometric correctness",
+      "role": "Section 3.4 identifies first-point FPS and capped ball-query order dependence and proposes repairs. Direct prior art for the failure class; the project contribution must be a concrete audited repair and measured consequence.",
+      "review_status": "Newly checked primary abstract, metadata and Section 3.4 on 2026-11-17. No exhaustive full-paper reading claim.",
+      "local_evidence": [],
+      "doi": "10.1007/978-3-030-58565-5_32",
+      "arxiv": "1911.09040",
+      "number": 5,
+      "source_checks": [
+        {
+          "url": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123650528.pdf",
+          "access": "Newly checked primary abstract, metadata and Section 3.4 on 2026-11-17. No exhaustive full-paper reading claim.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Roberts2017GroupedCV",
+      "title": "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+      "authors": "David R. Roberts et al.",
+      "year": 2017,
+      "venue": "Ecography 40:913–929",
+      "url": "https://doi.org/10.1111/ecog.02881",
+      "category": "Evaluation and generalization",
+      "role": "Foundational justification for holding out entire parent families when estimating performance on new anatomy.",
+      "review_status": "Existing split review discussed; author-hosted primary abstract/metadata checked 2026-11-17.",
+      "local_evidence": [
+        "research_review/2026-09-28_split_validity/REVIEW.md"
+      ],
+      "doi": "10.1111/ecog.02881",
+      "alternate_url": "https://www.biom.uni-freiburg.de/mitarbeiter/dormann/roberts-et-al-2017-ecography.pdf/at_download/file",
+      "number": 6,
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.1111/ecog.02881",
+          "access": "Existing split review discussed; author-hosted primary abstract/metadata checked 2026-11-17.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Ding2025AneuGFlow",
+      "title": "AneuG-Flow: A Large-Scale Synthetic Dataset of Diverse Intracranial Aneurysm Geometries and Hemodynamics",
+      "authors": "Wenhao Ding et al.",
+      "year": 2025,
+      "venue": "Advances in Neural Information Processing Systems 38",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/hash/e2b8ff0035bc9f572a7deefbcbea85bc-Abstract-Datasets_and_Benchmarks_Track.html",
+      "category": "Dataset and direct prior art",
+      "role": "Independent synthetic intracranial dataset and potential external-domain comparison; generative provenance and solver differences must be retained.",
+      "review_status": "Existing review discussed; dataset construction Sections 2–3 and benchmark abstract inspected.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": "10.52202/085713-5152",
+      "arxiv": null,
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://papers.neurips.cc/paper_files/paper/2025/hash/e2b8ff0035bc9f572a7deefbcbea85bc-Abstract-Datasets_and_Benchmarks_Track.html",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 7,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Goetz2024AnXplore",
+      "title": "AnXplore: a comprehensive fluid-structure interaction study of 101 intracranial aneurysms",
+      "authors": "Aurèle Goetz et al.",
+      "year": 2024,
+      "venue": "Frontiers in Bioengineering and Biotechnology 12:1433811",
+      "url": "https://doi.org/10.3389/fbioe.2024.1433811",
+      "category": "Dataset and physical scope",
+      "role": "Controlled anatomy and wall-model sensitivity; real sacs on an idealized parent artery do not establish generalization to arbitrary patient vasculature.",
+      "review_status": "Existing review discussed; Methods, construction and CFD/FSI results inspected.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": "10.3389/fbioe.2024.1433811",
+      "arxiv": null,
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.3389/fbioe.2024.1433811",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 8,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Rygiel2025WSS",
+      "title": "Wall Shear Stress Estimation in Abdominal Aortic Aneurysms: Towards Generalisable Neural Surrogate Models",
+      "authors": "Patryk Rygiel et al.",
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2507.22817v1",
+      "category": "Hemodynamic surrogate precedent",
+      "role": "External-anatomy, boundary-condition and remeshing precedent in aortic WSS; establishes limits on first-generalization claims.",
+      "review_status": "Existing review discussed; Sections 2.1–2.2, 3.5 and Discussion inspected; pinned preprint evidence.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": null,
+      "arxiv": "2507.22817",
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://arxiv.org/abs/2507.22817",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 9,
+      "publication_status": "Preprint; peer-reviewed publication not asserted.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Rygiel2026Active",
+      "title": "Active Learning for Deep Learning-Based Hemodynamic Parameter Estimation",
+      "authors": "Patryk Rygiel et al.",
+      "year": 2026,
+      "venue": "Statistical Atlases and Computational Models of the Heart. Regular and CMRxRecon Challenge Papers 16459:108–118",
+      "url": "https://doi.org/10.1007/978-3-032-17734-6_11",
+      "category": "Data allocation and efficiency",
+      "role": "Prior art for selecting CFD labels using anatomy, uncertainty and physical consistency; motivates matched random-allocation controls.",
+      "review_status": "Existing review discussed; abstract and bibliographic record only; no full methods audit.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": "10.1007/978-3-032-17734-6_11",
+      "arxiv": "2503.03453",
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.1007/978-3-032-17734-6_11",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 10,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Brunatova2025WSS",
+      "title": "On the Numerical Evaluation of Wall Shear Stress Using the Finite Element Method",
+      "authors": "Jana Brunátová et al.",
+      "year": 2025,
+      "venue": "International Journal for Numerical Methods in Biomedical Engineering 41:e70086",
+      "url": "https://doi.org/10.1002/cnm.70086",
+      "category": "Numerical target validity",
+      "role": "Explains why accurate steady velocity predictions alone do not validate wall shear stress; traction extraction needs separate verification.",
+      "review_status": "Existing review discussed; Theory, Methods, Results and Limitations inspected.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": "10.1002/cnm.70086",
+      "arxiv": "2501.02987",
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.1002/cnm.70086",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 11,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Evju2017Resolution",
+      "title": "Robustness of common hemodynamic indicators with respect to numerical resolution in 38 middle cerebral artery aneurysms",
+      "authors": "Øyvind Evju et al.",
+      "year": 2017,
+      "venue": "PLOS ONE 12:e0177566",
+      "url": "https://doi.org/10.1371/journal.pone.0177566",
+      "category": "Numerical target validity",
+      "role": "Mesh-resolution sensitivity motivates per-case accuracy and numerical-reference checks.",
+      "review_status": "Existing review discussed; Methods, Results and Discussion inspected.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": "10.1371/journal.pone.0177566",
+      "arxiv": null,
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.1371/journal.pone.0177566",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 12,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "ValenSendstad2018Challenge",
+      "title": "Real-World Variability in the Prediction of Intracranial Aneurysm Wall Shear Stress: The 2015 International Aneurysm CFD Challenge",
+      "authors": "Kristian Valen-Sendstad et al.",
+      "year": 2018,
+      "venue": "Cardiovascular Engineering and Technology 9:544–564",
+      "url": "https://doi.org/10.1007/s13239-018-00374-2",
+      "category": "Numerical target validity",
+      "role": "Documents CFD workflow variability; this is not a universal numerical or clinical error floor.",
+      "review_status": "Existing review discussed; challenge design, centralized analysis, results and caveats inspected.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": "10.1007/s13239-018-00374-2",
+      "arxiv": null,
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.1007/s13239-018-00374-2",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 13,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Voss2019MATCH",
+      "title": "Multiple Aneurysms AnaTomy CHallenge 2018 (MATCH)—Phase Ib: Effect of morphology on hemodynamics",
+      "authors": "Samuel Voß et al.",
+      "year": 2019,
+      "venue": "PLOS ONE 14:e0216813",
+      "url": "https://doi.org/10.1371/journal.pone.0216813",
+      "category": "Geometry sensitivity",
+      "role": "Shows segmentation/morphology can change hemodynamics even with common simulation conditions.",
+      "review_status": "Existing review discussed; Sections 2–4 inspected.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": "10.1371/journal.pone.0216813",
+      "arxiv": null,
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.1371/journal.pone.0216813",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 14,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Voss2025Workflow",
+      "title": "Impact of workflow variability on image-based intracranial aneurysm hemodynamics",
+      "authors": "Samuel Voß et al.",
+      "year": 2025,
+      "venue": "Computers in Biology and Medicine 190:110018",
+      "url": "https://doi.org/10.1016/j.compbiomed.2025.110018",
+      "category": "Numerical target validity",
+      "role": "Workflow sensitivity provides context for comparisons across CFD datasets and normalized metrics.",
+      "review_status": "Existing review discussed; abstract and publisher snippets only.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": "10.1016/j.compbiomed.2025.110018",
+      "arxiv": null,
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.1016/j.compbiomed.2025.110018",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 15,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Jansen2014Inflow",
+      "title": "Generalized versus patient-specific inflow boundary conditions in computational fluid dynamics simulations of cerebral aneurysmal hemodynamics",
+      "authors": "I. G. H. Jansen et al.",
+      "year": 2014,
+      "venue": "American Journal of Neuroradiology 35:1543–1548",
+      "url": "https://doi.org/10.3174/ajnr.A3901",
+      "category": "Boundary conditions and scope",
+      "role": "Supports explicit distinction between fixed-flow benchmark accuracy and patient-specific hemodynamic prediction.",
+      "review_status": "Existing review discussed; abstract only; publisher full-text access unsuccessful.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": "10.3174/ajnr.A3901",
+      "arxiv": null,
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.3174/ajnr.A3901",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 16,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Chnafa2018Outflow",
+      "title": "Better Than Nothing: A Rational Approach for Minimizing the Impact of Outflow Strategy on Cerebrovascular Simulations",
+      "authors": "C. Chnafa et al.",
+      "year": 2018,
+      "venue": "American Journal of Neuroradiology 39:337–343",
+      "url": "https://doi.org/10.3174/ajnr.A5484",
+      "category": "Boundary conditions and scope",
+      "role": "Shows outlet assumptions and vascular extent affect the reference problem; boundary provenance is part of the benchmark.",
+      "review_status": "Existing review discussed; abstract and publisher excerpts; no complete methods audit.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": "10.3174/ajnr.A5484",
+      "arxiv": null,
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.3174/ajnr.A5484",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 17,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Boussel2008Growth",
+      "title": "Aneurysm Growth Occurs at Region of Low Wall Shear Stress: Patient-Specific Correlation of Hemodynamics and Growth in a Longitudinal Study",
+      "authors": "Loic Boussel et al.",
+      "year": 2008,
+      "venue": "Stroke 39:2997–3002",
+      "url": "https://doi.org/10.1161/STROKEAHA.108.521617",
+      "category": "Biological motivation and limits",
+      "role": "Small observational study motivates local hemodynamic descriptors; does not turn steady-velocity prediction into growth or rupture prediction.",
+      "review_status": "Existing review discussed; Methods, Results and Discussion inspected.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": "10.1161/STROKEAHA.108.521617",
+      "arxiv": null,
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.1161/STROKEAHA.108.521617",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 18,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Karnam2025Growth",
+      "title": "Competing pathways of intracranial aneurysm growth: linking regional growth distribution and hemodynamics",
+      "authors": "Yogesh Karnam et al.",
+      "year": 2025,
+      "venue": "Journal of Neurosurgery 142:1741–1750",
+      "url": "https://doi.org/10.3171/2024.9.JNS241208",
+      "category": "Biological motivation and limits",
+      "role": "Competing regional growth pathways caution against equating one flow metric with clinical risk.",
+      "review_status": "Existing review discussed; indexed Methods, Results and Discussion inspected.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": "10.3171/2024.9.JNS241208",
+      "arxiv": null,
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.3171/2024.9.JNS241208",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 19,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "MacDonald2023Morphing",
+      "title": "Sensitivity of hostile hemodynamics to aneurysm geometry via unsupervised shape interpolation",
+      "authors": "Daniel E. MacDonald et al.",
+      "year": 2023,
+      "venue": "Computer Methods and Programs in Biomedicine 241:107762",
+      "url": "https://doi.org/10.1016/j.cmpb.2023.107762",
+      "category": "Geometry sensitivity",
+      "role": "Controlled shape interpolation is established prior art; synthetic deformation is not biological time.",
+      "review_status": "Existing review discussed; abstract and author/publisher methods/results excerpts; not supplementary audit.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": "10.1016/j.cmpb.2023.107762",
+      "arxiv": null,
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.1016/j.cmpb.2023.107762",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 20,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "DInverno2025Mesh",
+      "title": "Mesh-informed Reduced Order Models for aneurysm rupture risk prediction",
+      "authors": "Giuseppe Alessio D'Inverno et al.",
+      "year": 2025,
+      "venue": "Journal of Computational and Applied Mathematics 470:116727",
+      "url": "https://doi.org/10.1016/j.cam.2025.116727",
+      "category": "Hemodynamic surrogate precedent",
+      "role": "Mesh-informed reduced models on synthetic geometric scaling provide an additional anatomy-conditioning precedent.",
+      "review_status": "Existing review discussed; geometry/scaling Methods, Results and limitations inspected.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": "10.1016/j.cam.2025.116727",
+      "arxiv": "2410.03802",
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.1016/j.cam.2025.116727",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 21,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Geers2014Steady",
+      "title": "Approximating hemodynamics of cerebral aneurysms with steady flow simulations",
+      "authors": "A. J. Geers et al.",
+      "year": 2014,
+      "venue": "Journal of Biomechanics 47:178–185",
+      "url": "https://doi.org/10.1016/j.jbiomech.2013.09.033",
+      "category": "Boundary conditions and scope",
+      "role": "Direct context for the bounded use of steady-flow simulations and the distinction from pulsatile physiology.",
+      "review_status": "Existing review discussed; abstract and author chapter excerpts.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": "10.1016/j.jbiomech.2013.09.033",
+      "arxiv": null,
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.1016/j.jbiomech.2013.09.033",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 22,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Arzani2021NearWall",
+      "title": "Uncovering near-wall blood flow from sparse data with physics-informed neural networks",
+      "authors": "Amirhossein Arzani et al.",
+      "year": 2021,
+      "venue": "Physics of Fluids 33:071905",
+      "url": "https://doi.org/10.1063/5.0055600",
+      "category": "Numerical target validity",
+      "role": "Near-wall inference precedent; useful boundary on any future WSS claim from sparse velocity data, not an implemented project component.",
+      "review_status": "Existing review discussed; abstract and author-manuscript excerpts.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": "10.1063/5.0055600",
+      "arxiv": "2104.08249",
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.1063/5.0055600",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 23,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Fleeter2020Multifidelity",
+      "title": "Multilevel and multifidelity uncertainty quantification for cardiovascular hemodynamics",
+      "authors": "Casey M. Fleeter et al.",
+      "year": 2020,
+      "venue": "Computer Methods in Applied Mechanics and Engineering 365:113030",
+      "url": "https://doi.org/10.1016/j.cma.2020.113030",
+      "category": "Data allocation and efficiency",
+      "role": "Classical cost-aware cardiovascular uncertainty estimation; a reminder to account for simulation and learning costs.",
+      "review_status": "Existing review discussed; Methods and Results, especially Section 5.4/Figure 12 inspected.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/hemodynamics_review.md"
+      ],
+      "doi": "10.1016/j.cma.2020.113030",
+      "arxiv": "1908.04875",
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.1016/j.cma.2020.113030",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 24,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "suk2024equivariant",
+      "title": "Mesh neural networks for SE(3)-equivariant hemodynamics estimation on the artery wall",
+      "authors": "Julian Suk et al.",
+      "year": 2024,
+      "venue": "Computers in Biology and Medicine 173:108328",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0010482524004128",
+      "category": "Hemodynamic surrogate precedent",
+      "role": "Direct equivariant artery-wall learning precedent, including remeshing and inflow conditioning.",
+      "review_status": "Existing review discussed; author manuscript Sections 4.1–4.6 and publisher metadata inspected.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/forward_review.md"
+      ],
+      "doi": "10.1016/j.compbiomed.2024.108328",
+      "arxiv": null,
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0010482524004128",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 25,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "lannelongue2026physics",
+      "title": "Physics constrained graph neural network for real time prediction of intracranial aneurysm hemodynamics",
+      "authors": "Vincent Lannelongue et al.",
+      "year": 2026,
+      "venue": "npj Digital Medicine 9:212",
+      "url": "https://www.nature.com/articles/s41746-026-02404-z",
+      "category": "Hemodynamic surrogate precedent",
+      "role": "Physics-constrained transient GNN precedent; its real-anatomy degradation motivates explicit parent-shift evaluation.",
+      "review_status": "Existing review discussed; publisher full-text dataset, results and evaluation metrics inspected.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/forward_review.md"
+      ],
+      "doi": "10.1038/s41746-026-02404-z",
+      "arxiv": null,
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://www.nature.com/articles/s41746-026-02404-z",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 26,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "sheng2026pointnet",
+      "title": "Geometry-aware PointNet for rapid prediction of cerebral aneurysm hemodynamics",
+      "authors": "Yiying Sheng et al.",
+      "year": 2026,
+      "venue": "Computer Methods and Programs in Biomedicine 279:109308",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41825291/",
+      "category": "Hemodynamic surrogate precedent",
+      "role": "Wall-distance and point-network conditioning already exist; OOD degradation reinforces the anatomy-generalization question.",
+      "review_status": "Existing review discussed; structured author abstract and metadata only; full methods unavailable.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/forward_review.md"
+      ],
+      "doi": "10.1016/j.cmpb.2026.109308",
+      "arxiv": null,
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41825291/",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 27,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "weidner2026inpainting",
+      "title": "Inpainting physics: self-supervised learning for context-driven fluid simulation",
+      "authors": "Jonas Weidner et al.",
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2605.08832v3",
+      "category": "Dataset and direct prior art",
+      "role": "Aneumo context-driven velocity reconstruction is close prior art; split proximity and authoritative parent independence are distinct.",
+      "review_status": "Existing review discussed; preprint v3 Methods/Experiments, Section 3.1 and Limitations inspected.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/forward_review.md"
+      ],
+      "doi": "10.48550/arXiv.2605.08832",
+      "arxiv": "2605.08832",
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://arxiv.org/abs/2605.08832v3",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 28,
+      "publication_status": "Preprint; peer-reviewed publication not asserted.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Hu2026PICA",
+      "title": "PICA: Physics-Guided Implicit Neural Fields with Boundary Conditioning for Intracranial Aneurysm Hemodynamics",
+      "authors": "Mengfan Hu, Siyu Li, Zeng Zhang",
+      "year": 2026,
+      "venue": "Medical Image Computing and Computer Assisted Intervention (MICCAI); LNCS 16893",
+      "url": "https://papers.miccai.org/miccai-2026/0788-Paper6349.html",
+      "category": "Dataset and direct prior art",
+      "role": "Aneumo geometry/boundary-conditioned implicit field precedent; its MNAE is not interchangeable with relative L2.",
+      "review_status": "Existing review discussed benchmark and methods; official proceedings abstract and BibTeX checked 2026-11-17.",
+      "local_evidence": [
+        "papers_review_aneumo/ASSESSMENT_AND_NEXT_STEPS.md"
+      ],
+      "number": 29,
+      "source_checks": [
+        {
+          "url": "https://papers.miccai.org/miccai-2026/0788-Paper6349.html",
+          "access": "Existing review discussed benchmark and methods; official proceedings abstract and BibTeX checked 2026-11-17.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Joeres2025DataSAIL",
+      "title": "Data splitting to avoid information leakage with DataSAIL",
+      "authors": "Roman Joeres, David B. Blumenthal, Olga V. Kalinina",
+      "year": 2025,
+      "venue": "Nature Communications 16:3337",
+      "url": "https://www.nature.com/articles/s41467-025-58606-8",
+      "category": "Evaluation and generalization",
+      "role": "Prior art for similarity-aware split construction; parent genealogy is a concrete grouping variable, not a new general principle.",
+      "review_status": "Existing split review discussed; publisher-indexed abstract and metadata checked 2026-11-17.",
+      "local_evidence": [
+        "research_review/2026-09-28_split_validity/REVIEW.md",
+        "research_review/2026-11-06_isef_audit/SOURCES.md"
+      ],
+      "doi": "10.1038/s41467-025-58606-8",
+      "version_note": "Publisher lists a February 2026 Addendum, doi:10.1038/s41467-025-67495-w; not counted as a separate paper.",
+      "number": 30,
+      "source_checks": [
+        {
+          "url": "https://www.nature.com/articles/s41467-025-58606-8",
+          "access": "Existing split review discussed; publisher-indexed abstract and metadata checked 2026-11-17.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Saeb2017UseCase",
+      "title": "The need to approximate the use-case in clinical machine learning",
+      "authors": "Sohrab Saeb, Luca Lonini, Arun Jayaraman, David C. Mohr, Konrad P. Kording",
+      "year": 2017,
+      "venue": "GigaScience 6(5):gix019",
+      "url": "https://academic.oup.com/gigascience/article/6/5/gix019/3071704",
+      "category": "Evaluation and generalization",
+      "role": "Defines why evaluation must match the intended new-subject use case rather than random measurements from known subjects.",
+      "review_status": "Existing split review discussed; publisher metadata checked 2026-11-17.",
+      "local_evidence": [
+        "research_review/2026-09-28_split_validity/REVIEW.md"
+      ],
+      "doi": "10.1093/gigascience/gix019",
+      "number": 31,
+      "source_checks": [
+        {
+          "url": "https://academic.oup.com/gigascience/article/6/5/gix019/3071704",
+          "access": "Existing split review discussed; publisher metadata checked 2026-11-17.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Rosenblatt2024Leakage",
+      "title": "Data leakage inflates prediction performance in connectome-based machine learning models",
+      "authors": "Matthew Rosenblatt, Link Tejavibulya, Rongtao Jiang, Stephanie Noble, Dustin Scheinost",
+      "year": 2024,
+      "venue": "Nature Communications 15:1829",
+      "url": "https://www.nature.com/articles/s41467-024-46150-w",
+      "category": "Evaluation and generalization",
+      "role": "Empirical repeated-subject leakage precedent; reinforces train-only preprocessing and grouping without assuming the same numerical inflation in aneurysms.",
+      "review_status": "Existing split review discussed; publisher abstract and selected leakage/results passages checked 2026-11-17.",
+      "local_evidence": [
+        "research_review/2026-09-28_split_validity/REVIEW.md"
+      ],
+      "doi": "10.1038/s41467-024-46150-w",
+      "number": 32,
+      "source_checks": [
+        {
+          "url": "https://www.nature.com/articles/s41467-024-46150-w",
+          "access": "Existing split review discussed; publisher abstract and selected leakage/results passages checked 2026-11-17.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Romor2026ShapeSupport",
+      "title": "Synthetic Dataset Generation, Physical Consistency and Active Learning for Shape-Informed Surrogate Modeling of Hemodynamics",
+      "authors": "Francesco Romor, Richard Schussnig, Charles A. Taylor, Gerhard A. Holzapfel, Alfonso Caiazzo",
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2610.27130v1",
+      "category": "Dataset and direct prior art",
+      "role": "Direct modern prior art on geometric support, active learning and finite-element consistency; anatomy coverage can dominate architecture.",
+      "review_status": "Existing November audit discussed; primary v1 abstract and metadata checked 2026-11-17.",
+      "local_evidence": [
+        "research_review/2026-11-06_isef_audit/SOURCES.md"
+      ],
+      "arxiv": "2610.27130",
+      "number": 33,
+      "source_checks": [
+        {
+          "url": "https://arxiv.org/abs/2610.27130v1",
+          "access": "Existing November audit discussed; primary v1 abstract and metadata checked 2026-11-17.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Preprint; peer-reviewed publication not asserted.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Lu2021DeepONet",
+      "title": "Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators",
+      "authors": "Lu Lu, Pengzhan Jin, Guofei Pang, Zhongqiang Zhang, George Em Karniadakis",
+      "year": 2021,
+      "venue": "Nature Machine Intelligence 3:218–229",
+      "url": "https://www.nature.com/articles/s42256-021-00302-5",
+      "category": "Operator learning foundations",
+      "role": "Branch/trunk operator-learning foundation; a fair geometry-transfer baseline must encode the relevant whole geometry and boundary inputs.",
+      "review_status": "Model family discussed locally; original publisher abstract and metadata newly checked 2026-11-17.",
+      "local_evidence": [
+        "papers_review_aneumo/ASSESSMENT_AND_NEXT_STEPS.md"
+      ],
+      "doi": "10.1038/s42256-021-00302-5",
+      "number": 34,
+      "source_checks": [
+        {
+          "url": "https://www.nature.com/articles/s42256-021-00302-5",
+          "access": "Model family discussed locally; original publisher abstract and metadata newly checked 2026-11-17.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Qi2017PointNet",
+      "title": "PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation",
+      "authors": "Charles R. Qi, Hao Su, Kaichun Mo, Leonidas J. Guibas",
+      "year": 2017,
+      "venue": "IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "url": "https://arxiv.org/abs/1612.00593",
+      "category": "Permutation and geometric correctness",
+      "role": "Foundational symmetric aggregation for unordered points; separates set-level design from implementation-level sampling behavior.",
+      "review_status": "Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.",
+      "local_evidence": [],
+      "arxiv": "1612.00593",
+      "number": 35,
+      "source_checks": [
+        {
+          "url": "https://arxiv.org/abs/1612.00593",
+          "access": "Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Zaheer2017DeepSets",
+      "title": "Deep Sets",
+      "authors": "Manzil Zaheer et al.",
+      "year": 2017,
+      "venue": "Advances in Neural Information Processing Systems 30",
+      "url": "https://arxiv.org/abs/1703.06114",
+      "category": "Permutation and geometric correctness",
+      "role": "Formal foundation for permutation-invariant and equivariant set functions.",
+      "review_status": "Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.",
+      "local_evidence": [],
+      "arxiv": "1703.06114",
+      "number": 36,
+      "source_checks": [
+        {
+          "url": "https://arxiv.org/abs/1703.06114",
+          "access": "Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Brehmer2023GATr",
+      "title": "Geometric Algebra Transformer",
+      "authors": "Johann Brehmer, Pim de Haan, Sönke Behrends, Taco Cohen",
+      "year": 2023,
+      "venue": "Advances in Neural Information Processing Systems 36",
+      "url": "https://arxiv.org/abs/2305.18415v3",
+      "category": "Architecture and implementation",
+      "role": "Underlying projective-geometric-algebra architecture inherited by AB-GATr; spatial equivariance differs from row-order correctness.",
+      "review_status": "GATr family discussed locally; primary abstract/metadata newly checked 2026-11-17.",
+      "local_evidence": [
+        "papers_review_aneumo/ASSESSMENT_AND_NEXT_STEPS.md"
+      ],
+      "arxiv": "2305.18415",
+      "number": 37,
+      "source_checks": [
+        {
+          "url": "https://arxiv.org/abs/2305.18415v3",
+          "access": "GATr family discussed locally; primary abstract/metadata newly checked 2026-11-17.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Suk2024LaBGATr",
+      "title": "LaB-GATr: geometric algebra transformers for large biomedical surface and volume meshes",
+      "authors": "Julian Suk, Baris Imre, Jelmer M. Wolterink",
+      "year": 2024,
+      "venue": "MICCAI; LNCS 15012:185–195",
+      "url": "https://papers.miccai.org/miccai-2024/440-Paper2377.html",
+      "category": "Architecture and implementation",
+      "role": "Geometric tokenization, compression and interpolation predecessor for high-resolution vascular learning.",
+      "review_status": "Model results discussed locally; original conference abstract and BibTeX checked 2026-11-17.",
+      "local_evidence": [
+        "papers_review_aneumo/ASSESSMENT_AND_NEXT_STEPS.md"
+      ],
+      "doi": "10.1007/978-3-031-72390-2_18",
+      "arxiv": "2403.07536",
+      "number": 38,
+      "source_checks": [
+        {
+          "url": "https://papers.miccai.org/miccai-2024/440-Paper2377.html",
+          "access": "Model results discussed locally; original conference abstract and BibTeX checked 2026-11-17.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Pfaff2021MeshGraphNets",
+      "title": "Learning Mesh-Based Simulation with Graph Networks",
+      "authors": "Tobias Pfaff, Meire Fortunato, Alvaro Sanchez-Gonzalez, Peter W. Battaglia",
+      "year": 2021,
+      "venue": "International Conference on Learning Representations (ICLR)",
+      "url": "https://arxiv.org/abs/2010.03409v4",
+      "category": "Operator learning foundations",
+      "role": "Canonical mesh-graph simulator baseline family; useful context for graph connectivity and resolution transfer.",
+      "review_status": "Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.",
+      "local_evidence": [],
+      "arxiv": "2010.03409",
+      "number": 39,
+      "source_checks": [
+        {
+          "url": "https://arxiv.org/abs/2010.03409v4",
+          "access": "Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Li2021FNO",
+      "title": "Fourier Neural Operator for Parametric Partial Differential Equations",
+      "authors": "Zongyi Li et al.",
+      "year": 2021,
+      "venue": "International Conference on Learning Representations (ICLR)",
+      "url": "https://arxiv.org/abs/2010.08895v3",
+      "category": "Operator learning foundations",
+      "role": "Standard operator-learning reference; clarifies the distinction between a surrogate family and a validated anatomy-generalization claim.",
+      "review_status": "Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.",
+      "local_evidence": [],
+      "arxiv": "2010.08895",
+      "number": 40,
+      "source_checks": [
+        {
+          "url": "https://arxiv.org/abs/2010.08895v3",
+          "access": "Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Kovachki2023NeuralOperator",
+      "title": "Neural Operator: Learning Maps Between Function Spaces With Applications to PDEs",
+      "authors": "Nikola Kovachki et al.",
+      "year": 2023,
+      "venue": "Journal of Machine Learning Research 24(89):1–97",
+      "url": "https://jmlr.org/papers/v24/21-1524.html",
+      "category": "Operator learning foundations",
+      "role": "Function-space and discretization perspective for neural surrogates; does not itself guarantee robustness to implementation sampling.",
+      "review_status": "Newly checked publisher metadata and abstract, 2026-11-17; no full-paper reading claim.",
+      "local_evidence": [],
+      "number": 41,
+      "source_checks": [
+        {
+          "url": "https://jmlr.org/papers/v24/21-1524.html",
+          "access": "Newly checked publisher metadata and abstract, 2026-11-17; no full-paper reading claim.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Tancik2020FourierFeatures",
+      "title": "Fourier Features Let Networks Learn High Frequency Functions in Low Dimensional Domains",
+      "authors": "Matthew Tancik et al.",
+      "year": 2020,
+      "venue": "Advances in Neural Information Processing Systems 33",
+      "url": "https://arxiv.org/abs/2006.10739",
+      "category": "Operator learning foundations",
+      "role": "Coordinate/Fourier encoding foundation for implicit and branch/trunk field baselines.",
+      "review_status": "Newly checked primary metadata and abstract, 2026-11-17; no full-paper reading claim.",
+      "local_evidence": [],
+      "arxiv": "2006.10739",
+      "number": 42,
+      "source_checks": [
+        {
+          "url": "https://arxiv.org/abs/2006.10739",
+          "access": "Newly checked primary metadata and abstract, 2026-11-17; no full-paper reading claim.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Koh2021WILDS",
+      "title": "WILDS: A Benchmark of in-the-Wild Distribution Shifts",
+      "authors": "Pang Wei Koh et al.",
+      "year": 2021,
+      "venue": "ICML; PMLR 139",
+      "url": "https://arxiv.org/abs/2012.07421v3",
+      "category": "Evaluation and generalization",
+      "role": "Broader precedent for reporting in-distribution and shifted-domain performance separately.",
+      "review_status": "Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.",
+      "local_evidence": [],
+      "arxiv": "2012.07421",
+      "number": 43,
+      "source_checks": [
+        {
+          "url": "https://arxiv.org/abs/2012.07421v3",
+          "access": "Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Bouthillier2021Variance",
+      "title": "Accounting for Variance in Machine Learning Benchmarks",
+      "authors": "Xavier Bouthillier et al.",
+      "year": 2021,
+      "venue": "Proceedings of Machine Learning and Systems 3",
+      "url": "https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html",
+      "category": "Evaluation and generalization",
+      "role": "Motivates paired seeds, reporting all runs and separating sampling variance from a genuine method effect.",
+      "review_status": "Newly checked proceedings abstract and metadata, 2026-11-17; no full-paper reading claim.",
+      "local_evidence": [],
+      "arxiv": "2103.03098",
+      "number": 44,
+      "source_checks": [
+        {
+          "url": "https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html",
+          "access": "Newly checked proceedings abstract and metadata, 2026-11-17; no full-paper reading claim.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Zhao2021PointTransformer",
+      "title": "Point Transformer",
+      "authors": "Hengshuang Zhao, Li Jiang, Jiaya Jia, Philip Torr, Vladlen Koltun",
+      "year": 2021,
+      "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "url": "https://arxiv.org/abs/2012.09164v2",
+      "category": "Architecture and implementation",
+      "role": "Point-cloud attention comparator family; neighborhood construction remains part of the model audit.",
+      "review_status": "Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.",
+      "local_evidence": [],
+      "arxiv": "2012.09164",
+      "number": 45,
+      "source_checks": [
+        {
+          "url": "https://arxiv.org/abs/2012.09164v2",
+          "access": "Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Kapoor2023Leakage",
+      "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+      "authors": "Sayash Kapoor, Arvind Narayanan",
+      "year": 2023,
+      "venue": "Patterns 4(9):100804",
+      "url": "https://doi.org/10.1016/j.patter.2023.100804",
+      "category": "Evaluation and generalization",
+      "role": "Taxonomy of leakage and model reporting; supports experiment-wide provenance and frozen-test governance.",
+      "review_status": "Newly checked primary author institutional record and paper abstract, 2026-11-17; no full-paper reading claim.",
+      "local_evidence": [],
+      "doi": "10.1016/j.patter.2023.100804",
+      "number": 46,
+      "source_checks": [
+        {
+          "url": "https://doi.org/10.1016/j.patter.2023.100804",
+          "access": "Newly checked primary author institutional record and paper abstract, 2026-11-17; no full-paper reading claim.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Varma2006ModelSelection",
+      "title": "Bias in error estimation when using cross-validation for model selection",
+      "authors": "Sudhir Varma, Richard Simon",
+      "year": 2006,
+      "venue": "BMC Bioinformatics 7:91",
+      "url": "https://link.springer.com/article/10.1186/1471-2105-7-91",
+      "category": "Evaluation and generalization",
+      "role": "Separates model-selection performance from final unbiased assessment; relevant to checkpoint and hyperparameter decisions.",
+      "review_status": "Newly checked publisher abstract and metadata, 2026-11-17; no full-paper reading claim.",
+      "local_evidence": [],
+      "doi": "10.1186/1471-2105-7-91",
+      "number": 47,
+      "source_checks": [
+        {
+          "url": "https://link.springer.com/article/10.1186/1471-2105-7-91",
+          "access": "Newly checked publisher abstract and metadata, 2026-11-17; no full-paper reading claim.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "Cawley2010SelectionBias",
+      "title": "On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation",
+      "authors": "Gavin C. Cawley, Nicola L. C. Talbot",
+      "year": 2010,
+      "venue": "Journal of Machine Learning Research 11(70):2079–2107",
+      "url": "https://jmlr.org/papers/v11/cawley10a.html",
+      "category": "Evaluation and generalization",
+      "role": "Rationale for limiting adaptive searches and preserving a final test set across copied run directories and repeated checkpoints.",
+      "review_status": "Newly checked publisher metadata and abstract, 2026-11-17; no full-paper reading claim.",
+      "local_evidence": [],
+      "number": 48,
+      "source_checks": [
+        {
+          "url": "https://jmlr.org/papers/v11/cawley10a.html",
+          "access": "Newly checked publisher metadata and abstract, 2026-11-17; no full-paper reading claim.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "McGreivy2024WeakBaselines",
+      "title": "Weak baselines and reporting biases lead to overoptimism in machine learning for fluid-related partial differential equations",
+      "authors": "Nick McGreivy, Ammar Hakim",
+      "year": 2024,
+      "venue": "Nature Machine Intelligence 6:1256–1269",
+      "url": "https://www.nature.com/articles/s42256-024-00897-5",
+      "category": "Evaluation and generalization",
+      "role": "Direct ML-for-fluid-methodology audit; motivates strong baselines, equal budgets and reporting negative as well as positive findings.",
+      "review_status": "Existing local field-gap review cited/discussed; primary author preprint abstract and publisher-indexed metadata checked 2026-11-17.",
+      "local_evidence": [
+        "reports/field_gaps.md"
+      ],
+      "doi": "10.1038/s42256-024-00897-5",
+      "arxiv": "2407.07218",
+      "number": 49,
+      "source_checks": [
+        {
+          "url": "https://www.nature.com/articles/s42256-024-00897-5",
+          "access": "Existing local field-gap review cited/discussed; primary author preprint abstract and publisher-indexed metadata checked 2026-11-17.",
+          "date": "2026-11-17"
+        }
+      ],
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    },
+    {
+      "id": "gao2020bifidelity",
+      "title": "A bi-fidelity surrogate modeling approach for uncertainty propagation in three-dimensional hemodynamic simulations",
+      "authors": "Han Gao et al.",
+      "year": 2020,
+      "venue": "Computer Methods in Applied Mechanics and Engineering 366:113047",
+      "url": "https://arxiv.org/abs/1908.10197",
+      "category": "Data allocation and efficiency",
+      "role": "Classical full-field hemodynamic surrogate and error-estimation precedent; useful context for accuracy-versus-total-cost claims.",
+      "review_status": "Existing review discussed; foundation review discussed; publisher abstract and metadata additionally checked 2026-11-17.",
+      "local_evidence": [
+        "research_shift_lit_review/evidence/methods_review.md"
+      ],
+      "doi": "10.1016/j.cma.2020.113047",
+      "arxiv": null,
+      "metadata_verification": "Prior local primary-source review dated 2026-09-17; no claim of fresh full-text re-reading.",
+      "source_checks": [
+        {
+          "url": "https://arxiv.org/abs/1908.10197",
+          "access": "Prior local review documents this primary source and access depth.",
+          "date": "2026-09-17"
+        }
+      ],
+      "number": 50,
+      "publication_status": "Published journal or conference paper.",
+      "student_reading_status": "Not inferred. Local AI-assisted review evidence does not establish that the student personally read this paper."
+    }
+  ],
+  "core_reference_ids": [
+    "Li2025Aneumo",
+    "Rygiel2026ABGATr",
+    "Wu2024Transolver",
+    "Qi2017PointNetPlusPlus",
+    "Shen2020Quaternion",
+    "Roberts2017GroupedCV"
+  ],
+  "core_reference_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "count": 50
+}

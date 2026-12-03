@@ -1,0 +1,42 @@
+{
+  "slides": 7,
+  "all_scripts_present": true,
+  "all_50_references_in_notes": true,
+  "notes": [
+    {
+      "slide": 1,
+      "script_present": true,
+      "note_characters": 708
+    },
+    {
+      "slide": 2,
+      "script_present": true,
+      "note_characters": 815
+    },
+    {
+      "slide": 3,
+      "script_present": true,
+      "note_characters": 1158
+    },
+    {
+      "slide": 4,
+      "script_present": true,
+      "note_characters": 1187
+    },
+    {
+      "slide": 5,
+      "script_present": true,
+      "note_characters": 1770
+    },
+    {
+      "slide": 6,
+      "script_present": true,
+      "note_characters": 842
+    },
+    {
+      "slide": 7,
+      "script_present": true,
+      "note_characters": 11967
+    }
+  ]
+}

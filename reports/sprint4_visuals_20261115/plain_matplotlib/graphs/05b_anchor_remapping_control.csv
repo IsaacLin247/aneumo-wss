@@ -1,0 +1,73 @@
+condition,case,permutation,region,change_percent
+Row-index anchors,1005,reverse,surface,2.3546318201608663
+Row-index anchors,1005,shuffle_1,surface,4.049853095035476
+Row-index anchors,1005,shuffle_2,surface,2.8914158427499537
+Row-index anchors,1005,shuffle_3,surface,3.271872980279502
+Row-index anchors,1005,reverse,interior,5.354952717011561
+Row-index anchors,1005,shuffle_1,interior,6.392032965714277
+Row-index anchors,1005,shuffle_2,interior,10.957083457701861
+Row-index anchors,1005,shuffle_3,interior,6.648548734663612
+Row-index anchors,1005,reverse,both,5.670062216018201
+Row-index anchors,1005,shuffle_1,both,7.369071037666963
+Row-index anchors,1005,shuffle_2,both,10.910306465891976
+Row-index anchors,1005,shuffle_3,both,7.379809482839156
+Row-index anchors,3967,reverse,surface,2.4538358216300664
+Row-index anchors,3967,shuffle_1,surface,5.041718846698648
+Row-index anchors,3967,shuffle_2,surface,4.694492787663254
+Row-index anchors,3967,shuffle_3,surface,4.552646543742286
+Row-index anchors,3967,reverse,interior,3.1973937535445933
+Row-index anchors,3967,shuffle_1,interior,6.197565453036209
+Row-index anchors,3967,shuffle_2,interior,9.227039413539435
+Row-index anchors,3967,shuffle_3,interior,5.606946281662012
+Row-index anchors,3967,reverse,both,3.7154818866543504
+Row-index anchors,3967,shuffle_1,both,6.801239662061604
+Row-index anchors,3967,shuffle_2,both,10.838540236435747
+Row-index anchors,3967,shuffle_3,both,7.43638942599599
+Row-index anchors,4698,reverse,surface,2.210670960851411
+Row-index anchors,4698,shuffle_1,surface,2.9881898970029237
+Row-index anchors,4698,shuffle_2,surface,3.7563744620958373
+Row-index anchors,4698,shuffle_3,surface,3.7974714835166687
+Row-index anchors,4698,reverse,interior,3.16378194199494
+Row-index anchors,4698,shuffle_1,interior,3.7666410880690866
+Row-index anchors,4698,shuffle_2,interior,7.204824460253521
+Row-index anchors,4698,shuffle_3,interior,5.648637500854332
+Row-index anchors,4698,reverse,both,3.484197541833309
+Row-index anchors,4698,shuffle_1,both,4.9176531825974354
+Row-index anchors,4698,shuffle_2,both,6.671107402528313
+Row-index anchors,4698,shuffle_3,both,7.590057567438569
+Same physical anchors,1005,reverse,surface,3.0132880626537585e-05
+Same physical anchors,1005,shuffle_1,surface,3.0271459082666436e-05
+Same physical anchors,1005,shuffle_2,surface,3.0469901326137884e-05
+Same physical anchors,1005,shuffle_3,surface,2.99016337680564e-05
+Same physical anchors,1005,reverse,interior,2.991863592765105e-05
+Same physical anchors,1005,shuffle_1,interior,3.035337139922412e-05
+Same physical anchors,1005,shuffle_2,interior,2.999416578003012e-05
+Same physical anchors,1005,shuffle_3,interior,2.990784108843216e-05
+Same physical anchors,1005,reverse,both,2.9935140308716086e-05
+Same physical anchors,1005,shuffle_1,both,3.0448353108112435e-05
+Same physical anchors,1005,shuffle_2,both,3.0223641115071464e-05
+Same physical anchors,1005,shuffle_3,both,3.0072969380496904e-05
+Same physical anchors,3967,reverse,surface,2.551778074575252e-05
+Same physical anchors,3967,shuffle_1,surface,2.5792819983373332e-05
+Same physical anchors,3967,shuffle_2,surface,2.557425601537294e-05
+Same physical anchors,3967,shuffle_3,surface,2.5484508495470047e-05
+Same physical anchors,3967,reverse,interior,2.5051589810492748e-05
+Same physical anchors,3967,shuffle_1,interior,2.5222397685137706e-05
+Same physical anchors,3967,shuffle_2,interior,2.504041979415468e-05
+Same physical anchors,3967,shuffle_3,interior,2.5120344584133603e-05
+Same physical anchors,3967,reverse,both,2.5424950526012063e-05
+Same physical anchors,3967,shuffle_1,both,2.55688707300961e-05
+Same physical anchors,3967,shuffle_2,both,2.532276144766107e-05
+Same physical anchors,3967,shuffle_3,both,2.5550849684514077e-05
+Same physical anchors,4698,reverse,surface,2.5188965040330352e-05
+Same physical anchors,4698,shuffle_1,surface,2.53796502435391e-05
+Same physical anchors,4698,shuffle_2,surface,2.53499181598739e-05
+Same physical anchors,4698,shuffle_3,surface,2.5365616357575335e-05
+Same physical anchors,4698,reverse,interior,2.5312549856123077e-05
+Same physical anchors,4698,shuffle_1,interior,2.5376694978145673e-05
+Same physical anchors,4698,shuffle_2,interior,2.510219166926855e-05
+Same physical anchors,4698,shuffle_3,interior,2.5124060979536516e-05
+Same physical anchors,4698,reverse,both,2.5333863679900597e-05
+Same physical anchors,4698,shuffle_1,both,2.542146966124703e-05
+Same physical anchors,4698,shuffle_2,both,2.5062161654536865e-05
+Same physical anchors,4698,shuffle_3,both,2.5218557255705737e-05

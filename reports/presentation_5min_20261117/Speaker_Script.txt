@@ -1,0 +1,24 @@
+ANEUMO — FIVE-MINUTE SPEAKER SCRIPT
+Total allotted time: 5:00
+
+1. Predicting blood flow in unfamiliar vessel shapes — 0:00–0:35
+An aneurysm is a bulge in a blood vessel. The picture on the left shows its shape, and the arrows on the right show a prediction of how blood moves inside it. My model learns patterns from computer simulations. The central question is whether it can make useful predictions for a vessel shape it has never learned from, instead of only recognizing familiar shapes.
+
+2. What changed after the first experiments — 0:35–1:15
+Earlier experiments had a problem: many supposedly different vessel shapes were close relatives. I call the source anatomy a parent, and its modified shapes variants. Letting relatives appear in both training and evaluation makes the task easier. I moved to thirty source anatomies and kept each family together. I then compared existing models. AB-GATr performed best in that initial comparison, but its prediction error on unfamiliar anatomies was still substantial.
+
+3. What this study adds — 1:15–2:00
+A surrogate is a model trained to approximate an expensive simulation. Here it predicts steady blood velocity from vessel geometry and known inlet conditions. AneumoBench already tests whether broader anatomy coverage helps at a fixed training budget. My study uses the existing AB-GATr architecture to examine whether that finding transfers to this model and evaluation setup. The contribution being tested is a model-specific replication with explicit ordering checks. Permutation robustness means that rearranging mesh rows should preserve predictions at the same physical points.
+
+4. Methodology — 2:00–3:00
+The dataset contains thirty source anatomies with three variants each. Eighteen parents are used for training, six for validation, and six remain reserved for final evaluation. All variants of one parent stay in the same group. The diversity pilot compares eighteen parents with one variant each against six parents with three variants each. Both choices provide eighteen training geometries and receive the same update budget. I repeat this across three paired subset draws using one training seed. I calculate velocity error for each geometry, then average within families and across parents. Each parent contributes equally to the final comparison. Separately, I reorder the same mesh points and check whether the predictions change.
+
+5. Results so far — 3:00–4:10
+The initial diversity pilot favored more source anatomies in all three paired draws. Mean final validation error was seventy point zero one percent with more parents, compared with seventy-four point six six percent with more related variants. Smaller errors mean closer agreement with the simulation. That is a four point six five percentage-point reduction, but the pilot used the older evaluation pipeline, so the result needs replication. The second graph measures something different: consistency. Reordering identical anchors originally changed predictions by as much as thirteen point six six percent. Choosing pooling neighbors by distance nearly eliminated that change in the tested cases. Other controls separated learning-rate effects and found no benefit from inlet-speed normalization. The corrected diversity comparison remains unfinished, and the final-test parents remain reserved.
+
+6. Software stack — 4:10–4:40
+The workflow is built in Python. NumPy and SciPy support numerical processing, while PyVista and VTK handle vessel geometry and visualization. PyTorch runs the neural models, with CUDA for GPU computation. Matplotlib produces the result plots. Automated checks and saved configurations help me reproduce experiments and detect changes in data handling before interpreting a result.
+
+7. Resources and next test — 4:40–5:00
+AneumoBench is the closest prior study. The other references cover geometric models, blood-flow simulation, and reliable evaluation. The full bibliography is linked here. My next test is whether the corrected AB-GATr replication supports the previously reported anatomy-diversity effect.
+

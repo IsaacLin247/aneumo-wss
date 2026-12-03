@@ -1,0 +1,11 @@
+condition,repeat,error_percent
+AB-GATr + local adapter,2345,61.66686308082979
+AB-GATr + local adapter,3456,61.043548696719164
+AB-GATr + local adapter,4567,61.30595754309232
+Transolver: full context,2345,80.65536754957454
+Transolver: full context,3456,81.44293323283236
+Transolver: full context,4567,81.76367960698701
+Transolver: sampled context,2345,89.00736037911943
+Transolver: sampled context,3456,86.47376061992053
+Transolver: sampled context,4567,83.63912816067544
+Geometry retrieval,not trained,124.40088724928839

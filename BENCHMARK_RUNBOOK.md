@@ -7,6 +7,17 @@ representation experiment. It is not evidence of a new method or improved accura
 
 ## Current readiness
 
+**November 13 local recovery:** the Python 3.11 / PyTorch 2.5.1 CPU
+environment has been restored. The updated suite runs 467 tests with two
+CUDA-only skips. A versioned `source_id_fps_v1` evaluation policy now carries
+native vertex identities and canonical coordinates through the data pipeline,
+resolving FPS ties by persistent source ID. The training anchor sampler is
+unchanged. The guarantee applies to the same source mesh with preserved IDs;
+it does not establish remeshing invariance. Actual development-geometry
+preflight and saved-checkpoint replay are tracked in
+[the local recovery record](benchmarks/local_anchor_recovery_20261113/README.md).
+The earlier dated records below remain historical evidence.
+
 **October 4 update:** the original pilot finished, the author's parent mapping
 was recovered, and a separate 90-geometry/30-parent dataset was acquired and
 prepared. Its frozen [parent-exclusive manifest](benchmarks/ancestry30_parent_exclusive_20261004.json)
@@ -94,6 +105,7 @@ uv pip install --python .venv-abgatr/bin/python torch==2.5.1+cpu \
   --index-url https://download.pytorch.org/whl/cpu
 uv pip install --python .venv-abgatr/bin/python \
   -r requirements-abgatr.txt -r requirements-benchmark.txt \
+  --overrides requirements-abgatr.txt \
   --find-links https://data.pyg.org/whl/torch-2.5.0+cpu.html
 uv pip check --python .venv-abgatr/bin/python
 python scripts/check_abgatr.py
@@ -103,8 +115,21 @@ python scripts/smoke_benchmark.py --model abgatr --output-dir runs/smoke_abgatr_
 The optional environment uses NumPy 1.24.4 because of the pinned upstream stack.
 Do not install those constraints into the existing system Python. On CUDA, use
 the upstream-supported PyTorch 2.5.1/cu124 stack and matching PyG wheels instead.
-The CPU adapter uses PyTorch dense attention for small checks; large CPU attention
-requests are rejected. GPU execution uses upstream attention.
+The CPU adapter uses PyTorch attention with bounded query chunks for large
+requests. Every query retains all keys; this controls individual attention
+allocations, not the entire model's memory footprint. Explicit dense-mask size
+limits remain. Historical CUDA predictions require a numerical replay check
+before comparison with CPU results. GPU execution uses upstream attention.
+
+For native-mesh integration tests, install compatible visualization dependencies
+without changing the pinned NumPy version:
+
+```bash
+uv pip install --python .venv-abgatr/bin/python pyvista \
+  matplotlib==3.9.4 contourpy==1.3.2 \
+  --constraint requirements-benchmark.txt --overrides requirements-abgatr.txt
+uv pip check --python .venv-abgatr/bin/python
+```
 
 Every smoke output directory must be new. Generated pipe fixtures are explicitly
 marked synthetic; their scores are not Aneumo results. The suite skips actual

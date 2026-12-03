@@ -1,0 +1,344 @@
+ANEUMO / COLLABORATOR UPDATE                                                                                    9 NOVEMBER 2026
+
+
+
+THE PROJECT SINCE THE LEAKAGE DISCOVERY
+
+What changed, what worked,
+and where we are now
+A catch-up for a collaborator returning to the project.
+
+   The main change
+   After discovering that synthetic relatives crossed the old train/test split, the project rebuilt its evaluation around whole
+   source anatomies. It then acquired a broader dataset, compared stronger models, tested data diversity, and diagnosed
+   two ways that arbitrary point ordering affected predictions. The pipeline is more credible now, but prediction on
+   unfamiliar anatomies remains difficult.
+
+The original ambition was to learn aneurysm blood-flow simulations and eventually predict wall shear stress (WSS), the
+frictional stress of blood on the vessel wall. The immediate task became steady velocity prediction on unseen base
+anatomies. That gives a cleaner target for studying generalization while the independently unvalidated WSS reconstruction
+remains separate. Current training uses supervised CFD velocity labels, at one mass flow of 0.001 kg/s; physics/PDE loss is
+disabled.[1][4]
+
+The work in chronological order
+
+                        Completed work and its purpose
+Period
+                        Reclassified earlier scores as within-family interpolation; reviewed split validity, model inputs, and
+After leakage           possible research directions.
+                        Ran 15 experiments testing whether supplying the full geometry and fixing its coordinate center improved
+Oct 2–4                 transfer.
+                        Recovered the author’s ancestry map; acquired 30 new base anatomies with three variants each and froze
+Oct 4                   a three-way split.
+                        Corrected the physical data domain, compared Transolver and AB-GATr, and completed an initial
+Oct 4–6                 anatomy-diversity pilot.
+                        Repaired neighbor pooling, separated its gain from learning-rate tuning, investigated anchor selection,
+Oct 6–8                 and tested inlet-speed normalization.
+                        Started a four-fold development replication. Three baseline folds completed; the fourth stopped on an
+Oct 10–13               anchor-selection ambiguity.
+                        Preserved source/report history, audited the evidence, and narrowed the proposed next study to anatomy
+Nov 4–9                 diversity. No newer completed local experiment was found.
+
+Three facts to carry into the discussion
+
+  • The original 40 geometries came from only two base anatomies. The new cohort has 30 base anatomies, with explicit
+    ancestry records.
+  • An initial diversity pilot did finish: more anatomies performed better on average. The larger replication under the
+    corrected pipeline is unfinished.
+  • The completed replication folds still have about 55–70% held-out velocity error, versus 21–23% training error. There is
+    no recorded final-test prediction result for the six reserved parents.
+
+
+
+
+Project history and evidence • Internal discussion brief                                                                      1/6
+ANEUMO / COLLABORATOR UPDATE                                                                                   9 NOVEMBER 2026
+
+
+
+REBUILDING THE EVALUATION
+
+From related files to held-out anatomies
+The leakage problem was about the independent unit of evaluation. Two differently named geometry files could be deforma-
+tions of the same source anatomy. Keeping a geometry’s flow conditions together did not stop its close relatives appearing in
+training and evaluation. A low error therefore did not establish transfer to an unfamiliar source anatomy.[1]
+
+Ancestry was recovered from preserved author metadata
+An October 4 recovery located the original geometry-to-parent table in preserved public repository histories. It maps 10,660
+geometries to 427 base anatomies. For the original local set, geometries 1–16 descend from parent 1 and geometries 17–40
+from parent 2. Two parents cannot supply three nonempty, parent-disjoint training/validation/test groups.[3]
+The project acquired 30 additional parents, three variants each, with the selection fixed before prediction outcomes were
+examined. The original partition became:
+
+
+
+                     TRAINING                                     VALIDATION                   RESERVED TEST
+                     18 parents                                     6 parents                      6 parents
+                   54 geometries                                 18 geometries                  18 geometries
+             Learn weights and fit scales                  Compare settings/checkpoints    Final frozen comparison
+
+
+
+
+All variants of a parent stay together. Parent IDs identify released base anatomies; they are not independently verified
+unique-patient IDs. No anatomical-location stratification was claimed because the recovered metadata did not supply those
+categories.[3]
+
+A second data issue was corrected before the main comparison
+The exported point arrays contained vertices that were not used by any three-dimensional volume cell. Treating those points as
+ordinary flow targets would change both training and scoring. The project used native mesh connectivity to retain physically
+active volume vertices, rather than filtering points based on their velocity. That preserves valid zero-velocity boundary points.
+Across the 90 meshes, this excluded approximately 6.33% of exported vertices. Source coordinates and fields were checked
+for alignment, and the original data were preserved.[4]
+
+The experiment became auditable
+Parent-assignment manifests, source and file hashes, training-only normalization, validation-based checkpoint selection, and
+saved best/last checkpoints now tie a reported number to its inputs and configuration. Fitting and memory checks precede
+long runs; failed attempts are retained. These checks validate the pipeline’s handling of the reference data. They do not
+independently prove that the original CFD is physically accurate.
+
+   How to read the error numbers
+   Relative-L2 compares the norm of the velocity-vector error with the norm of the CFD reference velocity. Lower is better;
+   predicting zero everywhere gives 100% for a nonzero field. Errors are computed over sampled mesh points, averaged
+   over variants within a parent, and then across parents. A score of 60% is not “40% accuracy,” and mesh points are not
+   independent patients.
+
+
+
+
+Project history and evidence • Internal discussion brief                                                                     2/6
+ANEUMO / COLLABORATOR UPDATE                                                                                                         9 NOVEMBER 2026
+
+
+
+COMPLETED EXPERIMENTS
+
+What the model comparisons showed
+1. More input context helped fitting, but did not reliably fix transfer
+The October 2–4 experiment tested full geometry input and a fixed coordinate center, separately and together, against the
+original Transolver and an AB-GATr reference: five arms, three seeds, 2,000 updates each. On the older one-training-parent /
+one-validation-parent cohort, full input plus fixed centering reduced final training error from 27.54% to 22.66%, while final
+validation changed only from 98.82% to 97.25%. The effect varied across seeds and failed the consistency criterion.[2]
+This showed that improving training fit and reducing input-context sensitivity did not automatically improve anatomical
+transfer. It was a completed negative result, not an abandoned untested idea.
+
+2. A stronger geometry-aware baseline worked better on the new cohort
+The October 4–6 comparison completed 21 neural runs plus a geometry-retrieval baseline. AB-GATr is an existing geometric-
+algebra transformer, integrated through a local adapter; this was not a new architecture or an exact reproduction of its
+published training recipe. Explicit geometry/boundary information and the prescribed inlet velocity were supplied without
+unknown interior flow targets as inputs.[4]
+
+
+Model / reference                                                                                          Selected validation        Final validation
+Sampled-context Transolver                                                                                               86.37%                 86.93%
+Full-context Transolver                                                                                                  81.29%                 83.08%
+AB-GATr                                                                                                                  61.34%                 62.00%
+Geometry retrieval                                                                                                      124.40%                      —
+
+Neural values are means across three fresh confirmation seeds on six validation parents. Selected = checkpoint chosen by validation; final = last training
+update. Retrieval has no training-checkpoint selection. These use the pre-repair pooling/anchor policy.
+
+AB-GATr was the strongest learned reference here, but was substantially slower: roughly 89.5 minutes per main run versus 7.5
+minutes for the sampled Transolver. This was a bounded local comparison, not a claim of the best achievable model.[4]
+
+3. The initial diversity pilot produced a promising signal
+At equal training geometry count and update budget, three paired subset draws compared 18 parents × one variant with six
+parents × three variants. All used one optimization seed and one validation split.[5]
+
+
+Allocation                                                                                                 Selected validation        Final validation
+More parents: 18 × 1                                                                                                      69.16%                70.01%
+More variants: 6 × 3                                                                                                      73.90%                74.66%
+
+
+The final-error advantage was 4.65 percentage points, or 6.23% relative, with favorable draw means in all three comparisons.
+However, this pilot predates the pooling and anchor fixes, uses one training seed, and changes subset-fitted normalization. It
+motivates replication; it does not establish a general data-scaling law. The later 24-run corrected diversity replication has not
+completed.
+
+
+
+
+Project history and evidence • Internal discussion brief                                                                                             3/6
+ANEUMO / COLLABORATOR UPDATE                                                                                                        9 NOVEMBER 2026
+
+
+
+DIAGNOSING THE IMPLEMENTATION
+
+Two ordering problems, then a normalization test
+An anchor is a representative point used to summarize a large geometry. Two different mechanisms made predictions depend
+on arbitrary ordering. They were tested separately, with fixed weights and aligned physical query points.[4]
+
+Problem A: reordering the same anchors changed their neighborhoods
+The capped radius query could choose different neighbors when the same physical anchor set was listed in another order.
+Reversing or shuffling anchors changed fixed-weight predictions by about 6.27–13.66%. The repair selected nearest eligible
+neighbors within the radius, preserving exact cutoff ties. Replays then recovered the same physical graph and nearly identical
+predictions.
+An initial comparison improved selected validation error from 61.34% to 55.90%. But the chosen learning rate also changed.
+A matched-rate experiment separated those effects:
+
+
+Configuration                                                                                                      Learning rate       Selected error
+Original pooling                                                                                                              0.0001           61.34%
+Original pooling                                                                                                              0.0003           57.89%
+Nearest-support pooling                                                                                                       0.0003           55.90%
+
+
+Of the 5.44-point total difference, 3.45 points came from the learning-rate change and 1.99 points from pooling at the
+matched rate. This prevented attributing the entire gain to the repair. The combined 8.87% relative reduction also missed
+the declared 10% progression threshold.
+
+Problem B: reordering mesh rows changed which points became anchors
+Even after repairing neighborhoods, row-index-based evaluation could select a different physical anchor set when mesh rows
+were permuted. Fixed-weight predictions changed by 2.21–10.96% in the reported tests. Preserving/remapping the same
+physical anchor identities removed the measured discrepancy.
+The project introduced geometry-based farthest-point sampling (FPS) for evaluation; training retained its random anchors. It
+passed the prescribed ordering, rotation, and preprocessing replays on the checked cases. However, fresh reruns produced
+different learned weights, so their score change cannot isolate the effect of the evaluator alone. The selector later failed on a
+near-tie in fold 3, as described on the next page.
+
+Inlet-speed normalization was tested and rejected as an improvement
+Six fresh runs compared global target scaling with division by the known inlet speed, using the geometry-based evaluator:
+
+
+Target scaling                                                                                                        Selected validation       Seeds
+Global                                                                                                                        56.87 ± 3.03%         3
+Inlet speed                                                                                                                    57.28 ± 2.14%        3
+
+Mean ± standard deviation across seeds; these quantify optimization variation, not uncertainty across a patient population.
+
+Inlet scaling improved only one of three seeds and two of six validation parents, so global scaling remained the reference. This
+closed a plausible idea with a controlled negative result. Scores across different evaluator versions should not be presented
+as one uninterrupted accuracy-improvement curve.
+
+
+
+
+Project history and evidence • Internal discussion brief                                                                                          4/6
+ANEUMO / COLLABORATOR UPDATE                                                                                    9 NOVEMBER 2026
+
+
+
+THE LATEST TRAINING EVIDENCE
+
+The transfer gap persists across development folds
+The October 10 replication kept the corrected pooling, geometry-based evaluation, global scaling, and supervised velocity
+recipe. It divided the 24 development parents into four folds, each with 18 training and six held-out parents. Each
+development parent is held out once; the original six final-test parents remain separate.[6]
+
+Three full-data baseline folds completed
+These are last-checkpoint results, using 54 training geometries and 6,750 updates per fold. The plotted values were read
+directly from saved result files.[7]
+
+                                                              Training    Held-out parents
+
+                                           80
+      Parent-averaged velocity error (%)
+
+
+
+
+                                                                                                            70.2
+                                                       60.9
+                                           60                               54.8
+
+
+                                           40
+
+                                                22.7                 20.7                            22.1
+                                           20
+
+
+                                            0
+                                                 Fold 0                  Fold 1                        Fold 2
+
+
+Across the 18 observed held-out parents, mean final error is 61.97%. That is a partial development result, not a completed
+four-fold estimate or final-test score. Fold models share training parents, so the folds are not independent experimental
+replicates.
+Saved diagnostics also show attenuation of fast flow: fold-level predicted/reference fast-speed ratios are approximately
+0.66–0.85, with direction errors around 28–37 degrees. These are reference-speed-defined diagnostics, not anatomical jet
+labels or signals that can be computed without the reference field.[7]
+
+Why the queue stopped
+Fold 2 initially ran out of GPU memory and was completed after a documented recovery. Fold 3 stopped for a different reason:
+geometry-FPS could not distinguish two nearly tied candidate anchors. Its rule deliberately raises an error rather than silently
+breaking the tie by row order. The preserved traceback identifies this exact failure. More GPU memory alone does not fix it.[8]
+
+   Current replication status
+   Completed: 3 of 4 full-data baseline folds.
+   Unfinished: the fourth baseline and all 24 corrected diversity runs.
+   Still reserved: six final-test parents. Their targets went through deterministic dataset preparation, but no final-test
+   prediction/error evaluation is recorded.
+
+
+
+
+Project history and evidence • Internal discussion brief                                                                    5/6
+ANEUMO / COLLABORATOR UPDATE                                                                                                           9 NOVEMBER 2026
+
+
+
+HANDOFF AND READING GUIDE
+
+What the collaborator is joining now
+The project now has a broader, ancestry-tracked dataset; a stronger supervised baseline; controlled evidence for several failed
+and successful implementation changes; a preliminary diversity signal; and replicated evidence that unseen-anatomy transfer
+is still weak. It has not established a new predictive architecture, clinically useful accuracy, validated WSS, or calibrated
+reliability.
+
+The proposed next work is a continuation of this evidence
+The November review recommends completing the parent-versus-variant study. The immediate technical work is to restore
+the supported environment, test an anchor-selection repair based on stable source identities, and replay all completed folds
+under one evaluator. Then finish the corrected diversity queue, add fresh-seed confirmation, and freeze a comparison before
+evaluating the six reserved parents. These are proposed tasks, not work already completed.[9]
+The review also caught two issues for later evaluation: the current final-test script supports the validation-selected best
+checkpoint rather than the study’s intended last checkpoint, and its source verification omits the anchor/pooling modules. A
+proposed cross-fold uncertainty ensemble would mix models trained on the evaluated parent; formal reliability claims need a
+separate design.
+
+Where to find the evidence in the repository
+[1] Split validity and interpretation of the earlier leakage results
+research_review/2026-09-28_split_validity/REVIEW.md
+
+[2] Completed 15-run context experiment
+benchmarks/CONTEXT_RESULTS_20261004.md
+
+[3] Recovered ancestry, cohort acquisition, and provenance
+benchmarks/ancestry_recovery_20261004/ANCESTRY_RECOVERY.md
+
+[4] October 4–8 data fixes, baseline comparisons, and follow-ups
+benchmarks/PARENT_EXPERIMENT_20261004.md
+
+[5] Original completed diversity pilot: the diversity entry in this JSON
+runs/parent_final_20261006/analysis/summary.json
+
+[6] Four-fold replication design and statistical limits
+benchmarks/parent_replication_20261010/README.md
+
+[7] Actual final-checkpoint scores and spatial diagnostics
+runs/parent_replication_20261010/remote_snapshot/fold0_baseline/
+
+Fold 1 is alongside fold 0. Fold 2 is in runs/parent_recovery_20261012/remote_snapshot/fold2_baseline/. Read result.json for scores. Spatial
+diagnostics are in each snapshot’s diagnostics/foldN_baseline/ directory.
+
+[8] Exact fold-3 preflight failure
+runs/parent_recovery_20261012/remote_snapshot/failed_attempts/20261013T133547Z_17898bae/remote_metadata/logs/preflight_f
+old3_baseline.log
+
+[9] Current audit and advisory execution roadmap
+research_review/2026-11-06_isef_audit/AUDIT.md
+
+The companion file is PLAN.md. The audit’s November 9 correction distinguishes the completed initial pilot from the unfinished corrected replication.
+
+
+
+
+Prepared from the local repository and saved experiment records on November 9, 2026, with AI assistance. Source checkout: 48c097e. Latest completed
+local training evidence: October 2026. No training or reserved-target prediction evaluation was run to prepare this brief; uncollected remote work is outside
+its scope. This is an internal collaborator update, not a student-authored competition submission.
+
+
+Project history and evidence • Internal discussion brief                                                                                                6/6
+

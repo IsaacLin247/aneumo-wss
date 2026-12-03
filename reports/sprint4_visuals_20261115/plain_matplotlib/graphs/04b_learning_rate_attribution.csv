@@ -1,0 +1,10 @@
+condition,repeat,error_percent
+Original pooling LR = 0.0001,2345,61.66686308082979
+Original pooling LR = 0.0001,3456,61.043548696719164
+Original pooling LR = 0.0001,4567,61.30595754309232
+Original pooling LR = 0.0003,2345,60.77609002886034
+Original pooling LR = 0.0003,3456,56.86255012659643
+Original pooling LR = 0.0003,4567,56.02455974905948
+Nearest pooling LR = 0.0003,2345,59.21030574754921
+Nearest pooling LR = 0.0003,3456,55.04308149037457
+Nearest pooling LR = 0.0003,4567,53.44934072008384

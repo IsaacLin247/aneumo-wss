@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aneumo · Blood flow, predicted</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div><div class="eyebrow"><span class="brand-mark">∿</span> ANEUMO <span class="dot">/</span> RESEARCH DEMO</div><h1>Blood flow, predicted.</h1><p class="subtitle">A vessel’s shape goes in. A three-dimensional velocity field comes out.</p></div>
+    <div class="header-actions"><span class="source-badge" id="sourceBadge"><i></i> Saved prediction</span><button id="tour" class="quiet">Play walkthrough <span>▷</span></button><button id="fullscreen" class="quiet">Full screen <span>↗</span></button></div>
+  </header>
+  <main>
+    <section class="workspace" aria-label="Interactive three-dimensional blood-flow visualization">
+      <div class="view-toolbar"><div class="tabs" role="tablist" aria-label="Visualization mode">
+        <button data-mode="geometry" role="tab" aria-selected="false">Vessel</button><button data-mode="prediction" role="tab" aria-selected="true">Prediction</button><button data-mode="reference" role="tab" aria-selected="false">CFD reference</button><button data-mode="error" role="tab" aria-selected="false">Error</button><button data-mode="compare" role="tab" aria-selected="false">Compare</button>
+      </div><span class="gesture">Drag to rotate · Scroll to zoom</span></div>
+      <div id="viewport">
+        <div class="view" id="viewA"><div class="view-label"><span id="viewLabelA">MODEL PREDICTION</span><small id="viewDetailA">Steady velocity · m/s</small></div><div class="view-canvas" id="canvasA"></div></div>
+        <div class="view" id="viewB" hidden><div class="view-label"><span>CFD REFERENCE</span><small>Same geometry · same color scale</small></div><div class="view-canvas" id="canvasB"></div></div>
+        <div id="tourCaption" hidden aria-live="polite"></div>
+        <div class="scene-controls"><button id="pause" class="quiet" aria-pressed="false">Pause flow</button><button id="rotate" class="quiet" aria-pressed="true">Auto-rotate on</button><button id="reset" class="quiet">Reset view</button></div>
+        <div class="legend" id="legend"><div class="legend-heading"><span id="legendTitle">Blood speed</span><span>m/s</span></div><div id="colorbar"></div><div class="ticks"><span>0</span><span id="legendMid">0.10</span><span id="legendMax">0.20</span></div></div>
+        <div id="webglError" hidden>3D graphics could not start. Try Chrome with hardware acceleration enabled, or use the included video.</div>
+      </div>
+      <div class="stage-footer"><span><span class="small-dot"></span><span id="renderStatus">Preparing the vessel…</span></span><span id="animationNote">Animated paths through a steady field · display speed, not a heartbeat</span></div>
+    </section>
+    <aside>
+      <section class="control-section"><div class="eyebrow">01 <span>VESSEL GEOMETRY</span></div><label for="caseSelect">Choose a training example</label><select id="caseSelect"><option value="4698">Vessel 4698 · Parent 258</option><option value="1005">Vessel 1005 · Parent 49</option><option value="3967">Vessel 3967 · Parent 226</option></select><div class="mini-grid"><div><span>Interior points</span><strong id="pointCount">30,000</strong></div><div><span>Mass flow</span><strong>0.001 <small>kg/s</small></strong></div></div></section>
+      <section class="control-section"><div class="eyebrow">02 <span>LEARNED MODEL</span></div><div class="model-row"><strong>AB-GATr</strong><span>local adapter</span></div><p class="muted">Geometry + prescribed inlet conditions → velocity at each point.</p><button id="reveal" class="primary">Reveal prediction <span>→</span></button><button id="live" class="secondary" disabled>Checking live inference…</button><p class="runtime" id="runtime" aria-live="polite">Saved field ready for instant playback.</p><div class="busy-track" id="busyTrack" hidden><span></span></div></section>
+      <section class="control-section"><div class="eyebrow">03 <span>CHECK THE PREDICTION</span></div><div class="metric"><span id="caseError">15.7<span>%</span></span><span>relative velocity error<br><small>this training example only</small></span></div><p class="muted">Compare with the CFD reference to see where the prediction differs.</p><button id="compare" class="secondary">Compare with reference <span>⇄</span></button></section>
+      <section class="controls-bottom"><div class="slider-label"><label for="opacity">Vessel transparency</label><output id="opacityValue">82%</output></div><input id="opacity" type="range" min="0" max="90" value="82"><div class="slider-label"><label for="speed">Animation speed</label><output id="speedValue">1×</output></div><input id="speed" type="range" min="0.25" max="2" step="0.25" value="1"></section>
+    </aside>
+  </main>
+  <footer><span>Real vessel geometry · Real model outputs · CFD reference</span><span>Training examples, not evidence of performance on new anatomies.</span><button id="detailsButton" class="text-button">About this demo</button></footer>
+</div>
+<dialog id="details"><button id="closeDetails" class="quiet close">Close ×</button><h2>What you are seeing</h2><p>This demo uses three previously evaluated <strong>training geometries</strong> from the project. It illustrates the workflow; its example errors are not held-out generalization scores.</p><p><strong>Saved prediction</strong> replays actual AB-GATr outputs from October 8, 2026. <strong>Run live prediction</strong> performs a fresh, full-cloud forward pass with the same frozen weights and geometry-based anchor policy. No training occurs. Only this computer’s local server can run inference.</p><p>Colors show velocity magnitude in metres per second. Reference and prediction share a fixed scale for each vessel. The error view shows the magnitude of the vector difference, |v̂ − v|, in m/s.</p><p>Flow paths interpolate the steady field between sampled points. The moving dots illustrate direction at a chosen display speed. They are not red blood cells, time-resolved CFD, a heartbeat, or a model of pulsatile flow.</p><p>The model receives geometry and prescribed boundary conditions. Interior velocity, pressure and wall-shear labels are removed before live feature construction.</p><p>The rendered surface is simplified for speed. This is a velocity demonstration, not validated wall shear stress or clinical decision support.</p><p class="muted">Keyboard: 1–5 views · Space pause · R reset · F full screen · G walkthrough</p><a href="https://threejs.org/" target="_blank" rel="noopener">Rendered with Three.js</a></dialog>
+<script src="data.js"></script><script src="app.bundle.js"></script>
+</body></html>

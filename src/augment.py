@@ -39,6 +39,9 @@ def augment_sample(sample, cfg_aug, rng):
             s["interior"] = sample["interior"][idx]
             if "eig_interior" in s:                 # keep invariant features row-aligned
                 s["eig_interior"] = sample["eig_interior"][idx]
+            for key in ("interior_source_ids", "interior_canonical_xyz"):
+                if key in sample:
+                    s[key] = sample[key][idx]
             return s
         return sample
     s = {k: (v.copy() if isinstance(v, np.ndarray) else v) for k, v in sample.items()}
@@ -75,4 +78,7 @@ def augment_sample(sample, cfg_aug, rng):
         s["interior"] = s["interior"][idx]
         if "eig_interior" in s:                     # keep invariant features row-aligned
             s["eig_interior"] = s["eig_interior"][idx]
+        for key in ("interior_source_ids", "interior_canonical_xyz"):
+            if key in s:
+                s[key] = s[key][idx]
     return s

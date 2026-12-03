@@ -1,0 +1,65 @@
+{
+  "pages": 7,
+  "graphs_updated": 6,
+  "images_total": 14,
+  "document_text_preserved": true,
+  "page_checks": [
+    {
+      "page": 1,
+      "images": 2,
+      "correct_card": true
+    },
+    {
+      "page": 2,
+      "images": 2,
+      "correct_card": true
+    },
+    {
+      "page": 3,
+      "images": 2,
+      "correct_card": true
+    },
+    {
+      "page": 4,
+      "images": 2,
+      "correct_card": true
+    },
+    {
+      "page": 5,
+      "images": 2,
+      "correct_card": true
+    },
+    {
+      "page": 6,
+      "images": 2,
+      "correct_card": true
+    },
+    {
+      "page": 7,
+      "images": 2,
+      "correct_card": true
+    }
+  ],
+  "changed_media_parts": [
+    "word/media/image4.png",
+    "word/media/image6.png",
+    "word/media/image8.png",
+    "word/media/image10.png",
+    "word/media/image12.png",
+    "word/media/image14.png"
+  ],
+  "files": {
+    "Aneumo_Sprint_4_Simple_Graphs.docx": {
+      "bytes": 1644557,
+      "sha256": "32a1746130806f53b84eb466cda1ee7212140d415197576c0642c5d0b1bb5954"
+    },
+    "Aneumo_Sprint_4_Simple_Graphs.pdf": {
+      "bytes": 1776092,
+      "sha256": "37576fed37dc1b4982b3ac51306ac6fc56e663ec17d9358a6eb84aa42390bfc4"
+    },
+    "Simple_Matplotlib_Graphs.zip": {
+      "bytes": 513452,
+      "sha256": "8a21147f6136b8e8408da141ab3a9a067714d685bb24cebda25fe382d1caea71"
+    }
+  }
+}

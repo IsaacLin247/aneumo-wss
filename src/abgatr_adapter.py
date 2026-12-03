@@ -60,10 +60,11 @@ def _load_upstream():
 
 @contextmanager
 def _cpu_attention(attention, enabled):
-    """Use the same attention with a dense block mask for small CPU checks.
+    """Use the same attention with bounded query chunks on CPU.
 
 Upstream dispatches its xFormers mask to CUDA-only kernels. Materializing that
-mask preserves the operation and allows PyTorch's CPU SDPA implementation.
+mask below an explicit size bound preserves the operation and allows PyTorch's
+CPU SDPA implementation. Large calls partition query rows without dropping keys.
 The patch is scoped to this forward pass, restored even when it raises, and
 never changes source files. CPU checks must not run concurrently in threads.
 """
@@ -71,19 +72,9 @@ never changes source files. CPU checks must not run concurrently in threads.
         yield
         return
 
-    def dense_sdpa(query, key, value, attn_mask=None):
-        if query.shape[-2] * key.shape[-2] > 8_000_000:
-            raise RuntimeError("Dense CPU attention is for small validation batches only; "
-                               "use CUDA or reduce points/anchors for this check.")
-        if attn_mask is not None and not isinstance(attn_mask, torch.Tensor):
-            attn_mask = attn_mask.materialize(
-                (query.shape[-2], key.shape[-2]), dtype=query.dtype, device=query.device
-            )
-        return torch.nn.functional.scaled_dot_product_attention(
-            query, key, value, attn_mask=attn_mask
-        )
+    from .cpu_attention import bounded_cpu_sdpa
 
-    with patch.object(attention, "scaled_dot_product_attention", dense_sdpa):
+    with patch.object(attention, "scaled_dot_product_attention", bounded_cpu_sdpa):
         yield
 
 
@@ -118,10 +109,10 @@ Pressure and WSS columns are placeholders and must never be scored/trained.
             raise ValueError("Unsupported AB-GATr pooling_neighbors policy.")
         if pooling_neighbors != "upstream" and pooling_mode != "message_passing":
             raise ValueError("pooling_neighbors applies only to message_passing pooling.")
-        if eval_anchor_policy not in {"eval_indices", "geometry_fps"}:
+        if eval_anchor_policy not in {"eval_indices", "geometry_fps", "source_id_fps_v1"}:
             raise ValueError("Unsupported AB-GATr eval_anchor_policy.")
-        if eval_anchor_policy == "geometry_fps" and pooling_neighbors != "nearest32_radius":
-            raise ValueError("eval_anchor_policy='geometry_fps' requires pooling_neighbors='nearest32_radius'.")
+        if eval_anchor_policy in {"geometry_fps", "source_id_fps_v1"} and pooling_neighbors != "nearest32_radius":
+            raise ValueError("eval_anchor_policy requires pooling_neighbors='nearest32_radius'.")
         if not isinstance(num_scalars, int) or num_scalars < 1:
             raise ValueError("num_scalars must be a positive integer.")
         if d_model < num_scalars:
@@ -144,6 +135,9 @@ Pressure and WSS columns are placeholders and must never be scored/trained.
         self.pooling_mode, self.pooling_radius = pooling_mode, pooling_radius
         self.pooling_neighbors = pooling_neighbors
         self.eval_anchor_policy = eval_anchor_policy
+        if eval_anchor_policy == "source_id_fps_v1":
+            from .abgatr_anchor_manifest import SourceAnchorCache
+            self._source_anchor_cache = SourceAnchorCache()
         if pooling_neighbors == "upstream":
             self._pooler = GetRadiusPooling("surface", "scale0_sampling_index", r=pooling_radius)
         else:
@@ -180,11 +174,16 @@ Pressure and WSS columns are placeholders and must never be scored/trained.
         if self.pooling_neighbors != "upstream":
             result["pooling_neighbors"] = self.pooling_neighbors
             result["pooling_neighbor_policy"] = self._pooler.provenance()
-        if self.eval_anchor_policy != "eval_indices":
+        if self.eval_anchor_policy == "geometry_fps":
             from .abgatr_anchors import geometry_fps_provenance
             result["evaluation_anchors"] = "deterministic geometry-only farthest-point sampling"
             result["eval_anchor_policy"] = self.eval_anchor_policy
             result["evaluation_anchor_policy"] = geometry_fps_provenance()
+        elif self.eval_anchor_policy == "source_id_fps_v1":
+            from .abgatr_anchor_manifest import source_id_fps_provenance
+            result["evaluation_anchors"] = "cached canonical-source FPS mapped by persistent source IDs"
+            result["eval_anchor_policy"] = self.eval_anchor_policy
+            result["evaluation_anchor_policy"] = source_id_fps_provenance()
         return result
 
     def _validate_batch(self, batch):
@@ -228,6 +227,28 @@ Pressure and WSS columns are placeholders and must never be scored/trained.
         from .abgatr_anchors import geometry_fps_indices
         return geometry_fps_indices(pos, count)
 
+    def _source_id_anchors(self, batch, mask, count, region, device):
+        from .abgatr_anchor_manifest import map_anchor_ids, validate_anchor_record
+        ids, canonical = batch.get("abgatr_source_ids"), batch.get("abgatr_canonical_xyz")
+        if (not isinstance(ids, torch.Tensor) or ids.dtype != torch.int64
+                or ids.shape != mask.shape or ids.device != mask.device
+                or not isinstance(canonical, torch.Tensor)
+                or canonical.shape != (len(mask), 3) or canonical.device != mask.device
+                or not canonical.is_floating_point()):
+            raise ValueError("source_id_fps_v1 requires row-aligned source IDs and canonical coordinates")
+        region_ids = ids[mask].detach().cpu().numpy()
+        region_xyz = canonical[mask].detach().cpu().numpy()
+        supplied = batch.get("abgatr_anchor_records")
+        if supplied is not None:
+            if not isinstance(supplied, Mapping) or region not in supplied:
+                raise ValueError("External anchor records must include both volume and surface")
+            record = validate_anchor_record(supplied[region], region_xyz, region_ids)
+            if record["region"] != region or record["requested_count"] != count:
+                raise ValueError("External anchor region/count differs from model configuration")
+        else:
+            record = self._source_anchor_cache.get(region_xyz, region_ids, count, region=region)
+        return torch.as_tensor(map_anchor_ids(region_ids, record), dtype=torch.long, device=device)
+
     def forward(self, batch):
         pos, scalars, vectors, interior, wall = self._validate_batch(batch)
         stores = {}
@@ -236,6 +257,8 @@ Pressure and WSS columns are placeholders and must never be scored/trained.
             size = int(mask.sum())
             if not self.training and self.eval_anchor_policy == "geometry_fps":
                 anchors = self._evaluation_anchors(pos[mask], count)
+            elif not self.training and self.eval_anchor_policy == "source_id_fps_v1":
+                anchors = self._source_id_anchors(batch, mask, count, name, pos.device)
             else:
                 anchors = self._anchors(size, count, pos.device)
             stores[name] = {"pos": pos[mask], "x": scalars[mask],

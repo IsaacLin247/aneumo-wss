@@ -1,0 +1,25 @@
+condition,case,permutation,region,change_percent
+Original pooling,1005,reverse,surface anchors,11.585500785866866
+Original pooling,1005,shuffle_1,surface anchors,8.922071469463914
+Original pooling,1005,shuffle_2,surface anchors,8.770680981508319
+Original pooling,1005,shuffle_3,surface anchors,7.08690302151265
+Original pooling,3967,reverse,surface anchors,10.896281426047144
+Original pooling,3967,shuffle_1,surface anchors,13.663364173032988
+Original pooling,3967,shuffle_2,surface anchors,13.5516880644492
+Original pooling,3967,shuffle_3,surface anchors,11.416608722228942
+Original pooling,4698,reverse,surface anchors,6.349808790342812
+Original pooling,4698,shuffle_1,surface anchors,6.274921511635548
+Original pooling,4698,shuffle_2,surface anchors,6.622659957160182
+Original pooling,4698,shuffle_3,surface anchors,6.397942979460848
+Nearest-neighbor pooling,1005,reverse,surface anchors,5.512592740707092e-05
+Nearest-neighbor pooling,1005,shuffle_1,surface anchors,5.575104122507497e-05
+Nearest-neighbor pooling,1005,shuffle_2,surface anchors,5.633245762259663e-05
+Nearest-neighbor pooling,1005,shuffle_3,surface anchors,5.550966038807587e-05
+Nearest-neighbor pooling,3967,reverse,surface anchors,4.179912228947974e-05
+Nearest-neighbor pooling,3967,shuffle_1,surface anchors,4.454275093240952e-05
+Nearest-neighbor pooling,3967,shuffle_2,surface anchors,4.430213302832643e-05
+Nearest-neighbor pooling,3967,shuffle_3,surface anchors,4.264055943849926e-05
+Nearest-neighbor pooling,4698,reverse,surface anchors,3.83248687332358e-05
+Nearest-neighbor pooling,4698,shuffle_1,surface anchors,3.97028634952386e-05
+Nearest-neighbor pooling,4698,shuffle_2,surface anchors,3.839323512913574e-05
+Nearest-neighbor pooling,4698,shuffle_3,surface anchors,3.93370126883438e-05

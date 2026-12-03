@@ -1,0 +1,13 @@
+{
+  "slides": 7,
+  "duration_seconds": 300,
+  "spoken_words": 548,
+  "reference_count": 50,
+  "resource_url": "https://drive.google.com/file/d/19dR3xfI49jQyj6WsN7CANvznvZ600Xq_/view?usp=drivesdk",
+  "source_records": [
+    "evidence/project_results_audit.json",
+    "evidence/timed_script_draft.json",
+    "literature/bibliography_50.json"
+  ],
+  "novelty_review": "Acknowledges AneumoBench v2 prior art; model-specific replication and robustness, not a new architecture."
+}

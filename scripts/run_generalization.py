@@ -210,6 +210,10 @@ def main(argv=None):
         for region in ("interior", "wall"):
             idx = np.linspace(0, len(sample[region]) - 1, min(128, len(sample[region])), dtype=int)
             sample[region] = sample[region][idx]
+            for suffix in ("source_ids", "canonical_xyz"):
+                key = f"{region}_{suffix}"
+                if key in sample:
+                    sample[key] = sample[key][idx]
             if "eig_" + region in sample:
                 sample["eig_" + region] = sample["eig_" + region][idx]
             if region == "wall":

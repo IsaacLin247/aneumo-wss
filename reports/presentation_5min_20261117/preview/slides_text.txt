@@ -1,0 +1,128 @@
+SLIDE1
+Predicting blood flow in unfamiliar vessel shapes
+1
+This project teaches a computer to predict blood flow from a vessel’s shape, then 
+checks whether it works on unfamiliar shapes.
+• Learn from flow simulations
+• Predict flow in new vessel shapes
+Actual training geometry and saved prediction, case 4698. Neural-network symbol is schematic; not clinical validation.
+
+
+SLIDE2
+What changed after the first experiments
+2
+One source anatomy, three related 
+variants
+Parent 258
+Relatives must stay in the same split.
+Leakage audit
+Earlier 40 geometries traced to 2 parents
+New cohort
+30 parents / 90 geometries
+Model + evaluator checks
+Baselines, pooling, anchors and normalization
+• Found related-shape leakage
+• Rebuilt around 30 source anatomies
+• Compared models and repaired ordering
+Sources: ancestry recovery; parent comparison (Oct 4–8); saved-model replay (Nov 13). Parent means source anatomy.
+
+
+SLIDE3
+What this study adds
+3
+A geometric surrogate predicts steady velocity.
+AB-GATr
+Published prior work
+AneumoBench already tests
+anatomy allocation with
+fixed data and training budgets.
+Our focus: AB-GATr 
+replication
+and ordering robustness.
+• Prior work: anatomy allocation
+• Test the finding with AB-GATr
+• Audit mesh-order robustness
+Prior art: Li et al., AneumoBench v2 (2026), §5.2. A new architecture or first-in-field allocation result is not established.
+
+
+SLIDE4
+Methodology
+4
+30 parents × 3 variants = 90 geometries
+18 training parents
+54 geometries
+6 validation
+18 geometries
+6 reserved test
+18 geometries
+Same 18-geometry training budget
+18 parents × 1 variant
+More distinct anatomies
+6 parents × 3 variants
+More related variants
+vs.
+• Keep whole families together
+• Match training budgets
+• Check error and ordering stability
+Completed pilot: 3 paired subset draws, 1 seed, 2,250 updates per run; six shared validation parents. Old evaluator; normalization fitted per subset.
+
+
+SLIDE5
+Results so far
+5
+Mean ± SD across 3 subset draws.
+Lower validation error is better.
+Maximum over 12 reorderings / policy.
+This measures consistency, not accuracy.
+• More parents: 70.01% vs 74.66% error
+• Ordering repairs stabilized predictions
+• Corrected diversity replication pending
+Sources: parent_final_20261006/analysis/summary.json; anchor_order_20261006 and nearest_pooling_replay_20261006. Development results only.
+
+
+SLIDE6
+Software stack
+6
+Python connects the workflow.
+Mesh preparation
+PyVista / VTK
+NumPy / SciPy
+Model training
+PyTorch / CUDA
+AB-GATr + Transolver
+Evaluation
+Matplotlib
+pytest + saved manifests
+Versioned code + frozen configurations
+Data and checkpoint hashes
+• Python + PyTorch/CUDA
+• NumPy/SciPy + PyVista/VTK
+• Matplotlib + automated checks
+Verified against requirements-abgatr.txt, requirements-benchmark.txt, dataset/mesh code, diagnostic scripts and saved run inventories.
+
+
+SLIDE7
+Resources and next test
+7
+Data & existing 
+benchmark
+Li et al. · Aneumo / AneumoBe
+nch
+2025 v1; 2026 v2
+Rygiel et al. · AB-GATr
+2026; versioned preprints
+Learning on geometry
+Wu et al. · Transolver
+ICML 2024
+Qi et al. · PointNet++
+NeurIPS 2017
+Sampling & validation
+Shen et al. · Order invariance
+ECCV 2020, §3.4
+Roberts et al. · Grouped CV
+Ecography 2017
+50-paper reference library
+Complete citations, links and
+review-status notes
+• Read key papers; use the full bibliography for follow-up.
+Paper titles and versions checked 17 Nov 2026. Bibliography records review depth; it is not a claim that every paper was read in full.

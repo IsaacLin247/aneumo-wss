@@ -29,3 +29,19 @@ reports/**/*.html
 *.bbl
 *.bcf
 *.blg
+
+# Local agent checkouts
+.claude/worktrees/
+# Presentation delivery packages and generated artifacts
+reports/**/*.zip
+reports/**/*.pptx
+presentation_demo/output/
+presentation_demo/*.zip
+presentation_demo/*.mp4
+presentation_demo/*.png
+presentation_demo/Aneumo_Interactive_Demo.html
+presentation_demo/web/app.bundle.js
+presentation_demo/github_pages/app.bundle.js
+# Dataset-derived display payloads
+presentation_demo/web/data.js
+presentation_demo/github_pages/data.js

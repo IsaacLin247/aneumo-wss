@@ -1,0 +1,39 @@
+ANEUMO — SPRINT 4 VISUAL BRIEF
+Prepared 15 November 2026. Historical results: October 4–8, 2026.
+All figures were created from existing records. No training or final-test evaluation was performed.
+The actual geometry/flow image uses training case 4698, parent 258; CFD reference is not model output.
+Schematics explain mechanisms and are not experimental mesh plots. Figure captions identify their simplifications.
+Parent IDs identify source anatomies, not independently verified patient identities.
+Scientific status: existing architecture, development evidence; no established novel predictor or validated WSS result.
+Selected means checkpoint selected using validation. Final means last optimizer update. These must not be pooled.
+Seed SD is variability across training starts, not a confidence interval over independent patients.
+Prepared with AI assistance; student and collaborator contributions should be recorded separately.
+
+PRIMARY LOCAL SOURCES (relative to project root):
+comparison: runs/parent_final_20261006/analysis/summary.json
+attribution: runs/parent_followup_20261007/matched_lr_snapshot/summary.json
+global: runs/parent_followup_20261008/completion_snapshot/summary_global.json
+inlet: runs/parent_followup_20261008/completion_snapshot/summary_persample.json
+split: benchmarks/ancestry_recovery_20261004/parent_split_18_6_6.json
+record: benchmarks/PARENT_EXPERIMENT_20261004.md
+geometry: data/ancestry30_20261004/raw/4698/VTK/m=0.001/wall.vtp
+flow: data/ancestry30_20261004/working_set_active_mesh/4698_m0.001.npz
+
+ORDER DIAGNOSTIC SOURCES:
+runs/anchor_order_20261006/1005/summary.json
+runs/anchor_order_20261006/3967/summary.json
+runs/anchor_order_20261006/4698/summary.json
+runs/nearest_pooling_replay_20261006/1005/summary.json
+runs/nearest_pooling_replay_20261006/3967/summary.json
+runs/nearest_pooling_replay_20261006/4698/summary.json
+runs/parent_followup_20261007/batch_order/1005/summary.json
+runs/parent_followup_20261007/batch_order/3967/summary.json
+runs/parent_followup_20261007/batch_order/4698/summary.json
+
+LITERATURE:
+Shen et al. (ECCV 2020), 3D-Rotation-Equivariant Quaternion Neural Networks, section 3.4.
+https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123650528.pdf
+
+REBUILD:
+.venv/bin/python reports/sprint4_visuals_20261115/build_visual_report.py
+Render DOCX to PDF with LibreOffice, then inspect all seven pages.

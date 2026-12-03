@@ -1,0 +1,23 @@
+{
+  "repository": "https://github.com/IsaacLin247/aneumo-flow-demo",
+  "pages_url": "https://isaaclin247.github.io/aneumo-flow-demo/",
+  "commit": "2c0e736e15896194a6fb50da7139bc343c2285b3",
+  "publishing_checkout": "/home/isaaclin/Downloads/aneumo-flow-demo",
+  "source_directory": "presentation_demo/github_pages",
+  "status": "published_and_verified",
+  "local_browser_checks": 20,
+  "relative_l2_percent": 15.66612741759787,
+  "scope": "Saved prediction for training vessel 4698; static public viewer only",
+  "public_http_status": 200,
+  "public_browser_checks": 20,
+  "public_browser_errors": 0,
+  "public_assets_match_commit": true,
+  "centering_checks": 12,
+  "centering_method": "Camera-space vessel bounds centered on screen or individual stacked comparison panel",
+  "public_centering_verified": true,
+  "display_scaling_fix": "Explicit canvas CSS dimensions independent of high-DPI drawing buffer",
+  "physics_loss_display": "Equation only; planned data plus continuity and steady momentum residual losses",
+  "local_display_configurations_checked": 7,
+  "local_display_mode_checks": 35,
+  "public_browser_device_pixel_ratio": 2
+}

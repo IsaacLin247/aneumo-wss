@@ -1,0 +1,74 @@
+{
+  "pages": 7,
+  "embedded_figures": 14,
+  "narrative_words": 555,
+  "individual_figures": 14,
+  "complete_card_images": 6,
+  "overview_images": 1,
+  "page_checks": [
+    {
+      "page": 1,
+      "body_bottom_pt": 600.5440063476562,
+      "expected_section_found": true,
+      "visible_images": 2,
+      "shared_image_resources": 14
+    },
+    {
+      "page": 2,
+      "body_bottom_pt": 595.2439575195312,
+      "expected_section_found": true,
+      "visible_images": 2,
+      "shared_image_resources": 14
+    },
+    {
+      "page": 3,
+      "body_bottom_pt": 597.8939819335938,
+      "expected_section_found": true,
+      "visible_images": 2,
+      "shared_image_resources": 14
+    },
+    {
+      "page": 4,
+      "body_bottom_pt": 582.1439819335938,
+      "expected_section_found": true,
+      "visible_images": 2,
+      "shared_image_resources": 14
+    },
+    {
+      "page": 5,
+      "body_bottom_pt": 571.6439819335938,
+      "expected_section_found": true,
+      "visible_images": 2,
+      "shared_image_resources": 14
+    },
+    {
+      "page": 6,
+      "body_bottom_pt": 581.6480102539062,
+      "expected_section_found": true,
+      "visible_images": 2,
+      "shared_image_resources": 14
+    },
+    {
+      "page": 7,
+      "body_bottom_pt": 612.3939819335938,
+      "expected_section_found": true,
+      "visible_images": 2,
+      "shared_image_resources": 14
+    }
+  ],
+  "artifacts": {
+    "Aneumo_Sprint_4_Visual_Brief.docx": {
+      "bytes": 1924050,
+      "sha256": "ffc4601042448d15618572f1a952a3f89e88121c07b3ede2dc9d18c8dade13ec"
+    },
+    "Aneumo_Sprint_4_Visual_Brief.pdf": {
+      "bytes": 2011332,
+      "sha256": "d17fa6ec59608b1c74f2283738f9b556d6d3ae6d5503c1059c346887332802cd"
+    },
+    "Aneumo_Sprint_4_Visuals.zip": {
+      "bytes": 5835496,
+      "sha256": "a8d0fed18d621bf3838bf9cbb48de725133740ab79be844e4c6c1837ea7ccc59"
+    }
+  },
+  "visual_review": "All seven rendered pages inspected; crowded labels and colorbar placement corrected."
+}

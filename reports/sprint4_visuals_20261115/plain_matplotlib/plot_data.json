@@ -1,0 +1,877 @@
+{
+  "graphs_replaced": [
+    "01b_model_comparison",
+    "02b_diversity_pilot_results",
+    "03b_pooling_replay_results",
+    "04b_learning_rate_attribution",
+    "05b_anchor_remapping_control",
+    "06b_normalization_results"
+  ],
+  "document_text_preserved": true,
+  "source_document_sha256": "ffc4601042448d15618572f1a952a3f89e88121c07b3ede2dc9d18c8dade13ec",
+  "sources": {
+    "comparison": "runs/parent_final_20261006/analysis/summary.json",
+    "attribution": "runs/parent_followup_20261007/matched_lr_snapshot/summary.json",
+    "global": "runs/parent_followup_20261008/completion_snapshot/summary_global.json",
+    "inlet": "runs/parent_followup_20261008/completion_snapshot/summary_persample.json"
+  },
+  "figures": {
+    "01b_model_comparison": {
+      "note": "Selected checkpoints. Error bars: SD across 3 seeds. Six validation parents. Lower is better.",
+      "data": [
+        {
+          "condition": "AB-GATr + local adapter",
+          "repeat": 2345,
+          "error_percent": 61.66686308082979
+        },
+        {
+          "condition": "AB-GATr + local adapter",
+          "repeat": 3456,
+          "error_percent": 61.043548696719164
+        },
+        {
+          "condition": "AB-GATr + local adapter",
+          "repeat": 4567,
+          "error_percent": 61.30595754309232
+        },
+        {
+          "condition": "Transolver: full context",
+          "repeat": 2345,
+          "error_percent": 80.65536754957454
+        },
+        {
+          "condition": "Transolver: full context",
+          "repeat": 3456,
+          "error_percent": 81.44293323283236
+        },
+        {
+          "condition": "Transolver: full context",
+          "repeat": 4567,
+          "error_percent": 81.76367960698701
+        },
+        {
+          "condition": "Transolver: sampled context",
+          "repeat": 2345,
+          "error_percent": 89.00736037911943
+        },
+        {
+          "condition": "Transolver: sampled context",
+          "repeat": 3456,
+          "error_percent": 86.47376061992053
+        },
+        {
+          "condition": "Transolver: sampled context",
+          "repeat": 4567,
+          "error_percent": 83.63912816067544
+        },
+        {
+          "condition": "Geometry retrieval",
+          "repeat": "not trained",
+          "error_percent": 124.40088724928839
+        }
+      ]
+    },
+    "02b_diversity_pilot_results": {
+      "note": "Mean \u00b1 SD across 3 paired subset draws; one training seed. Lower is better.",
+      "data": [
+        {
+          "condition": "6 parents \u00d7 3 variants",
+          "repeat": "Draw 1",
+          "error_percent": 73.3047935389465
+        },
+        {
+          "condition": "6 parents \u00d7 3 variants",
+          "repeat": "Draw 2",
+          "error_percent": 71.69995718349647
+        },
+        {
+          "condition": "6 parents \u00d7 3 variants",
+          "repeat": "Draw 3",
+          "error_percent": 78.98689315220264
+        },
+        {
+          "condition": "18 parents \u00d7 1 variant",
+          "repeat": "Draw 1",
+          "error_percent": 71.7171867025023
+        },
+        {
+          "condition": "18 parents \u00d7 1 variant",
+          "repeat": "Draw 2",
+          "error_percent": 70.873362035666
+        },
+        {
+          "condition": "18 parents \u00d7 1 variant",
+          "repeat": "Draw 3",
+          "error_percent": 67.44460083053914
+        }
+      ]
+    },
+    "03b_pooling_replay_results": {
+      "note": "Maximum over 12 reorderings per condition on 3 training geometries. Fixed model weights.",
+      "data": [
+        {
+          "condition": "Original pooling",
+          "case": 1005,
+          "permutation": "reverse",
+          "region": "surface anchors",
+          "change_percent": 11.585500785866866
+        },
+        {
+          "condition": "Original pooling",
+          "case": 1005,
+          "permutation": "shuffle_1",
+          "region": "surface anchors",
+          "change_percent": 8.922071469463914
+        },
+        {
+          "condition": "Original pooling",
+          "case": 1005,
+          "permutation": "shuffle_2",
+          "region": "surface anchors",
+          "change_percent": 8.770680981508319
+        },
+        {
+          "condition": "Original pooling",
+          "case": 1005,
+          "permutation": "shuffle_3",
+          "region": "surface anchors",
+          "change_percent": 7.08690302151265
+        },
+        {
+          "condition": "Original pooling",
+          "case": 3967,
+          "permutation": "reverse",
+          "region": "surface anchors",
+          "change_percent": 10.896281426047144
+        },
+        {
+          "condition": "Original pooling",
+          "case": 3967,
+          "permutation": "shuffle_1",
+          "region": "surface anchors",
+          "change_percent": 13.663364173032988
+        },
+        {
+          "condition": "Original pooling",
+          "case": 3967,
+          "permutation": "shuffle_2",
+          "region": "surface anchors",
+          "change_percent": 13.5516880644492
+        },
+        {
+          "condition": "Original pooling",
+          "case": 3967,
+          "permutation": "shuffle_3",
+          "region": "surface anchors",
+          "change_percent": 11.416608722228942
+        },
+        {
+          "condition": "Original pooling",
+          "case": 4698,
+          "permutation": "reverse",
+          "region": "surface anchors",
+          "change_percent": 6.349808790342812
+        },
+        {
+          "condition": "Original pooling",
+          "case": 4698,
+          "permutation": "shuffle_1",
+          "region": "surface anchors",
+          "change_percent": 6.274921511635548
+        },
+        {
+          "condition": "Original pooling",
+          "case": 4698,
+          "permutation": "shuffle_2",
+          "region": "surface anchors",
+          "change_percent": 6.622659957160182
+        },
+        {
+          "condition": "Original pooling",
+          "case": 4698,
+          "permutation": "shuffle_3",
+          "region": "surface anchors",
+          "change_percent": 6.397942979460848
+        },
+        {
+          "condition": "Nearest-neighbor pooling",
+          "case": 1005,
+          "permutation": "reverse",
+          "region": "surface anchors",
+          "change_percent": 5.512592740707092e-05
+        },
+        {
+          "condition": "Nearest-neighbor pooling",
+          "case": 1005,
+          "permutation": "shuffle_1",
+          "region": "surface anchors",
+          "change_percent": 5.575104122507497e-05
+        },
+        {
+          "condition": "Nearest-neighbor pooling",
+          "case": 1005,
+          "permutation": "shuffle_2",
+          "region": "surface anchors",
+          "change_percent": 5.633245762259663e-05
+        },
+        {
+          "condition": "Nearest-neighbor pooling",
+          "case": 1005,
+          "permutation": "shuffle_3",
+          "region": "surface anchors",
+          "change_percent": 5.550966038807587e-05
+        },
+        {
+          "condition": "Nearest-neighbor pooling",
+          "case": 3967,
+          "permutation": "reverse",
+          "region": "surface anchors",
+          "change_percent": 4.179912228947974e-05
+        },
+        {
+          "condition": "Nearest-neighbor pooling",
+          "case": 3967,
+          "permutation": "shuffle_1",
+          "region": "surface anchors",
+          "change_percent": 4.454275093240952e-05
+        },
+        {
+          "condition": "Nearest-neighbor pooling",
+          "case": 3967,
+          "permutation": "shuffle_2",
+          "region": "surface anchors",
+          "change_percent": 4.430213302832643e-05
+        },
+        {
+          "condition": "Nearest-neighbor pooling",
+          "case": 3967,
+          "permutation": "shuffle_3",
+          "region": "surface anchors",
+          "change_percent": 4.264055943849926e-05
+        },
+        {
+          "condition": "Nearest-neighbor pooling",
+          "case": 4698,
+          "permutation": "reverse",
+          "region": "surface anchors",
+          "change_percent": 3.83248687332358e-05
+        },
+        {
+          "condition": "Nearest-neighbor pooling",
+          "case": 4698,
+          "permutation": "shuffle_1",
+          "region": "surface anchors",
+          "change_percent": 3.97028634952386e-05
+        },
+        {
+          "condition": "Nearest-neighbor pooling",
+          "case": 4698,
+          "permutation": "shuffle_2",
+          "region": "surface anchors",
+          "change_percent": 3.839323512913574e-05
+        },
+        {
+          "condition": "Nearest-neighbor pooling",
+          "case": 4698,
+          "permutation": "shuffle_3",
+          "region": "surface anchors",
+          "change_percent": 3.93370126883438e-05
+        }
+      ]
+    },
+    "04b_learning_rate_attribution": {
+      "note": "Selected checkpoints. Mean \u00b1 SD across 3 seeds. Six validation parents. Lower is better.",
+      "data": [
+        {
+          "condition": "Original pooling LR = 0.0001",
+          "repeat": 2345,
+          "error_percent": 61.66686308082979
+        },
+        {
+          "condition": "Original pooling LR = 0.0001",
+          "repeat": 3456,
+          "error_percent": 61.043548696719164
+        },
+        {
+          "condition": "Original pooling LR = 0.0001",
+          "repeat": 4567,
+          "error_percent": 61.30595754309232
+        },
+        {
+          "condition": "Original pooling LR = 0.0003",
+          "repeat": 2345,
+          "error_percent": 60.77609002886034
+        },
+        {
+          "condition": "Original pooling LR = 0.0003",
+          "repeat": 3456,
+          "error_percent": 56.86255012659643
+        },
+        {
+          "condition": "Original pooling LR = 0.0003",
+          "repeat": 4567,
+          "error_percent": 56.02455974905948
+        },
+        {
+          "condition": "Nearest pooling LR = 0.0003",
+          "repeat": 2345,
+          "error_percent": 59.21030574754921
+        },
+        {
+          "condition": "Nearest pooling LR = 0.0003",
+          "repeat": 3456,
+          "error_percent": 55.04308149037457
+        },
+        {
+          "condition": "Nearest pooling LR = 0.0003",
+          "repeat": 4567,
+          "error_percent": 53.44934072008384
+        }
+      ]
+    },
+    "05b_anchor_remapping_control": {
+      "note": "Maximum over 36 reorderings per condition on 3 training geometries. Fixed model weights.",
+      "data": [
+        {
+          "condition": "Row-index anchors",
+          "case": 1005,
+          "permutation": "reverse",
+          "region": "surface",
+          "change_percent": 2.3546318201608663
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 1005,
+          "permutation": "shuffle_1",
+          "region": "surface",
+          "change_percent": 4.049853095035476
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 1005,
+          "permutation": "shuffle_2",
+          "region": "surface",
+          "change_percent": 2.8914158427499537
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 1005,
+          "permutation": "shuffle_3",
+          "region": "surface",
+          "change_percent": 3.271872980279502
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 1005,
+          "permutation": "reverse",
+          "region": "interior",
+          "change_percent": 5.354952717011561
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 1005,
+          "permutation": "shuffle_1",
+          "region": "interior",
+          "change_percent": 6.392032965714277
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 1005,
+          "permutation": "shuffle_2",
+          "region": "interior",
+          "change_percent": 10.957083457701861
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 1005,
+          "permutation": "shuffle_3",
+          "region": "interior",
+          "change_percent": 6.648548734663612
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 1005,
+          "permutation": "reverse",
+          "region": "both",
+          "change_percent": 5.670062216018201
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 1005,
+          "permutation": "shuffle_1",
+          "region": "both",
+          "change_percent": 7.369071037666963
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 1005,
+          "permutation": "shuffle_2",
+          "region": "both",
+          "change_percent": 10.910306465891976
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 1005,
+          "permutation": "shuffle_3",
+          "region": "both",
+          "change_percent": 7.379809482839156
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 3967,
+          "permutation": "reverse",
+          "region": "surface",
+          "change_percent": 2.4538358216300664
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 3967,
+          "permutation": "shuffle_1",
+          "region": "surface",
+          "change_percent": 5.041718846698648
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 3967,
+          "permutation": "shuffle_2",
+          "region": "surface",
+          "change_percent": 4.694492787663254
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 3967,
+          "permutation": "shuffle_3",
+          "region": "surface",
+          "change_percent": 4.552646543742286
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 3967,
+          "permutation": "reverse",
+          "region": "interior",
+          "change_percent": 3.1973937535445933
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 3967,
+          "permutation": "shuffle_1",
+          "region": "interior",
+          "change_percent": 6.197565453036209
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 3967,
+          "permutation": "shuffle_2",
+          "region": "interior",
+          "change_percent": 9.227039413539435
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 3967,
+          "permutation": "shuffle_3",
+          "region": "interior",
+          "change_percent": 5.606946281662012
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 3967,
+          "permutation": "reverse",
+          "region": "both",
+          "change_percent": 3.7154818866543504
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 3967,
+          "permutation": "shuffle_1",
+          "region": "both",
+          "change_percent": 6.801239662061604
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 3967,
+          "permutation": "shuffle_2",
+          "region": "both",
+          "change_percent": 10.838540236435747
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 3967,
+          "permutation": "shuffle_3",
+          "region": "both",
+          "change_percent": 7.43638942599599
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 4698,
+          "permutation": "reverse",
+          "region": "surface",
+          "change_percent": 2.210670960851411
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 4698,
+          "permutation": "shuffle_1",
+          "region": "surface",
+          "change_percent": 2.9881898970029237
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 4698,
+          "permutation": "shuffle_2",
+          "region": "surface",
+          "change_percent": 3.7563744620958373
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 4698,
+          "permutation": "shuffle_3",
+          "region": "surface",
+          "change_percent": 3.7974714835166687
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 4698,
+          "permutation": "reverse",
+          "region": "interior",
+          "change_percent": 3.16378194199494
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 4698,
+          "permutation": "shuffle_1",
+          "region": "interior",
+          "change_percent": 3.7666410880690866
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 4698,
+          "permutation": "shuffle_2",
+          "region": "interior",
+          "change_percent": 7.204824460253521
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 4698,
+          "permutation": "shuffle_3",
+          "region": "interior",
+          "change_percent": 5.648637500854332
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 4698,
+          "permutation": "reverse",
+          "region": "both",
+          "change_percent": 3.484197541833309
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 4698,
+          "permutation": "shuffle_1",
+          "region": "both",
+          "change_percent": 4.9176531825974354
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 4698,
+          "permutation": "shuffle_2",
+          "region": "both",
+          "change_percent": 6.671107402528313
+        },
+        {
+          "condition": "Row-index anchors",
+          "case": 4698,
+          "permutation": "shuffle_3",
+          "region": "both",
+          "change_percent": 7.590057567438569
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 1005,
+          "permutation": "reverse",
+          "region": "surface",
+          "change_percent": 3.0132880626537585e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 1005,
+          "permutation": "shuffle_1",
+          "region": "surface",
+          "change_percent": 3.0271459082666436e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 1005,
+          "permutation": "shuffle_2",
+          "region": "surface",
+          "change_percent": 3.0469901326137884e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 1005,
+          "permutation": "shuffle_3",
+          "region": "surface",
+          "change_percent": 2.99016337680564e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 1005,
+          "permutation": "reverse",
+          "region": "interior",
+          "change_percent": 2.991863592765105e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 1005,
+          "permutation": "shuffle_1",
+          "region": "interior",
+          "change_percent": 3.035337139922412e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 1005,
+          "permutation": "shuffle_2",
+          "region": "interior",
+          "change_percent": 2.999416578003012e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 1005,
+          "permutation": "shuffle_3",
+          "region": "interior",
+          "change_percent": 2.990784108843216e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 1005,
+          "permutation": "reverse",
+          "region": "both",
+          "change_percent": 2.9935140308716086e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 1005,
+          "permutation": "shuffle_1",
+          "region": "both",
+          "change_percent": 3.0448353108112435e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 1005,
+          "permutation": "shuffle_2",
+          "region": "both",
+          "change_percent": 3.0223641115071464e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 1005,
+          "permutation": "shuffle_3",
+          "region": "both",
+          "change_percent": 3.0072969380496904e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 3967,
+          "permutation": "reverse",
+          "region": "surface",
+          "change_percent": 2.551778074575252e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 3967,
+          "permutation": "shuffle_1",
+          "region": "surface",
+          "change_percent": 2.5792819983373332e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 3967,
+          "permutation": "shuffle_2",
+          "region": "surface",
+          "change_percent": 2.557425601537294e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 3967,
+          "permutation": "shuffle_3",
+          "region": "surface",
+          "change_percent": 2.5484508495470047e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 3967,
+          "permutation": "reverse",
+          "region": "interior",
+          "change_percent": 2.5051589810492748e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 3967,
+          "permutation": "shuffle_1",
+          "region": "interior",
+          "change_percent": 2.5222397685137706e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 3967,
+          "permutation": "shuffle_2",
+          "region": "interior",
+          "change_percent": 2.504041979415468e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 3967,
+          "permutation": "shuffle_3",
+          "region": "interior",
+          "change_percent": 2.5120344584133603e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 3967,
+          "permutation": "reverse",
+          "region": "both",
+          "change_percent": 2.5424950526012063e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 3967,
+          "permutation": "shuffle_1",
+          "region": "both",
+          "change_percent": 2.55688707300961e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 3967,
+          "permutation": "shuffle_2",
+          "region": "both",
+          "change_percent": 2.532276144766107e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 3967,
+          "permutation": "shuffle_3",
+          "region": "both",
+          "change_percent": 2.5550849684514077e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 4698,
+          "permutation": "reverse",
+          "region": "surface",
+          "change_percent": 2.5188965040330352e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 4698,
+          "permutation": "shuffle_1",
+          "region": "surface",
+          "change_percent": 2.53796502435391e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 4698,
+          "permutation": "shuffle_2",
+          "region": "surface",
+          "change_percent": 2.53499181598739e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 4698,
+          "permutation": "shuffle_3",
+          "region": "surface",
+          "change_percent": 2.5365616357575335e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 4698,
+          "permutation": "reverse",
+          "region": "interior",
+          "change_percent": 2.5312549856123077e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 4698,
+          "permutation": "shuffle_1",
+          "region": "interior",
+          "change_percent": 2.5376694978145673e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 4698,
+          "permutation": "shuffle_2",
+          "region": "interior",
+          "change_percent": 2.510219166926855e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 4698,
+          "permutation": "shuffle_3",
+          "region": "interior",
+          "change_percent": 2.5124060979536516e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 4698,
+          "permutation": "reverse",
+          "region": "both",
+          "change_percent": 2.5333863679900597e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 4698,
+          "permutation": "shuffle_1",
+          "region": "both",
+          "change_percent": 2.542146966124703e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 4698,
+          "permutation": "shuffle_2",
+          "region": "both",
+          "change_percent": 2.5062161654536865e-05
+        },
+        {
+          "condition": "Same physical anchors",
+          "case": 4698,
+          "permutation": "shuffle_3",
+          "region": "both",
+          "change_percent": 2.5218557255705737e-05
+        }
+      ]
+    },
+    "06b_normalization_results": {
+      "note": "Selected checkpoints. Mean \u00b1 SD across 3 matched seeds. Six validation parents. Lower is better.",
+      "data": [
+        {
+          "condition": "Global scaling",
+          "repeat": 2345,
+          "error_percent": 59.43917809665247
+        },
+        {
+          "condition": "Global scaling",
+          "repeat": 3456,
+          "error_percent": 57.6468123059668
+        },
+        {
+          "condition": "Global scaling",
+          "repeat": 4567,
+          "error_percent": 53.53545985769643
+        },
+        {
+          "condition": "Inlet-speed scaling",
+          "repeat": 2345,
+          "error_percent": 56.692456217707075
+        },
+        {
+          "condition": "Inlet-speed scaling",
+          "repeat": 3456,
+          "error_percent": 59.65825930009928
+        },
+        {
+          "condition": "Inlet-speed scaling",
+          "repeat": 4567,
+          "error_percent": 55.494293434456075
+        }
+      ]
+    }
+  }
+}

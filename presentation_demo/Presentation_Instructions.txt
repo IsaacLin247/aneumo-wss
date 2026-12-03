@@ -1,0 +1,22 @@
+ANEUMO INTERACTIVE PRESENTATION DEMO
+
+1. Download Aneumo_Interactive_Demo.html and open it in Chrome or Edge.
+   All images, model fields and code are embedded. No internet is needed.
+2. Click Play walkthrough for a 40-second guided demonstration.
+3. Use Vessel / Prediction / CFD reference / Error / Compare to explore.
+4. The MP4 video can be inserted into Google Slides as a backup.
+
+LIVE MODEL INFERENCE
+On the project computer, run ./presentation_demo/launch.sh from the repository.
+Open http://127.0.0.1:8765 and choose Run live CPU prediction.
+Actual full-field model forward passes took about 19–27 seconds during checks.
+The portable HTML replays saved predictions; it does not run the neural model.
+
+WHAT TO SAY
+This is the vessel shape. The model predicts blood velocity inside it.
+We compare those predictions with the reference simulation and inspect errors.
+This is a training example illustrating the workflow; separate experiments
+measure how well the model transfers to unfamiliar anatomies.
+
+The animated dots illustrate direction in a steady velocity field. They are
+not time-resolved blood flow. All three demo cases are labeled training cases.

@@ -1,0 +1,75 @@
+{
+  "prepared_date": "2026-11-15",
+  "docx": "Aneumo_Sprint_4_Visual_Brief.docx",
+  "narrative_word_count": 555,
+  "figure_count": 14,
+  "new_training_runs": 0,
+  "test_target_arrays_read": 0,
+  "images": "Actual training geometry and CFD reference plus explicitly labeled explanatory schematics.",
+  "source_files": {
+    "comparison": {
+      "path": "runs/parent_final_20261006/analysis/summary.json",
+      "sha256": "77a73a9dd8bb5fe14e1594c6d95c2150b4bb5f790806d5a47b9724bd916d46c2"
+    },
+    "attribution": {
+      "path": "runs/parent_followup_20261007/matched_lr_snapshot/summary.json",
+      "sha256": "ae2c32baae7772af95e0a386c341e89982878cf64069350e990fc7929562a27f"
+    },
+    "global": {
+      "path": "runs/parent_followup_20261008/completion_snapshot/summary_global.json",
+      "sha256": "2f93544518a7cb562a5a64fec17a1e72e98af388ab161959e3e72c908a5b4953"
+    },
+    "inlet": {
+      "path": "runs/parent_followup_20261008/completion_snapshot/summary_persample.json",
+      "sha256": "8ac0d80362cbf189855610b5930dafe5d828e326241dab77a16dabaf75bd171b"
+    },
+    "split": {
+      "path": "benchmarks/ancestry_recovery_20261004/parent_split_18_6_6.json",
+      "sha256": "d6cc613ded4aea5b9e1fac029777a2f3d2957e78be0bbd28d4ee31b21cb64c11"
+    },
+    "record": {
+      "path": "benchmarks/PARENT_EXPERIMENT_20261004.md",
+      "sha256": "62a4db4b66a4c68d5389075d2efc2cd1c8d1e6424f5f10af6879751b554c67eb"
+    },
+    "geometry": {
+      "path": "data/ancestry30_20261004/raw/4698/VTK/m=0.001/wall.vtp",
+      "sha256": "a0a4bd691120b9899c150276c8bc824fefaf30c42678b4986c26ea5eebc6390d"
+    },
+    "flow": {
+      "path": "data/ancestry30_20261004/working_set_active_mesh/4698_m0.001.npz",
+      "sha256": "b4c6808a603392b52a67dd4e2046a6fa45cefcbff49404e53ebaca813c05240e"
+    }
+  },
+  "pooling_before_percent": [
+    6.274921511635548,
+    13.663364173032988
+  ],
+  "pooling_after_max_percent": 5.633245762259663e-05,
+  "anchor_before_percent": [
+    2.210670960851411,
+    10.957083457701861
+  ],
+  "anchor_remap_max_percent": 3.0469901326137884e-05,
+  "figures": {
+    "00a": "figures/00a_actual_geometry_and_CFD.png",
+    "00b": "figures/00b_project_workflow.png",
+    "01a": "figures/01a_parent_exclusive_split.png",
+    "01b": "figures/01b_model_comparison.png",
+    "02a": "figures/02a_parents_versus_variants_design.png",
+    "02b": "figures/02b_diversity_pilot_results.png",
+    "03a": "figures/03a_pooling_neighborhood_repair.png",
+    "04a": "figures/04a_matched_learning_rate_design.png",
+    "04b": "figures/04b_learning_rate_attribution.png",
+    "05a": "figures/05a_mesh_row_anchor_problem.png",
+    "06a": "figures/06a_normalization_design.png",
+    "06b": "figures/06b_normalization_results.png",
+    "03b": "figures/03b_pooling_replay_results.png",
+    "05b": "figures/05b_anchor_remapping_control.png"
+  },
+  "metric_notes": {
+    "comparison": "selected validation; means and SD across three fresh seeds",
+    "diversity": "final validation; paired subset draws, one optimization seed",
+    "stability": "relative prediction disagreement; neither accuracy nor generalization error",
+    "normalization": "selected validation; matched three seeds, six reused validation parents"
+  }
+}

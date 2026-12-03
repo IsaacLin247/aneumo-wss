@@ -1,0 +1,41 @@
+{
+  "as_of": "2026-11-09",
+  "scope": "Saved local records; no reserved target predictions",
+  "folds": [
+    {
+      "fold": 0,
+      "source": "runs/parent_replication_20261010/remote_snapshot/fold0_baseline/result.json",
+      "source_sha256": "5a760b9eb1808a657816db4afad78e2ecc8b9d6df12c7377acbf2aad9cf9b2f6",
+      "last_validation_percent": 60.877657950937035,
+      "last_training_percent": 22.660134207620704
+    },
+    {
+      "fold": 1,
+      "source": "runs/parent_replication_20261010/remote_snapshot/fold1_baseline/result.json",
+      "source_sha256": "c0609be07c4cf45a0de5a9189c7dc3da4b6376f30d74b11616fdc6a7c7bc8eb1",
+      "last_validation_percent": 54.82258246124948,
+      "last_training_percent": 20.669523343468875
+    },
+    {
+      "fold": 2,
+      "source": "runs/parent_recovery_20261012/remote_snapshot/fold2_baseline/result.json",
+      "source_sha256": "9376d05431c05f5d7f978abc988077f1ab76b96ee2b652a395bf57f685bff8d3",
+      "last_validation_percent": 70.20326753274882,
+      "last_training_percent": 22.149635040482725
+    }
+  ],
+  "initial_diversity_pilot": {
+    "source": "runs/parent_final_20261006/analysis/summary.json",
+    "source_sha256": "77a73a9dd8bb5fe14e1594c6d95c2150b4bb5f790806d5a47b9724bd916d46c2",
+    "optimization_seed": 2345,
+    "wide_last_percent": 70.01171652290247,
+    "narrow_last_percent": 74.66388129154853,
+    "scope": "Three subset draws; one validation split; before pooling/anchor corrections"
+  },
+  "pdf_sha256": "77a36cbada18096d93a122314e449a82e988a69950f8fdf510bc8d8e7164a80e",
+  "verification": {
+    "pages": 6,
+    "all_pages_rendered_and_visually_inspected": true,
+    "compile_warnings": 0
+  }
+}

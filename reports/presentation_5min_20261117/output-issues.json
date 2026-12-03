@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "presentation": {
+    "id": "1j7pdBHveoWhqv1nKSc2_FK_y4k8lcJ2mtrGS9bfz5KU",
+    "title": "Aneumo — Predicting Blood Flow in Unfamiliar Vessel Shapes",
+    "revisionId": "O1VRzsgO1bQCsw",
+    "slideCount": 7
+  },
+  "snapshotSha256": "af7b25789b8742786ec7277175399f684a315959e4e88e79f4d7d283f1ee8bd4",
+  "summary": {
+    "totalIssues": 0,
+    "reportedIssues": 0,
+    "truncated": false,
+    "bySeverity": {},
+    "byCode": {}
+  },
+  "issues": []
+}

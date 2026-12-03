@@ -1,0 +1,543 @@
+{
+  "before": {
+    "board_id": "ari:cloud:trello::board/workspace/6a8db6a319b6575f4ad7bc28/6aa36dc55529c8756cc3cb8d",
+    "board_url": "https://trello.com/b/h1bosU9f/boarddraft",
+    "lists": [
+      {
+        "id": "ari:cloud:trello::list/workspace/6a8db6a319b6575f4ad7bc28/6aaa9844a233ec9906d97e53",
+        "name": "Sprint (09/03-09/19)",
+        "position": 8192,
+        "objectId": "6aaa9844a233ec9906d97e53"
+      },
+      {
+        "id": "ari:cloud:trello::list/workspace/6a8db6a319b6575f4ad7bc28/6aa36dc55529c8756cc3cb86",
+        "name": "Intake",
+        "position": 16384,
+        "objectId": "6aa36dc55529c8756cc3cb86"
+      },
+      {
+        "id": "ari:cloud:trello::list/workspace/6a8db6a319b6575f4ad7bc28/6aa36dc55529c8756cc3cb87",
+        "name": "What I will Work On This Sprint",
+        "position": 49152,
+        "objectId": "6aa36dc55529c8756cc3cb87"
+      },
+      {
+        "id": "ari:cloud:trello::list/workspace/6a8db6a319b6575f4ad7bc28/6aa36dc55529c8756cc3cb88",
+        "name": "What I am Working On Today (Max 2)",
+        "position": 65536,
+        "objectId": "6aa36dc55529c8756cc3cb88"
+      },
+      {
+        "id": "ari:cloud:trello::list/workspace/6a8db6a319b6575f4ad7bc28/6aa36dc55529c8756cc3cb8c",
+        "name": "Sprint (09/03-09/09)",
+        "position": 73728,
+        "objectId": "6aa36dc55529c8756cc3cb8c"
+      },
+      {
+        "id": "ari:cloud:trello::list/workspace/6a8db6a319b6575f4ad7bc28/6aa36dc55529c8756cc3cb89",
+        "name": "Ideation Sprint (8/25-8/28) finished",
+        "position": 81920,
+        "objectId": "6aa36dc55529c8756cc3cb89"
+      },
+      {
+        "id": "ari:cloud:trello::list/workspace/6a8db6a319b6575f4ad7bc28/6aa36dc55529c8756cc3cb8b",
+        "name": "Literature Review / important papers I used",
+        "position": 98304,
+        "objectId": "6aa36dc55529c8756cc3cb8b"
+      }
+    ],
+    "moving_cards": [
+      {
+        "id": "ari:cloud:trello::card/workspace/6a8db6a319b6575f4ad7bc28/6ac3b5e8f4eb044b2a6c9839",
+        "name": "Aneumo — Reassessed accuracy claims after family leakage",
+        "description": "Status: completed reassessment and historical experiment review.\n\nAfter finding that related synthetic aneurysm variants crossed the original split, I separated within-family interpolation from prediction on unseen anatomical parents. I reviewed the cross-family experiments involving coordinate frames, Fourier features, invariant geometry features, and augmentation, and corrected the interpretation of the earlier low errors.\n\nThe historical report gives 12.96% within-family WSS error versus roughly 74.5–127.6% across families. Later audits could not locate the corresponding raw checkpoints, and those comparisons changed training populations and used one held-out family. They are historical report figures, not a controlled estimate of a universal leakage penalty.\n\nI also retracted the apparent 28.9% cross-family recovery: rebuilding the dataset had overwritten the intended split. Explicit frozen split paths and split guards were added.\n\nEvidence in aneumo-wss:\n- reports/family_leakage/family_leakage.tex\n- research_review/2026-09-17/RESEARCH_DIRECTION.md\n- Git commit 56d7210\n\nThis follows the existing discovery card: https://trello.com/c/q5OHyP5w",
+        "url": "https://trello.com/c/5vVKbOJL/48-aneumo-reassessed-accuracy-claims-after-family-leakage",
+        "shortUrl": "https://trello.com/c/5vVKbOJL",
+        "closed": false,
+        "complete": false,
+        "position": 140737488355328,
+        "lastActivityAt": "2026-10-05T14:36:24.889Z",
+        "startedAt": null,
+        "due": {
+          "date": null,
+          "complete": false
+        },
+        "listId": null,
+        "boardId": null,
+        "labels": [],
+        "labelsHasMore": false,
+        "checklists": [],
+        "checklistsHasMore": false,
+        "members": [],
+        "comments": [],
+        "commentsHasMore": false,
+        "list": null,
+        "board": null
+      },
+      {
+        "id": "ari:cloud:trello::card/workspace/6a8db6a319b6575f4ad7bc28/6ac3b5ffb7b6e2c37b0a4ac0",
+        "name": "Aneumo — Built a simple WSS retrieval baseline",
+        "description": "Status: completed exploratory comparison, documented September 17.\n\nI tested whether similar training shapes could explain much of the original neural model's apparent success. The baseline retrieves a geometry using normalized wall-cloud Chamfer distance, transfers WSS with three-neighbor interpolation, and scales using the known inlet speed. I saved per-case results and source, data, and split hashes.\n\nAcross 24 held-out geometry/flow combinations, retrieval achieved 15.47% mean WSS relative-L2 error versus the recorded neural result of 15.99% on the same nominal 32/8 geometry split.\n\nThis was a previously inspected, aligned-family setting. The neural checkpoint was not reevaluated, so this is an exploratory baseline comparison rather than a new locked benchmark or a claim of statistically superior prediction.\n\nEvidence in aneumo-wss:\n- research_review/2026-09-17/reproduce_audit.py\n- research_review/2026-09-17/audit_diagnostics.json\n- research_review/2026-09-17/RESEARCH_DIRECTION.md",
+        "url": "https://trello.com/c/exYcum1I/49-aneumo-built-a-simple-wss-retrieval-baseline",
+        "shortUrl": "https://trello.com/c/exYcum1I",
+        "closed": false,
+        "complete": false,
+        "position": 140737488371712,
+        "lastActivityAt": "2026-10-05T14:36:47.878Z",
+        "startedAt": null,
+        "due": {
+          "date": null,
+          "complete": false
+        },
+        "listId": null,
+        "boardId": null,
+        "labels": [],
+        "labelsHasMore": false,
+        "checklists": [],
+        "checklistsHasMore": false,
+        "members": [],
+        "comments": [],
+        "commentsHasMore": false,
+        "list": null,
+        "board": null
+      },
+      {
+        "id": "ari:cloud:trello::card/workspace/6a8db6a319b6575f4ad7bc28/6ac3b6019f13795766673743",
+        "name": "Aneumo — Audited physics, WSS labels, and evaluation assumptions",
+        "description": "Status: completed methodological audit; independent WSS validation remains unresolved.\n\nI reviewed whether the code supported the scientific claims. The audit identified mass flow being substituted for viscosity in the optional physics path, incomplete boundary-condition inputs, rotation tests confounded by coordinate jitter, training summaries restricted to six samples, and repeated development on the nominal test set. It also clarified that low-WSS terciles are not anatomical aneurysm-sac masks and that geometry subsampling is not measured-flow sensing.\n\nI narrowed the WSS claims: analytic pipe checks and comparisons between estimators sharing the same CFD data do not independently validate stress on curved aneurysm walls. A lower velocity or PDE error does not establish lower WSS error.\n\nThe optional physics bug does not automatically invalidate supervised runs with physics disabled or the separate fixed-viscosity WSS reconstruction. Later experiments therefore prioritized velocity and kept physics disabled.\n\nEvidence in aneumo-wss:\n- research_review/2026-09-17/RESEARCH_DIRECTION.md\n- research_review/2026-09-17/audit_diagnostics.json\n- papers_review_aneumo/DETAILED_NEXT_STEPS.md",
+        "url": "https://trello.com/c/WmtdtFsr/50-aneumo-audited-physics-wss-labels-and-evaluation-assumptions",
+        "shortUrl": "https://trello.com/c/WmtdtFsr",
+        "closed": false,
+        "complete": false,
+        "position": 140737488388096,
+        "lastActivityAt": "2026-10-05T14:36:49.089Z",
+        "startedAt": null,
+        "due": {
+          "date": null,
+          "complete": false
+        },
+        "listId": null,
+        "boardId": null,
+        "labels": [],
+        "labelsHasMore": false,
+        "checklists": [],
+        "checklistsHasMore": false,
+        "members": [],
+        "comments": [],
+        "commentsHasMore": false,
+        "list": null,
+        "board": null
+      },
+      {
+        "id": "ari:cloud:trello::card/workspace/6a8db6a319b6575f4ad7bc28/6ac3b602c91db58fee71683a",
+        "name": "Aneumo — Compared published methods and explained the accuracy gap",
+        "description": "Status: completed literature assessment, documented September 28.\n\nI reviewed the supplied Aneumo literature collection and checked its main comparisons against primary papers. I compared DeepONet-SwinT, AB-GATr/LaB-GATr, PICA, and flow inpainting, and extended the review to Hemo-MPO, HyperFlow, and transportability work.\n\nThe review separated prediction targets, available inputs, training-set scale, error definitions, and evidence about ancestry splits. For example, the reviewed LaB-GATr and AB-GATr forward-velocity results were 10.4% and 10.9% median relative L2 with 8,495 training geometries. Those are not WSS scores or directly comparable to our small parent-held-out experiments. Flow inpainting also receives known-flow context that our forward predictor does not.\n\nI selected AB-GATr as a stronger practical reference and documented that using its upstream architecture through our adapter is not an exact reproduction of its published experiment. The review did not certify every paper's ancestry separation.\n\nEvidence in aneumo-wss:\n- papers_review_aneumo/ASSESSMENT_AND_NEXT_STEPS.md\n- papers_review_aneumo/Aneumo_papers_review.pdf\n- papers_review_aneumo/DETAILED_NEXT_STEPS.md",
+        "url": "https://trello.com/c/1v335707/51-aneumo-compared-published-methods-and-explained-the-accuracy-gap",
+        "shortUrl": "https://trello.com/c/1v335707",
+        "closed": false,
+        "complete": false,
+        "position": 140737488404480,
+        "lastActivityAt": "2026-10-05T14:36:50.361Z",
+        "startedAt": null,
+        "due": {
+          "date": null,
+          "complete": false
+        },
+        "listId": null,
+        "boardId": null,
+        "labels": [],
+        "labelsHasMore": false,
+        "checklists": [],
+        "checklistsHasMore": false,
+        "members": [],
+        "comments": [],
+        "commentsHasMore": false,
+        "list": null,
+        "board": null
+      },
+      {
+        "id": "ari:cloud:trello::card/workspace/6a8db6a319b6575f4ad7bc28/6ac3b603fbd30092275399ae",
+        "name": "Aneumo — Wrote the train/test split literature review",
+        "description": "Status: completed Markdown and PDF review, documented October 1.\n\nI wrote a literature review connecting 20 scholarly records and official software documentation. It compares random, geometry-disjoint, parent-grouped, stratified-grouped, similarity-clustered, nested, temporal, flow-condition, and external-domain evaluation. It includes DataSAIL and its addendum, structured cross-validation, repeated-subject leakage, and scaffold/homology splitting.\n\nThe central distinction is that stratification balances categories while grouping keeps related samples together. I defined three separate evaluation questions: interpolation within known parents, prediction on new parents, and deliberately different morphology. Similarity-based splitting can test an additional shift but does not recover authoritative parent ancestry.\n\nThis completed the methodological review and reporting framework; it did not itself produce new training results.\n\nEvidence in aneumo-wss:\n- papers_review_aneumo/TRAIN_TEST_SPLIT_LITERATURE_REVIEW.md\n- papers_review_aneumo/TRAIN_TEST_SPLIT_LITERATURE_REVIEW.pdf\n- research_review/2026-09-28_split_validity/REVIEW.md",
+        "url": "https://trello.com/c/cVa4Cm5H/52-aneumo-wrote-the-train-test-split-literature-review",
+        "shortUrl": "https://trello.com/c/cVa4Cm5H",
+        "closed": false,
+        "complete": false,
+        "position": 140737488420864,
+        "lastActivityAt": "2026-10-05T14:36:51.354Z",
+        "startedAt": null,
+        "due": {
+          "date": null,
+          "complete": false
+        },
+        "listId": null,
+        "boardId": null,
+        "labels": [],
+        "labelsHasMore": false,
+        "checklists": [],
+        "checklistsHasMore": false,
+        "members": [],
+        "comments": [],
+        "commentsHasMore": false,
+        "list": null,
+        "board": null
+      },
+      {
+        "id": "ari:cloud:trello::card/workspace/6a8db6a319b6575f4ad7bc28/6ac3b604ca9a882d11a62381",
+        "name": "Aneumo — Rebuilt the benchmark for reproducible parent-level evaluation",
+        "description": "Status: implemented and tested.\n\nI turned the revised research plan into a velocity-first benchmark with explicit train/validation/test manifests, training-only normalization, validation-selected checkpoints, and reserved final testing. I added geometry retrieval, plain Transolver, boundary-informed Transolver, and the pinned upstream AB-GATr model through a local adapter.\n\nThe implementation records source/data/configuration hashes, exact loaded cohorts, per-parent metrics, saved predictions, and best/last checkpoints. It rejects overlapping partitions and changed inputs, and prevents repeated final testing within a run. I also replaced misleading partial-training summaries with complete cohort evaluation.\n\nThe October 1 pinned environment passed 64 tests, including synthetic end-to-end training, checkpoint reload, and deferred final testing. This established evaluation infrastructure; it did not establish a new predictive method or improved generalization.\n\nEvidence in aneumo-wss:\n- BENCHMARK_RUNBOOK.md\n- src/benchmark.py\n- scripts/prepare_benchmark.py\n- scripts/run_generalization.py\n- scripts/evaluate_benchmark.py\n- tests/test_benchmark.py",
+        "url": "https://trello.com/c/hiEV2z9A/53-aneumo-rebuilt-the-benchmark-for-reproducible-parent-level-evaluation",
+        "shortUrl": "https://trello.com/c/hiEV2z9A",
+        "closed": false,
+        "complete": false,
+        "position": 140737488437248,
+        "lastActivityAt": "2026-10-05T14:36:52.630Z",
+        "startedAt": null,
+        "due": {
+          "date": null,
+          "complete": false
+        },
+        "listId": null,
+        "boardId": null,
+        "labels": [],
+        "labelsHasMore": false,
+        "checklists": [],
+        "checklistsHasMore": false,
+        "members": [],
+        "comments": [],
+        "commentsHasMore": false,
+        "list": null,
+        "board": null
+      },
+      {
+        "id": "ari:cloud:trello::card/workspace/6a8db6a319b6575f4ad7bc28/6ac3b6a583f8e03da6e9187c",
+        "name": "Aneumo — Completed the first four-arm GPU pilot",
+        "description": "Status: completed October 2; results and backups verified October 4.\n\nI ran geometry retrieval and three neural baselines on the historical 40-geometry cohort, with 2,000 updates per neural model. I backed up the full 174 MB run directory and verified the six best/last checkpoint hashes.\n\nBest validation relative velocity-L2 errors:\n- Geometry retrieval: 143.00%.\n- Plain Transolver: 108.19%.\n- Boundary-informed Transolver: 92.03%.\n- AB-GATr adapter: 77.13%.\n\nBoth Transolvers selected their untrained initialization, so their selected scores did not demonstrate learned generalization. AB-GATr improved from 99.94% at initialization to 77.13%.\n\nLater ancestry recovery showed that these 40 geometries represented only two base anatomies. This was a one-seed development pilot with one training parent, one validation parent, and no independent final test.\n\nEvidence in aneumo-wss:\n- benchmarks/PILOT_RESULTS_20261004.md\n- benchmarks/REMOTE_PILOT_20261002.md\n- runs/remote_cluster_pilot_20261002/status.json\n- runs/pilot_analysis_20261004/summary.json",
+        "url": "https://trello.com/c/7NwmpFOP/54-aneumo-completed-the-first-four-arm-gpu-pilot",
+        "shortUrl": "https://trello.com/c/7NwmpFOP",
+        "closed": false,
+        "complete": false,
+        "position": 140737488453632,
+        "lastActivityAt": "2026-10-05T14:39:33.439Z",
+        "startedAt": null,
+        "due": {
+          "date": null,
+          "complete": false
+        },
+        "listId": null,
+        "boardId": null,
+        "labels": [],
+        "labelsHasMore": false,
+        "checklists": [],
+        "checklistsHasMore": false,
+        "members": [],
+        "comments": [],
+        "commentsHasMore": false,
+        "list": null,
+        "board": null
+      },
+      {
+        "id": "ari:cloud:trello::card/workspace/6a8db6a319b6575f4ad7bc28/6ac3b7080181f7fd5f6295ef",
+        "name": "Aneumo — Tested the input-context and centroid mismatch hypothesis",
+        "description": "Status: completed all 15 prescribed runs on October 4.\n\nI found that training used 4,096 interior points while evaluation used 30,000, changing the input composition and the coordinate centroid. I implemented a controlled experiment crossing sampled/full input with sampled/fixed centroids, plus AB-GATr as a reference: five settings, three seeds, and 2,000 updates per run. Geometry caching and matched supervision supported controlled comparisons.\n\nFull input plus a fixed centroid reduced final training error from 27.54% to 22.66%. Final validation changed from 98.82% to 97.25%, but one of three seeds worsened; selected-best validation was slightly worse than control, 94.84% versus 94.29%.\n\nThe frozen-weight same-query analysis confirmed reduced input-context sensitivity, but the intervention failed the criterion for consistent validation improvement. I retained this negative result rather than claiming a new generalization method.\n\nEvidence in aneumo-wss:\n- benchmarks/CONTEXT_EXPERIMENT_20261004.md\n- benchmarks/CONTEXT_RESULTS_20261004.md\n- scripts/run_context_queue.py\n- scripts/analyze_context_queue.py\n- runs/context_factorial_analysis_20261004/",
+        "url": "https://trello.com/c/aIuXwtwv/55-aneumo-tested-the-input-context-and-centroid-mismatch-hypothesis",
+        "shortUrl": "https://trello.com/c/aIuXwtwv",
+        "closed": false,
+        "complete": false,
+        "position": 140737488470016,
+        "lastActivityAt": "2026-10-05T14:41:12.810Z",
+        "startedAt": null,
+        "due": {
+          "date": null,
+          "complete": false
+        },
+        "listId": null,
+        "boardId": null,
+        "labels": [],
+        "labelsHasMore": false,
+        "checklists": [],
+        "checklistsHasMore": false,
+        "members": [],
+        "comments": [],
+        "commentsHasMore": false,
+        "list": null,
+        "board": null
+      },
+      {
+        "id": "ari:cloud:trello::card/workspace/6a8db6a319b6575f4ad7bc28/6ac3b71e9fd486382648f2b7",
+        "name": "Aneumo — Diagnosed where the velocity predictions fail",
+        "description": "Status: completed spatial analysis on October 4.\n\nI analyzed saved, validation-selected AB-GATr predictions across 24 historical geometries and 720,000 points. I separated relative error, absolute vector RMSE, speed error, direction error, wall-distance bands, and the fastest reference-speed decile, with source-array and artifact consistency checks.\n\nThe nearest-wall band had 108.4% relative error but contributed only 0.69% of total squared velocity error. The two farthest wall-distance bands contributed 64.9%. Predicted mean speed in the fastest 10% of points was about 56% too low.\n\nThis pointed to fast-flow attenuation as a major failure and showed why a large near-wall percentage alone did not justify increasing near-wall loss weight. The analysis also flagged exact-zero reference velocities for a source audit.\n\nThese are findings from one repeatedly inspected validation parent, not WSS accuracy measurements or a universal failure mechanism.\n\nEvidence in aneumo-wss:\n- benchmarks/SPATIAL_DIAGNOSTICS_20261004.md\n- benchmarks/analyze_saved_spatial_20261004.py\n- runs/pilot_analysis_20261004/spatial_diagnostics.json",
+        "url": "https://trello.com/c/aQqcjrJP/56-aneumo-diagnosed-where-the-velocity-predictions-fail",
+        "shortUrl": "https://trello.com/c/aQqcjrJP",
+        "closed": false,
+        "complete": false,
+        "position": 140737488486400,
+        "lastActivityAt": "2026-10-05T14:41:34.752Z",
+        "startedAt": null,
+        "due": {
+          "date": null,
+          "complete": false
+        },
+        "listId": null,
+        "boardId": null,
+        "labels": [],
+        "labelsHasMore": false,
+        "checklists": [],
+        "checklistsHasMore": false,
+        "members": [],
+        "comments": [],
+        "commentsHasMore": false,
+        "list": null,
+        "board": null
+      },
+      {
+        "id": "ari:cloud:trello::card/workspace/6a8db6a319b6575f4ad7bc28/6ac3b72c581fbf5752593e62",
+        "name": "Aneumo — Recovered authoritative ancestry and acquired 30 new parents",
+        "description": "Status: recovery, acquisition, and split preparation completed October 4.\n\nI recovered the author's original Connection.csv from preserved public commits and checked matching copies. It maps all 10,660 geometry IDs to 427 base anatomies. This confirmed that historical cases 1–16 came from parent 1 and cases 17–40 from parent 2.\n\nBefore evaluating models, I selected 30 additional parents with three variants each at one fixed flow condition. I acquired all 90 cases: 360 NPY files, 90 wall meshes, and 90 inlet meshes, with pinned sources, size/CRC checks, and SHA256 records. All 540 files completed without substitutions.\n\nI froze 18 training, six validation, and six final-test parents, keeping each parent's variants together. This made three-way parent-separated evaluation possible. Base-anatomy IDs are not independently verified patient identities, and anatomical-location categories were not invented.\n\nEvidence in aneumo-wss:\n- benchmarks/ancestry_recovery_20261004/ANCESTRY_RECOVERY.md\n- benchmarks/ancestry_recovery_20261004/Connection.csv\n- benchmarks/ancestry_recovery_20261004/parents_all_10660.csv\n- benchmarks/ancestry30_parent_exclusive_20261004.json",
+        "url": "https://trello.com/c/UIPS6Wzq/57-aneumo-recovered-authoritative-ancestry-and-acquired-30-new-parents",
+        "shortUrl": "https://trello.com/c/UIPS6Wzq",
+        "closed": false,
+        "complete": false,
+        "position": 140737488502784,
+        "lastActivityAt": "2026-10-05T14:41:48.071Z",
+        "startedAt": null,
+        "due": {
+          "date": null,
+          "complete": false
+        },
+        "listId": null,
+        "boardId": null,
+        "labels": [],
+        "labelsHasMore": false,
+        "checklists": [],
+        "checklistsHasMore": false,
+        "members": [],
+        "comments": [],
+        "commentsHasMore": false,
+        "list": null,
+        "board": null
+      },
+      {
+        "id": "ari:cloud:trello::card/workspace/6a8db6a319b6575f4ad7bc28/6ac3b73c061a03a7c4f06e78",
+        "name": "Aneumo — Corrected unused mesh vertices and verified the new dataset",
+        "description": "Status: correction and independent verification completed.\n\nI traced released point arrays back to native volume meshes and found vertices unused by any 3-D volume cell. I implemented a geometry-only rule retaining vertices incident to a volume cell, preserving legitimate zero-velocity boundary points, duplicate coordinates where valid, and original source indices.\n\nAcross all 90 selected meshes, the corrected dataset retained 16,394,984 of 17,503,563 exported vertices and excluded 1,108,579 unused vertices (6.33%). Parent assignments and all diversity selections stayed unchanged.\n\nAn independent verifier recomputed all 90 connectivity masks with target fields disabled and checked native-file integrity, sampled indices, and local backups. The corrected training-source audit also passed.\n\nThis repaired the sampled domain. It did not establish that unused vertices caused the previous large generalization errors or that derived WSS was independently valid.\n\nEvidence in aneumo-wss:\n- scripts/prepare_active_volume_dataset.py\n- scripts/audit_parent_training_data.py\n- benchmarks/parent_active_mesh_20261004/data_audit.md\n- benchmarks/parent_active_mesh_20261004/INDEPENDENT_DATA_VERIFICATION_20261005.md\n- benchmarks/parent_active_mesh_20261004/main_manifest.json",
+        "url": "https://trello.com/c/90X4yoVz/58-aneumo-corrected-unused-mesh-vertices-and-verified-the-new-dataset",
+        "shortUrl": "https://trello.com/c/90X4yoVz",
+        "closed": false,
+        "complete": false,
+        "position": 140737488519168,
+        "lastActivityAt": "2026-10-05T14:42:04.974Z",
+        "startedAt": null,
+        "due": {
+          "date": null,
+          "complete": false
+        },
+        "listId": null,
+        "boardId": null,
+        "labels": [],
+        "labelsHasMore": false,
+        "checklists": [],
+        "checklistsHasMore": false,
+        "members": [],
+        "comments": [],
+        "commentsHasMore": false,
+        "list": null,
+        "board": null
+      },
+      {
+        "id": "ari:cloud:trello::card/workspace/6a8db6a319b6575f4ad7bc28/6ac3b74d24bd4c3c6214f7ab",
+        "name": "Aneumo — Established single-geometry fitting and GPU readiness gates",
+        "description": "Status: all three model settings passed after one documented AB-GATr diagnostic.\n\nI checked GPU memory on the expanded cohort and required each model setting to fit the same predetermined training geometry within 1,000 updates. The fixed gate required at most 25% full-cloud velocity relative-L2 error and at least a 50% reduction from initialization.\n\nBest single-geometry training-fit errors:\n- Control Transolver: 14.82%.\n- Full-input/fixed-centroid Transolver: 4.30%.\n- AB-GATr at learning rate 0.0001: 43.70%, failed.\n- One separately declared AB-GATr attempt at 0.0003: 23.91%, passed.\n\nThe initial failure correctly stopped the pipeline. The additional diagnostic preserved the geometry, seed, update budget, thresholds, and failed result. It used no validation/test scores, and its weights were not reused to initialize benchmark training.\n\nThese are fitting checks, not performance on unseen parents.\n\nEvidence in aneumo-wss:\n- scripts/run_parent_fit_gate.py\n- benchmarks/PARENT_EXPERIMENT_20261004.md\n- benchmarks/parent_active_mesh_20261004/initial_fit_summary.json\n- benchmarks/parent_active_mesh_20261004/fit_recovery_20261005.json",
+        "url": "https://trello.com/c/U8xKPJCE/59-aneumo-established-single-geometry-fitting-and-gpu-readiness-gates",
+        "shortUrl": "https://trello.com/c/U8xKPJCE",
+        "closed": false,
+        "complete": false,
+        "position": 140737488535552,
+        "lastActivityAt": "2026-10-05T14:42:21.826Z",
+        "startedAt": null,
+        "due": {
+          "date": null,
+          "complete": false
+        },
+        "listId": null,
+        "boardId": null,
+        "labels": [],
+        "labelsHasMore": false,
+        "checklists": [],
+        "checklistsHasMore": false,
+        "members": [],
+        "comments": [],
+        "commentsHasMore": false,
+        "list": null,
+        "board": null
+      },
+      {
+        "id": "ari:cloud:trello::card/workspace/6a8db6a319b6575f4ad7bc28/6ac3b75f1158172e6f263f5f",
+        "name": "Aneumo — Audited the AB-GATr adapter and pooling behavior",
+        "description": "Status: completed code and geometry-only diagnostic review.\n\nI checked the failed AB-GATr fit for output-index, velocity-normalization, and supervision-index mistakes. None was found in the inspected paths. Replaying the logged training sample showed that underfitting existed during training, rather than arising only during full-cloud evaluation.\n\nI identified an interaction between our coordinate scale and anchor policy and the upstream capped radius graph. A CPU emulation showed that reversing the same anchor set changed 91.16% of pooling edges. This established graph order sensitivity, not its causal effect on prediction accuracy.\n\nI documented differences from the published recipe: anchor count, coordinate/radius scale, boundary descriptors, normalization, and optimizer schedule. The model implementation stayed frozen for the main comparison.\n\nThis review prevents treating our local adapter as an exact paper reproduction and gives a specific, testable future diagnostic without asserting that the upstream model is defective.\n\nEvidence in aneumo-wss:\n- benchmarks/parent_active_mesh_20261004/abgatr_contract_review_20261005.md\n- benchmarks/parent_active_mesh_20261004/abgatr_contract_review_20261005.json\n- src/abgatr_adapter.py",
+        "url": "https://trello.com/c/owDcO1WN/60-aneumo-audited-the-ab-gatr-adapter-and-pooling-behavior",
+        "shortUrl": "https://trello.com/c/owDcO1WN",
+        "closed": false,
+        "complete": false,
+        "position": 140737488551936,
+        "lastActivityAt": "2026-10-05T14:42:39.507Z",
+        "startedAt": null,
+        "due": {
+          "date": null,
+          "complete": false
+        },
+        "listId": null,
+        "boardId": null,
+        "labels": [],
+        "labelsHasMore": false,
+        "checklists": [],
+        "checklistsHasMore": false,
+        "members": [],
+        "comments": [],
+        "commentsHasMore": false,
+        "list": null,
+        "board": null
+      },
+      {
+        "id": "ari:cloud:trello::card/workspace/6a8db6a319b6575f4ad7bc28/6ac3b76fda25a52f9a406080",
+        "name": "Aneumo — Designed and froze the parent-diversity experiment",
+        "description": "Status: protocol, subsets, and execution/analysis code implemented; experiment not completed.\n\nI designed a controlled comparison of 18 parents × one variant against six parents × three variants. Both arms contain 18 training geometries, use the same validation parents, and receive the same point and update budgets. Three predetermined subset replicates separate data-selection variation from optimization-seed variation.\n\nI froze a larger sequence containing six learning-rate screens, nine confirmations across three fresh seeds, and six diversity runs, plus geometry retrieval. Selection uses validation error averaged within each parent before averaging across parents.\n\nThe analysis records best/last checkpoints, per-parent and worst-parent errors, absolute vector RMSE, direction and fast-flow diagnostics, and computational cost. The six final-test parents remain reserved.\n\nThis tests whether independent anatomy diversity helps more than additional related variants; it does not assume that conclusion. The queue halt recorded in the next card prevented the diversity runs from starting.\n\nEvidence in aneumo-wss:\n- benchmarks/parent_active_mesh_20261004/protocol.json\n- benchmarks/parent_active_mesh_20261004/diversity_plan.json\n- scripts/prepare_parent_diversity.py\n- scripts/run_parent_queue.py\n- scripts/analyze_parent_queue.py",
+        "url": "https://trello.com/c/uJpreXb6/61-aneumo-designed-and-froze-the-parent-diversity-experiment",
+        "shortUrl": "https://trello.com/c/uJpreXb6",
+        "closed": false,
+        "complete": false,
+        "position": 140737488568320,
+        "lastActivityAt": "2026-10-05T14:42:55.102Z",
+        "startedAt": null,
+        "due": {
+          "date": null,
+          "complete": false
+        },
+        "listId": null,
+        "boardId": null,
+        "labels": [],
+        "labelsHasMore": false,
+        "checklists": [],
+        "checklistsHasMore": false,
+        "members": [],
+        "comments": [],
+        "commentsHasMore": false,
+        "list": null,
+        "board": null
+      },
+      {
+        "id": "ari:cloud:trello::card/workspace/6a8db6a319b6575f4ad7bc28/6ac3b7ac77d6bba8dff52cdf",
+        "name": "Aneumo — Launched the parent comparison; recorded the current queue blocker",
+        "description": "Status: launched, then halted by a configuration-consistency check. Live status verified October 5, 2026 at 14:30–14:32 UTC.\n\nAfter the data audit, memory checks, and fitting gates passed, I launched the persistent parent-exclusive queue at 00:31 UTC on October 5. Geometry retrieval completed with 124.40% validation parent-macro velocity relative-L2 error.\n\nThe first Transolver screen finished its 6,750 updates and exited successfully, but the queue rejected its saved configuration at 00:39 UTC. The observed mismatch was train.selection_metric: the frozen candidate had null while the saved resolved configuration had \"vel\". The queue stopped without automatically retrying or running the remaining 20 neural experiments.\n\nThe child artifact reports 83.53% best validation error, but it has not passed the queue's complete acceptance checks. It is a provisional single-run artifact, not a completed model comparison. No final-test evaluation was performed.\n\nOutstanding: reconcile the configuration-resolution check, verify all completed-run integrity checks, and resume the remaining protocol with a documented recovery. This card records the blocker; it does not claim that repair or resumption has happened.\n\nEvidence:\n- benchmarks/PARENT_EXPERIMENT_20261004.md (launch history; later live status supersedes its running snapshot)\n- Remote run: runs/parent_fit_recovery_20261005/recovery_status.json\n- Remote run: runs/parent_fit_recovery_20261005/queue/status.json\n- Remote run: runs/parent_fit_recovery_20261005/queue/frozen_job_candidates.json\n- Remote run: runs/parent_fit_recovery_20261005/queue/screen_control_lr0.0003/config.json",
+        "url": "https://trello.com/c/7aUed6Qv/62-aneumo-launched-the-parent-comparison-recorded-the-current-queue-blocker",
+        "shortUrl": "https://trello.com/c/7aUed6Qv",
+        "closed": false,
+        "complete": false,
+        "position": 140737488584704,
+        "lastActivityAt": "2026-10-05T14:43:56.796Z",
+        "startedAt": null,
+        "due": {
+          "date": null,
+          "complete": false
+        },
+        "listId": null,
+        "boardId": null,
+        "labels": [],
+        "labelsHasMore": false,
+        "checklists": [],
+        "checklistsHasMore": false,
+        "members": [],
+        "comments": [],
+        "commentsHasMore": false,
+        "list": null,
+        "board": null
+      }
+    ]
+  },
+  "new_cards": [
+    {
+      "key": "comparison",
+      "name": "Aneumo — Completed the 30-parent model comparison",
+      "done": true,
+      "desc": "Status: completed October 5–6, 2026.\n\nCompleted the original 22-job queue: 21 neural runs plus geometry retrieval. The configuration-default repair preserved the original data, model recipes, splits, seeds, and budgets; completed artifacts were verified and imported once.\n\nAcross three fresh confirmation seeds, selected / final validation velocity relative-L2 errors were:\n- Sampled-context Transolver: 86.37% / 86.93%.\n- Full-context Transolver: 81.29% / 83.08%.\n- AB-GATr: 61.34% / 62.00%.\n- Geometry retrieval: 124.40% (no checkpoint selection).\n\nErrors average variants within each parent, then the six validation parents equally. AB-GATr was the strongest tested reference, at higher computational cost. These are results from the pre-repair pooling/anchor pipeline, not an exact reproduction of the published model or a new architecture. No final-test or WSS result was produced.\n\nEvidence in aneumo-wss:\n- benchmarks/PARENT_EXPERIMENT_20261004.md — Completed comparison and October 6 continuation\n- runs/parent_final_20261006/analysis/summary.json\n- runs/parent_final_20261006/checkpoints/"
+    },
+    {
+      "key": "diversity",
+      "name": "Aneumo — Completed the first parents-versus-variants pilot",
+      "done": true,
+      "desc": "Status: six pilot runs completed October 5–6, 2026.\n\nCompared two ways to spend the same 18-geometry training budget:\n- More independent base anatomies: 18 parents × one variant.\n- More related variants: six parents × three variants.\n\nUsed three predetermined paired subset draws, one optimization seed, the same validation parents, and equal update budgets. Mean final validation velocity error was 70.01% for more parents versus 74.66% for more variants: a 4.65 percentage-point difference, or 6.23% relative reduction. All three draw-level mean comparisons favored more parents.\n\nThis was a completed preliminary experiment. It predates the pooling and anchor repairs, uses one seed/split, and fits normalization separately to each training subset. It does not establish a general data-scaling law. The later four-fold, 24-run corrected replication is still unfinished.\n\nEvidence:\n- runs/parent_final_20261006/analysis/summary.json — diversity\n- benchmarks/parent_active_mesh_20261004/diversity_plan.json\n- reports/collaborator_update_20261109/aneumo_since_family_leakage.tex"
+    },
+    {
+      "key": "pooling",
+      "name": "Aneumo — Repaired order-sensitive pooling neighborhoods",
+      "done": true,
+      "desc": "Status: diagnostic, implementation, and follow-up completed October 6.\n\nFixed-weight tests showed that reordering the same physical anchors changed which neighbors the capped radius query selected. Prediction differences were approximately 6.27–13.66% in the reported tests. This extended the earlier geometry-only graph audit into an actual prediction test.\n\nImplemented nearest-support pooling: choose the nearest eligible neighbors within the radius and preserve exact cutoff ties. Replays checked physical graph membership and aligned predictions after anchor reordering.\n\nThe initial selected-validation comparison improved from 61.34% to 55.90%, but its selected learning rate also changed. The follow-up card separates those effects. The combined 8.87% relative reduction missed the declared 10% progression threshold.\n\nThis repairs a concrete representation issue in the local setup. It is not evidence that the published upstream architecture is generally defective.\n\nEvidence:\n- benchmarks/PARENT_EXPERIMENT_20261004.md — October 6 follow-up\n- benchmarks/parent_followup_20261006/anchor_order_protocol.json\n- runs/pooling_followup_20261006/remote_snapshot/"
+    },
+    {
+      "key": "attribution",
+      "name": "Aneumo — Separated the pooling gain from learning-rate tuning",
+      "done": true,
+      "desc": "Status: three matched-rate runs completed October 7.\n\nThe original pooling comparison changed both the pooling rule and the selected learning rate. Ran the original pooling implementation at the repaired model's rate, using the same three confirmation seeds and 6,750-update budgets.\n\nSelected validation velocity errors:\n- Original pooling, learning rate 0.0001: 61.34%.\n- Original pooling, learning rate 0.0003: 57.89%.\n- Nearest-support pooling, learning rate 0.0003: 55.90%.\n\nThe initial 5.44-point difference therefore decomposed into 3.45 points associated with the learning-rate change and 1.99 points associated with pooling at the matched rate. All three paired seed means improved with repaired pooling, but parent 453 worsened in every seed.\n\nThis prevents attributing the entire gain to the repair. It is a development attribution experiment, not a full factorial interaction study or proof of a general algorithmic advantage.\n\nEvidence:\n- benchmarks/parent_followup_20261007/matched_lr_protocol.json\n- benchmarks/PARENT_EXPERIMENT_20261004.md — Completed matched-LR attribution"
+    },
+    {
+      "key": "row_anchors",
+      "name": "Aneumo — Diagnosed mesh-row dependence in evaluation anchors",
+      "done": true,
+      "desc": "Status: fixed-weight diagnostic and initial geometry-FPS policy completed October 7–8.\n\nAfter fixing pooling neighborhoods, mesh-row permutations could still select different physical anchors because evaluation anchors depended on row indices. Reported fixed-weight prediction differences were approximately 2.21–10.96%.\n\nPreserving and remapping the same physical anchor identities removed the measured discrepancy. Added geometry-based farthest-point sampling (FPS) for evaluation while keeping random training anchors. The prescribed fixed-weight permutation, rotation, and preprocessing checks passed on the tested cases.\n\nImportant distinction: this was a different issue from reordering an unchanged anchor set during pooling. Also, fresh reruns produced different learned weights, so their accuracy changes cannot isolate the evaluator's effect.\n\nThe first geometry-FPS policy later rejected a near-tie in fold 3. That failure and its November repair are documented in later cards.\n\nEvidence:\n- benchmarks/parent_followup_20261008/geometry_anchor_protocol.json\n- benchmarks/PARENT_EXPERIMENT_20261004.md — October 8 geometry follow-up\n- src/abgatr_anchors.py"
+    },
+    {
+      "key": "normalization",
+      "name": "Aneumo — Tested inlet-speed normalization and retained global scaling",
+      "done": true,
+      "desc": "Status: all six runs completed October 8; negative result retained.\n\nCompared global velocity scaling with scaling by the known inlet speed under the geometry-anchor evaluator. Each condition used three fresh seeds and 6,750 updates.\n\nSelected validation velocity error, mean ± standard deviation across seeds:\n- Global scaling: 56.87 ± 3.03%.\n- Inlet-speed scaling: 57.28 ± 2.14%.\n\nInlet scaling improved only one of three seeds and two of six validation parents. All declared improvement criteria failed, so global scaling remained the reference. A better fast-speed ratio did not offset worse aggregate and directional performance.\n\nThese seed variations describe optimization sensitivity; they are not uncertainty over an independent patient population. Scores from different evaluator versions should not be presented as one uninterrupted accuracy-improvement curve.\n\nEvidence:\n- runs/parent_followup_20261008/completion_snapshot/verification.json\n- benchmarks/PARENT_EXPERIMENT_20261004.md — October 8 completion\n- reports/development_log_20261008/DEVELOPMENT_LOG.txt"
+    },
+    {
+      "key": "folds",
+      "name": "Aneumo — Completed three baseline folds and documented the transfer gap",
+      "done": true,
+      "desc": "Status: four-fold design frozen; the first three baseline folds completed October 10–13. This card records those completed runs, not completion of the entire study.\n\nSplit the 24 development parents into four held-out folds, keeping the six reserved final-test parents separate. Each full-data baseline trains on 18 parents / 54 geometries for 6,750 updates using corrected pooling, global scaling, and supervised velocity targets.\n\nFinal training / held-out velocity errors:\n- Fold 0: 22.66% / 60.88%.\n- Fold 1: 20.67% / 54.82%.\n- Fold 2: 22.15% / 70.20%.\n\nThe 18 observed held-out parents average 61.97% final error. This is a partial development estimate; folds share training parents. Fold 2 initially ran out of GPU memory and completed after documented recovery. Fold 3 stopped on an anchor-selection ambiguity, a separate issue.\n\nStill pending: the fourth baseline and all 24 corrected diversity runs.\n\nEvidence:\n- benchmarks/parent_replication_20261010/README.md\n- runs/parent_replication_20261010/remote_snapshot/fold0_baseline/result.json\n- runs/parent_replication_20261010/remote_snapshot/fold1_baseline/result.json\n- runs/parent_recovery_20261012/remote_snapshot/fold2_baseline/result.json"
+    },
+    {
+      "key": "handoff",
+      "name": "Aneumo — Audited the evidence and prepared the collaborator update",
+      "done": true,
+      "desc": "Status: audit, advisory roadmap, and collaborator brief completed November 6–9.\n\nReviewed the project's actual source, saved results, failure logs, and provenance. Distinguished the completed original diversity pilot from the unfinished corrected replication. Identified the anchor-selection blocker, inconsistent final-checkpoint support, incomplete evaluator-source coverage, and limits on proposed uncertainty claims.\n\nPrepared a six-page collaborator update explaining the work since family leakage: ancestry recovery, dataset corrections, model comparisons, the preliminary diversity result, ordering bugs, normalization tests, and the incomplete replication.\n\nThe research focus proposed for continuation is whether a fixed CFD training-data budget benefits more from independent base anatomies or related variants. This remains a question to test. Current evidence does not establish clinically useful prediction, independently validated WSS, or a new predictive architecture.\n\nThese documents were prepared with AI assistance as internal review/handoff material. They are not student-authored competition submissions.\n\nEvidence:\n- research_review/2026-11-06_isef_audit/AUDIT.md\n- research_review/2026-11-06_isef_audit/PLAN.md\n- reports/collaborator_update_20261109/aneumo_since_family_leakage.tex\n- reports/collaborator_update_20261109/delivery_verification.json"
+    },
+    {
+      "key": "environment",
+      "name": "Aneumo — Restored the local environment and verified the implementation",
+      "done": true,
+      "desc": "Status: implementation and local verification completed November 13.\n\nRestored a separate Python 3.11.18 / PyTorch 2.5.1 CPU environment with NumPy 1.24.4 and the pinned upstream AB-GATr stack. Added native-mesh integration support without changing the scientific dependency pins.\n\nThe final suite ran 467 tests: 465 passed and two CUDA-only checks were skipped because this machine has no CUDA device. Native-mesh integration checks ran successfully; package compatibility and diff-format checks passed.\n\nPreserved the base source archive and implementation snapshots. Rehashed 37 historical last checkpoints and confirmed they were unchanged. These copies are on the same disk; an off-device backup has not been verified.\n\nAI-assisted implementation includes the source-identity plumbing, evaluation safeguards, and CPU recovery tooling described in the following cards. Passing software tests does not establish predictive novelty or biological validity.\n\nEvidence:\n- runs/local_anchor_recovery_20261113/environment/verified_suite.log\n- runs/local_anchor_recovery_20261113/environment/packages.txt\n- runs/local_anchor_recovery_20261113/environment/historical_last_checkpoint_inventory.json\n- runs/local_anchor_recovery_20261113/execution_snapshot.json"
+    },
+    {
+      "key": "repair",
+      "name": "Aneumo — Reproduced and repaired the fold-3 anchor-selection failure",
+      "done": true,
+      "desc": "Status: repair and full development-geometry preflight completed November 13.\n\nReproduced the exact historical failure on training case 6143, parent 341: geometry-FPS rejected nearly tied volume-anchor candidates at step 214. More GPU memory would not resolve this selector failure.\n\nAdded the versioned source_id_fps_v1 policy. It selects anchors on canonical, unnormalized coordinates with float64 distances, carries persistent vertex IDs, and declares an explicit stable-ID tie rule. Training anchor sampling remains unchanged.\n\nAll 72 development geometries passed under all 28 planned training-subset normalizers: 144 volume/wall anchor records and 1,152 case/normalizer checks. Repeat and row-permutation identity checks passed. The real-data rotation check checked finite mapped positions; prediction rotation tests used synthetic model fixtures.\n\nAll real records had zero tie-breaking steps. Canonical coordinates avoided this particular normalized-coordinate ambiguity; exact/near-tie handling was tested separately. The guarantee concerns the same source mesh with preserved IDs, not remeshing invariance.\n\nEvidence:\n- src/abgatr_anchor_manifest.py\n- benchmarks/local_anchor_recovery_20261113/protocol.json\n- runs/local_anchor_recovery_20261113/preflight_v1/result.json\n- runs/local_anchor_recovery_20261113/preflight_v1/anchor_records.json"
+    },
+    {
+      "key": "replay",
+      "name": "Aneumo — Completed the 54-case saved-model validation replay",
+      "done": true,
+      "desc": "Status: all 54 validation cases completed successfully in about 61 minutes.\n\nReevaluated the surviving fold-0/1/2 last checkpoints with fixed weights, exact saved normalization, verified source data, and the frozen physical-anchor records. Compared the historical and repaired selectors on every validation case, and compared CPU fields directly with archived GPU predictions.\n\nResults:\n- Old versus repaired selector: zero prediction disagreement on all 54 replayed cases.\n- Maximum CPU-versus-archived-GPU field difference: 1.1235e-6 relative L2, below the predeclared 1e-5 limit.\n- Final fold errors remained 60.88%, 54.82%, and 70.20%.\n- No weights changed and no reserved test payloads were opened.\n\nThe first-case probe also passed repeat and row-permutation checks. CPU attention used query chunks while retaining every key; this is an exact attention execution strategy, not a new linear-attention model.\n\nThis validates the repaired evaluator on surviving development checkpoints. It is not new training, a performance improvement, or completion of fold 3.\n\nEvidence:\n- runs/local_anchor_recovery_20261113/replay_v2/result.json\n- runs/local_anchor_recovery_20261113/replay_v2/progress.jsonl\n- runs/local_anchor_recovery_20261113/freeze_v2/frozen_plan.json"
+    },
+    {
+      "key": "evaluation",
+      "name": "Aneumo — Added final-checkpoint evaluation and experiment-wide safeguards",
+      "done": true,
+      "desc": "Status: implemented and tested on synthetic fixtures; no real final-test evaluation executed.\n\nAdded explicit last.pt support alongside best.pt, with checks on configuration, iteration, recorded score, normalization, and checkpoint hashes. Evaluation provenance now includes all scientific source modules plus the evaluator and loading entrypoints.\n\nAdded an optional frozen experiment protocol and shared ledger. It lists the allowed runs/checkpoints and reserves an attempt before test-target loading, rejecting repeated or unlisted executions and copied-run attempts within that preserved protocol. Historical source changes require an explicit amendment with hashed evidence.\n\nA source amendment cannot change a saved model configuration or waive dependency checks. The dedicated development replay handles the old/new anchor-policy comparison. The ledger is optional; legacy execution without it retains only the per-run guard.\n\nThis prepares the eventual frozen comparison on six reserved parents. The software being ready does not mean the final study is complete or that those parents have been evaluated.\n\nEvidence:\n- scripts/evaluate_benchmark.py\n- src/train_gen.py — evaluation_source_hashes\n- tests/test_evaluate_benchmark.py\n- benchmarks/local_anchor_recovery_20261113/README.md"
+    },
+    {
+      "key": "capacity",
+      "name": "Aneumo — Measured local training limits and preserved the failed probe",
+      "done": true,
+      "desc": "Status: bounded feasibility probe completed; full training was not launched.\n\nUsed the unchanged sampled training recipe on the largest fold-3 training input, selected by geometry size: case 9555, parent 528. It contains 4,096 sampled interior points plus 16,040 wall points (20,136 inputs). Normalization used only the 54 training geometries.\n\nA fresh, disposable model was allowed at most three steps, 300 seconds, and 12 GiB process memory. The supervisor stopped it after 20.94 seconds when observed memory crossed the limit. No completed training step was recorded and no weights were saved.\n\nThis machine has no CUDA GPU. Local validation replay is feasible; full training exceeded this particular memory budget. The result does not prove that CPU training is impossible with more RAM or a separately validated memory strategy.\n\nThe completed task is the resource assessment. The fourth baseline and corrected diversity runs remain pending GPU compute.\n\nEvidence:\n- scripts/probe_local_training.py\n- runs/local_anchor_recovery_20261113/training_probe_v1/selection.json\n- runs/local_anchor_recovery_20261113/training_probe_v1/supervisor_result.json"
+    },
+    {
+      "key": "next",
+      "name": "NEXT — Finish the corrected development training on GPU",
+      "done": false,
+      "desc": "Status: pending. This is the handoff task, not completed research.\n\nThe anchor repair and 54-case saved-model replay are complete. Local full training exceeded the preset memory limit. The remaining primary development work is the fourth full-data baseline plus the 24 corrected diversity runs (four folds × three paired subset draws × two allocation arms).\n\nBefore execution, bind the repaired evaluator and exact training recipe in a dated execution amendment. Preserve original runs and failed attempts. Validate the largest training/evaluation inputs on the actual GPU host before starting the queue.\n\nAcceptance criteria:\n- Every declared run has a recorded completion or explicit failure.\n- Both allocation arms retain matched geometry counts, update budgets, and held-out parents.\n- Last-checkpoint results and full per-parent/per-case outputs are retained.\n- New results are kept separate from the earlier pilot's evaluator version.\n- The six final-test parents remain reserved during development.\n\nLater seed confirmation and final testing remain separate planned stages. This task does not assume that more parents will win.\n\nEvidence / starting points:\n- benchmarks/parent_replication_20261010/README.md\n- benchmarks/local_anchor_recovery_20261113/README.md\n- research_review/2026-11-06_isef_audit/PLAN.md"
+    }
+  ]
+}

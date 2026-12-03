@@ -1,0 +1,11 @@
+import { build } from 'esbuild';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+const root=path.dirname(fileURLToPath(import.meta.url));
+await build({entryPoints:[path.join(root,'web/app.js')],bundle:true,format:'iife',outfile:path.join(root,'web/app.bundle.js'),minify:true,legalComments:'eof'});
+let html=readFileSync(path.join(root,'web/index.html'),'utf8');
+html=html.replace(/<link rel="stylesheet" href="style\.css(?:\?[^\"]*)?">/,()=>'<style>'+readFileSync(path.join(root,'web/style.css'),'utf8')+'</style>');
+html=html.replace(/<script src="(data\.js|app\.bundle\.js)(?:\?[^"]*)?"><\/script>/g,(_,name)=>'<script>'+readFileSync(path.join(root,'web',name),'utf8').replace(/<\/script/gi,'<\\/script')+'</script>');
+writeFileSync(path.join(root,'Aneumo_Interactive_Demo.html'),html);
+console.log('Built browser app and standalone offline HTML');

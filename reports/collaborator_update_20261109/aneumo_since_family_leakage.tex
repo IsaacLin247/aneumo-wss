@@ -1,0 +1,250 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.72in,headheight=15pt,footskip=25pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\usepackage{microtype,amsmath,booktabs,tabularx,array,xcolor,enumitem,fancyhdr}
+\usepackage{tikz,pgfplots,tcolorbox,xurl}
+\usetikzlibrary{arrows.meta,positioning}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{17324D}
+\definecolor{teal}{HTML}{087F8C}
+\definecolor{muted}{HTML}{526171}
+\definecolor{pale}{HTML}{ECF4F5}
+\definecolor{amber}{HTML}{B06C24}
+\definecolor{lightgray}{HTML}{F2F4F6}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlist[itemize]{leftmargin=15pt,itemsep=3pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=18pt,itemsep=5pt,topsep=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}ANEUMO / COLLABORATOR UPDATE}
+\fancyhead[R]{\small\color{muted}9 NOVEMBER 2026}
+\fancyfoot[L]{\footnotesize\color{muted}Project history and evidence \textbullet\ Internal discussion brief}
+\fancyfoot[R]{\footnotesize\color{muted}\thepage\ / 6}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Aneumo: What changed after family leakage},pdfauthor={Aneumo project record; compiled with AI assistance},pdfsubject={Collaborator briefing on completed work, experiments, corrections, and current status through November 9, 2026}}
+\newcommand{\titleline}[2]{{\small\bfseries\color{teal}#1}\par\vspace{2pt}{\LARGE\bfseries\color{ink}#2}\par\vspace{5pt}}
+\newcommand{\lead}[1]{\par\vspace{4pt}{\bfseries\color{ink}#1}\par}
+\newcommand{\ev}[1]{\textsuperscript{\hyperlink{src#1}{[#1]}}}
+\newcommand{\boxnote}[2]{\begin{tcolorbox}[colback=pale,colframe=pale,boxrule=0pt,arc=2pt,left=9pt,right=9pt,top=7pt,bottom=7pt]\textbf{\color{ink}#1}\par #2\end{tcolorbox}}
+\newcommand{\source}[3]{\hypertarget{src#1}{}\textbf{[#1] #2}\par{\footnotesize\path{#3}}\par\vspace{2pt}}
+\begin{document}
+
+\titleline{THE PROJECT SINCE THE LEAKAGE DISCOVERY}{What changed, what worked,\\and where we are now}
+{\large A catch-up for a collaborator returning to the project.}\par
+
+\boxnote{The main change}{After discovering that synthetic relatives crossed the old train/test split, the project rebuilt its evaluation around whole source anatomies. It then acquired a broader dataset, compared stronger models, tested data diversity, and diagnosed two ways that arbitrary point ordering affected predictions. The pipeline is more credible now, but prediction on unfamiliar anatomies remains difficult.}
+
+The original ambition was to learn aneurysm blood-flow simulations and eventually predict wall shear stress (WSS), the frictional stress of blood on the vessel wall. The immediate task became \textbf{steady velocity prediction on unseen base anatomies}. That gives a cleaner target for studying generalization while the independently unvalidated WSS reconstruction remains separate. Current training uses supervised CFD velocity labels, at one mass flow of 0.001 kg/s; physics/PDE loss is disabled.\ev{1}\ev{4}
+
+\lead{The work in chronological order}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{teal}}p{0.95in}Y@{}}
+\toprule
+Period & Completed work and its purpose\\
+\midrule
+After leakage & Reclassified earlier scores as within-family interpolation; reviewed split validity, model inputs, and possible research directions.\\
+Oct 2--4 & Ran 15 experiments testing whether supplying the full geometry and fixing its coordinate center improved transfer.\\
+Oct 4 & Recovered the author's ancestry map; acquired 30 new base anatomies with three variants each and froze a three-way split.\\
+Oct 4--6 & Corrected the physical data domain, compared Transolver and AB-GATr, and completed an initial anatomy-diversity pilot.\\
+Oct 6--8 & Repaired neighbor pooling, separated its gain from learning-rate tuning, investigated anchor selection, and tested inlet-speed normalization.\\
+Oct 10--13 & Started a four-fold development replication. Three baseline folds completed; the fourth stopped on an anchor-selection ambiguity.\\
+Nov 4--9 & Preserved source/report history, audited the evidence, and narrowed the proposed next study to anatomy diversity. No newer completed local experiment was found.\\
+\bottomrule
+\end{tabularx}
+
+\lead{Three facts to carry into the discussion}
+\begin{itemize}
+\item The original 40 geometries came from only \textbf{two} base anatomies. The new cohort has \textbf{30} base anatomies, with explicit ancestry records.
+\item An \textbf{initial diversity pilot did finish}: more anatomies performed better on average. The larger replication under the corrected pipeline is unfinished.
+\item The completed replication folds still have about \textbf{55--70\% held-out velocity error}, versus \textbf{21--23\% training error}. There is no recorded final-test prediction result for the six reserved parents.
+\end{itemize}
+
+\newpage
+\titleline{REBUILDING THE EVALUATION}{From related files to held-out anatomies}
+
+The leakage problem was about the independent unit of evaluation. Two differently named geometry files could be deformations of the same source anatomy. Keeping a geometry's flow conditions together did not stop its close relatives appearing in training and evaluation. A low error therefore did not establish transfer to an unfamiliar source anatomy.\ev{1}
+
+\lead{Ancestry was recovered from preserved author metadata}
+An October 4 recovery located the original geometry-to-parent table in preserved public repository histories. It maps \textbf{10,660 geometries to 427 base anatomies}. For the original local set, geometries 1--16 descend from parent 1 and geometries 17--40 from parent 2. Two parents cannot supply three nonempty, parent-disjoint training/validation/test groups.\ev{3}
+
+The project acquired \textbf{30 additional parents, three variants each}, with the selection fixed before prediction outcomes were examined. The original partition became:
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}, group/.style={draw=teal!35,fill=pale,rounded corners=3pt,minimum height=1.02in,text width=1.82in,align=center}]
+\node[group] (train) {\textbf{TRAINING}\\18 parents\\54 geometries\\Learn weights and fit scales};
+\node[group,right=0.23in of train] (val) {\textbf{VALIDATION}\\6 parents\\18 geometries\\Compare settings/checkpoints};
+\node[group,right=0.23in of val,draw=amber!50,fill=amber!7] (test) {\textbf{RESERVED TEST}\\6 parents\\18 geometries\\Final frozen comparison};
+\end{tikzpicture}
+\end{center}
+
+All variants of a parent stay together. Parent IDs identify released base anatomies; they are not independently verified unique-patient IDs. No anatomical-location stratification was claimed because the recovered metadata did not supply those categories.\ev{3}
+
+\lead{A second data issue was corrected before the main comparison}
+The exported point arrays contained vertices that were not used by any three-dimensional volume cell. Treating those points as ordinary flow targets would change both training and scoring. The project used \textbf{native mesh connectivity} to retain physically active volume vertices, rather than filtering points based on their velocity. That preserves valid zero-velocity boundary points. Across the 90 meshes, this excluded approximately \textbf{6.33\%} of exported vertices. Source coordinates and fields were checked for alignment, and the original data were preserved.\ev{4}
+
+\lead{The experiment became auditable}
+Parent-assignment manifests, source and file hashes, training-only normalization, validation-based checkpoint selection, and saved best/last checkpoints now tie a reported number to its inputs and configuration. Fitting and memory checks precede long runs; failed attempts are retained. These checks validate the pipeline's handling of the reference data. They do not independently prove that the original CFD is physically accurate.
+
+\boxnote{How to read the error numbers}{Relative-L2 compares the norm of the velocity-vector error with the norm of the CFD reference velocity. Lower is better; predicting zero everywhere gives 100\% for a nonzero field. Errors are computed over sampled mesh points, averaged over variants within a parent, and then across parents. A score of 60\% is not ``40\% accuracy,'' and mesh points are not independent patients.}
+
+\newpage
+\titleline{COMPLETED EXPERIMENTS}{What the model comparisons showed}
+
+\lead{1. More input context helped fitting, but did not reliably fix transfer}
+The October 2--4 experiment tested full geometry input and a fixed coordinate center, separately and together, against the original Transolver and an AB-GATr reference: five arms, three seeds, 2,000 updates each. On the \textbf{older one-training-parent / one-validation-parent cohort}, full input plus fixed centering reduced final training error from 27.54\% to 22.66\%, while final validation changed only from 98.82\% to 97.25\%. The effect varied across seeds and failed the consistency criterion.\ev{2}
+
+This showed that improving training fit and reducing input-context sensitivity did not automatically improve anatomical transfer. It was a completed negative result, not an abandoned untested idea.
+
+\lead{2. A stronger geometry-aware baseline worked better on the new cohort}
+The October 4--6 comparison completed 21 neural runs plus a geometry-retrieval baseline. AB-GATr is an existing geometric-algebra transformer, integrated through a local adapter; this was not a new architecture or an exact reproduction of its published training recipe. Explicit geometry/boundary information and the prescribed inlet velocity were supplied without unknown interior flow targets as inputs.\ev{4}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Model / reference & Selected validation & Final validation\\
+\midrule
+Sampled-context Transolver & 86.37\% & 86.93\%\\
+Full-context Transolver & 81.29\% & 83.08\%\\
+AB-GATr & \textbf{61.34\%} & \textbf{62.00\%}\\
+Geometry retrieval & 124.40\% & ---\\
+\bottomrule
+\end{tabularx}
+\end{center}
+{\footnotesize\color{muted}Neural values are means across three fresh confirmation seeds on six validation parents. Selected = checkpoint chosen by validation; final = last training update. Retrieval has no training-checkpoint selection. These use the pre-repair pooling/anchor policy.}
+
+AB-GATr was the strongest learned reference here, but was substantially slower: roughly 89.5 minutes per main run versus 7.5 minutes for the sampled Transolver. This was a bounded local comparison, not a claim of the best achievable model.\ev{4}
+
+\lead{3. The initial diversity pilot produced a promising signal}
+At equal training geometry count and update budget, three paired subset draws compared \textbf{18 parents $\times$ one variant} with \textbf{six parents $\times$ three variants}. All used one optimization seed and one validation split.\ev{5}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Allocation & Selected validation & Final validation\\
+\midrule
+More parents: 18 $\times$ 1 & 69.16\% & \textbf{70.01\%}\\
+More variants: 6 $\times$ 3 & 73.90\% & 74.66\%\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The final-error advantage was \textbf{4.65 percentage points}, or \textbf{6.23\% relative}, with favorable draw means in all three comparisons. However, this pilot predates the pooling and anchor fixes, uses one training seed, and changes subset-fitted normalization. It motivates replication; it does not establish a general data-scaling law. The later 24-run corrected diversity replication has not completed.
+
+\newpage
+\titleline{DIAGNOSING THE IMPLEMENTATION}{Two ordering problems, then a normalization test}
+
+An anchor is a representative point used to summarize a large geometry. Two different mechanisms made predictions depend on arbitrary ordering. They were tested separately, with fixed weights and aligned physical query points.\ev{4}
+
+\lead{Problem A: reordering the same anchors changed their neighborhoods}
+The capped radius query could choose different neighbors when the \emph{same physical anchor set} was listed in another order. Reversing or shuffling anchors changed fixed-weight predictions by about \textbf{6.27--13.66\%}. The repair selected nearest eligible neighbors within the radius, preserving exact cutoff ties. Replays then recovered the same physical graph and nearly identical predictions.
+
+An initial comparison improved selected validation error from \textbf{61.34\% to 55.90\%}. But the chosen learning rate also changed. A matched-rate experiment separated those effects:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Configuration & Learning rate & Selected error\\
+\midrule
+Original pooling & 0.0001 & 61.34\%\\
+Original pooling & 0.0003 & 57.89\%\\
+Nearest-support pooling & 0.0003 & 55.90\%\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Of the 5.44-point total difference, \textbf{3.45 points came from the learning-rate change} and \textbf{1.99 points from pooling at the matched rate}. This prevented attributing the entire gain to the repair. The combined 8.87\% relative reduction also missed the declared 10\% progression threshold.
+
+\lead{Problem B: reordering mesh rows changed which points became anchors}
+Even after repairing neighborhoods, row-index-based evaluation could select a different physical anchor set when mesh rows were permuted. Fixed-weight predictions changed by \textbf{2.21--10.96\%} in the reported tests. Preserving/remapping the same physical anchor identities removed the measured discrepancy.
+
+The project introduced geometry-based farthest-point sampling (FPS) for \emph{evaluation}; training retained its random anchors. It passed the prescribed ordering, rotation, and preprocessing replays on the checked cases. However, fresh reruns produced different learned weights, so their score change cannot isolate the effect of the evaluator alone. The selector later failed on a near-tie in fold 3, as described on the next page.
+
+\lead{Inlet-speed normalization was tested and rejected as an improvement}
+Six fresh runs compared global target scaling with division by the known inlet speed, using the geometry-based evaluator:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Target scaling & Selected validation & Seeds\\
+\midrule
+Global & \textbf{56.87 $\pm$ 3.03\%} & 3\\
+Inlet speed & 57.28 $\pm$ 2.14\% & 3\\
+\bottomrule
+\end{tabularx}
+\end{center}
+{\footnotesize\color{muted}Mean $\pm$ standard deviation across seeds; these quantify optimization variation, not uncertainty across a patient population.}
+
+Inlet scaling improved only one of three seeds and two of six validation parents, so global scaling remained the reference. This closed a plausible idea with a controlled negative result. Scores across different evaluator versions should not be presented as one uninterrupted accuracy-improvement curve.
+
+\newpage
+\titleline{THE LATEST TRAINING EVIDENCE}{The transfer gap persists across development folds}
+
+The October 10 replication kept the corrected pooling, geometry-based evaluation, global scaling, and supervised velocity recipe. It divided the \textbf{24 development parents into four folds}, each with 18 training and six held-out parents. Each development parent is held out once; the original six final-test parents remain separate.\ev{6}
+
+\lead{Three full-data baseline folds completed}
+These are \textbf{last-checkpoint} results, using 54 training geometries and 6,750 updates per fold. The plotted values were read directly from saved result files.\ev{7}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+width=0.95\linewidth,height=2.65in,
+ybar,bar width=20pt,ymin=0,ymax=82,
+ylabel={Parent-averaged velocity error (\%)},
+symbolic x coords={Fold 0,Fold 1,Fold 2},xtick=data,
+ytick={0,20,40,60,80},axis lines*=left,
+ymajorgrids=true,grid style={gray!15},
+tick label style={font=\small},label style={font=\small},
+enlarge x limits=0.22,
+legend style={at={(0.5,1.05)},anchor=south,legend columns=2,draw=none,font=\small},
+nodes near coords,nodes near coords style={font=\small,/pgf/number format/fixed,/pgf/number format/precision=1},
+]
+\addplot[fill=teal!65,draw=none] coordinates {(Fold 0,22.6601) (Fold 1,20.6695) (Fold 2,22.1496)};
+\addplot[fill=ink!90,draw=none] coordinates {(Fold 0,60.8777) (Fold 1,54.8226) (Fold 2,70.2033)};
+\legend{Training,Held-out parents}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Across the \textbf{18 observed held-out parents}, mean final error is \textbf{61.97\%}. That is a partial development result, not a completed four-fold estimate or final-test score. Fold models share training parents, so the folds are not independent experimental replicates.
+
+Saved diagnostics also show attenuation of fast flow: fold-level predicted/reference fast-speed ratios are approximately \textbf{0.66--0.85}, with direction errors around \textbf{28--37 degrees}. These are reference-speed-defined diagnostics, not anatomical jet labels or signals that can be computed without the reference field.\ev{7}
+
+\lead{Why the queue stopped}
+Fold 2 initially ran out of GPU memory and was completed after a documented recovery. Fold 3 stopped for a \textbf{different reason}: geometry-FPS could not distinguish two nearly tied candidate anchors. Its rule deliberately raises an error rather than silently breaking the tie by row order. The preserved traceback identifies this exact failure. More GPU memory alone does not fix it.\ev{8}
+
+\boxnote{Current replication status}{\textbf{Completed:} 3 of 4 full-data baseline folds.\par
+\textbf{Unfinished:} the fourth baseline and all 24 corrected diversity runs.\par
+\textbf{Still reserved:} six final-test parents. Their targets went through deterministic dataset preparation, but no final-test prediction/error evaluation is recorded.}
+
+\newpage
+\titleline{HANDOFF AND READING GUIDE}{What the collaborator is joining now}
+
+The project now has a broader, ancestry-tracked dataset; a stronger supervised baseline; controlled evidence for several failed and successful implementation changes; a preliminary diversity signal; and replicated evidence that unseen-anatomy transfer is still weak. It has not established a new predictive architecture, clinically useful accuracy, validated WSS, or calibrated reliability.
+
+\lead{The proposed next work is a continuation of this evidence}
+The November review recommends completing the parent-versus-variant study. The immediate technical work is to restore the supported environment, test an anchor-selection repair based on stable source identities, and replay all completed folds under one evaluator. Then finish the corrected diversity queue, add fresh-seed confirmation, and freeze a comparison before evaluating the six reserved parents. These are \textbf{proposed tasks}, not work already completed.\ev{9}
+
+The review also caught two issues for later evaluation: the current final-test script supports the validation-selected best checkpoint rather than the study's intended last checkpoint, and its source verification omits the anchor/pooling modules. A proposed cross-fold uncertainty ensemble would mix models trained on the evaluated parent; formal reliability claims need a separate design.
+
+\lead{Where to find the evidence in the repository}
+{\small
+\source{1}{Split validity and interpretation of the earlier leakage results}{research_review/2026-09-28_split_validity/REVIEW.md}
+\source{2}{Completed 15-run context experiment}{benchmarks/CONTEXT_RESULTS_20261004.md}
+\source{3}{Recovered ancestry, cohort acquisition, and provenance}{benchmarks/ancestry_recovery_20261004/ANCESTRY_RECOVERY.md}
+\source{4}{October 4--8 data fixes, baseline comparisons, and follow-ups}{benchmarks/PARENT_EXPERIMENT_20261004.md}
+\source{5}{Original completed diversity pilot: the diversity entry in this JSON}{runs/parent_final_20261006/analysis/summary.json}
+\source{6}{Four-fold replication design and statistical limits}{benchmarks/parent_replication_20261010/README.md}
+\source{7}{Actual final-checkpoint scores and spatial diagnostics}{runs/parent_replication_20261010/remote_snapshot/fold0_baseline/}
+{\footnotesize Fold 1 is alongside fold 0. Fold 2 is in \path{runs/parent_recovery_20261012/remote_snapshot/fold2_baseline/}. Read \path{result.json} for scores. Spatial diagnostics are in each snapshot's \path{diagnostics/foldN_baseline/} directory.}\par
+\source{8}{Exact fold-3 preflight failure}{runs/parent_recovery_20261012/remote_snapshot/failed_attempts/20261013T133547Z_17898bae/remote_metadata/logs/preflight_fold3_baseline.log}
+\source{9}{Current audit and advisory execution roadmap}{research_review/2026-11-06_isef_audit/AUDIT.md}
+{\footnotesize The companion file is \path{PLAN.md}. The audit's November 9 correction distinguishes the completed initial pilot from the unfinished corrected replication.}\par
+}
+
+\vfill
+{\footnotesize\color{muted}Prepared from the local repository and saved experiment records on November 9, 2026, with AI assistance. Source checkout: \texttt{48c097e}. Latest completed local training evidence: October 2026. No training or reserved-target prediction evaluation was run to prepare this brief; uncollected remote work is outside its scope. This is an internal collaborator update, not a student-authored competition submission.}
+
+\end{document}

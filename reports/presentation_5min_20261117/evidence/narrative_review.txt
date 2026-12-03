@@ -1,0 +1,83 @@
+PRIOR-ART CORRECTION — 17 NOVEMBER 2026
+This correction supersedes earlier slide 3 and slide 7 wording below.
+AneumoBench v2 already uses source-family-disjoint evaluation and studies broader source coverage at fixed descendant count, sampled fields, and update budgets with GraphSAGE (section 5.2): https://arxiv.org/html/2505.14717v2#S5.SS2
+The current project should be presented as a proposed AB-GATr-specific replication plus an explicit ordering/implementation audit. Do not claim the anatomy-allocation question, family-clean evaluation, or known order-dependence phenomenon is newly introduced here. Use the updated timed_script_draft.json as the source for final slide wording.
+A stronger new contribution would require evidence beyond changing the reference architecture: for example, a tested mechanism explaining when the allocation effect changes, or a justified method intervention with controlled benefits across parent-disjoint replications. Those results are not established by the current pilot.
+
+NARRATIVE REVIEW — FIVE-MINUTE PRESENTATION
+Prepared 17 November 2026. Internal guidance for deck author.
+
+PLAIN-LANGUAGE SENTENCE
+This project teaches a computer to predict how blood moves through a bulging blood vessel, then checks whether those predictions hold up on unfamiliar vessel shapes.
+
+MAIN STORY
+Can a neural blood-flow surrogate transfer to unfamiliar source anatomies, and does collecting more distinct anatomies help more than collecting related variants?
+The supporting story is that this question needs a trustworthy evaluation: whole-family splits, consistent geometry processing, and checks that arbitrary point ordering does not change predictions.
+
+TIMING (EXACTLY 300 SECONDS)
+1. Nontechnical introduction: 35 seconds
+2. Past work: 40 seconds
+3. Technical question and contribution: 45 seconds
+4. Methodology: 60 seconds
+5. Results: 70 seconds
+6. Software stack: 30 seconds
+7. Resources and closing: 20 seconds
+Aim for approximately 550–600 spoken words total, with pauses for the visuals. Five minutes is a rehearsal target, not a claim that every speaker reads at the same rate.
+
+SLIDE 1
+Title: Predicting blood flow in unfamiliar vessel shapes
+Visual: existing word-free vessel -> neural-network symbol -> predicted velocity image. It is one training-case illustration, not evidence of new-anatomy performance.
+On-slide sentence: use the plain-language sentence above; avoid adding a technical title paragraph.
+Possible oral script (~65 words):
+An aneurysm is a bulge in a blood vessel. The picture on the left is its shape, and the arrows on the right show a prediction of how blood moves inside it. My model learns patterns from computer simulations. The central question is whether it can make useful predictions for a vessel shape it has never learned from, instead of only recognizing familiar shapes.
+
+SLIDE 2
+Title: What changed after the first experiments
+Three brief milestones: Found related-shape leakage / Rebuilt around 30 source anatomies / Repaired two ordering effects.
+Visual: a three-step timeline, plus tiny family-group icons if desired. Do not use all six sprint cards as six dense text boxes.
+Key explanation: related variants of one source vessel are not independent examples. The original 40 geometries represented two source anatomies. A family-separated evaluation is more demanding.
+
+SLIDE 3
+Recommended title: Technical question and contribution
+Brief bullets: Steady velocity prediction / More anatomies versus more variants / Parent-disjoint, order-checked evaluation.
+Visual: existing model methods on one side; the study's controlled data-allocation comparison and corrected evaluation on the other.
+Defensible wording: The contribution being tested is a controlled study of how anatomical diversity affects neural-surrogate transfer at a fixed training-geometry budget, supported by explicit checks for leakage and ordering artifacts.
+Do not call AB-GATr a new model, the pooling repair a previously unknown phenomenon, or the current project a universally permutation-invariant method. A novel algorithm and broad advantage are not established. Calling this a proposed empirical contribution is accurate; claiming a confirmed first-in-field result is not.
+
+SLIDE 4
+Title: Methodology
+Use one large diagram: 30 parents x 3 variants -> 18 train / 6 validation / 6 reserved test -> train on CFD velocity -> compare models and controlled interventions.
+Small second comparison: 18 parents x 1 vs 6 parents x 3; both have 18 training geometries.
+Brief bullets: Keep each family together / Match budgets and settings / Measure error on unseen parents.
+Explain relative velocity error once: lower means closer agreement with the simulation; 100% corresponds to predicting zero velocity. These are not classification accuracies.
+Distinguish baseline repeats (3 optimization seeds) from diversity pilot repeats (3 subset draws, 1 optimization seed). Do not claim every result has 3 independent-anatomy replications.
+
+SLIDE 5
+Title: Results so far
+Prioritize three evidence units:
+- Reference comparison: 61.34% AB-GATr vs 86.37% sampled-context Transolver; selected validation error, 3 seeds, 6 parents.
+- Anatomy-diversity pilot: 70.01% vs 74.66%; FINAL-checkpoint validation error, 3 subset draws, 1 seed; older evaluator.
+- Ordering repair: maximum anchor-order prediction disagreement 13.66% -> 0.0000563% in fixed-weight replays on 3 training geometries. This is a stability metric, not prediction error.
+If only one large chart fits, show the diversity pilot and put the other two facts in small native-text callouts, with visibly separate metric labels. Do not place unlike quantities on a common axis.
+Optional negative-result sentence in notes: inlet-speed normalization did not improve the main metric, so global scaling was retained.
+End with one scope line: corrected diversity replication remains incomplete; reserved final-test results are not available.
+
+SLIDE 6
+Title: Software stack
+Use a simple pipeline with tool names and concrete roles verified by the results/stack audit. Prefer 4 groups: data/geometry -> learning -> GPU computation -> analysis/reproducibility. Avoid a logo wall and avoid listing packages merely installed but not actually used.
+Explain that CFD supplies the reference simulations; do not imply the user solved or newly generated every original CFD case.
+
+SLIDE 7
+Title: Resources
+Show 5–6 cornerstone references with short author-year/title labels plus one link or QR code to the complete numbered library in the new folder. Do not attempt to display 50 full references in a 20-second slide.
+Organize the visual around 3 literature groups: aneurysm/CFD data, neural geometry models, evaluation/invariance.
+Keep the bibliography's reading status truthful: cited in old reviews, discussed in prior reviews, abstract/section verified now, or fully reviewed if demonstrable. A citation alone is not evidence that the entire paper was read.
+Closing sentence: The next decisive test is whether more independent anatomies still improve transfer after the corrected pipeline is replicated.
+
+EVIDENCE CHECKED
+reports/collaborator_update_20261109/aneumo_since_family_leakage.txt
+benchmarks/PARENT_EXPERIMENT_20261004.md, especially October 8 completed normalization and attribution correction
+The older collaborator report predates the November 13 replay recovery. Use the parallel current-results audit for current completion status; do not repeat its obsolete 'replay pending' sentence.
+
+STYLE
+Use plain Matplotlib plots consistent with the user's request. Main text 24–28 pt or larger, titles 32–36 pt, at most 3 short bullets per slide. Speaker notes carry detail and sources. Retain the user's 7-slide structure. Define parent and variant before using them technically. 'Source anatomy' is safer than 'patient' because released parent IDs are not independently verified unique patients.

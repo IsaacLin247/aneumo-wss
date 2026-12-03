@@ -1,0 +1,23 @@
+{
+  "case": "4698",
+  "parent": "258",
+  "partition": "training",
+  "flow": "Saved predicted velocity vectors, geometry-anchor replay candidate baseline, October 8, 2026.",
+  "model_symbol": "Generic neural-network symbol, not the exact AB-GATr architecture.",
+  "velocity_units": "m/s",
+  "colors": "Viridis, linear in predicted speed, 0 to saved-field maximum.",
+  "speed_max_mps": 0.20457886159420013,
+  "displayed_vectors": 1237,
+  "field_point_count": 30000,
+  "sampling": "One source row per occupied Cartesian display cell; omit speeds below 2.5% of maximum to limit clutter.",
+  "arrows": "Saved velocity directions; glyph length proportional to speed.",
+  "scope": "Illustrative diagram for one training case; not a new validation result or WSS prediction.",
+  "text_labels": 0,
+  "new_model_evaluations": 0,
+  "inputs": {
+    "data/ancestry30_20261004/working_set_active_mesh/4698_m0.001.npz": "b4c6808a603392b52a67dd4e2046a6fa45cefcbff49404e53ebaca813c05240e",
+    "runs/parent_followup_20261008/geometry_replay_20261008/4698/candidate_baseline.npz": "56314d46d43c449c997e8aba2a85dd758580d52863fe12e5c9aabaca7065ede8",
+    "data/ancestry30_20261004/raw/4698/VTK/m=0.001/wall.vtp": "a0a4bd691120b9899c150276c8bc824fefaf30c42678b4986c26ea5eebc6390d",
+    "data/ancestry30_20261004/raw/4698/VTK/m=0.001/inlet.vtp": "492d9ce1b9a6c64e8482d105bc017d3cfcbf8b088c0f2e2bc2517eddb163b315"
+  }
+}

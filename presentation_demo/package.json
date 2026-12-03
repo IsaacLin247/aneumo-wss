@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.58.2",
+    "three": "0.169.0"
+  },
+  "name": "aneumo-presentation-demo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local presentation viewer for verified Aneumo blood-flow fields",
+  "scripts": {
+    "build": "node build_web.mjs",
+    "check": "node check_demo.mjs"
+  }
+}

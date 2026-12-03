@@ -1,0 +1,12 @@
+import {chromium} from 'playwright';
+import {copyFileSync} from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.dirname(fileURLToPath(import.meta.url));
+const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+const context=await browser.newContext({viewport:{width:1600,height:900},recordVideo:{dir:path.join(root,'output/recording'),size:{width:1600,height:900}}});
+const page=await context.newPage();
+await page.goto('file://'+path.join(root,'Aneumo_Interactive_Demo.html'));await page.waitForFunction(()=>window.aneumoDemo,{},{timeout:15000});
+await page.locator('#tour').click();await page.waitForTimeout(41500);
+const p=await page.video().path();await context.close();await browser.close();
+copyFileSync(p,path.join(root,'output/Walkthrough.webm'));console.log('Recorded 40-second walkthrough');

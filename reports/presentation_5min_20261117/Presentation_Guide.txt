@@ -1,0 +1,50 @@
+ANEUMO — FIVE-MINUTE PRESENTATION
+Prepared 17 November 2026
+
+Google Slides
+https://docs.google.com/presentation/d/1j7pdBHveoWhqv1nKSc2_FK_y4k8lcJ2mtrGS9bfz5KU/edit
+
+Drive folder
+https://drive.google.com/drive/folders/1HZ6iOOgkLJ-VmcE963rmR8gpf04p2Et_
+
+HOW TO PRESENT
+Use Presenter view to see the oral script in each slide's speaker notes.
+The spoken script has 548 words. The timing allows pauses on diagrams.
+Only read the SPOKEN SCRIPT section aloud. Evidence and the full reference
+list in notes are for questions and follow-up.
+
+0:00–0:35  Nontechnical introduction
+0:35–1:15  Past work
+1:15–2:00  Technical question and contribution
+2:00–3:00  Methodology
+3:00–4:10  Results
+4:10–4:40  Software stack
+4:40–5:00  Resources and next test
+
+FILES
+Aneumo_5_Minute_Presentation.pdf: verified export of the native Google deck.
+Aneumo_5_Minute_Presentation.pptx: editable local source with speaker notes.
+Speaker_Script.docx / .pdf: two-page rehearsal script with timing and visual cues.
+Reference_Library.docx / .pdf: 50 deduplicated paper lineages, links, relevance,
+  and review-depth notes; six cornerstone citations appear on slide 7.
+Visual_Assets.zip: the diagrams, vessel renders and plain Matplotlib plots.
+
+SCIENTIFIC BOUNDARIES
+The 70.01% versus 74.66% result is a preliminary pre-repair diversity pilot,
+not a final test result. Error bars show variation across three subset draws
+using one optimization seed. Ordering disagreement measures consistency,
+not prediction accuracy. Corrected diversity replication is still pending.
+
+AneumoBench v2 already studies fixed-budget anatomy allocation. This talk
+frames the current work as an AB-GATr-specific replication and ordering
+audit. A new architecture or first-in-field anatomy-allocation result is
+not established. See https://arxiv.org/html/2505.14717v2#S5.SS2.
+
+The large diagram uses actual training geometry 4698 and a saved velocity
+prediction. The neural-network symbol is schematic. These images do not
+show clinical validation, rupture prediction or validated wall shear stress.
+
+The reference library does not claim that all 50 papers were read in full.
+The paper versions used for historical implementations are distinguished
+from revised titles and claims. AI-assisted review is not a record of the
+student's personal reading.

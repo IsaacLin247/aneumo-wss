@@ -1,0 +1,112 @@
+{
+  "total_duration_seconds": 300,
+  "total_script_words": 563,
+  "slides": [
+    {
+      "number": 1,
+      "title": "Predicting blood flow in unfamiliar vessel shapes",
+      "duration_seconds": 35,
+      "plain_sentence": "This project teaches a computer to predict how blood moves through a bulging blood vessel, then checks whether those predictions hold up on unfamiliar vessel shapes.",
+      "bullets": [
+        "Learn from flow simulations",
+        "Predict flow in new vessel shapes"
+      ],
+      "visual_suggestion": "Large existing word-free vessel geometry \u2192 neural-network symbol \u2192 predicted velocity diagram; keep the plain sentence prominent.",
+      "script": "An aneurysm is a bulge in a blood vessel. The picture on the left shows its shape, and the arrows on the right show a prediction of how blood moves inside it. My model learns patterns from computer simulations. The central question is whether it can make useful predictions for a vessel shape it has never learned from, instead of only recognizing familiar shapes.",
+      "script_word_count": 64
+    },
+    {
+      "number": 2,
+      "title": "What changed after the first experiments",
+      "duration_seconds": 40,
+      "bullets": [
+        "Found related-shape leakage",
+        "Rebuilt around 30 source anatomies",
+        "Compared models and repaired ordering"
+      ],
+      "visual_suggestion": "Three-step timeline: related families across a split \u2192 whole-family split \u2192 checked model predictions. Optional small original model-comparison chart.",
+      "script": "Earlier experiments had a problem: many supposedly different vessel shapes were close relatives. I call the source anatomy a parent, and its modified shapes variants. Letting relatives appear in both training and evaluation makes the task easier. I moved to thirty source anatomies and kept each family together. I then compared existing models. AB-GATr performed best in that initial comparison, but its prediction error on unfamiliar anatomies was still substantial.",
+      "script_word_count": 70
+    },
+    {
+      "number": 3,
+      "title": "What this study adds",
+      "duration_seconds": 45,
+      "bullets": [
+        "Prior work: anatomy allocation",
+        "Test the finding with AB-GATr",
+        "Audit mesh-order robustness"
+      ],
+      "visual_suggestion": "A simple two-stage diagram: AneumoBench prior study \u2192 AB-GATr replication plus ordering checks. Mark the existing architecture and the proposed study contribution separately.",
+      "script": "A surrogate is a model trained to approximate an expensive simulation. Here it predicts steady blood velocity from vessel geometry and known inlet conditions. AneumoBench already tests whether broader anatomy coverage helps at a fixed training budget. My study uses the existing AB-GATr architecture to examine whether that finding transfers to this model and evaluation setup. The contribution being tested is a model-specific replication with explicit ordering checks. Permutation robustness means that rearranging mesh rows should preserve predictions at the same physical points.",
+      "script_word_count": 83,
+      "sources": [
+        "https://arxiv.org/html/2505.14717v2#S5.SS2"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Methodology",
+      "duration_seconds": 60,
+      "bullets": [
+        "Keep whole families together",
+        "Match training budgets",
+        "Check error and ordering stability"
+      ],
+      "visual_suggestion": "30 parents \u00d7 3 variants \u2192 18 train / 6 validation / 6 reserved test. Beneath: 18 \u00d7 1 versus 6 \u00d7 3, both totaling 18 training geometries.",
+      "script": "The dataset contains thirty source anatomies with three variants each. Eighteen parents are used for training, six for validation, and six remain reserved for final evaluation. All variants of one parent stay in the same group. The diversity pilot compares eighteen parents with one variant each against six parents with three variants each. Both choices provide eighteen training geometries and receive the same update budget. I repeat this across three paired subset draws using one training seed. I calculate velocity error for each geometry, then average within families and across parents. Each parent contributes equally to the final comparison. Separately, I reorder the same mesh points and check whether the predictions change.",
+      "script_word_count": 112
+    },
+    {
+      "number": 5,
+      "title": "Results so far",
+      "duration_seconds": 70,
+      "bullets": [
+        "More parents: 70.01% vs 74.66% error",
+        "Ordering repairs stabilized predictions",
+        "Corrected diversity replication pending"
+      ],
+      "visual_suggestion": "Large simple Matplotlib diversity comparison, explicitly labeled final validation error. Smaller separate before/after pooling-stability diagram; keep the two metrics on different axes.",
+      "script": "The initial diversity pilot favored more parents in all three subset draws. Mean final validation error was seventy point zero one percent with more parents, versus seventy-four point six six percent with more related variants. These are velocity errors, so smaller values mean closer agreement with the simulation. That is a four point six five percentage-point reduction, but the pilot used the older evaluation pipeline, so this result needs replication. The ordering tests also found a concrete implementation problem. Reordering identical anchors changed which neighbors were pooled. Choosing neighbors by distance made predictions nearly identical across the tested reorderings. A separate matched-learning-rate comparison reduced selected validation error from fifty-seven point eight nine to fifty-five point nine zero percent. Inlet-speed normalization did not improve the main score. The corrected diversity replication remains unfinished, and I have not evaluated the reserved final-test parents.",
+      "script_word_count": 141
+    },
+    {
+      "number": 6,
+      "title": "Software stack",
+      "duration_seconds": 30,
+      "bullets": [
+        "Python + PyTorch/CUDA",
+        "NumPy/SciPy + PyVista/VTK",
+        "Matplotlib + automated checks"
+      ],
+      "visual_suggestion": "Four connected tool-role blocks: geometry files \u2192 numerical preparation \u2192 neural training on GPU \u2192 plots and checks. Use tool names rather than a logo wall.",
+      "script": "The workflow is built in Python. NumPy and SciPy support numerical processing, while PyVista and VTK handle vessel geometry and visualization. PyTorch runs the neural models, with CUDA for GPU computation. Matplotlib produces the result plots. Automated checks and saved configurations help me reproduce experiments and detect changes in data handling before interpreting a result.",
+      "script_word_count": 55
+    },
+    {
+      "number": 7,
+      "title": "Resources and next test",
+      "duration_seconds": 20,
+      "bullets": [
+        "AneumoBench: direct prior work",
+        "Geometric learning and evaluation",
+        "Full reference library linked"
+      ],
+      "visual_suggestion": "Give AneumoBench v2 a prominent readable citation, followed by four or five cornerstone papers in three groups; add a link or QR code to the full numbered library.",
+      "script": "AneumoBench is the closest prior study. The other references cover geometric models, blood-flow simulation, and reliable evaluation. The full bibliography is linked here. My next test is whether the corrected AB-GATr replication supports the previously reported anatomy-diversity effect.",
+      "script_word_count": 38,
+      "sources": [
+        "https://arxiv.org/html/2505.14717v2#S5.SS2"
+      ]
+    }
+  ],
+  "notes": [
+    "Five minutes is a rehearsal target; pause briefly on the visuals.",
+    "Source-anatomy parent IDs are not independently verified unique-patient identities.",
+    "The software-stack wording should be checked against the parallel stack audit before delivery.",
+    "The diversity numbers are final-checkpoint errors; the pooling comparison numbers are selected-checkpoint errors.",
+    "No claim of a new architecture or universal permutation invariance is made.",
+    "NOVELTY CORRECTION: AneumoBench v2 already studies family-disjoint evaluation and fixed-count/fixed-update anatomy allocation in GraphSAGE (section 5.2). This presentation claims a proposed model-specific replication and ordering audit, not a new allocation hypothesis or first demonstration.",
+    "Primary prior-art source independently checked on 17 November 2026: https://arxiv.org/html/2505.14717v2, section 5.2, paragraphs starting At a fixed total of 280 descendants and To examine data selection."
+  ]
+}

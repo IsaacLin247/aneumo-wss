@@ -1,0 +1,5 @@
+node_modules/
+__pycache__/
+output/live_*.npz
+output/live_*.log
+output/recording/

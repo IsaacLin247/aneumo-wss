@@ -1,0 +1,236 @@
+{
+  "audit_date": "2026-11-17",
+  "scope": "Read-only local evidence audit for five-minute presentation; no experiments or reserved target access.",
+  "recommended_headlines": [
+    {
+      "fact": "The original 40 geometries represented only two source anatomies; the new ancestry-tracked cohort contains 30 anatomies and 90 geometries.",
+      "partition": "18 training /6 validation /6 reserved-test parents, three variants each",
+      "source": "benchmarks/ancestry_recovery_20261004/ANCESTRY_RECOVERY.md",
+      "limit": "Parent IDs are base-anatomy IDs, not verified unique patients."
+    },
+    {
+      "fact": "The initial fixed-geometry-count pilot favored more anatomies.",
+      "more_parents_final_percent": 70.01171652290247,
+      "more_variants_final_percent": 74.66388129154853,
+      "advantage_percentage_points": 4.652164768646061,
+      "relative_improvement_percent": 6.230810250113071,
+      "design": "18parents x1variant versus6parents x3variants; 18geometries and2250updates in both; three subset draws, one optimization seed2345, one validation split.",
+      "source": "runs/parent_final_20261006/analysis/summary.json",
+      "limit": "Preliminary pilot used original pooling/index-anchor policies and subset-fitted normalization. The larger corrected replication remains unfinished."
+    },
+    {
+      "fact": "Unseen-anatomy prediction still has a large error gap.",
+      "folds": [
+        {
+          "fold": 0,
+          "heldout_final_percent": 60.877657950937035,
+          "training_final_percent": 22.660134207620704,
+          "source": "runs/parent_replication_20261010/remote_snapshot/fold0_baseline/result.json"
+        },
+        {
+          "fold": 1,
+          "heldout_final_percent": 54.82258246124948,
+          "training_final_percent": 20.669523343468875,
+          "source": "runs/parent_replication_20261010/remote_snapshot/fold1_baseline/result.json"
+        },
+        {
+          "fold": 2,
+          "heldout_final_percent": 70.20326753274882,
+          "training_final_percent": 22.149635040482725,
+          "source": "runs/parent_recovery_20261012/remote_snapshot/fold2_baseline/result.json"
+        }
+      ],
+      "observed_18_parent_mean_final_percent": 61.967835981645116,
+      "limit": "Three of four development folds; final checkpoints, one shared optimization seed. Not final-test accuracy. Relative-L2 error is not one-minus-accuracy."
+    },
+    {
+      "fact": "The November13 evaluator repair reproduced existing predictions while removing the known selector failure.",
+      "replay_status": "complete",
+      "replayed_cases": 54,
+      "saved_checkpoints": 3,
+      "maximum_old_vs_amended_cpu_prediction_difference": 0.0,
+      "maximum_cpu_vs_saved_cuda_relative_l2_difference": 1.1235010374047875e-06,
+      "frozen_cpu_cuda_tolerance": 1e-05,
+      "training_updates": 0,
+      "reserved_payloads_opened": 0,
+      "elapsed_seconds": 3668.905213518,
+      "sources": [
+        "runs/local_anchor_recovery_20261113/replay_v2/result.json",
+        "runs/local_anchor_recovery_20261113/preflight_summary.json"
+      ],
+      "limit": "A reproducibility/implementation result, not an accuracy gain, retraining result, remeshing guarantee, or final test."
+    }
+  ],
+  "other_verified_results": {
+    "original_multianatomy_comparison": {
+      "selected_validation_percent": {
+        "sampled_Transolver": 86.3734163865718,
+        "full_context_Transolver": 81.28732679646463,
+        "AB_GATr": 61.33878977354709,
+        "retrieval": 124.4009
+      },
+      "scope": "Three confirmation seeds, six validation parents; original pooling/anchor regime; different model runtime/tuning.",
+      "sources": [
+        "runs/parent_final_20261006/analysis/summary.json",
+        "benchmarks/PARENT_EXPERIMENT_20261004.md"
+      ]
+    },
+    "ordering_bug_A": {
+      "mechanism": "Reordering the same physical anchors changed capped-radius neighbor membership. Nearest eligible support fixed the measured physical-graph instability.",
+      "fixed_weight_prediction_disagreement_percent_range": [
+        6.27,
+        13.66
+      ],
+      "caution": "Prediction disagreement is not prediction error or accuracy improvement.",
+      "source": "benchmarks/PARENT_EXPERIMENT_20261004.md"
+    },
+    "pooling_learning_rate_attribution": {
+      "original_pooling_lr_0_0001_selected_error_percent": 61.34,
+      "original_pooling_lr_0_0003_selected_error_percent": 57.89,
+      "nearest_pooling_lr_0_0003_selected_error_percent": 55.9,
+      "learning_rate_component_pp": 3.45,
+      "pooling_component_at_matched_lr_pp": 1.99,
+      "caution": "Sequential development attribution, not full factorial interaction estimate or universal advantage.",
+      "source": "benchmarks/PARENT_EXPERIMENT_20261004.md"
+    },
+    "ordering_bug_B": {
+      "mechanism": "Reordering mesh rows changed which physical evaluation anchors were chosen. Remapping identical anchor identities removed the measured discrepancy.",
+      "fixed_weight_prediction_disagreement_percent_range": [
+        2.21,
+        10.96
+      ],
+      "source": "benchmarks/PARENT_EXPERIMENT_20261004.md"
+    },
+    "normalization": {
+      "global_selected_error_percent": 56.87,
+      "global_seed_sd_pp": 3.03,
+      "inlet_speed_selected_error_percent": 57.28,
+      "inlet_seed_sd_pp": 2.14,
+      "improved_seeds": 1,
+      "total_seeds": 3,
+      "improved_validation_parents": 2,
+      "total_validation_parents": 6,
+      "decision": "Failed declared improvement gate; retained global scaling.",
+      "caution": "Geometry-FPS regime; cannot isolate its accuracy effect from older55.90 result because fresh weights differ.",
+      "source": "benchmarks/PARENT_EXPERIMENT_20261004.md"
+    }
+  },
+  "stack_verified": [
+    {
+      "name": "Python3.11 + PyTorch2.5.1",
+      "role": "Training and inference, tensor/autograd operations, AdamW optimization; October GPU training, November CPU replay.",
+      "evidence": [
+        "src/models.py",
+        "src/train_gen.py:507",
+        "runs/local_anchor_recovery_20261113/replay_v2/attempt.json"
+      ]
+    },
+    {
+      "name": "Existing Transolver and AB-GATr models; GATr/lab_gatr/PyTorch Geometric dependencies",
+      "role": "Local Transolver implementation and pinned upstream AB-GATr adapter are comparison instruments. Upstream graph/geometric-algebra stack supports AB-GATr.",
+      "evidence": [
+        "src/models.py",
+        "src/abgatr_adapter.py",
+        "requirements-abgatr.txt"
+      ],
+      "limit": "Do not describe these architectures as the student's invention or exact paper reproductions."
+    },
+    {
+      "name": "NumPy + SciPy",
+      "role": "Stored field arrays, normalization, error aggregation, and cKDTree nearest-boundary geometry features.",
+      "evidence": [
+        "src/dataset.py",
+        "src/geometry_cache.py",
+        "requirements-benchmark.txt"
+      ]
+    },
+    {
+      "name": "PyVista / VTK",
+      "role": "Read native volume/surface meshes and determine cell connectivity; remove unused exported vertices without filtering by velocity.",
+      "evidence": [
+        "scripts/prepare_active_volume_dataset.py:96",
+        "benchmarks/parent_active_mesh_20261004/INDEPENDENT_DATA_VERIFICATION_20261005.md"
+      ]
+    },
+    {
+      "name": "Matplotlib",
+      "role": "Scientific diagnostic and result plots.",
+      "evidence": [
+        "scripts/audit_figures.py",
+        "audit/figures/reynolds_hist.png",
+        "reports/sprint4_visuals_20261115/plain_matplotlib/graphs/02b_diversity_pilot_results.svg"
+      ]
+    },
+    {
+      "name": "pytest; Git; YAML/JSON + SHA256",
+      "role": "Regression checks, version history, configuration/partition manifests, and binding data/checkpoints/source to recorded results.",
+      "evidence": [
+        "tests/test_source_anchor_manifest.py",
+        "tests/test_local_anchor_recovery_20261113.py",
+        "src/benchmark.py",
+        "scripts/run_generalization.py",
+        "runs/local_anchor_recovery_20261113/environment/final_suite.log"
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "when": "After leakage discovery",
+      "done": "Reclassified earlier strong scores as within-family interpolation; switched evaluation unit to whole source anatomy.",
+      "source": "research_review/2026-09-28_split_validity/REVIEW.md"
+    },
+    {
+      "when": "October2-4",
+      "done": "Completed15context/centering runs. Better training fit did not give consistent held-out improvement.",
+      "source": "benchmarks/CONTEXT_RESULTS_20261004.md"
+    },
+    {
+      "when": "October4",
+      "done": "Recovered ancestry mapping10660geometries/427sourceanatomies, acquired30newparents x3variants and froze18/6/6 split.",
+      "source": "benchmarks/ancestry_recovery_20261004/ANCESTRY_RECOVERY.md"
+    },
+    {
+      "when": "October4-6",
+      "done": "Audited native mesh domain, excluded6.33% unused exported vertices, completed21neural comparison/pilot runs plusretrieval.",
+      "source": "benchmarks/PARENT_EXPERIMENT_20261004.md"
+    },
+    {
+      "when": "October6-8",
+      "done": "Diagnosed two separate ordering mechanisms, repaired neighbor pooling, attributed LRvs pooling gain, tested geometry-based evaluation and rejected inlet normalization as an improvement.",
+      "source": "benchmarks/PARENT_EXPERIMENT_20261004.md"
+    },
+    {
+      "when": "October10-13",
+      "done": "Completed3/4development baselinefolds; fold3halted on anchor near-tie before24diversityreplication runs.",
+      "source": "runs/parent_recovery_20261012/remote_snapshot/failed_attempts/20261013T133547Z_17898bae/remote_metadata/status.json"
+    },
+    {
+      "when": "November13",
+      "done": "Reproduced exactselector failure; passed72geometry/28normalizer preflight; completed54case same-weight CPUreplay; CPUtrainingprobe hitRSSlimit without any optimizerupdate.",
+      "sources": [
+        "runs/local_anchor_recovery_20261113/replay_v2/result.json",
+        "runs/local_anchor_recovery_20261113/preflight_summary.json",
+        "runs/local_anchor_recovery_20261113/training_probe_v1/supervisor_result.json"
+      ]
+    }
+  ],
+  "completed_contribution": "An auditable ancestry-aware evaluation pipeline; concrete implementation sensitivity findings/corrections; a preliminary matched-count anatomy-versus-variant result; evidence of persistent transfer difficulty.",
+  "proposed_contribution": "Complete and confirm the corrected multi-fold data-allocation comparison to quantify when additional independent anatomies help more than additional variants at fixed geometry count and optimization budget.",
+  "pending": [
+    "Fold3baseline training",
+    "All24corrected diversityreplication training runs",
+    "Fresh-seed confirmation under corrected protocol",
+    "Frozen final comparison on sixreservedparents"
+  ],
+  "novelty_and_claim_limits": [
+    "Group-aware splitting is established; no first-benchmark priority established.",
+    "AB-GATr/Transolver are existing models; no newarchitecture demonstrated.",
+    "Current model is supervised velocity-only, physics/PDE loss disabled, one steady massflow0.001kg/s.",
+    "Independent anatomical coverage is the scientific question; scaling/pooling changes mean current contrast is a complete-pipeline allocation comparison.",
+    "Current errors are point-weighted against CFD reference, not clinical accuracy or in-vivo validation.",
+    "Reconstructed WSS remains independently unvalidated; do not claim rupture-risk prediction.",
+    "Overlap across folds/draws and single optimizationseed limit independence; mesh points/siblingvariants are not independent patients.",
+    "The new54case replay proves measured equivalence, not better prediction."
+  ],
+  "stale_document_warning": "benchmarks/local_anchor_recovery_20261113/README.md describes fullreplay as launched; actual replay_v2/result.json now establishes COMPLETE54cases. Use artifact status."
+}

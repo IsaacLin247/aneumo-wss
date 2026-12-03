@@ -1,0 +1,39 @@
+{
+  "local_url": "http://127.0.0.1:8765",
+  "launcher": "./presentation_demo/launch.sh",
+  "offline_html": "Aneumo_Interactive_Demo.html",
+  "video": "Aneumo_Walkthrough.mp4",
+  "source_zip": "Aneumo_Demo_Source.zip",
+  "drive_folder": "https://drive.google.com/drive/folders/1CvIW_IwE_RMWVOSuUKcHYU4P462WPx9Y",
+  "saved_prediction_scope": "Three original training cases; not test-set performance",
+  "live_inference": "Genuine full-cloud CPU forward pass; no training; solution targets removed before feature construction",
+  "verification": {
+    "browser_checks": 21,
+    "browser_errors": 0,
+    "verified_live_cases": [
+      "4698",
+      "1005",
+      "3967"
+    ],
+    "forward_seconds_range": [
+      19.1,
+      27.5
+    ],
+    "reserved_test_payloads_opened": 0
+  },
+  "video_url": "https://drive.google.com/file/d/1ZjcF-yaov0tnR3EK5lOhJhhzx-m3R9iw/view",
+  "offline_html_url": "https://drive.google.com/file/d/1bazadYz5oGHllYmUgz9ub4_vPdegxGht/view",
+  "source_zip_url": "https://drive.google.com/file/d/1_sALbhDBiT33UR1eesB8-Sx3mkMqiaws/view",
+  "video_verified": {
+    "seconds": 40,
+    "width": 1600,
+    "height": 900,
+    "codec": "h264",
+    "four_stages_visually_checked": true
+  },
+  "current_interface": "Minimal five-view presentation viewer with relative L2 equation",
+  "public_url": "https://isaaclin247.github.io/aneumo-flow-demo/",
+  "public_repository": "https://github.com/IsaacLin247/aneumo-flow-demo",
+  "live_inference_ui": false,
+  "previous_interface_archived": "archive_before_simplification/"
+}

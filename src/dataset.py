@@ -75,6 +75,11 @@ def load_sample(path, with_eig=False, expected_sha256=None):
              "inlet": z["inlet"], "outlet": z["outlet"],
              "Re": float(z["Re"]), "case": int(z["case"]), "m": float(z["m"]),
              "name": os.path.basename(path)[:-4]}
+        # Legacy files without sampling identities remain supported by legacy
+        # anchor policies. The new policy refuses to invent volume identities.
+        source_ids = (z["idx_interior"].copy() if "idx_interior" in z.files else None)
+        wall_ids = (z["idx_wall"].copy() if "idx_wall" in z.files
+                    else np.arange(len(s["wall"]), dtype=np.int64))
     if expected_sha256 is not None:
         s["source_sha256"] = actual_sha256
     for region in ("interior", "wall", "inlet", "outlet"):
@@ -85,6 +90,17 @@ def load_sample(path, with_eig=False, expected_sha256=None):
         raise ValueError(f"{path}: wall_wss must be finite and row-aligned with wall")
     if not np.isfinite([s["Re"], s["m"]]).all() or min(s["Re"], s["m"]) <= 0:
         raise ValueError(f"{path}: Re and mass flow must be finite and positive")
+    if source_ids is not None:
+        for region, ids in (("interior", source_ids), ("wall", wall_ids)):
+            if (ids.shape != (len(s[region]),) or ids.dtype.kind not in "iu"
+                    or (ids < 0).any() or (ids > np.iinfo(np.int64).max).any()
+                    or len(np.unique(ids)) != len(ids)):
+                raise ValueError(f"{path}: {region} source IDs must be unique, nonnegative, row-aligned integers")
+            # Byte-backed arrays preserve the original reference geometry even
+            # when physical coordinates are rotated or translated in a copy.
+            s[f"{region}_source_ids"] = np.frombuffer(ids.astype("<i8").tobytes(), dtype="<i8")
+            s[f"{region}_canonical_xyz"] = np.frombuffer(
+                s[region][:, :3].astype("<f8").tobytes(), dtype="<f8").reshape(-1, 3)
     return local_eig_features(s) if with_eig else s
 
 
@@ -253,6 +269,20 @@ def build_tensors(sample, norm: Normalizer, device="cpu", use_sdf=False,
             "abgatr_scalars": T(boundary_scalars),
             "abgatr_vectors": T(boundary_vectors),
         })
+        identity_keys = [f"{region}_{kind}" for region in ("interior", "wall")
+                         for kind in ("source_ids", "canonical_xyz")]
+        if any(key in sample for key in identity_keys):
+            if not all(key in sample for key in identity_keys):
+                raise ValueError("Source anchor identities require both regions' IDs and canonical coordinates")
+            for region in ("interior", "wall"):
+                ids, canonical = sample[f"{region}_source_ids"], sample[f"{region}_canonical_xyz"]
+                if (np.asarray(ids).shape != (len(sample[region]),)
+                        or np.asarray(canonical).shape != (len(sample[region]), 3)):
+                    raise ValueError("Source anchor identities must remain row-aligned during subsampling")
+            batch["abgatr_source_ids"] = T(np.concatenate([
+                sample["interior_source_ids"], sample["wall_source_ids"]]))
+            batch["abgatr_canonical_xyz"] = T(np.concatenate([
+                sample["interior_canonical_xyz"], sample["wall_canonical_xyz"]]))
     return batch
 
 

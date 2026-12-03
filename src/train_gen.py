@@ -161,6 +161,9 @@ def prepare_training_batch(sample, norm, cfg, rng, device=None, geometry_cache=N
         training_sample = dict(sample, interior=sample["interior"][indices])
         if "eig_interior" in sample:
             training_sample["eig_interior"] = sample["eig_interior"][indices]
+        for key in ("interior_source_ids", "interior_canonical_xyz"):
+            if key in sample:
+                training_sample[key] = sample[key][indices]
     center_points = (sample["interior"][indices, :3]
                      if options["centroid_mode"] == "sampled"
                      else sample["interior"][:, :3])
@@ -352,6 +355,20 @@ def _save_checkpoint(path, model, norm, cfg, iteration, score, selection_metric)
     os.replace(tmp, path)
 
 
+def evaluation_source_hashes():
+    """Bind local evaluation dependencies, including future source modules.
+
+    This is provenance only: it does not import or execute additional modules.
+    Absolute checkout paths are excluded so a byte-identical checkout can move.
+    """
+    root = Path(__file__).resolve().parents[1]
+    paths = sorted((root / "src").glob("*.py"))
+    paths += [root / "scripts" / name for name in
+              ("evaluate_benchmark.py", "run_generalization.py")]
+    return {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in paths}
+
+
 def _validate_cohorts(train_samples, val_samples, test_samples):
     partitions = {"train": train_samples, "val": val_samples}
     if test_samples is not None:
@@ -470,6 +487,7 @@ def train_generalization(cfg, train_samples, val_samples, run_dir, test_samples=
                 "test_policy": "one evaluation after reloading validation-selected best.pt",
                 "metric": "point_weighted_relative_l2; not surface-area/volume weighted",
                 "fluid": cfg["fluid"], "source_sha256": source_hashes,
+                "evaluation_source_sha256": evaluation_source_hashes(),
                 "training_context": context,
                 "evaluation_context": "full interior plus all wall; full-interior centroid; all interior scored",
                 "geometry_cache_preparation_s": cache_preparation_s,

@@ -1,0 +1,400 @@
+ANEUMO PROJECT — CURATED REFERENCE LIBRARY (50 PAPERS)
+Prepared 17 November 2026
+
+Curated project reference library, not a claim that 50 papers were read cover to cover by the student or assistant. Existing-review status records what the project files document; new additions record bounded abstract, metadata, or named-section checks.
+Scope: current Aneumo steady-velocity surrogate project, source-parent generalization, anatomical diversity, order-sensitive pooling/anchors, credible evaluation and bounded physical interpretation. Abandoned biochemical projects are excluded.
+Each paper lineage is counted once. Aneumo and AB-GATr have materially revised 2026 titles; pinned original versions support local implementation history, while revised versions must be considered for current novelty.
+Direct scientific roles are interpretations for this project, not findings newly established here. A citation is not evidence that this implementation used or reproduced that paper.
+Presentation usage: show the six cornerstone references legibly on slide 7; provide all 50 in linked bibliography/notes. Do not describe steady velocity fit as validated wall shear stress, patient-risk prediction, or clinical performance.
+
+Six presentation cornerstones: references 1–6.
+
+[1] Xigui Li et al. (2025). Aneumo: A Large-Scale Multimodal Aneurysm Dataset with Computational Fluid Dynamics Simulations and Deep Learning Benchmarks. arXiv preprint.
+Primary link: https://arxiv.org/abs/2505.14717v1
+Category: Dataset and direct prior art
+Role in this project: Historical dataset release used by this project; source ancestry defines the unit for generalization. The revised benchmark is direct prior art for parent-disjoint and fixed-budget anatomy-allocation studies.
+Review/access status: Existing review discussed; v1 dataset construction and benchmark appendix inspected previously; v2 abstract and metadata checked 2026-11-17.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+Version note: One paper lineage, counted once. The local historical release and v1 describe 427 source anatomies and 10,660 geometries. v2 (2026-09-30) is titled AneumoBench: A Source-Linked Benchmark for Synthetic-Geometry Transfer in Aneurysm CFD; its abstract describes 401 sources, 9,693 descendants, family-disjoint tests and a fixed-fields/fixed-updates source-diversity study. Do not mix release counts or claim these evaluation ideas are new.
+Version v1: Aneumo: A Large-Scale Multimodal Aneurysm Dataset with Computational Fluid Dynamics Simulations and Deep Learning Benchmarks — https://arxiv.org/abs/2505.14717v1
+Version v2: AneumoBench: A Source-Linked Benchmark for Synthetic-Geometry Transfer in Aneurysm CFD — https://arxiv.org/abs/2505.14717v2
+
+[2] Patryk Rygiel, Julian Suk, Kak Khee Yeung, Christoph Brune, Jelmer M. Wolterink (2026). Symmetry in the Wild: The Role of Equivariance in Neural Fluid Surrogates. arXiv preprint.
+Primary link: https://arxiv.org/abs/2605.18816v1
+Category: Architecture and implementation
+Role in this project: AB-GATr architecture and original Aneumo baseline; establishes the model being audited, not a new architecture proposed here.
+Review/access status: Existing review discussed v1 experiments; revised v2 abstract and metadata checked 2026-11-17.
+Local evidence: papers_review_aneumo/ASSESSMENT_AND_NEXT_STEPS.md
+Version note: One paper lineage, counted once. v1 is the implementation-history citation; the current v2 title explicitly emphasizes canonical alignment. Equivariance alone does not guarantee generalization.
+Version v1: Symmetry in the Wild: The Role of Equivariance in Neural Fluid Surrogates — https://arxiv.org/abs/2605.18816v1
+Version v2: When Does Equivariance Help? Canonical Alignment in Neural Fluid Surrogates — https://arxiv.org/abs/2605.18816v2
+
+[3] Haixu Wu, Huakun Luo, Haowen Wang, Jianmin Wang, Mingsheng Long (2024). Transolver: A Fast Transformer Solver for PDEs on General Geometries. ICML; PMLR 235:53681–53705.
+Primary link: https://proceedings.mlr.press/v235/wu24r.html
+Category: Architecture and implementation
+Role in this project: Existing global geometry-conditioned baseline; Physics-Attention aggregates points into learned slices.
+Review/access status: Cited and implementation discussed locally; primary abstract and metadata checked 2026-11-17.
+Local evidence: papers_review_aneumo/ASSESSMENT_AND_NEXT_STEPS.md
+
+[4] Charles R. Qi, Li Yi, Hao Su, Leonidas J. Guibas (2017). PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space. Advances in Neural Information Processing Systems 30.
+Primary link: https://arxiv.org/abs/1706.02413
+Category: Architecture and implementation
+Role in this project: Sampling, neighborhood grouping and hierarchical point features underpin the pooling/anchor audit.
+Review/access status: Cited locally as a point-cloud method; primary abstract and metadata checked 2026-11-17. No full-paper reading claim.
+Local evidence: reports/tangential_ideas.md
+
+[5] Wen Shen, Binbin Zhang, Shikun Huang, Zhihua Wei, Quanshi Zhang (2020). 3D-Rotation-Equivariant Quaternion Neural Networks. European Conference on Computer Vision (ECCV).
+Primary link: https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123650528.pdf
+Category: Permutation and geometric correctness
+Role in this project: Section 3.4 identifies first-point FPS and capped ball-query order dependence and proposes repairs. Direct prior art for the failure class; the project contribution must be a concrete audited repair and measured consequence.
+Review/access status: Newly checked primary abstract, metadata and Section 3.4 on 2026-11-17. No exhaustive full-paper reading claim.
+Local evidence: Newly curated for this presentation; no prior local reading claimed.
+DOI: 10.1007/978-3-030-58565-5_32
+
+[6] David R. Roberts et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography 40:913–929.
+Primary link: https://doi.org/10.1111/ecog.02881
+Category: Evaluation and generalization
+Role in this project: Foundational justification for holding out entire parent families when estimating performance on new anatomy.
+Review/access status: Existing split review discussed; author-hosted primary abstract/metadata checked 2026-11-17.
+Local evidence: research_review/2026-09-28_split_validity/REVIEW.md
+DOI: 10.1111/ecog.02881
+
+[7] Wenhao Ding et al. (2025). AneuG-Flow: A Large-Scale Synthetic Dataset of Diverse Intracranial Aneurysm Geometries and Hemodynamics. Advances in Neural Information Processing Systems 38.
+Primary link: https://papers.neurips.cc/paper_files/paper/2025/hash/e2b8ff0035bc9f572a7deefbcbea85bc-Abstract-Datasets_and_Benchmarks_Track.html
+Category: Dataset and direct prior art
+Role in this project: Independent synthetic intracranial dataset and potential external-domain comparison; generative provenance and solver differences must be retained.
+Review/access status: Existing review discussed; dataset construction Sections 2–3 and benchmark abstract inspected.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+DOI: 10.52202/085713-5152
+
+[8] Aurèle Goetz et al. (2024). AnXplore: a comprehensive fluid-structure interaction study of 101 intracranial aneurysms. Frontiers in Bioengineering and Biotechnology 12:1433811.
+Primary link: https://doi.org/10.3389/fbioe.2024.1433811
+Category: Dataset and physical scope
+Role in this project: Controlled anatomy and wall-model sensitivity; real sacs on an idealized parent artery do not establish generalization to arbitrary patient vasculature.
+Review/access status: Existing review discussed; Methods, construction and CFD/FSI results inspected.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+DOI: 10.3389/fbioe.2024.1433811
+
+[9] Patryk Rygiel et al. (2025). Wall Shear Stress Estimation in Abdominal Aortic Aneurysms: Towards Generalisable Neural Surrogate Models. arXiv preprint.
+Primary link: https://arxiv.org/abs/2507.22817v1
+Category: Hemodynamic surrogate precedent
+Role in this project: External-anatomy, boundary-condition and remeshing precedent in aortic WSS; establishes limits on first-generalization claims.
+Review/access status: Existing review discussed; Sections 2.1–2.2, 3.5 and Discussion inspected; pinned preprint evidence.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+
+[10] Patryk Rygiel et al. (2026). Active Learning for Deep Learning-Based Hemodynamic Parameter Estimation. Statistical Atlases and Computational Models of the Heart. Regular and CMRxRecon Challenge Papers 16459:108–118.
+Primary link: https://doi.org/10.1007/978-3-032-17734-6_11
+Category: Data allocation and efficiency
+Role in this project: Prior art for selecting CFD labels using anatomy, uncertainty and physical consistency; motivates matched random-allocation controls.
+Review/access status: Existing review discussed; abstract and bibliographic record only; no full methods audit.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+DOI: 10.1007/978-3-032-17734-6_11
+
+[11] Jana Brunátová et al. (2025). On the Numerical Evaluation of Wall Shear Stress Using the Finite Element Method. International Journal for Numerical Methods in Biomedical Engineering 41:e70086.
+Primary link: https://doi.org/10.1002/cnm.70086
+Category: Numerical target validity
+Role in this project: Explains why accurate steady velocity predictions alone do not validate wall shear stress; traction extraction needs separate verification.
+Review/access status: Existing review discussed; Theory, Methods, Results and Limitations inspected.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+DOI: 10.1002/cnm.70086
+
+[12] Øyvind Evju et al. (2017). Robustness of common hemodynamic indicators with respect to numerical resolution in 38 middle cerebral artery aneurysms. PLOS ONE 12:e0177566.
+Primary link: https://doi.org/10.1371/journal.pone.0177566
+Category: Numerical target validity
+Role in this project: Mesh-resolution sensitivity motivates per-case accuracy and numerical-reference checks.
+Review/access status: Existing review discussed; Methods, Results and Discussion inspected.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+DOI: 10.1371/journal.pone.0177566
+
+[13] Kristian Valen-Sendstad et al. (2018). Real-World Variability in the Prediction of Intracranial Aneurysm Wall Shear Stress: The 2015 International Aneurysm CFD Challenge. Cardiovascular Engineering and Technology 9:544–564.
+Primary link: https://doi.org/10.1007/s13239-018-00374-2
+Category: Numerical target validity
+Role in this project: Documents CFD workflow variability; this is not a universal numerical or clinical error floor.
+Review/access status: Existing review discussed; challenge design, centralized analysis, results and caveats inspected.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+DOI: 10.1007/s13239-018-00374-2
+
+[14] Samuel Voß et al. (2019). Multiple Aneurysms AnaTomy CHallenge 2018 (MATCH)—Phase Ib: Effect of morphology on hemodynamics. PLOS ONE 14:e0216813.
+Primary link: https://doi.org/10.1371/journal.pone.0216813
+Category: Geometry sensitivity
+Role in this project: Shows segmentation/morphology can change hemodynamics even with common simulation conditions.
+Review/access status: Existing review discussed; Sections 2–4 inspected.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+DOI: 10.1371/journal.pone.0216813
+
+[15] Samuel Voß et al. (2025). Impact of workflow variability on image-based intracranial aneurysm hemodynamics. Computers in Biology and Medicine 190:110018.
+Primary link: https://doi.org/10.1016/j.compbiomed.2025.110018
+Category: Numerical target validity
+Role in this project: Workflow sensitivity provides context for comparisons across CFD datasets and normalized metrics.
+Review/access status: Existing review discussed; abstract and publisher snippets only.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+DOI: 10.1016/j.compbiomed.2025.110018
+
+[16] I. G. H. Jansen et al. (2014). Generalized versus patient-specific inflow boundary conditions in computational fluid dynamics simulations of cerebral aneurysmal hemodynamics. American Journal of Neuroradiology 35:1543–1548.
+Primary link: https://doi.org/10.3174/ajnr.A3901
+Category: Boundary conditions and scope
+Role in this project: Supports explicit distinction between fixed-flow benchmark accuracy and patient-specific hemodynamic prediction.
+Review/access status: Existing review discussed; abstract only; publisher full-text access unsuccessful.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+DOI: 10.3174/ajnr.A3901
+
+[17] C. Chnafa et al. (2018). Better Than Nothing: A Rational Approach for Minimizing the Impact of Outflow Strategy on Cerebrovascular Simulations. American Journal of Neuroradiology 39:337–343.
+Primary link: https://doi.org/10.3174/ajnr.A5484
+Category: Boundary conditions and scope
+Role in this project: Shows outlet assumptions and vascular extent affect the reference problem; boundary provenance is part of the benchmark.
+Review/access status: Existing review discussed; abstract and publisher excerpts; no complete methods audit.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+DOI: 10.3174/ajnr.A5484
+
+[18] Loic Boussel et al. (2008). Aneurysm Growth Occurs at Region of Low Wall Shear Stress: Patient-Specific Correlation of Hemodynamics and Growth in a Longitudinal Study. Stroke 39:2997–3002.
+Primary link: https://doi.org/10.1161/STROKEAHA.108.521617
+Category: Biological motivation and limits
+Role in this project: Small observational study motivates local hemodynamic descriptors; does not turn steady-velocity prediction into growth or rupture prediction.
+Review/access status: Existing review discussed; Methods, Results and Discussion inspected.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+DOI: 10.1161/STROKEAHA.108.521617
+
+[19] Yogesh Karnam et al. (2025). Competing pathways of intracranial aneurysm growth: linking regional growth distribution and hemodynamics. Journal of Neurosurgery 142:1741–1750.
+Primary link: https://doi.org/10.3171/2024.9.JNS241208
+Category: Biological motivation and limits
+Role in this project: Competing regional growth pathways caution against equating one flow metric with clinical risk.
+Review/access status: Existing review discussed; indexed Methods, Results and Discussion inspected.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+DOI: 10.3171/2024.9.JNS241208
+
+[20] Daniel E. MacDonald et al. (2023). Sensitivity of hostile hemodynamics to aneurysm geometry via unsupervised shape interpolation. Computer Methods and Programs in Biomedicine 241:107762.
+Primary link: https://doi.org/10.1016/j.cmpb.2023.107762
+Category: Geometry sensitivity
+Role in this project: Controlled shape interpolation is established prior art; synthetic deformation is not biological time.
+Review/access status: Existing review discussed; abstract and author/publisher methods/results excerpts; not supplementary audit.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+DOI: 10.1016/j.cmpb.2023.107762
+
+[21] Giuseppe Alessio D'Inverno et al. (2025). Mesh-informed Reduced Order Models for aneurysm rupture risk prediction. Journal of Computational and Applied Mathematics 470:116727.
+Primary link: https://doi.org/10.1016/j.cam.2025.116727
+Category: Hemodynamic surrogate precedent
+Role in this project: Mesh-informed reduced models on synthetic geometric scaling provide an additional anatomy-conditioning precedent.
+Review/access status: Existing review discussed; geometry/scaling Methods, Results and limitations inspected.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+DOI: 10.1016/j.cam.2025.116727
+
+[22] A. J. Geers et al. (2014). Approximating hemodynamics of cerebral aneurysms with steady flow simulations. Journal of Biomechanics 47:178–185.
+Primary link: https://doi.org/10.1016/j.jbiomech.2013.09.033
+Category: Boundary conditions and scope
+Role in this project: Direct context for the bounded use of steady-flow simulations and the distinction from pulsatile physiology.
+Review/access status: Existing review discussed; abstract and author chapter excerpts.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+DOI: 10.1016/j.jbiomech.2013.09.033
+
+[23] Amirhossein Arzani et al. (2021). Uncovering near-wall blood flow from sparse data with physics-informed neural networks. Physics of Fluids 33:071905.
+Primary link: https://doi.org/10.1063/5.0055600
+Category: Numerical target validity
+Role in this project: Near-wall inference precedent; useful boundary on any future WSS claim from sparse velocity data, not an implemented project component.
+Review/access status: Existing review discussed; abstract and author-manuscript excerpts.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+DOI: 10.1063/5.0055600
+
+[24] Casey M. Fleeter et al. (2020). Multilevel and multifidelity uncertainty quantification for cardiovascular hemodynamics. Computer Methods in Applied Mechanics and Engineering 365:113030.
+Primary link: https://doi.org/10.1016/j.cma.2020.113030
+Category: Data allocation and efficiency
+Role in this project: Classical cost-aware cardiovascular uncertainty estimation; a reminder to account for simulation and learning costs.
+Review/access status: Existing review discussed; Methods and Results, especially Section 5.4/Figure 12 inspected.
+Local evidence: research_shift_lit_review/evidence/hemodynamics_review.md
+DOI: 10.1016/j.cma.2020.113030
+
+[25] Julian Suk et al. (2024). Mesh neural networks for SE(3)-equivariant hemodynamics estimation on the artery wall. Computers in Biology and Medicine 173:108328.
+Primary link: https://www.sciencedirect.com/science/article/pii/S0010482524004128
+Category: Hemodynamic surrogate precedent
+Role in this project: Direct equivariant artery-wall learning precedent, including remeshing and inflow conditioning.
+Review/access status: Existing review discussed; author manuscript Sections 4.1–4.6 and publisher metadata inspected.
+Local evidence: research_shift_lit_review/evidence/forward_review.md
+DOI: 10.1016/j.compbiomed.2024.108328
+
+[26] Vincent Lannelongue et al. (2026). Physics constrained graph neural network for real time prediction of intracranial aneurysm hemodynamics. npj Digital Medicine 9:212.
+Primary link: https://www.nature.com/articles/s41746-026-02404-z
+Category: Hemodynamic surrogate precedent
+Role in this project: Physics-constrained transient GNN precedent; its real-anatomy degradation motivates explicit parent-shift evaluation.
+Review/access status: Existing review discussed; publisher full-text dataset, results and evaluation metrics inspected.
+Local evidence: research_shift_lit_review/evidence/forward_review.md
+DOI: 10.1038/s41746-026-02404-z
+
+[27] Yiying Sheng et al. (2026). Geometry-aware PointNet for rapid prediction of cerebral aneurysm hemodynamics. Computer Methods and Programs in Biomedicine 279:109308.
+Primary link: https://pubmed.ncbi.nlm.nih.gov/41825291/
+Category: Hemodynamic surrogate precedent
+Role in this project: Wall-distance and point-network conditioning already exist; OOD degradation reinforces the anatomy-generalization question.
+Review/access status: Existing review discussed; structured author abstract and metadata only; full methods unavailable.
+Local evidence: research_shift_lit_review/evidence/forward_review.md
+DOI: 10.1016/j.cmpb.2026.109308
+
+[28] Jonas Weidner et al. (2026). Inpainting physics: self-supervised learning for context-driven fluid simulation. arXiv preprint.
+Primary link: https://arxiv.org/abs/2605.08832v3
+Category: Dataset and direct prior art
+Role in this project: Aneumo context-driven velocity reconstruction is close prior art; split proximity and authoritative parent independence are distinct.
+Review/access status: Existing review discussed; preprint v3 Methods/Experiments, Section 3.1 and Limitations inspected.
+Local evidence: research_shift_lit_review/evidence/forward_review.md
+DOI: 10.48550/arXiv.2605.08832
+
+[29] Mengfan Hu, Siyu Li, Zeng Zhang (2026). PICA: Physics-Guided Implicit Neural Fields with Boundary Conditioning for Intracranial Aneurysm Hemodynamics. Medical Image Computing and Computer Assisted Intervention (MICCAI); LNCS 16893.
+Primary link: https://papers.miccai.org/miccai-2026/0788-Paper6349.html
+Category: Dataset and direct prior art
+Role in this project: Aneumo geometry/boundary-conditioned implicit field precedent; its MNAE is not interchangeable with relative L2.
+Review/access status: Existing review discussed benchmark and methods; official proceedings abstract and BibTeX checked 2026-11-17.
+Local evidence: papers_review_aneumo/ASSESSMENT_AND_NEXT_STEPS.md
+
+[30] Roman Joeres, David B. Blumenthal, Olga V. Kalinina (2025). Data splitting to avoid information leakage with DataSAIL. Nature Communications 16:3337.
+Primary link: https://www.nature.com/articles/s41467-025-58606-8
+Category: Evaluation and generalization
+Role in this project: Prior art for similarity-aware split construction; parent genealogy is a concrete grouping variable, not a new general principle.
+Review/access status: Existing split review discussed; publisher-indexed abstract and metadata checked 2026-11-17.
+Local evidence: research_review/2026-09-28_split_validity/REVIEW.md, research_review/2026-11-06_isef_audit/SOURCES.md
+DOI: 10.1038/s41467-025-58606-8
+Version note: Publisher lists a February 2026 Addendum, doi:10.1038/s41467-025-67495-w; not counted as a separate paper.
+
+[31] Sohrab Saeb, Luca Lonini, Arun Jayaraman, David C. Mohr, Konrad P. Kording (2017). The need to approximate the use-case in clinical machine learning. GigaScience 6(5):gix019.
+Primary link: https://academic.oup.com/gigascience/article/6/5/gix019/3071704
+Category: Evaluation and generalization
+Role in this project: Defines why evaluation must match the intended new-subject use case rather than random measurements from known subjects.
+Review/access status: Existing split review discussed; publisher metadata checked 2026-11-17.
+Local evidence: research_review/2026-09-28_split_validity/REVIEW.md
+DOI: 10.1093/gigascience/gix019
+
+[32] Matthew Rosenblatt, Link Tejavibulya, Rongtao Jiang, Stephanie Noble, Dustin Scheinost (2024). Data leakage inflates prediction performance in connectome-based machine learning models. Nature Communications 15:1829.
+Primary link: https://www.nature.com/articles/s41467-024-46150-w
+Category: Evaluation and generalization
+Role in this project: Empirical repeated-subject leakage precedent; reinforces train-only preprocessing and grouping without assuming the same numerical inflation in aneurysms.
+Review/access status: Existing split review discussed; publisher abstract and selected leakage/results passages checked 2026-11-17.
+Local evidence: research_review/2026-09-28_split_validity/REVIEW.md
+DOI: 10.1038/s41467-024-46150-w
+
+[33] Francesco Romor, Richard Schussnig, Charles A. Taylor, Gerhard A. Holzapfel, Alfonso Caiazzo (2026). Synthetic Dataset Generation, Physical Consistency and Active Learning for Shape-Informed Surrogate Modeling of Hemodynamics. arXiv preprint.
+Primary link: https://arxiv.org/abs/2610.27130v1
+Category: Dataset and direct prior art
+Role in this project: Direct modern prior art on geometric support, active learning and finite-element consistency; anatomy coverage can dominate architecture.
+Review/access status: Existing November audit discussed; primary v1 abstract and metadata checked 2026-11-17.
+Local evidence: research_review/2026-11-06_isef_audit/SOURCES.md
+
+[34] Lu Lu, Pengzhan Jin, Guofei Pang, Zhongqiang Zhang, George Em Karniadakis (2021). Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators. Nature Machine Intelligence 3:218–229.
+Primary link: https://www.nature.com/articles/s42256-021-00302-5
+Category: Operator learning foundations
+Role in this project: Branch/trunk operator-learning foundation; a fair geometry-transfer baseline must encode the relevant whole geometry and boundary inputs.
+Review/access status: Model family discussed locally; original publisher abstract and metadata newly checked 2026-11-17.
+Local evidence: papers_review_aneumo/ASSESSMENT_AND_NEXT_STEPS.md
+DOI: 10.1038/s42256-021-00302-5
+
+[35] Charles R. Qi, Hao Su, Kaichun Mo, Leonidas J. Guibas (2017). PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation. IEEE Conference on Computer Vision and Pattern Recognition (CVPR).
+Primary link: https://arxiv.org/abs/1612.00593
+Category: Permutation and geometric correctness
+Role in this project: Foundational symmetric aggregation for unordered points; separates set-level design from implementation-level sampling behavior.
+Review/access status: Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.
+Local evidence: Newly curated for this presentation; no prior local reading claimed.
+
+[36] Manzil Zaheer et al. (2017). Deep Sets. Advances in Neural Information Processing Systems 30.
+Primary link: https://arxiv.org/abs/1703.06114
+Category: Permutation and geometric correctness
+Role in this project: Formal foundation for permutation-invariant and equivariant set functions.
+Review/access status: Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.
+Local evidence: Newly curated for this presentation; no prior local reading claimed.
+
+[37] Johann Brehmer, Pim de Haan, Sönke Behrends, Taco Cohen (2023). Geometric Algebra Transformer. Advances in Neural Information Processing Systems 36.
+Primary link: https://arxiv.org/abs/2305.18415v3
+Category: Architecture and implementation
+Role in this project: Underlying projective-geometric-algebra architecture inherited by AB-GATr; spatial equivariance differs from row-order correctness.
+Review/access status: GATr family discussed locally; primary abstract/metadata newly checked 2026-11-17.
+Local evidence: papers_review_aneumo/ASSESSMENT_AND_NEXT_STEPS.md
+
+[38] Julian Suk, Baris Imre, Jelmer M. Wolterink (2024). LaB-GATr: geometric algebra transformers for large biomedical surface and volume meshes. MICCAI; LNCS 15012:185–195.
+Primary link: https://papers.miccai.org/miccai-2024/440-Paper2377.html
+Category: Architecture and implementation
+Role in this project: Geometric tokenization, compression and interpolation predecessor for high-resolution vascular learning.
+Review/access status: Model results discussed locally; original conference abstract and BibTeX checked 2026-11-17.
+Local evidence: papers_review_aneumo/ASSESSMENT_AND_NEXT_STEPS.md
+DOI: 10.1007/978-3-031-72390-2_18
+
+[39] Tobias Pfaff, Meire Fortunato, Alvaro Sanchez-Gonzalez, Peter W. Battaglia (2021). Learning Mesh-Based Simulation with Graph Networks. International Conference on Learning Representations (ICLR).
+Primary link: https://arxiv.org/abs/2010.03409v4
+Category: Operator learning foundations
+Role in this project: Canonical mesh-graph simulator baseline family; useful context for graph connectivity and resolution transfer.
+Review/access status: Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.
+Local evidence: Newly curated for this presentation; no prior local reading claimed.
+
+[40] Zongyi Li et al. (2021). Fourier Neural Operator for Parametric Partial Differential Equations. International Conference on Learning Representations (ICLR).
+Primary link: https://arxiv.org/abs/2010.08895v3
+Category: Operator learning foundations
+Role in this project: Standard operator-learning reference; clarifies the distinction between a surrogate family and a validated anatomy-generalization claim.
+Review/access status: Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.
+Local evidence: Newly curated for this presentation; no prior local reading claimed.
+
+[41] Nikola Kovachki et al. (2023). Neural Operator: Learning Maps Between Function Spaces With Applications to PDEs. Journal of Machine Learning Research 24(89):1–97.
+Primary link: https://jmlr.org/papers/v24/21-1524.html
+Category: Operator learning foundations
+Role in this project: Function-space and discretization perspective for neural surrogates; does not itself guarantee robustness to implementation sampling.
+Review/access status: Newly checked publisher metadata and abstract, 2026-11-17; no full-paper reading claim.
+Local evidence: Newly curated for this presentation; no prior local reading claimed.
+
+[42] Matthew Tancik et al. (2020). Fourier Features Let Networks Learn High Frequency Functions in Low Dimensional Domains. Advances in Neural Information Processing Systems 33.
+Primary link: https://arxiv.org/abs/2006.10739
+Category: Operator learning foundations
+Role in this project: Coordinate/Fourier encoding foundation for implicit and branch/trunk field baselines.
+Review/access status: Newly checked primary metadata and abstract, 2026-11-17; no full-paper reading claim.
+Local evidence: Newly curated for this presentation; no prior local reading claimed.
+
+[43] Pang Wei Koh et al. (2021). WILDS: A Benchmark of in-the-Wild Distribution Shifts. ICML; PMLR 139.
+Primary link: https://arxiv.org/abs/2012.07421v3
+Category: Evaluation and generalization
+Role in this project: Broader precedent for reporting in-distribution and shifted-domain performance separately.
+Review/access status: Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.
+Local evidence: Newly curated for this presentation; no prior local reading claimed.
+
+[44] Xavier Bouthillier et al. (2021). Accounting for Variance in Machine Learning Benchmarks. Proceedings of Machine Learning and Systems 3.
+Primary link: https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html
+Category: Evaluation and generalization
+Role in this project: Motivates paired seeds, reporting all runs and separating sampling variance from a genuine method effect.
+Review/access status: Newly checked proceedings abstract and metadata, 2026-11-17; no full-paper reading claim.
+Local evidence: Newly curated for this presentation; no prior local reading claimed.
+
+[45] Hengshuang Zhao, Li Jiang, Jiaya Jia, Philip Torr, Vladlen Koltun (2021). Point Transformer. IEEE/CVF International Conference on Computer Vision (ICCV).
+Primary link: https://arxiv.org/abs/2012.09164v2
+Category: Architecture and implementation
+Role in this project: Point-cloud attention comparator family; neighborhood construction remains part of the model audit.
+Review/access status: Newly checked primary abstract and metadata, 2026-11-17; no full-paper reading claim.
+Local evidence: Newly curated for this presentation; no prior local reading claimed.
+
+[46] Sayash Kapoor, Arvind Narayanan (2023). Leakage and the reproducibility crisis in machine-learning-based science. Patterns 4(9):100804.
+Primary link: https://doi.org/10.1016/j.patter.2023.100804
+Category: Evaluation and generalization
+Role in this project: Taxonomy of leakage and model reporting; supports experiment-wide provenance and frozen-test governance.
+Review/access status: Newly checked primary author institutional record and paper abstract, 2026-11-17; no full-paper reading claim.
+Local evidence: Newly curated for this presentation; no prior local reading claimed.
+DOI: 10.1016/j.patter.2023.100804
+
+[47] Sudhir Varma, Richard Simon (2006). Bias in error estimation when using cross-validation for model selection. BMC Bioinformatics 7:91.
+Primary link: https://link.springer.com/article/10.1186/1471-2105-7-91
+Category: Evaluation and generalization
+Role in this project: Separates model-selection performance from final unbiased assessment; relevant to checkpoint and hyperparameter decisions.
+Review/access status: Newly checked publisher abstract and metadata, 2026-11-17; no full-paper reading claim.
+Local evidence: Newly curated for this presentation; no prior local reading claimed.
+DOI: 10.1186/1471-2105-7-91
+
+[48] Gavin C. Cawley, Nicola L. C. Talbot (2010). On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation. Journal of Machine Learning Research 11(70):2079–2107.
+Primary link: https://jmlr.org/papers/v11/cawley10a.html
+Category: Evaluation and generalization
+Role in this project: Rationale for limiting adaptive searches and preserving a final test set across copied run directories and repeated checkpoints.
+Review/access status: Newly checked publisher metadata and abstract, 2026-11-17; no full-paper reading claim.
+Local evidence: Newly curated for this presentation; no prior local reading claimed.
+
+[49] Nick McGreivy, Ammar Hakim (2024). Weak baselines and reporting biases lead to overoptimism in machine learning for fluid-related partial differential equations. Nature Machine Intelligence 6:1256–1269.
+Primary link: https://www.nature.com/articles/s42256-024-00897-5
+Category: Evaluation and generalization
+Role in this project: Direct ML-for-fluid-methodology audit; motivates strong baselines, equal budgets and reporting negative as well as positive findings.
+Review/access status: Existing local field-gap review cited/discussed; primary author preprint abstract and publisher-indexed metadata checked 2026-11-17.
+Local evidence: reports/field_gaps.md
+DOI: 10.1038/s42256-024-00897-5
+
+[50] Han Gao et al. (2020). A bi-fidelity surrogate modeling approach for uncertainty propagation in three-dimensional hemodynamic simulations. Computer Methods in Applied Mechanics and Engineering 366:113047.
+Primary link: https://arxiv.org/abs/1908.10197
+Category: Data allocation and efficiency
+Role in this project: Classical full-field hemodynamic surrogate and error-estimation precedent; useful context for accuracy-versus-total-cost claims.
+Review/access status: Existing review discussed; foundation review discussed; publisher abstract and metadata additionally checked 2026-11-17.
+Local evidence: research_shift_lit_review/evidence/methods_review.md
+DOI: 10.1016/j.cma.2020.113047
+

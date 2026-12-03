@@ -1,0 +1,68 @@
+{
+  "native_slides": {
+    "id": "1j7pdBHveoWhqv1nKSc2_FK_y4k8lcJ2mtrGS9bfz5KU",
+    "url": "https://docs.google.com/presentation/d/1j7pdBHveoWhqv1nKSc2_FK_y4k8lcJ2mtrGS9bfz5KU/edit"
+  },
+  "folder_url": "https://drive.google.com/drive/folders/1HZ6iOOgkLJ-VmcE963rmR8gpf04p2Et_",
+  "reference_pdf": {
+    "id": "19dR3xfI49jQyj6WsN7CANvznvZ600Xq_",
+    "url": "https://drive.google.com/file/d/19dR3xfI49jQyj6WsN7CANvznvZ600Xq_/view"
+  },
+  "uploads": [
+    {
+      "name": "Speaker_Script.docx",
+      "id": "11YFpL8x4lsbBZafMa_Pvw6nErJhceER2",
+      "url": "https://docs.google.com/document/d/11YFpL8x4lsbBZafMa_Pvw6nErJhceER2/edit?usp=drivesdk&ouid=115569792595584531869&rtpof=true&sd=true",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    },
+    {
+      "name": "Speaker_Script.pdf",
+      "id": "1O38sNAeocg34TT1Vyz3iDXHga92K_uZM",
+      "url": "https://drive.google.com/file/d/1O38sNAeocg34TT1Vyz3iDXHga92K_uZM/view?usp=drivesdk",
+      "mime_type": "application/pdf"
+    },
+    {
+      "name": "Aneumo_5_Minute_Presentation.pdf",
+      "id": "17kCDJZGvKemoCsT97nrrfD7giHCKWw-f",
+      "url": "https://drive.google.com/file/d/17kCDJZGvKemoCsT97nrrfD7giHCKWw-f/view?usp=drivesdk",
+      "mime_type": "application/pdf"
+    },
+    {
+      "name": "Reference_Library.docx",
+      "id": "1SVp-m_F3Up_0gmGrCRIl7r8OLnGgN8Aj",
+      "url": "https://docs.google.com/document/d/1SVp-m_F3Up_0gmGrCRIl7r8OLnGgN8Aj/edit?usp=drivesdk&ouid=115569792595584531869&rtpof=true&sd=true",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    },
+    {
+      "name": "Aneumo_5_Minute_Presentation.pptx",
+      "id": "1YBYf0OY-8AocD-o4BJDS55XrZjlVJzG_",
+      "url": "https://docs.google.com/presentation/d/1YBYf0OY-8AocD-o4BJDS55XrZjlVJzG_/edit?usp=drivesdk&ouid=115569792595584531869&rtpof=true&sd=true",
+      "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    },
+    {
+      "name": "Visual_Assets.zip",
+      "id": "1lJm62xz1Nf4ZUKm1Rja9rMm9pUYBdMyX",
+      "url": "https://drive.google.com/file/d/1lJm62xz1Nf4ZUKm1Rja9rMm9pUYBdMyX/view?usp=drivesdk",
+      "mime_type": "application/zip"
+    },
+    {
+      "name": "Presentation_Guide.txt",
+      "id": "1nKFCj2l4AQSr9Z1-4QTfsxwLiGZu4yv1",
+      "url": "https://drive.google.com/file/d/1nKFCj2l4AQSr9Z1-4QTfsxwLiGZu4yv1/view?usp=drivesdk",
+      "mime_type": "text/plain"
+    }
+  ],
+  "verification": {
+    "native_slides": 7,
+    "spoken_words": 548,
+    "allocated_seconds": 300,
+    "notes_scripts_verified": 7,
+    "reference_lineages": 50,
+    "all_50_references_in_notes": true,
+    "native_pdf_pages": 7,
+    "native_layout_review": "All seven rendered pages visually checked; no clipping or overlap found.",
+    "automated_output_issues": 0,
+    "drive_folder_verified": true
+  },
+  "scientific_review": "Pre-repair pilot and consistency metric distinguished; AB-GATr replication and ordering audit acknowledges AneumoBench v2 prior art; corrected replication and reserved test unfinished."
+}
